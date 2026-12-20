@@ -2,8 +2,10 @@
 
 This repository implements the E0–E3 pilot map. The [synthetic timing
 probe](FG-TPL/Synthetic-timing.md) ran one epoch per CPU configuration.
-There is **no saved model, ranking or evidence of forecast improvement**. It does not
-read the previous GCTF results. E4–E6 and the four-output forecast are outside
+The [first synthetic encoder pilot](FG-TPL/Synthetic-pilot.md) separately
+trained four models with one seed and saved the best validation checkpoints.
+Neither exercise measures geographic transfer or forecast improvement.
+The pilot does not read the previous GCTF results. E4–E6 and the four-output forecast are outside
 this pilot. Protocol v02 adds a rolling W8–H4 comparison in E5 for E5/E5g.
 It does not change E0–E3, the original panel snapshot or the country folds.
 The plan and inventory identify v02; the inventory checks its exact bytes.
