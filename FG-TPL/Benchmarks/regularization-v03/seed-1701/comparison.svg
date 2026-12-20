@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="770" viewBox="0 0 1320 770" role="img" aria-labelledby="t d"><title id="t">Validation error relative to R0</title><desc id="d">All legal masks, averaged within windows, then panels. Negative values indicate lower error than the matched reference.</desc><g font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1320" height="770" rx="0" fill="#f4f7fa"/>
+<text x="38" y="35" text-anchor="start" font-weight="700" font-size="15" fill="#006c73">FG-TPL    /    E2 REGULARIZATION     •     SEED 1701     /     DEVELOPMENT ONLY</text>
+<text x="38" y="80" text-anchor="start" font-weight="700" font-size="31" fill="#142f43">Validation error relative to R0</text>
+<text x="38" y="112" text-anchor="start" font-weight="400" font-size="17" fill="#425d70">All legal masks, averaged within windows, then panels. Negative values indicate lower error than the matched reference.</text>
+<rect x="32" y="148" width="1256" height="495" rx="13" fill="#ffffff"/>
+<text x="513" y="187" text-anchor="middle" font-weight="700" font-size="20" fill="#142f43">Common normalized MSE</text>
+<text x="328" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Conv W4</text>
+<rect x="270" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="327.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<text x="53" y="264" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R0</text>
+<text x="108" y="264" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Reference</text>
+<rect x="270" y="289" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="327.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.58%</text>
+<text x="53" y="320" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R1</text>
+<text x="108" y="320" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Scale floor</text>
+<rect x="270" y="345" width="115" height="49" rx="5" fill="#ffe2cd"/>
+<text x="327.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#b24a20">+0.04%</text>
+<text x="53" y="376" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R2</text>
+<text x="108" y="376" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Huber</text>
+<rect x="270" y="401" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="327.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.38%</text>
+<text x="53" y="432" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R3</text>
+<text x="108" y="432" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Floor + Huber</text>
+<rect x="270" y="457" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="327.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.38%</text>
+<text x="53" y="488" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R4</text>
+<text x="108" y="488" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">R3 + AdamW</text>
+<rect x="270" y="513" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="327.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.33%</text>
+<text x="53" y="544" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R5</text>
+<text x="108" y="544" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">R4 + dropout 0.1</text>
+<rect x="270" y="577" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="327.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.32%</text>
+<text x="53" y="608" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R5b</text>
+<text x="108" y="608" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">R4 + dropout 0.2</text>
+<text x="450" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Trans. W4</text>
+<rect x="392" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="449.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="392" y="289" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.73%</text>
+<rect x="392" y="345" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.11%</text>
+<rect x="392" y="401" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.97%</text>
+<rect x="392" y="457" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.98%</text>
+<rect x="392" y="513" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.83%</text>
+<rect x="392" y="577" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="449.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.87%</text>
+<text x="572" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Conv W8</text>
+<rect x="514" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="571.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="514" y="289" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.31%</text>
+<rect x="514" y="345" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.83%</text>
+<rect x="514" y="401" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.74%</text>
+<rect x="514" y="457" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.73%</text>
+<rect x="514" y="513" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.23%</text>
+<rect x="514" y="577" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="571.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.01%</text>
+<text x="694" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Trans. W8</text>
+<rect x="636" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="693.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="636" y="289" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.30%</text>
+<rect x="636" y="345" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.46%</text>
+<rect x="636" y="401" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.61%</text>
+<rect x="636" y="457" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.59%</text>
+<rect x="636" y="513" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.00%</text>
+<rect x="636" y="577" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="693.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.70%</text>
+<text x="1020" y="187" text-anchor="middle" font-weight="700" font-size="20" fill="#142f43">Original-unit MSE</text>
+<text x="835" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Conv W4</text>
+<rect x="777" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="834.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="777" y="289" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.57%</text>
+<rect x="777" y="345" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.75%</text>
+<rect x="777" y="401" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.27%</text>
+<rect x="777" y="457" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.28%</text>
+<rect x="777" y="513" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.03%</text>
+<rect x="777" y="577" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="834.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.08%</text>
+<text x="957" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Trans. W4</text>
+<rect x="899" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="956.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="899" y="289" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.58%</text>
+<rect x="899" y="345" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.77%</text>
+<rect x="899" y="401" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.78%</text>
+<rect x="899" y="457" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.76%</text>
+<rect x="899" y="513" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.90%</text>
+<rect x="899" y="577" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="956.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.02%</text>
+<text x="1079" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Conv W8</text>
+<rect x="1021" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="1078.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="1021" y="289" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1078.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.09%</text>
+<rect x="1021" y="345" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1078.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.21%</text>
+<rect x="1021" y="401" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1078.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.16%</text>
+<rect x="1021" y="457" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1078.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.14%</text>
+<rect x="1021" y="513" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="1078.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.91%</text>
+<rect x="1021" y="577" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="1078.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.98%</text>
+<text x="1201" y="218" text-anchor="middle" font-weight="700" font-size="15" fill="#425d70">Trans. W8</text>
+<rect x="1143" y="233" width="115" height="49" rx="5" fill="#edf2f6"/>
+<text x="1200.5" y="264" text-anchor="middle" font-weight="700" font-size="17" fill="#425d70">ref</text>
+<rect x="1143" y="289" width="115" height="49" rx="5" fill="#e4f2f0"/>
+<text x="1200.5" y="320" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-0.64%</text>
+<rect x="1143" y="345" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1200.5" y="376" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.25%</text>
+<rect x="1143" y="401" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1200.5" y="432" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.44%</text>
+<rect x="1143" y="457" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1200.5" y="488" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.41%</text>
+<rect x="1143" y="513" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1200.5" y="544" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-2.37%</text>
+<rect x="1143" y="577" width="115" height="49" rx="5" fill="#c3e3e2"/>
+<text x="1200.5" y="608" text-anchor="middle" font-weight="700" font-size="17" fill="#006c73">-1.70%</text>
+<path d="M53,570 L1264,570" stroke="#9eb2c0" stroke-width="1"/>
+<text x="40" y="681" text-anchor="start" font-weight="700" font-size="17" fill="#142f43">R5b is a sensitivity check, not a candidate for choosing the dropout rate.</text>
+<text x="40" y="714" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">For each width, models reuse the same 25 validation panels. The 100 reserved panels remain unopened.</text>
+<text x="40" y="743" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">These relative changes are descriptive, not tests of significance. Trans. = Transformer.</text>
+</g></svg>
