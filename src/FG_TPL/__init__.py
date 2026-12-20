@@ -13,7 +13,10 @@ __implementation__ = {
     # When another skill shares this package, name one revision per
     # document label instead, so each skill reads its own lineage:
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
-    "revision": "",
+    "revision": {
+        "proposal": "research-concept-faithfulness-gated-temporal-prototype-learning-r05.md",
+        "experiments": "experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v01.md",
+    },
 
     # What kind of prediction the protocol assumes, over which unit,
     # by which metric and in which direction it is judged, e.g.:
@@ -23,7 +26,12 @@ __implementation__ = {
     #         "metric": "balancedAccuracy",
     #         "direction": "higher",
     #     }
-    "premises": {},
+    "premises": {
+        "prediction": "Assign the query to a training medoid or decline the analogy.",
+        "statisticalUnit": "Independent generator panel; real episode pairs clustered by country and calendar.",
+        "metric": "H1c synthetic query-to-medoid mismatch risk at matched coverage; separately H1b pre-gate flip selectivity.",
+        "direction": "lower",
+    },
 }
 
 # The ordered ladder of rungs a position-section step can reach, entirely

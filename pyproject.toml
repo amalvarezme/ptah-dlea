@@ -5,8 +5,12 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "fg-tpl"
 version = "0.1.0"
-requires-python = ">=3.9"
-dependencies = []
+requires-python = ">=3.12"
+dependencies = ["numpy>=2.0", "torch>=2.8", "scipy>=1.14", "scikit-learn>=1.5"]
+
+[project.optional-dependencies]
+comparisons = ["umap-learn>=0.5", "tslearn>=0.6"]
+dev = ["pytest>=7", "ipykernel>=6.29", "nbconvert>=7.16"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
