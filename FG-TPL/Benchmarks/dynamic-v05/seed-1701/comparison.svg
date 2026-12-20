@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="930" viewBox="0 0 1320 930" role="img" aria-labelledby="t d"><title id="t">What changed after training?</title><desc id="d">Top: observed absolute quarterly changes in validation. Bottom: error differences against the specified comparator.</desc><g font-family="DejaVu Sans,sans-serif">
+<rect x="0" y="0" width="1320" height="930" rx="0" fill="#f4f7fa"/>
+<text x="38" y="35" text-anchor="start" font-weight="700" font-size="15" fill="#006c73">FG-TPL    /    E2 DYNAMIC PILOT     •     SEED 1701     /     DEVELOPMENT ONLY</text>
+<text x="38" y="80" text-anchor="start" font-weight="700" font-size="31" fill="#142f43">What changed after training?</text>
+<text x="38" y="112" text-anchor="start" font-weight="400" font-size="17" fill="#425d70">Top: observed absolute quarterly changes in validation. Bottom: error differences against the specified comparator.</text>
+<rect x="34" y="140" width="613" height="244" rx="9" fill="white"/>
+<text x="54" y="175" text-anchor="start" font-weight="700" font-size="20" fill="#142f43">W4  /  2,187 transitions</text>
+<text x="54" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">Median</text>
+<text x="181" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">95th percentile</text>
+<text x="356" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">Largest absolute change</text>
+<text x="54" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">0.209 pp</text>
+<text x="181" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">0.674 pp</text>
+<text x="356" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">2.601 pp</text>
+<path d="M54,251 L626,251" stroke="#cbd6df" stroke-width="1"/>
+<text x="54" y="278" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">Largest rise   /   window 560, positions 2 to 3</text>
+<text x="54" y="304" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Observed</text>
+<rect x="215" y="290" width="325.159722320383" height="16" rx="3" fill="#142f43"/>
+<text x="549.159722320383" y="304" text-anchor="start" font-weight="700" font-size="14" fill="#142f43">+2.60 pp</text>
+<text x="54" y="331" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Transformer D0</text>
+<rect x="215" y="317" width="193.61841057950778" height="16" rx="3" fill="#425d70"/>
+<text x="417.6184105795078" y="331" text-anchor="start" font-weight="700" font-size="14" fill="#425d70">+1.55 pp</text>
+<text x="54" y="358" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Transformer D3</text>
+<rect x="215" y="344" width="195.0868306081943" height="16" rx="3" fill="#006c73"/>
+<text x="419.0868306081943" y="358" text-anchor="start" font-weight="700" font-size="14" fill="#006c73">+1.56 pp</text>
+<rect x="664" y="140" width="613" height="244" rx="9" fill="white"/>
+<text x="684" y="175" text-anchor="start" font-weight="700" font-size="20" fill="#142f43">W8  /  1,785 transitions</text>
+<text x="684" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">Median</text>
+<text x="811" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">95th percentile</text>
+<text x="986" y="207" text-anchor="start" font-weight="400" font-size="14" fill="#425d70">Largest absolute change</text>
+<text x="684" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">0.209 pp</text>
+<text x="811" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">0.686 pp</text>
+<text x="986" y="235" text-anchor="start" font-weight="700" font-size="20" fill="#006c73">2.460 pp</text>
+<path d="M684,251 L1256,251" stroke="#cbd6df" stroke-width="1"/>
+<text x="684" y="278" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">Largest rise   /   window 178, positions 4 to 5</text>
+<text x="684" y="304" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Observed</text>
+<rect x="845" y="290" width="307.50818591409825" height="16" rx="3" fill="#142f43"/>
+<text x="1161.5081859140982" y="304" text-anchor="start" font-weight="700" font-size="14" fill="#142f43">+2.46 pp</text>
+<text x="684" y="331" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Transformer D0</text>
+<rect x="845" y="317" width="9.809290777583005" height="16" rx="3" fill="#425d70"/>
+<text x="863.809290777583" y="331" text-anchor="start" font-weight="700" font-size="14" fill="#425d70">+0.08 pp</text>
+<text x="684" y="358" text-anchor="start" font-weight="400" font-size="15" fill="#425d70">Transformer D3</text>
+<rect x="845" y="344" width="93.20882500304688" height="16" rx="3" fill="#006c73"/>
+<text x="947.2088250030469" y="358" text-anchor="start" font-weight="700" font-size="14" fill="#006c73">+0.75 pp</text>
+<rect x="34" y="400" width="1242" height="417" rx="9" fill="white"/>
+<text x="58" y="439" text-anchor="start" font-weight="700" font-size="23" fill="#142f43">Change MAE vs comparator</text>
+<text x="1234" y="439" text-anchor="end" font-weight="600" font-size="17" fill="#006c73">Negative = lower error</text>
+<text x="427" y="488" text-anchor="middle" font-weight="650" font-size="17" fill="#142f43">Conv · W4</text>
+<text x="652" y="488" text-anchor="middle" font-weight="650" font-size="17" fill="#142f43">Transformer · W4</text>
+<text x="877" y="488" text-anchor="middle" font-weight="650" font-size="17" fill="#142f43">Conv · W8</text>
+<text x="1102" y="488" text-anchor="middle" font-weight="650" font-size="17" fill="#142f43">Transformer · W8</text>
+<text x="59" y="534" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">D1 vs D0</text>
+<text x="162" y="534" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">Magnitude</text>
+<rect x="321" y="504" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="427" y="535" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.23%</text>
+<rect x="546" y="504" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="652" y="535" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.20%</text>
+<rect x="771" y="504" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="877" y="535" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.58%</text>
+<rect x="996" y="504" width="212" height="49" rx="6" fill="#b6dfd9"/>
+<text x="1102" y="535" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-3.63%</text>
+<text x="59" y="593" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">D2 vs D0</text>
+<text x="162" y="593" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">Direction</text>
+<rect x="321" y="563" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="427" y="594" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.17%</text>
+<rect x="546" y="563" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="652" y="594" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.26%</text>
+<rect x="771" y="563" width="212" height="49" rx="6" fill="#fff0e7"/>
+<text x="877" y="594" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+0.74%</text>
+<rect x="996" y="563" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="1102" y="594" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.64%</text>
+<text x="59" y="652" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">D3 vs D0</text>
+<text x="162" y="652" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">Both penalties</text>
+<rect x="321" y="622" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="427" y="653" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.33%</text>
+<rect x="546" y="622" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="652" y="653" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.41%</text>
+<rect x="771" y="622" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="877" y="653" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.50%</text>
+<rect x="996" y="622" width="212" height="49" rx="6" fill="#b6dfd9"/>
+<text x="1102" y="653" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-4.90%</text>
+<text x="59" y="711" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">D4 vs D3</text>
+<text x="162" y="711" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">Reflection</text>
+<rect x="321" y="681" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="427" y="712" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.91%</text>
+<rect x="546" y="681" width="212" height="49" rx="6" fill="#fff0e7"/>
+<text x="652" y="712" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+0.13%</text>
+<rect x="771" y="681" width="212" height="49" rx="6" fill="#f9d1ba"/>
+<text x="877" y="712" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+1.92%</text>
+<rect x="996" y="681" width="212" height="49" rx="6" fill="#f9d1ba"/>
+<text x="1102" y="712" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+2.92%</text>
+<text x="59" y="770" text-anchor="start" font-weight="700" font-size="16" fill="#142f43">D5 vs D3</text>
+<text x="162" y="770" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">Mask balance</text>
+<rect x="321" y="740" width="212" height="49" rx="6" fill="#fff0e7"/>
+<text x="427" y="771" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+0.97%</text>
+<rect x="546" y="740" width="212" height="49" rx="6" fill="#f9d1ba"/>
+<text x="652" y="771" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+3.00%</text>
+<rect x="771" y="740" width="212" height="49" rx="6" fill="#e4f3ef"/>
+<text x="877" y="771" text-anchor="middle" font-weight="700" font-size="19" fill="#006c73">-0.62%</text>
+<rect x="996" y="740" width="212" height="49" rx="6" fill="#f9d1ba"/>
+<text x="1102" y="771" text-anchor="middle" font-weight="700" font-size="19" fill="#b24a20">+2.90%</text>
+<text x="40" y="857" text-anchor="start" font-weight="600" font-size="16" fill="#142f43">Examples show signed change averaged across masks touching the edge. The table covers all eligible transitions.</text>
+<text x="40" y="889" text-anchor="start" font-weight="400" font-size="16" fill="#425d70">25 synthetic validation panels. One seed, not a test of significance. pp = percentage points.</text>
+</g></svg>
