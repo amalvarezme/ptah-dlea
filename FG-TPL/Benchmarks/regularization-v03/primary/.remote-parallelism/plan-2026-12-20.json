@@ -1,5 +1,5 @@
 {
-  "timing": "implementations/fg-tpl/FG-TPL/Benchmarks/regularization-v03/primary/Results/timing.json",
+  "timing": "Results/timing.json",
   "plans": {
     "poc": {
       "units": 1,

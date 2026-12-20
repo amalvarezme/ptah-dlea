@@ -119,7 +119,7 @@
     "pocBudgetSeconds": 18000,
     "bound": "high"
   },
-  "timing": "implementations/fg-tpl/FG-TPL/Benchmarks/regularization-v03/primary/Results/timing.json",
+  "timing": "Results/timing.json",
   "range": "\u00b120%, single-probe extrapolation",
   "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
   "launchAuthorization": false,
