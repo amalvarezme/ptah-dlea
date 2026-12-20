@@ -39,8 +39,20 @@ def configuration(index: int) -> dict:
     needs a generator seeded per `index`, which the fixture's one fixed
     `SEED` does not provide anyway. The two stay separate on purpose.
     """
-    rng = random.Random(configuration_seed(index))  # noqa: F841
-    raise NotImplementedError
+    rng = random.Random(configuration_seed(index))
+    width = rng.choice((4, 8))
+    hidden = width // 4
+    start = rng.randrange(width - hidden + 1)
+    population = rng.randint(2, 31)
+    return {
+        "x": [rng.gauss(0, 1) for _ in range(width)],
+        "visible": [not start <= i < start + hidden for i in range(width)],
+        "peak": rng.uniform(1e3, 1e8),
+        "scale": rng.uniform(.2, 10),
+        "shift": rng.uniform(-20, 20),
+        "ties": [rng.randrange(4) for _ in range(population)],
+        "quota": rng.randint(1, population),
+    }
 
 
 def sweep(size: int = SWEEP_SIZE):

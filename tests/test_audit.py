@@ -32,3 +32,31 @@ def test_every_finding_declares_a_remedy() -> None:
 
 
 # One test_finding_<id> per declared finding, measuring the defect over sweep().
+
+
+def test_no_fit_invariants_over_200_configurations():
+    """A structural audit, not a claim about fitted performance or panel transfer."""
+    import numpy as np
+    import torch
+    from FG_TPL.encoders import visible_normalize
+    from FG_TPL.geometry import paired_starts
+    from FG_TPL.policies import quota_weights
+    from FG_TPL.prototypes import assign
+    from FG_TPL.windows import normalize
+
+    count = 0
+    for case in sweep():
+        x, mask = np.asarray(case["x"]), np.asarray(case["visible"])
+        z = normalize(x, mask)[0]
+        changed = np.where(mask, x, case["peak"])
+        observed = visible_normalize(torch.tensor(changed[None]), torch.tensor(mask[None]))[0]
+        np.testing.assert_allclose(z, observed.numpy()[0], atol=1e-10)
+        a = normalize(x)[0]
+        b = normalize(case["scale"] * x + case["shift"])[0]
+        label, margin = assign([b], [a, -a])
+        assert label[0] == 0 and margin[0] > .99
+        assert bool(paired_starts(len(x), 2)) == (len(x) == 8)
+        weights = quota_weights(case["ties"], case["quota"])
+        assert np.isclose(np.sum(weights), case["quota"])
+        count += 1
+    assert count == SWEEP_SIZE == 200
