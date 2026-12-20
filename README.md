@@ -44,6 +44,10 @@ does not allow training, uploading or redistributing the lookup.
 
 ## Interfaces and boundaries
 
+* [v05 dynamic variants](FG-TPL/Design/dynamic.md) implement the paired
+  D0–D5 synthetic study. Print its 240-cell development plan using
+  `.venv/bin/python -B -m FG_TPL_Benchmark.dynamic`. This does not fit a
+  model or read a reserved panel.
 * [v04 frozen replay](FG-TPL/Benchmarks/three-axis-v04/README.md): compare
   geometric, robust and economic reconstruction errors on the same 28
   v03 checkpoints. This does not train models or open the reserved panels.
