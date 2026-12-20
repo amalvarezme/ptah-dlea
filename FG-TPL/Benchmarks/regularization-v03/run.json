@@ -1,0 +1,30 @@
+{
+  "scope": "v03 local synthetic single-epoch timing only",
+  "baseline": "fb4a530596a95046c31e296857c55b350afb2b65",
+  "protocol_sha256": "76362adcf5bb7361b563a5deb34ac1420af573aab7a87a009bd3d65b81c35965",
+  "design_sha256": "4b75ff3f7b758fe541363cf8b67c63b041bb2e90245c5ecebea611d1a4b3bdec",
+  "adapter_sha256": "e40606c6738898a56884dca0ca472930aaa8396c150eb94e86b3c70ec211ce82",
+  "timer_sha256": "79d7879ab8abe2229d761e2c58bc5a3ad25592be83347cf9a298354a639eda76",
+  "measurements": 28,
+  "epochs_per_cell": 1,
+  "seed": 1701,
+  "validation_mask_seed": 1702,
+  "dropout_seed": 1703,
+  "threads": 4,
+  "processes": 1,
+  "device": "cpu",
+  "total_updates": 1778,
+  "epoch_seconds": 1.8477999999999999,
+  "setup_seconds": 3.671,
+  "elapsed_seconds": 5.829302185000415,
+  "peak_rss_kib": 294832,
+  "real_inputs": false,
+  "evaluation_panels_opened": false,
+  "weights_saved": false,
+  "launch_authorization": false,
+  "sha256": {
+    "epochs.csv": "c66d3a3a16445cc42e1550405c0f25ef7e983946df2b786efc93110f32f73c1c",
+    "primary/Results/timing.json": "f02ed8c174f33cdb9c781456b09cdf2dc2cf19d502b56c33312eb412dbd8b265",
+    "sensitivity/Results/timing.json": "9336127154a70214e60a93a3706ff9992cbd2441492f368c11640b1aa1eaf653"
+  }
+}

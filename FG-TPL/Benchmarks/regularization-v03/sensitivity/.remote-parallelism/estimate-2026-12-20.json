@@ -1,0 +1,158 @@
+{
+  "estimates": {
+    "poc": {
+      "local": {
+        "seconds": 0.38,
+        "low": 0.31,
+        "high": 0.46,
+        "formula": "mean secondsPerUnit per arm 0.07 s x 1 epochs x 1 folds x 1 seeds x 4 arms + setupSeconds 0.12 s x 1 folds x 1 seeds = 0.38 s; \u00b120%, single-probe extrapolation",
+        "measurements": 4,
+        "device": "cpu",
+        "secondsPerUnit": 0.07,
+        "perArm": {
+          "conv-w4-s1701-R5b": 0.1,
+          "conv-w8-s1701-R5b": 0.04,
+          "transformer-w4-s1701-R5b": 0.1,
+          "transformer-w8-s1701-R5b": 0.04
+        },
+        "setupSeconds": 0.12,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    },
+    "full": {
+      "local": {
+        "seconds": 213.26,
+        "low": 170.61,
+        "high": 255.91,
+        "formula": "mean secondsPerUnit per arm 0.07 s x 80 epochs x 1 folds x 10 seeds x 4 arms + setupSeconds 0.12 s x 1 folds x 10 seeds = 213.26 s; \u00b120%, single-probe extrapolation",
+        "measurements": 4,
+        "device": "cpu",
+        "secondsPerUnit": 0.07,
+        "perArm": {
+          "conv-w4-s1701-R5b": 0.1,
+          "conv-w8-s1701-R5b": 0.04,
+          "transformer-w4-s1701-R5b": 0.1,
+          "transformer-w8-s1701-R5b": 0.04
+        },
+        "setupSeconds": 0.12,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    }
+  },
+  "placement": {
+    "poc": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 0.46 s is within 20 minutes",
+      "pocBudget": "within"
+    },
+    "full": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 255.91 s is within 20 minutes"
+    }
+  },
+  "placementRules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high"
+  },
+  "timing": "implementations/fg-tpl/FG-TPL/Benchmarks/regularization-v03/sensitivity/Results/timing.json",
+  "range": "\u00b120%, single-probe extrapolation",
+  "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
+  "launchAuthorization": false,
+  "candidateEstimates": {
+    "poc": {
+      "local-cpu-1": {
+        "seconds": 0.38,
+        "low": 0.31,
+        "high": 0.46,
+        "formula": "mean secondsPerUnit per arm 0.07 s x 1 epochs x 1 folds x 1 seeds x 4 arms + setupSeconds 0.12 s x 1 folds x 1 seeds = 0.38 s; \u00b120%, single-probe extrapolation",
+        "measurements": 4,
+        "device": "cpu",
+        "secondsPerUnit": 0.07,
+        "perArm": {
+          "conv-w4-s1701-R5b": 0.1,
+          "conv-w8-s1701-R5b": 0.04,
+          "transformer-w4-s1701-R5b": 0.1,
+          "transformer-w8-s1701-R5b": 0.04
+        },
+        "setupSeconds": 0.12,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    },
+    "full": {
+      "local-cpu-1": {
+        "seconds": 213.26,
+        "low": 170.61,
+        "high": 255.91,
+        "formula": "mean secondsPerUnit per arm 0.07 s x 80 epochs x 1 folds x 10 seeds x 4 arms + setupSeconds 0.12 s x 1 folds x 10 seeds = 213.26 s; \u00b120%, single-probe extrapolation",
+        "measurements": 4,
+        "device": "cpu",
+        "secondsPerUnit": 0.07,
+        "perArm": {
+          "conv-w4-s1701-R5b": 0.1,
+          "conv-w8-s1701-R5b": 0.04,
+          "transformer-w4-s1701-R5b": 0.1,
+          "transformer-w8-s1701-R5b": 0.04
+        },
+        "setupSeconds": 0.12,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    }
+  },
+  "hostInfo": {
+    "local": {
+      "cpuCount": 24,
+      "ramGB": 30.5,
+      "mps": false,
+      "cuda": false
+    }
+  },
+  "candidateNote": "each candidate is estimated from its own rows at its fastest measured setting; the estimate is serial work (processes and accounts are counted by plan)",
+  "recordedOn": "2026-12-20"
+}

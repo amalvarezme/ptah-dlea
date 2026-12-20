@@ -1,0 +1,159 @@
+{
+  "schema": 2,
+  "hosts": {
+    "local": {
+      "cpuCount": 24,
+      "ramGB": 30.5,
+      "mps": false,
+      "cuda": false
+    }
+  },
+  "measurements": [
+    {
+      "measuredAt": "2026-12-20T22:23:47Z",
+      "host": "local",
+      "candidate": "local-cpu-1",
+      "device": "cpu",
+      "arm": "conv-w8-s1701-R5b",
+      "unit": "epoch",
+      "secondsPerUnit": 0.0356,
+      "unitsMeasured": 1,
+      "processes": 1,
+      "batchSize": 32,
+      "numWorkers": 0,
+      "pinMemory": false,
+      "threads": 4,
+      "dtype": "float32",
+      "dataSource": "cached",
+      "loadSeconds": 0.0003,
+      "computeSeconds": 0.0353,
+      "setupSeconds": 0.0928,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 4,
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    {
+      "measuredAt": "2026-12-20T22:23:47Z",
+      "host": "local",
+      "candidate": "local-cpu-1",
+      "device": "cpu",
+      "arm": "transformer-w8-s1701-R5b",
+      "unit": "epoch",
+      "secondsPerUnit": 0.0387,
+      "unitsMeasured": 1,
+      "processes": 1,
+      "batchSize": 32,
+      "numWorkers": 0,
+      "pinMemory": false,
+      "threads": 4,
+      "dtype": "float32",
+      "dataSource": "cached",
+      "loadSeconds": 0.0005,
+      "computeSeconds": 0.0382,
+      "setupSeconds": 0.0913,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 4,
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    {
+      "measuredAt": "2026-12-20T22:23:47Z",
+      "host": "local",
+      "candidate": "local-cpu-1",
+      "device": "cpu",
+      "arm": "conv-w4-s1701-R5b",
+      "unit": "epoch",
+      "secondsPerUnit": 0.0954,
+      "unitsMeasured": 1,
+      "processes": 1,
+      "batchSize": 32,
+      "numWorkers": 0,
+      "pinMemory": false,
+      "threads": 4,
+      "dtype": "float32",
+      "dataSource": "cached",
+      "loadSeconds": 0.0012,
+      "computeSeconds": 0.0942,
+      "setupSeconds": 0.1454,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 4,
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    {
+      "measuredAt": "2026-12-20T22:23:48Z",
+      "host": "local",
+      "candidate": "local-cpu-1",
+      "device": "cpu",
+      "arm": "transformer-w4-s1701-R5b",
+      "unit": "epoch",
+      "secondsPerUnit": 0.0954,
+      "unitsMeasured": 1,
+      "processes": 1,
+      "batchSize": 32,
+      "numWorkers": 0,
+      "pinMemory": false,
+      "threads": 4,
+      "dtype": "float32",
+      "dataSource": "cached",
+      "loadSeconds": 0.0009,
+      "computeSeconds": 0.0945,
+      "setupSeconds": 0.1435,
+      "hostLabel": "host-3857a2b2b95a",
+      "threadSettings": {
+        "torch": 4,
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  ],
+  "scales": {
+    "poc": {
+      "arms": 4,
+      "folds": 1,
+      "seeds": 1,
+      "epochs": 1
+    },
+    "full": {
+      "arms": 4,
+      "folds": 1,
+      "seeds": 10,
+      "epochs": 80
+    }
+  },
+  "runtimes": {
+    "host-3857a2b2b95a": {
+      "host": "host-3857a2b2b95a",
+      "hostSource": "platform.node digest",
+      "hardware": {
+        "machine": "x86_64",
+        "cpu": "AMD Ryzen AI 9 HX 470 w/ Radeon 890M",
+        "cpuCount": 24,
+        "gpu": null
+      },
+      "libraries": {
+        "python": "3.12.3",
+        "numpy": "2.5.5",
+        "torch": "2.8.0+cpu",
+        "scikit-learn": "1.10.0"
+      },
+      "threads": {
+        "torch": 4,
+        "OMP_NUM_THREADS": "4",
+        "MKL_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  }
+}
