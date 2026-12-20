@@ -1,7 +1,8 @@
 # E2: Representation and observed prototypes
 
 Authority: the registered FG-TPL proposal and v02 protocol. This file describes
-local implementation interfaces. It records no training, benchmark, or result.
+local implementation interfaces. See [synthetic timing](Synthetic-timing.md)
+for the separate one-epoch engineering check.
 
 ## Encoders
 

@@ -22,7 +22,7 @@ __benchmark__ = {
     "distribution": {},
     "report": {
         "record": "fixture.json",
-        "records": ["Results/fixture.json"],
+        "records": ["Results/fixture.json", "Results/timing.json", "Results/synthetic-timing.json"],
         "renderers": ["verdict.render"],
         "conclusions": ["verdict.conclusion"],
         "conclusionEntry": "verdict.conclusions",

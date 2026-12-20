@@ -194,11 +194,13 @@ def _draw_masks(n, window, rng):
     return (positions < first) | (positions >= first + hidden_width)
 
 
-def fit_masked(model, train, validation, *, authorize=False, seed=1701, max_epochs=80):
+def fit_masked(model, train, validation, *, authorize=False, seed=1701, max_epochs=80,
+               wrap_batches=None):
     """Fit with Adam only on explicit opt-in; restore the best validation checkpoint.
 
     The caller supplies two disjoint, training-side partitions. Validation masks
     are drawn once from a stream independent of the training masks and order.
+    An optional timing wrapper must yield each training batch unchanged.
     """
     if authorize is not True:
         raise PermissionError("masked fitting is disabled unless authorize=True")
@@ -226,8 +228,10 @@ def fit_masked(model, train, validation, *, authorize=False, seed=1701, max_epoc
         model.train()
         total = 0.0
         order = torch.randperm(len(train), generator=train_rng)
-        for indices in order.split(32):
-            x = train[indices]
+        batches = (train[indices] for indices in order.split(32))
+        if wrap_batches is not None:
+            batches = wrap_batches(batches)
+        for x in batches:
             visible = _draw_masks(len(x), model.window, train_rng)
             optimizer.zero_grad(set_to_none=True)
             loss = hidden_reconstruction_loss(model(x, visible), x, visible)
