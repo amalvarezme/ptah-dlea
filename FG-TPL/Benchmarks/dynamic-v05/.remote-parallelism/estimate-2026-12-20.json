@@ -1,0 +1,238 @@
+{
+  "estimates": {
+    "poc": {
+      "local": {
+        "seconds": 4.67,
+        "low": 3.74,
+        "high": 5.61,
+        "formula": "mean secondsPerUnit per arm 0.19 s x 1 epochs x 1 folds x 1 seeds x 24 arms + setupSeconds 0.18 s x 1 folds x 1 seeds = 4.67 s; \u00b120%, single-probe extrapolation",
+        "measurements": 24,
+        "device": "cpu",
+        "secondsPerUnit": 0.19,
+        "perArm": {
+          "conv-w4-s1701-D0": 0.29,
+          "conv-w4-s1701-D1": 0.28,
+          "conv-w4-s1701-D2": 0.28,
+          "conv-w4-s1701-D3": 0.28,
+          "conv-w4-s1701-D4": 0.28,
+          "conv-w4-s1701-D5": 0.29,
+          "conv-w8-s1701-D0": 0.11,
+          "conv-w8-s1701-D1": 0.1,
+          "conv-w8-s1701-D2": 0.1,
+          "conv-w8-s1701-D3": 0.1,
+          "conv-w8-s1701-D4": 0.1,
+          "conv-w8-s1701-D5": 0.11,
+          "transformer-w4-s1701-D0": 0.26,
+          "transformer-w4-s1701-D1": 0.26,
+          "transformer-w4-s1701-D2": 0.26,
+          "transformer-w4-s1701-D3": 0.26,
+          "transformer-w4-s1701-D4": 0.26,
+          "transformer-w4-s1701-D5": 0.25,
+          "transformer-w8-s1701-D0": 0.1,
+          "transformer-w8-s1701-D1": 0.1,
+          "transformer-w8-s1701-D2": 0.1,
+          "transformer-w8-s1701-D3": 0.1,
+          "transformer-w8-s1701-D4": 0.1,
+          "transformer-w8-s1701-D5": 0.1
+        },
+        "setupSeconds": 0.18,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    },
+    "full": {
+      "local": {
+        "seconds": 3600.48,
+        "low": 2880.39,
+        "high": 4320.58,
+        "formula": "mean secondsPerUnit per arm 0.19 s x 80 epochs x 1 folds x 10 seeds x 24 arms + setupSeconds 0.18 s x 1 folds x 10 seeds = 3600.48 s; \u00b120%, single-probe extrapolation",
+        "measurements": 24,
+        "device": "cpu",
+        "secondsPerUnit": 0.19,
+        "perArm": {
+          "conv-w4-s1701-D0": 0.29,
+          "conv-w4-s1701-D1": 0.28,
+          "conv-w4-s1701-D2": 0.28,
+          "conv-w4-s1701-D3": 0.28,
+          "conv-w4-s1701-D4": 0.28,
+          "conv-w4-s1701-D5": 0.29,
+          "conv-w8-s1701-D0": 0.11,
+          "conv-w8-s1701-D1": 0.1,
+          "conv-w8-s1701-D2": 0.1,
+          "conv-w8-s1701-D3": 0.1,
+          "conv-w8-s1701-D4": 0.1,
+          "conv-w8-s1701-D5": 0.11,
+          "transformer-w4-s1701-D0": 0.26,
+          "transformer-w4-s1701-D1": 0.26,
+          "transformer-w4-s1701-D2": 0.26,
+          "transformer-w4-s1701-D3": 0.26,
+          "transformer-w4-s1701-D4": 0.26,
+          "transformer-w4-s1701-D5": 0.25,
+          "transformer-w8-s1701-D0": 0.1,
+          "transformer-w8-s1701-D1": 0.1,
+          "transformer-w8-s1701-D2": 0.1,
+          "transformer-w8-s1701-D3": 0.1,
+          "transformer-w8-s1701-D4": 0.1,
+          "transformer-w8-s1701-D5": 0.1
+        },
+        "setupSeconds": 0.18,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    }
+  },
+  "placement": {
+    "poc": {
+      "where": "local",
+      "host": "local",
+      "reason": "local upper bound 5.61 s is within 20 minutes",
+      "pocBudget": "within"
+    },
+    "full": {
+      "where": "cloud",
+      "host": null,
+      "reason": "local upper bound 4320.58 s exceeds 20 minutes, so it runs on a cloud host; run a timing probe on a cloud host first"
+    }
+  },
+  "placementRules": {
+    "localLimitSeconds": 1200,
+    "pocBudgetSeconds": 18000,
+    "bound": "high"
+  },
+  "timing": "Results/timing.json",
+  "range": "\u00b120%, single-probe extrapolation",
+  "unmeasuredMeans": "no measurement on that host; a remote host is never estimated from local timings",
+  "launchAuthorization": false,
+  "candidateEstimates": {
+    "poc": {
+      "local-cpu-1": {
+        "seconds": 4.67,
+        "low": 3.74,
+        "high": 5.61,
+        "formula": "mean secondsPerUnit per arm 0.19 s x 1 epochs x 1 folds x 1 seeds x 24 arms + setupSeconds 0.18 s x 1 folds x 1 seeds = 4.67 s; \u00b120%, single-probe extrapolation",
+        "measurements": 24,
+        "device": "cpu",
+        "secondsPerUnit": 0.19,
+        "perArm": {
+          "conv-w4-s1701-D0": 0.29,
+          "conv-w4-s1701-D1": 0.28,
+          "conv-w4-s1701-D2": 0.28,
+          "conv-w4-s1701-D3": 0.28,
+          "conv-w4-s1701-D4": 0.28,
+          "conv-w4-s1701-D5": 0.29,
+          "conv-w8-s1701-D0": 0.11,
+          "conv-w8-s1701-D1": 0.1,
+          "conv-w8-s1701-D2": 0.1,
+          "conv-w8-s1701-D3": 0.1,
+          "conv-w8-s1701-D4": 0.1,
+          "conv-w8-s1701-D5": 0.11,
+          "transformer-w4-s1701-D0": 0.26,
+          "transformer-w4-s1701-D1": 0.26,
+          "transformer-w4-s1701-D2": 0.26,
+          "transformer-w4-s1701-D3": 0.26,
+          "transformer-w4-s1701-D4": 0.26,
+          "transformer-w4-s1701-D5": 0.25,
+          "transformer-w8-s1701-D0": 0.1,
+          "transformer-w8-s1701-D1": 0.1,
+          "transformer-w8-s1701-D2": 0.1,
+          "transformer-w8-s1701-D3": 0.1,
+          "transformer-w8-s1701-D4": 0.1,
+          "transformer-w8-s1701-D5": 0.1
+        },
+        "setupSeconds": 0.18,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    },
+    "full": {
+      "local-cpu-1": {
+        "seconds": 3600.48,
+        "low": 2880.39,
+        "high": 4320.58,
+        "formula": "mean secondsPerUnit per arm 0.19 s x 80 epochs x 1 folds x 10 seeds x 24 arms + setupSeconds 0.18 s x 1 folds x 10 seeds = 3600.48 s; \u00b120%, single-probe extrapolation",
+        "measurements": 24,
+        "device": "cpu",
+        "secondsPerUnit": 0.19,
+        "perArm": {
+          "conv-w4-s1701-D0": 0.29,
+          "conv-w4-s1701-D1": 0.28,
+          "conv-w4-s1701-D2": 0.28,
+          "conv-w4-s1701-D3": 0.28,
+          "conv-w4-s1701-D4": 0.28,
+          "conv-w4-s1701-D5": 0.29,
+          "conv-w8-s1701-D0": 0.11,
+          "conv-w8-s1701-D1": 0.1,
+          "conv-w8-s1701-D2": 0.1,
+          "conv-w8-s1701-D3": 0.1,
+          "conv-w8-s1701-D4": 0.1,
+          "conv-w8-s1701-D5": 0.11,
+          "transformer-w4-s1701-D0": 0.26,
+          "transformer-w4-s1701-D1": 0.26,
+          "transformer-w4-s1701-D2": 0.26,
+          "transformer-w4-s1701-D3": 0.26,
+          "transformer-w4-s1701-D4": 0.26,
+          "transformer-w4-s1701-D5": 0.25,
+          "transformer-w8-s1701-D0": 0.1,
+          "transformer-w8-s1701-D1": 0.1,
+          "transformer-w8-s1701-D2": 0.1,
+          "transformer-w8-s1701-D3": 0.1,
+          "transformer-w8-s1701-D4": 0.1,
+          "transformer-w8-s1701-D5": 0.1
+        },
+        "setupSeconds": 0.18,
+        "candidate": "local-cpu-1",
+        "processes": 1,
+        "settings": {
+          "threads": 4,
+          "batchSize": 32,
+          "numWorkers": 0,
+          "pinMemory": false,
+          "dtype": "float32",
+          "dataSource": "cached"
+        },
+        "settingsMeasured": 1,
+        "loadShare": 0.01
+      }
+    }
+  },
+  "hostInfo": {
+    "local": {
+      "cpuCount": 24,
+      "ramGB": 30.5,
+      "mps": false,
+      "cuda": false
+    }
+  },
+  "candidateNote": "each candidate is estimated from its own rows at its fastest measured setting; the estimate is serial work (processes and accounts are counted by plan)",
+  "recordedOn": "2026-12-20"
+}

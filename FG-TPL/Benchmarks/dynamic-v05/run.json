@@ -1,0 +1,35 @@
+{
+  "scope": "v05 local CPU synthetic single epoch per configuration; development only",
+  "start_utc": "2026-12-20T23:44:40.928776+00:00",
+  "baseline": "94a570a061d34820290c1e10ded3727b83100385",
+  "protocol_sha256": "1eeed49c8899d0f07192159faed3c91842decbcb637de00a236dad505be7af29",
+  "design_sha256": "b2e0d9a0acd389de9e5b4e8f198a4ce1045f819fb43ef69b5dee608c9397f5db",
+  "source_sha256": {
+    "dynamic.py": "629443402312f1c5b3a211aab76e003e49b1c260f39d2fcf30d2828defea3a22",
+    "regularization.py": "e40606c6738898a56884dca0ca472930aaa8396c150eb94e86b3c70ec211ce82",
+    "synthetic_timing.py": "01888109d019a06633af3e774b62a89fb07cfcedd20a50419ede14d95ee75b6e",
+    "replay_v04.py": "59aafdf87c6b491f7b6521a0565a6f7158a9c38c99596a1db8da17c278eb84e9"
+  },
+  "timer_sha256": "79d7879ab8abe2229d761e2c58bc5a3ad25592be83347cf9a298354a639eda76",
+  "seed": 1701,
+  "validation_mask_seed": 1702,
+  "epochs_per_cell": 1,
+  "device": "cpu",
+  "threads": 4,
+  "processes": 1,
+  "cells": 24,
+  "updates": 1524,
+  "epoch_seconds": 4.4984,
+  "setup_seconds": 4.2313,
+  "extra_validation_seconds": 0.18730386599963822,
+  "elapsed_seconds": 9.339835682001649,
+  "peak_rss_kib": 298612,
+  "weights_saved": false,
+  "evaluation_opened": false,
+  "real_inputs": false,
+  "launch_authorization": false,
+  "hashes": {
+    "epochs.csv": "153f5d0e9a99c3d08b3e45fe2152d3e70dbda7cc7b30ef80976e28196f767b8e",
+    "Results/timing.json": "84e5d70d169e534978c1a0c5b3be9cb23933b054693a2f08ad8bb8ac3baa412f"
+  }
+}
