@@ -44,6 +44,10 @@ does not allow training, uploading or redistributing the lookup.
 
 ## Interfaces and boundaries
 
+* [R0–R5 synthetic design](FG-TPL/Design/regularization.md): no-fit preparation
+  only. Print the paired matrix with
+  `.venv/bin/python -B -m FG_TPL_Benchmark.regularization`. No launch option
+  is provided. The original v02 plan and pilot remain separate.
 * [E0 and E1](FG-TPL/Data-design.md): screen geographic and chronological
   partitions before using donors. The checked break union and first-release
   calendar are separate prerequisites; neither can be inferred from folds.
