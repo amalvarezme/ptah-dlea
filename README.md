@@ -44,6 +44,9 @@ does not allow training, uploading or redistributing the lookup.
 
 ## Interfaces and boundaries
 
+* [v04 frozen replay](FG-TPL/Benchmarks/three-axis-v04/README.md): compare
+  geometric, robust and economic reconstruction errors on the same 28
+  v03 checkpoints. This does not train models or open the reserved panels.
 * [R0–R5 synthetic design](FG-TPL/Design/regularization.md): no-fit preparation
   only. Print the paired matrix with
   `.venv/bin/python -B -m FG_TPL_Benchmark.regularization`. No launch option

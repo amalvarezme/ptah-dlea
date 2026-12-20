@@ -1,0 +1,19 @@
+{
+  "scope": "frozen synthetic validation only",
+  "seed": 1701,
+  "protocol_sha256": "d642bd6cc916da12c1159c39be1cc0de2a83c2823f5bdbf05ca9f430af46c9d7",
+  "source_run_sha256": "5bc2d294ced718a47c2f7d0de5457cdb0362538b39790fa17a06d4f24fbf22fc",
+  "replay_sha256": "59aafdf87c6b491f7b6521a0565a6f7158a9c38c99596a1db8da17c278eb84e9",
+  "checkpoints": 28,
+  "views": 70515,
+  "training": false,
+  "reserved_panels_accessed": false,
+  "outputs": {
+    "abrupt-changes.csv": "220201ddefb7cc90f780534a17edc955fcc9c1fb1444bfc37019a136e2c247e7",
+    "contrasts.csv": "79468289ae880c706cfb968076fab041539812a44d603c28946b14133c7797be",
+    "three-axis.csv": "8b3853ed5ecea364028648bf5d01df869ac8dd042b03295014b9644e1dbf1b7a",
+    "transitions.csv": "f6f72d26e0334fbdedbb45e3cb9b97a9ee115ac6f1f61d9e2e04e1c758a7d1e3",
+    "views-w4.npz": "3a162477e341451f81cec9db8af9850c5ee736a23a061346285727269f3842d8",
+    "views-w8.npz": "19448115ac1b45db1637c68318b61e710d32211457ef3c43d5237cf28dcbfbb9"
+  }
+}
