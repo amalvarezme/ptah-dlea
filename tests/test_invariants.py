@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pytest
 
+from FG_TPL import panel as panels
 from FG_TPL.panel import (
     AUXILIARY_FILE, PANEL_FILE, SPLITS_FILE, AuxiliaryPin, DatasetPin, PanelError,
     Release, load_checked_panel, load_inventory, parse_quarter, require_origin_inputs,
@@ -123,6 +124,77 @@ def test_checked_union_verifies_bytes_and_includes_auxiliary_flag(tmp_path):
     path.write_text(path.read_text().replace("2018-Q4", "2018-Q3"))
     assert hashlib.sha256(path.read_bytes()).hexdigest() != aux.sha256
     with pytest.raises(PanelError, match="digest"):
+        load_checked_panel(tmp_path, pins=pins, auxiliary=aux)
+
+
+@pytest.fixture
+def reviewed_lookup(tmp_path, monkeypatch):
+    """Pin a fictional local preparation without shipping any Eurostat rows."""
+    pins, aux = _workspace(tmp_path, _rows(), auxiliary_license="overridden")
+    path = tmp_path / ".papersmith/cache/oe1-r05/eurostat/breaks.csv"
+    path.parent.mkdir(parents=True)
+    (tmp_path / AUXILIARY_FILE).rename(path)
+    registry = tmp_path / "datasets/registry.json"
+    entries = json.loads(registry.read_text())
+    entry = entries[1]
+    entry["license"]["override"] = "Retrospective preparation only"
+    entry["files"] = [path.relative_to(tmp_path).as_posix()]
+    entry["qc"] = {"status": "warn", "report": "datasets/oe1-eurostat-breaks/qc.json"}
+    _json(registry, entries)
+    qc = tmp_path / entry["qc"]["report"]
+    qc_digest = _json(qc, {"sha256": aux.sha256, "status": "warn"})
+    canonical = json.dumps(entry, sort_keys=True, separators=(",", ":")).encode()
+    monkeypatch.setattr(panels, "PANEL_V01", pins)
+    monkeypatch.setattr(panels, "EUROSTAT_V02", aux)
+    monkeypatch.setattr(panels, "_REVIEWED_ENTRY", hashlib.sha256(canonical).hexdigest())
+    monkeypatch.setattr(panels, "_REVIEWED_QC", qc_digest)
+    return pins, aux, registry, qc, path
+
+
+def test_retrospective_override_does_not_admit_training(tmp_path, reviewed_lookup):
+    pins, aux, _, _, _ = reviewed_lookup
+    inventory = load_inventory(tmp_path, pins=pins)
+    assert inventory.auxiliary_sha256 is None
+    assert inventory.status == "provisional_ilostat_only"
+    panel = load_checked_panel(tmp_path, pins=pins, auxiliary=aux)
+    assert panel.status == "retrospective_break_union"
+    assert panel.auxiliary_license == "overridden"
+    assert panel.auxiliary_sha256 == aux.sha256
+    assert panel.break_keys == inventory.break_keys | {("AAA", parse_quarter("2018Q4"))}
+    assert screen_history(panel, "AAA", "2019Q1", 4).reason == "break"
+    with pytest.raises(PanelError, match="break union"):
+        build_donor_bank(panel, make_partition(panel, "loeo", 4, holdout=0))
+
+
+@pytest.mark.parametrize("change", ["scope", "source", "file", "roster", "digest", "panel", "qc"])
+def test_override_requires_reviewed_binding_before_auxiliary_read(tmp_path, reviewed_lookup, change):
+    pins, aux, registry, qc, path = reviewed_lookup
+    entries = json.loads(registry.read_text())
+    entry = entries[1]
+    if change == "scope":
+        entry["license"]["override"] = "Different exception"
+    elif change == "source":
+        entry["source"]["url"] = "https://example.invalid/"
+    elif change == "file":
+        entry["files"] = [AUXILIARY_FILE]
+    elif change == "roster":
+        aux = AuxiliaryPin(aux.sha256, ("BBB",))
+    elif change == "digest":
+        aux = AuxiliaryPin("0" * 64, aux.countries)
+    elif change == "panel":
+        pins = DatasetPin(pins.panel_sha256, pins.splits_sha256, pins.rows, 3)
+    elif change == "qc":
+        _json(qc, {"sha256": aux.sha256, "status": "fail"})
+    _json(registry, entries)
+    path.unlink()
+    with pytest.raises(PanelError, match="reviewed override|digest mismatch: datasets/.*/qc.json"):
+        load_checked_panel(tmp_path, pins=pins, auxiliary=aux)
+
+
+def test_retrospective_override_rejects_changed_bytes(tmp_path, reviewed_lookup):
+    pins, aux, _, _, path = reviewed_lookup
+    path.write_bytes(path.read_bytes() + b"\n")
+    with pytest.raises(PanelError, match="digest mismatch: .*breaks.csv"):
         load_checked_panel(tmp_path, pins=pins, auxiliary=aux)
 
 

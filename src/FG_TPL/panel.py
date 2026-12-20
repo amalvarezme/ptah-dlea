@@ -21,6 +21,9 @@ __provenance__ = {
     "invariants": [
         "panel_pin_and_fold_identity", "panel_rejects_invalid_keys_and_assignments",
         "refused_auxiliary_is_never_opened", "checked_union_verifies_bytes_and_includes_auxiliary_flag",
+        "retrospective_override_does_not_admit_training",
+        "override_requires_reviewed_binding_before_auxiliary_read",
+        "retrospective_override_rejects_changed_bytes",
         "origin_evidence_refuses_unknown_late_and_revised_inputs",
     ],
 }
@@ -65,6 +68,18 @@ class AuxiliaryPin:
     countries: tuple[str, ...]
 
 
+# OE1 v02: authorization for exactly one retrospective snapshot, not for
+# overridden sources in general. Pin the scoped registry entry, not unrelated
+# datasets, and the QC report naming the same CSV. See FG-TPL/Data-design.md.
+EUROSTAT_V02 = AuxiliaryPin(
+    "c81587ac83dad445ea77760563f5166d8cfc2ed28f0ec426639a4c913048000c",
+    ("MKD", "MNE", "SRB"),
+)
+_REVIEWED_ENTRY = "ec5fea49044ad2721726d888908f5aecd01e57105d057ec538fbf3a1bfd31594"
+_REVIEWED_QC = "bc8c417527b44f018cc1bd9d6eba59c7ec5f8be555b0e2333e7478d06b51b26d"
+_RETROSPECTIVE_FILE = ".papersmith/cache/oe1-r05/eurostat/breaks.csv"
+
+
 @dataclass(frozen=True)
 class Observation:
     country: str
@@ -90,7 +105,11 @@ class Panel:
 
     @property
     def status(self) -> str:
-        return "checked_break_union" if self.auxiliary_sha256 else "provisional_ilostat_only"
+        if self.auxiliary_sha256 is None:
+            return "provisional_ilostat_only"
+        if self.auxiliary_license == "overridden":
+            return "retrospective_break_union"
+        return "checked_break_union"
 
     def require_checked_union(self) -> None:
         """This data prerequisite does not authorize any training run."""
@@ -238,23 +257,36 @@ def load_inventory(workspace: Path | str, *, pins: DatasetPin = PANEL_V01) -> Pa
     return _read_inventory(root, pins, _entries(root))
 
 
-def load_checked_panel(workspace: Path | str, *, auxiliary: AuxiliaryPin,
-                       pins: DatasetPin = PANEL_V01) -> Panel:
-    """Read reviewed, registered quarterly flags only after checking permission."""
-    root = Path(workspace).resolve()
-    entries = _entries(root)
-    entry = entries.get(AUXILIARY_SLUG)
-    if _license(entry) != "allowed":
+def _auxiliary_path(root: Path, entry: dict | None, auxiliary: AuxiliaryPin,
+                    pins: DatasetPin) -> str:
+    decision = _license(entry)
+    if decision == "overridden":
+        canonical = json.dumps(entry, sort_keys=True, separators=(",", ":")).encode()
+        if (pins != PANEL_V01 or auxiliary != EUROSTAT_V02
+                or hashlib.sha256(canonical).hexdigest() != _REVIEWED_ENTRY):
+            raise PanelError("Eurostat license does not match the reviewed override")
+        _read_pin(root, "datasets/oe1-eurostat-breaks/qc.json", _REVIEWED_QC)
+        return _RETROSPECTIVE_FILE
+    if decision != "allowed":
         raise PanelError("An allowed Eurostat source license is required")
     files = entry.get("files")
     if not isinstance(files, list) or AUXILIARY_FILE not in files:
         raise PanelError("No registered Eurostat break snapshot")
+    return AUXILIARY_FILE
+
+
+def load_checked_panel(workspace: Path | str, *, auxiliary: AuxiliaryPin,
+                       pins: DatasetPin = PANEL_V01) -> Panel:
+    """Load registered flags. EUROSTAT_V02 under the override is retrospective only."""
+    root = Path(workspace).resolve()
+    entries = _entries(root)
+    path = _auxiliary_path(root, entries.get(AUXILIARY_SLUG), auxiliary, pins)
     panel = _read_inventory(root, pins, entries)
     covered = set(auxiliary.countries)
     if not covered or len(covered) != len(auxiliary.countries) or not covered <= set(panel.countries):
         raise PanelError("The reviewed auxiliary roster does not match the panel")
     flags, visited = set(), set()
-    for row in _table(_read_pin(root, AUXILIARY_FILE, auxiliary.sha256),
+    for row in _table(_read_pin(root, path, auxiliary.sha256),
                       {"country", "freq", "provider", "dataset", "period"}):
         if row["provider"] != "eurostat" or row["freq"] != "Q":
             continue

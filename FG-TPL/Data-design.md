@@ -14,16 +14,26 @@ assignment. The original CSV is not moved, copied or rewritten by the loader.
 The native split field `label: group` describes geography. It is neither a
 learning target nor evidence of a real episode class.
 
-The available artifact is "provisional_ilostat_only". It does not silently
-read the Eurostat auxiliary table, even when a file happens to exist. A later
-`load_checked_panel` needs a separately allowed external registry entry, a
-registered workspace-local snapshot, its expected hash, and its reviewed
-country roster. It validates the table, frequency and flags before extending
-the ILOSTAT mask. The supplied roster must account for precisely the countries
-with flags in the reviewed extract. It is not proof of auxiliary completeness
-for any additional source or era. `build_donor_bank` refuses a provisional
-inventory and admits only screened training histories of the named partition.
-An allowed license or a checked mask does not authorize a run.
+The default inventory is `provisional_ilostat_only`. For the v02 retrospective
+screen, explicitly call `load_checked_panel(workspace, auxiliary=EUROSTAT_V02)`.
+It returns `retrospective_break_union`, retains the licence decision
+`overridden` and never grants permission to build a training donor bank.
+The pin covers only the local Eurostat quarterly break lookup for MKD, MNE
+and SRB. No coverage beyond the source extract is implied.
+
+The loader checks the original panel and fold pins, the exact auxiliary roster
+and digest, and the approved Smith entry (including scope, path and QC pointer).
+The entry hash is SHA-256 of UTF-8 JSON with sorted keys and compact separators,
+not of unrelated registry records. The QC and CSV hashes cover their original
+bytes. A changed record or snapshot needs a new review, not a fallback to the
+other path. Source: Eurostat EU Labour Force Survey. The authors normalized
+quarter keys and combined flags; Eurostat is not responsible for these changes.
+Local academic inspection only, without redistribution or training.
+
+For a separately `allowed` source, the existing checked path still requires
+a registered snapshot, digest and matching roster. Neither that check nor
+a calendar pass authorizes a run. Both the default inventory and the scoped
+override fail the input guard in `build_donor_bank`.
 
 Ordinals are `4 * year + quarter - 1`. `make_partition` handles the registered
 leave-one-country-out assignments, leave-one-stratum-out exclusions, a forward

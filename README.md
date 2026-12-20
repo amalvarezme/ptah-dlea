@@ -25,6 +25,20 @@ Eurostat. Missing or changed inputs fail closed. No CLI option fits or writes.
 The two notebooks document validation and planning only. No remote device or
 remote invocation is supported by these checks.
 
+For explicit retrospective inspection only, run this from the target root
+with the target interpreter. It does not change either CLI default:
+
+```python
+from FG_TPL.panel import EUROSTAT_V02, load_checked_panel
+
+panel = load_checked_panel("../..", auxiliary=EUROSTAT_V02)
+print(panel.status, len(panel.break_keys))
+```
+
+The pinned local extract gives `retrospective_break_union 39`. This counts
+distinct country–quarter break keys, not eligible forecasts. The exception
+does not allow training, uploading or redistributing the lookup.
+
 ## Interfaces and boundaries
 
 * [E0 and E1](FG-TPL/Data-design.md): screen geographic and chronological
