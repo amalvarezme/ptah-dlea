@@ -1,9 +1,11 @@
-# FG-TPL · r05 / v01 local implementation
+# FG-TPL · r05 / v02 local implementation
 
 This repository implements the E0–E3 pilot map. It contains **no fitted model,
 timing result, ranking, or evidence of forecast improvement**. It does not
 read the previous GCTF results. E4–E6 and the four-output forecast are outside
-this pilot.
+this pilot. Protocol v02 adds a rolling W8–H4 comparison in E5 for E5/E5g.
+It does not change E0–E3, the original panel snapshot or the country folds.
+The plan and inventory identify v02; the inventory checks its exact bytes.
 
 ## Local checks
 

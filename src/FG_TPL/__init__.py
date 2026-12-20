@@ -15,7 +15,7 @@ __implementation__ = {
     #     "revision": {"proposal": "<filename>", "<label>": "<filename>"},
     "revision": {
         "proposal": "research-concept-faithfulness-gated-temporal-prototype-learning-r05.md",
-        "experiments": "experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v01.md",
+        "experiments": "experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v02.md",
     },
 
     # What kind of prediction the protocol assumes, over which unit,

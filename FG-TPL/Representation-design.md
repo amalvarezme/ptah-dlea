@@ -1,6 +1,6 @@
 # E2: Representation and observed prototypes
 
-Authority: the registered FG-TPL proposal and v01 protocol. This file describes
+Authority: the registered FG-TPL proposal and v02 protocol. This file describes
 local implementation interfaces. It records no training, benchmark, or result.
 
 ## Encoders

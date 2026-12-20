@@ -18,7 +18,12 @@ def test_pilot_contract(tmp_path, monkeypatch):
     plan = benchmark.run()
     assert plan["mode"] == "plan" and not plan["training"]
     assert plan["proposal"].endswith("r05.md")
-    assert plan["experiments"].endswith("v01.md")
+    assert plan["experiments"] == (
+        "experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v02.md"
+    )
+    assert plan["sha256"]["experiments"] == (
+        "b8aadd1b082bad4f517e9acd230f86e6d523e151c13481f20e64f16a698050f7"
+    )
     assert plan["encoders"] == ["identity", "esn", "conv", "transformer"]
     assert sum(plan["caps_minutes"].values()) == 11
     assert plan["seeds"] == dict(fit=1701, simulation=2711, edits=3711, inference=4711)

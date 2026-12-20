@@ -1,7 +1,7 @@
 # E0 and E1: input boundaries
 
 Revision: `research-concept-faithfulness-gated-temporal-prototype-learning-r05.md`.
-Protocol: `experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v01.md`.
+Protocol: `experiments-reliable-unemployment-analogies-and-four-quarter-corrections-v02.md`.
 This implementation is not permission to fit a model or evidence from a pilot.
 
 ## E0: distinguish the inventory from an admissible input

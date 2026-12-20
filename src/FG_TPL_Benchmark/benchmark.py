@@ -10,7 +10,7 @@ from FG_TPL.simulation import KINDS
 from . import __benchmark__
 
 PROPOSAL = "d1c445890ac7c81b9372dea70c9c312efb0942857e68a3ffe3821e3d0d734afc"
-PROTOCOL = "f0ccac35f8aac84e35361bbd40b024cecbedd215aca81781194ee52f17fd9cf0"
+PROTOCOL = "b8aadd1b082bad4f517e9acd230f86e6d523e151c13481f20e64f16a698050f7"
 
 
 def run(*, inventory=None):
