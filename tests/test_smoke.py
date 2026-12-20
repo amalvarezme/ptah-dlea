@@ -14,7 +14,9 @@ from __future__ import annotations
 
 import importlib
 
-MODULES = ["FG_TPL.panel"]
+MODULES = ["FG_TPL.panel", "FG_TPL.windows", "FG_TPL.simulation", "FG_TPL.encoders",
+           "FG_TPL.prototypes", "FG_TPL.interventions", "FG_TPL.geometry",
+           "FG_TPL.policies", "FG_TPL.evaluation"]
 REVISION = "research-concept-faithfulness-gated-temporal-prototype-learning-r05.md"
 
 

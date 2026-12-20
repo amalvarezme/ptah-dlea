@@ -1,0 +1,55 @@
+# FG-TPL · r05 / v01 local implementation
+
+This repository implements the E0–E3 pilot map. It contains **no fitted model,
+timing result, ranking, or evidence of forecast improvement**. It does not
+read the previous GCTF results. E4–E6 and the four-output forecast are outside
+this pilot.
+
+## Local checks
+
+Use the dedicated Python 3.12 CPU environment, not the forge or Hamiltonian
+environment. Direct versions are in requirements-cpu.txt; this is not a
+transitive lock file. Given the dependencies and setuptools already installed,
+the local package is installed without dependency resolution:
+
+    .venv/bin/python -m pip install --no-index --no-deps --no-build-isolation -e .
+    .venv/bin/python -B -m FG_TPL_Benchmark
+    .venv/bin/python -B -m FG_TPL_Benchmark --inventory ../..
+    .venv/bin/python -B -m pytest -q -p no:cacheprovider -rs
+
+The first module call only prints a plan. The optional inventory checks the
+managed documents and reads the pinned ILOSTAT registry and split, not
+Eurostat. Missing or changed inputs fail closed. No CLI option fits or writes.
+The two notebooks document validation and planning only. No remote device or
+remote invocation is supported by these checks.
+
+## Interfaces and boundaries
+
+* [E0 and E1](FG-TPL/Data-design.md): screen geographic and chronological
+  partitions before using donors. The checked break union and first-release
+  calendar are separate prerequisites; neither can be inferred from folds.
+* [E2](FG-TPL/Representation-design.md): compare identity, ESN, masked
+  convolution and a masked Transformer. The training API in
+  FG_TPL_Benchmark/wiring.py takes training-only inner representations and
+  resample indices, plus an independent early-stopping partition. The caller
+  must check embargoes, split identities, training support and block construction.
+  Only a separate fit approval permits the explicit authorization switch.
+* [E3](FG-TPL/Selection-design.md): freeze the encoder and observed
+  representatives. Query corrected windows, supply past-only donor blocks and
+  development scales, and keep the audit outside threshold calibration.
+  The optional B9 surrogate learns original training assignments only. Report
+  its held-out fidelity separately. Do not use real labels for mismatch risk.
+  A missing identity radius precludes the five-arm comparison in that space.
+* After separate execution consent and a timing/memory check, the fixture
+  function can exercise fixed synthetic reference histories, one reduced
+  edit budget and untrained forward passes. It is deliberately not a medoid
+  fit, a calibrated decision or a test library. Its optional writer permits
+  only a new FG-TPL/Results/fixture.json. Both require explicit execution.
+  The 2/2/3/4 minute stage limits are **ceilings for the future operator**,
+  not timings. No CLI invokes the fixture. Plan and fixture provide no
+  objective to optimize.
+* The 200-case structural audit varies masks, widths, shifts, amplitudes and
+  quota ties. It checks invariants only, without learning or testing the
+  empirical hypotheses. The geographic/calendar bootstrap design, real
+  availability evidence, optional external comparisons, trained fit paths
+  and deployment still need validation before any wider campaign.

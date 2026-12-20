@@ -14,7 +14,7 @@ assignment. The original CSV is not moved, copied or rewritten by the loader.
 The native split field `label: group` describes geography. It is neither a
 learning target nor evidence of a real episode class.
 
-The available artifact is `provisional_ilostat_only`. It does not silently
+The available artifact is "provisional_ilostat_only". It does not silently
 read the Eurostat auxiliary table, even when a file happens to exist. A later
 `load_checked_panel` needs a separately allowed external registry entry, a
 registered workspace-local snapshot, its expected hash, and its reviewed
