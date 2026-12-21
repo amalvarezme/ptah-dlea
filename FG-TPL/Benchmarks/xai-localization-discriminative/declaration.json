@@ -1,0 +1,83 @@
+{
+  "protocol_context": "S6 of the FG-TPL gate-v2 plan: discriminative ground truth, 1-quarter blocks",
+  "post_hoc": "added after the S4 results were known (post hoc)",
+  "spec_S6": "Discriminative ground truth. S4 showed all three methods far below chance against the planted-event mask (hit ~0.30 vs chance ~0.55, every seed). Diagnosis: simulation._shape_signal marks ages 1-3 (4-7 for class 3) but excludes the onset step at age 0, which dominates the normalized window. New ground truth per episode: the quarters where the noiseless template window of the true class differs most, after the same shape transform, from that of the rival medoid's class (same onset); hit = nominee among the top-2 discriminative quarters within the candidate starts; chance = 2/|candidates|. Same tests as S4 (one-sided Wilcoxon over 25 seeds, Holm over 3 methods x 2 encoders, shift primary; margin drop vs Shapley/IG secondary). Also report hit against the event mask extended to include the onset quarter.",
+  "spec_S2": "declaration.json is written before any computation; results are reported whatever their sign.",
+  "ground_truth": {
+    "onset": "first index with positive panel.shape_signal, in window coordinates (equals first segment index - 1 for classes 0-2, - 4 for class 3)",
+    "templates": "same four templates as simulation._shape_signal, zero before onset, centered and L2-normalized (amplitude irrelevant)",
+    "rival": "class of the second-nearest medoid to the episode features; if equal to the true class, the nearest medoid of a different class (counted in summary)",
+    "discriminative_quarters": "top-2 of |shape_true - shape_rival| over the candidate quarters (blocks with a valid caliper-matched control)",
+    "hit": "nominee quarter in the top-2",
+    "chance": "min(2, n_candidates) / n_candidates, averaged over episodes",
+    "episodes": "all assayed episodes with a candidate set and a label",
+    "secondary_ground_truth": "event mask (generator segments) extended with the onset quarter; own chance = share of candidates in the mask; episodes with a nonempty mask"
+  },
+  "hypotheses": {
+    "H_primary": "per method and encoder, the per-seed mean of (hit - chance) against the discriminative ground truth is greater than 0 on the shift set",
+    "H_secondary_contrast": "margin_drop minus shapley and margin_drop minus integrated_gradients, paired per seed, two-sided",
+    "H_secondary_set": "same tests on the calibration (discrete) set, and on the event-plus-onset ground truth"
+  },
+  "methods": [
+    "margin_drop",
+    "shapley",
+    "integrated_gradients"
+  ],
+  "placebo": "uniform random candidate block (existing placebo phase stream); reported, not tested",
+  "block_length": 1,
+  "candidate_starts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "n_coalitions": 64,
+  "edit_rule": "as in S4: xai_localization_q1._draw_phase_edits_window_anchored under block_length_override(1)",
+  "seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725
+  ],
+  "declared_subset": "full 25-seed design",
+  "representations": [
+    "identity",
+    "transformer"
+  ],
+  "sets": {
+    "calibration": "discrete development replicates 20-29, edit seed 3711+seed",
+    "shift": "held-out shift panels, edit seed 6721+seed"
+  },
+  "valid_draws": 64,
+  "max_attempts": 512,
+  "max_episodes_per_set": null,
+  "ig_steps": 64,
+  "tests": {
+    "primary": "one-sided exact Wilcoxon signed-rank over seeds, per-seed mean(hit - chance) > 0; Holm over 3 methods x 2 encoders (6 tests) on the shift set; decision: mean > 0 and Holm p < 0.05",
+    "secondary_contrast": "two-sided exact Wilcoxon on per-seed (margin_drop - shapley) and (margin_drop - ig), Holm over the two within encoder",
+    "secondary_set": "calibration set and the event-plus-onset ground truth, same tests"
+  }
+}
