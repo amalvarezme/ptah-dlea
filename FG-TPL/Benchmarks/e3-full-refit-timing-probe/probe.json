@@ -1,0 +1,37 @@
+{
+  "probe_date": "2026-12-20",
+  "host": {
+    "cpu_cores": 24,
+    "ram_total_gib": 30,
+    "ram_available_gib": 24,
+    "nvidia_gpu": null
+  },
+  "workload": {
+    "encoder": "MaskedTransformer (W=8, bottleneck=4)",
+    "train_windows": 168,
+    "eval_windows": 175,
+    "assay_budget": {
+      "valid": 64,
+      "attempts": 512,
+      "caliper_sd": 0.25
+    }
+  },
+  "measured": {
+    "transformer_refit_1_thread_sec": 0.1113,
+    "transformer_refit_4_threads_sec": 0.1118,
+    "epochs_run_early_stop": 18,
+    "sec_per_epoch_1_thread": 0.00618,
+    "worst_case_80_epochs_sec": 0.4944,
+    "medoid_fit_k4_10starts_sec": 0.0029,
+    "assay_10eps_v64_a512_sec": 3.1716,
+    "assay_per_ep_sec": 0.3172,
+    "assay_model_calls_10eps": 9113,
+    "assay_auditable_10eps": 8,
+    "peak_rss_mib": 350.3
+  },
+  "placement_recommendation": {
+    "e3_r200_4fam_10seeds": "local-cpu (10 workers x 1 thread; ~7-12 min wall time; GPU unnecessary)",
+    "e1_999_x3_null_refits_only": "local-cpu (10 workers x 1 thread; ~0.6-2.5 min wall time)",
+    "e1_999_x3_with_full_e3_assay": "consider sharding along replicate axis (~71 CPU-core-hours serial; ~4.4 h on 16 local cores)"
+  }
+}

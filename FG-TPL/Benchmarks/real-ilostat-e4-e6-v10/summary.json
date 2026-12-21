@@ -1,0 +1,694 @@
+{
+  "protocol_context": "FG-TPL r09/v10 real ILOSTAT E4 + E6 (LOEO/LGO/W4 pandemic) + 10-seed E5 (CC BY 4.0 only; no Eurostat, no PSANH, no shift)",
+  "proposal_sha256": "d7e7774ad273e3dfe143bdd7fa7ea49e6b6ca310c36bec872c7617d7e1796813",
+  "protocol_sha256": "30ac48a23593cfc1e2a2f5424ed50bc235c3c51c31a1a960292ece577d09fb28",
+  "panel_sha256": "2068f33fb771239df052eda6776a2013aa29a6095ce3b965713bde74c74f5f50",
+  "stamp": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.8.0+cpu"
+  },
+  "e4_structural_triplets": {
+    "n_dev_episodes": 784,
+    "n_headline_matched_triplets": 775,
+    "caliper_shape_diff": 0.35,
+    "mean_d_intra": 0.3582,
+    "mean_d_inter": 0.4543,
+    "layers": {
+      "age": {
+        "primary": true,
+        "n_triplets": 775,
+        "group_means": {
+          "Balkans": 0.9722,
+          "Europe": 0.359,
+          "Other Latin America": 0.2093,
+          "Pacific Alliance": 0.1826
+        },
+        "n_economies": 28,
+        "mean": 0.3571,
+        "ci95_lo": 0.2311,
+        "ci95_hi": 0.501,
+        "lower_95_one_sided": 0.2495,
+        "p_one_sided_gt0": 0.0002,
+        "p_holm_primary3": 0.0006
+      },
+      "education": {
+        "primary": true,
+        "n_triplets": 696,
+        "group_means": {
+          "Balkans": 0.8074,
+          "Europe": 0.4182,
+          "Other Latin America": 0.2152,
+          "Pacific Alliance": 0.4385
+        },
+        "n_economies": 28,
+        "mean": 0.4094,
+        "ci95_lo": 0.2733,
+        "ci95_hi": 0.5473,
+        "lower_95_one_sided": 0.2952,
+        "p_one_sided_gt0": 0.0002,
+        "p_holm_primary3": 0.0006
+      },
+      "part_emp": {
+        "primary": true,
+        "n_triplets": 775,
+        "group_means": {
+          "Balkans": 0.8858,
+          "Europe": -0.0058,
+          "Other Latin America": 0.8351,
+          "Pacific Alliance": 0.3284
+        },
+        "n_economies": 28,
+        "mean": 0.218,
+        "ci95_lo": 0.0788,
+        "ci95_hi": 0.3787,
+        "lower_95_one_sided": 0.0971,
+        "p_one_sided_gt0": 0.0004,
+        "p_holm_primary3": 0.0006
+      },
+      "duration_comp": {
+        "primary": false,
+        "n_triplets": 423,
+        "group_means": {
+          "Balkans": 0.63,
+          "Europe": 0.9538,
+          "Other Latin America": 1.0722,
+          "Pacific Alliance": 0.8444
+        },
+        "n_economies": 26,
+        "mean": 0.9247,
+        "ci95_lo": 0.7229,
+        "ci95_hi": 1.1179,
+        "lower_95_one_sided": 0.7564,
+        "p_one_sided_gt0": 0.0002
+      }
+    }
+  },
+  "e6_transfer_lgo_loeo": {
+    "lgo_4_folds": {
+      "Balkans": {
+        "n_train_eps": 720,
+        "n_eval_eps": 51,
+        "n_eval_origins": 113,
+        "representations": {
+          "identity": {
+            "distortion": 0.7874,
+            "silhouette": 0.207,
+            "frac_flip_zero": 0.8542,
+            "frac_mdrop_pos": 0.9583,
+            "h1b_delta_f_xai_flip": 0.0375,
+            "h1b_delta_f_xai_mdrop": 0.0476,
+            "n_aud": 50
+          },
+          "transformer": {
+            "distortion": 1.128,
+            "silhouette": 0.1488,
+            "frac_flip_zero": 0.76,
+            "frac_mdrop_pos": 0.92,
+            "h1b_delta_f_xai_flip": 0.1529,
+            "h1b_delta_f_xai_mdrop": 0.1822,
+            "n_aud": 48
+          }
+        },
+        "f0_ridge_path_mae_cb": 1.373,
+        "seasonal_naive_path_mae_cb": 1.8084
+      },
+      "Europe": {
+        "n_train_eps": 139,
+        "n_eval_eps": 632,
+        "n_eval_origins": 1365,
+        "representations": {
+          "identity": {
+            "distortion": 0.601,
+            "silhouette": 0.3143,
+            "frac_flip_zero": 0.6333,
+            "frac_mdrop_pos": 0.9,
+            "h1b_delta_f_xai_flip": 0.0896,
+            "h1b_delta_f_xai_mdrop": 0.0809,
+            "n_aud": 60
+          },
+          "transformer": {
+            "distortion": 0.7685,
+            "silhouette": 0.2415,
+            "frac_flip_zero": 0.1833,
+            "frac_mdrop_pos": 0.9833,
+            "h1b_delta_f_xai_flip": 0.1802,
+            "h1b_delta_f_xai_mdrop": 0.1959,
+            "n_aud": 60
+          }
+        },
+        "f0_ridge_path_mae_cb": 0.7565,
+        "seasonal_naive_path_mae_cb": 0.9851
+      },
+      "Other Latin America": {
+        "n_train_eps": 754,
+        "n_eval_eps": 17,
+        "n_eval_origins": 49,
+        "representations": {
+          "identity": {
+            "distortion": 0.6328,
+            "silhouette": 0.2802,
+            "frac_flip_zero": 0.8824,
+            "frac_mdrop_pos": 0.7647,
+            "h1b_delta_f_xai_flip": -0.0092,
+            "h1b_delta_f_xai_mdrop": 0.026,
+            "n_aud": 17
+          },
+          "transformer": {
+            "distortion": 0.7859,
+            "silhouette": 0.2389,
+            "frac_flip_zero": 0.8235,
+            "frac_mdrop_pos": 0.7647,
+            "h1b_delta_f_xai_flip": 0.0508,
+            "h1b_delta_f_xai_mdrop": 0.0738,
+            "n_aud": 16
+          }
+        },
+        "f0_ridge_path_mae_cb": 0.6227,
+        "seasonal_naive_path_mae_cb": 0.8687
+      },
+      "Pacific Alliance": {
+        "n_train_eps": 700,
+        "n_eval_eps": 71,
+        "n_eval_origins": 170,
+        "representations": {
+          "identity": {
+            "distortion": 0.7783,
+            "silhouette": 0.2094,
+            "frac_flip_zero": 0.7833,
+            "frac_mdrop_pos": 0.85,
+            "h1b_delta_f_xai_flip": 0.1016,
+            "h1b_delta_f_xai_mdrop": 0.039,
+            "n_aud": 60
+          },
+          "transformer": {
+            "distortion": 1.1593,
+            "silhouette": 0.1457,
+            "frac_flip_zero": 0.35,
+            "frac_mdrop_pos": 0.85,
+            "h1b_delta_f_xai_flip": 0.0816,
+            "h1b_delta_f_xai_mdrop": 0.1369,
+            "n_aud": 59
+          }
+        },
+        "f0_ridge_path_mae_cb": 0.6565,
+        "seasonal_naive_path_mae_cb": 0.6708
+      }
+    },
+    "loeo_28_folds": {
+      "n_economies": 28,
+      "mean_distortion_identity": 0.5845,
+      "sd_distortion_identity": 0.2033,
+      "mean_G_K_identity": 0.7071,
+      "mean_f0_path_mae": 0.7411,
+      "sd_f0_path_mae": 0.337,
+      "mean_sn_path_mae": 1.0201,
+      "f0_better_than_sn_count": 26,
+      "folds": [
+        {
+          "economy": "AUT",
+          "group": "Europe",
+          "n_eval_eps": 30,
+          "n_eval_origins": 69,
+          "distortion_identity": 0.5981,
+          "G_K_identity": 0.6965,
+          "f0_path_mae": 0.5332,
+          "sn_path_mae": 0.6152
+        },
+        {
+          "economy": "BEL",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.5621,
+          "G_K_identity": 0.7377,
+          "f0_path_mae": 0.5104,
+          "sn_path_mae": 0.6445
+        },
+        {
+          "economy": "CHE",
+          "group": "Europe",
+          "n_eval_eps": 18,
+          "n_eval_origins": 40,
+          "distortion_identity": 1.0053,
+          "G_K_identity": 0.4607,
+          "f0_path_mae": 0.406,
+          "sn_path_mae": 0.396
+        },
+        {
+          "economy": "CHL",
+          "group": "Pacific Alliance",
+          "n_eval_eps": 6,
+          "n_eval_origins": 17,
+          "distortion_identity": 0.807,
+          "G_K_identity": 0.5526,
+          "f0_path_mae": 0.3389,
+          "sn_path_mae": 0.3788
+        },
+        {
+          "economy": "COL",
+          "group": "Pacific Alliance",
+          "n_eval_eps": 19,
+          "n_eval_origins": 45,
+          "distortion_identity": 0.8177,
+          "G_K_identity": 0.6136,
+          "f0_path_mae": 1.0633,
+          "sn_path_mae": 1.1895
+        },
+        {
+          "economy": "CYP",
+          "group": "Europe",
+          "n_eval_eps": 30,
+          "n_eval_origins": 64,
+          "distortion_identity": 0.5549,
+          "G_K_identity": 0.7242,
+          "f0_path_mae": 1.1123,
+          "sn_path_mae": 1.6946
+        },
+        {
+          "economy": "CZE",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 80,
+          "distortion_identity": 0.3455,
+          "G_K_identity": 0.8227,
+          "f0_path_mae": 0.5811,
+          "sn_path_mae": 0.8167
+        },
+        {
+          "economy": "DEU",
+          "group": "Europe",
+          "n_eval_eps": 22,
+          "n_eval_origins": 49,
+          "distortion_identity": 0.6228,
+          "G_K_identity": 0.6961,
+          "f0_path_mae": 0.3906,
+          "sn_path_mae": 0.5704
+        },
+        {
+          "economy": "DOM",
+          "group": "Other Latin America",
+          "n_eval_eps": 2,
+          "n_eval_origins": 8,
+          "distortion_identity": 0.1621,
+          "G_K_identity": 0.9208,
+          "f0_path_mae": 0.5028,
+          "sn_path_mae": 0.6889
+        },
+        {
+          "economy": "FIN",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.4974,
+          "G_K_identity": 0.7673,
+          "f0_path_mae": 0.6087,
+          "sn_path_mae": 0.6571
+        },
+        {
+          "economy": "GRC",
+          "group": "Europe",
+          "n_eval_eps": 34,
+          "n_eval_origins": 73,
+          "distortion_identity": 0.4904,
+          "G_K_identity": 0.7625,
+          "f0_path_mae": 1.086,
+          "sn_path_mae": 1.9874
+        },
+        {
+          "economy": "HUN",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.4499,
+          "G_K_identity": 0.7758,
+          "f0_path_mae": 0.5259,
+          "sn_path_mae": 0.7934
+        },
+        {
+          "economy": "ITA",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.688,
+          "G_K_identity": 0.6516,
+          "f0_path_mae": 0.6025,
+          "sn_path_mae": 0.8338
+        },
+        {
+          "economy": "LTU",
+          "group": "Europe",
+          "n_eval_eps": 35,
+          "n_eval_origins": 74,
+          "distortion_identity": 0.5307,
+          "G_K_identity": 0.7445,
+          "f0_path_mae": 1.2468,
+          "sn_path_mae": 2.0716
+        },
+        {
+          "economy": "MEX",
+          "group": "Pacific Alliance",
+          "n_eval_eps": 21,
+          "n_eval_origins": 49,
+          "distortion_identity": 0.5068,
+          "G_K_identity": 0.7608,
+          "f0_path_mae": 0.3331,
+          "sn_path_mae": 0.345
+        },
+        {
+          "economy": "MKD",
+          "group": "Balkans",
+          "n_eval_eps": 26,
+          "n_eval_origins": 56,
+          "distortion_identity": 0.8384,
+          "G_K_identity": 0.5791,
+          "f0_path_mae": 1.132,
+          "sn_path_mae": 1.6523
+        },
+        {
+          "economy": "MNE",
+          "group": "Balkans",
+          "n_eval_eps": 19,
+          "n_eval_origins": 41,
+          "distortion_identity": 0.72,
+          "G_K_identity": 0.6322,
+          "f0_path_mae": 1.4599,
+          "sn_path_mae": 1.645
+        },
+        {
+          "economy": "NLD",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.3073,
+          "G_K_identity": 0.8433,
+          "f0_path_mae": 0.5051,
+          "sn_path_mae": 0.7893
+        },
+        {
+          "economy": "NOR",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.5222,
+          "G_K_identity": 0.7359,
+          "f0_path_mae": 0.3904,
+          "sn_path_mae": 0.4812
+        },
+        {
+          "economy": "PER",
+          "group": "Pacific Alliance",
+          "n_eval_eps": 25,
+          "n_eval_origins": 59,
+          "distortion_identity": 0.9905,
+          "G_K_identity": 0.4696,
+          "f0_path_mae": 0.8082,
+          "sn_path_mae": 0.77
+        },
+        {
+          "economy": "POL",
+          "group": "Europe",
+          "n_eval_eps": 30,
+          "n_eval_origins": 69,
+          "distortion_identity": 0.3885,
+          "G_K_identity": 0.8056,
+          "f0_path_mae": 0.7234,
+          "sn_path_mae": 1.2668
+        },
+        {
+          "economy": "PRT",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.4955,
+          "G_K_identity": 0.7473,
+          "f0_path_mae": 0.7831,
+          "sn_path_mae": 1.292
+        },
+        {
+          "economy": "ROU",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.6591,
+          "G_K_identity": 0.6912,
+          "f0_path_mae": 0.5578,
+          "sn_path_mae": 0.7082
+        },
+        {
+          "economy": "SRB",
+          "group": "Balkans",
+          "n_eval_eps": 6,
+          "n_eval_origins": 16,
+          "distortion_identity": 0.7796,
+          "G_K_identity": 0.5897,
+          "f0_path_mae": 1.4208,
+          "sn_path_mae": 2.1278
+        },
+        {
+          "economy": "SVN",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.5941,
+          "G_K_identity": 0.7295,
+          "f0_path_mae": 0.6073,
+          "sn_path_mae": 0.8306
+        },
+        {
+          "economy": "SWE",
+          "group": "Europe",
+          "n_eval_eps": 38,
+          "n_eval_origins": 81,
+          "distortion_identity": 0.4638,
+          "G_K_identity": 0.759,
+          "f0_path_mae": 0.5575,
+          "sn_path_mae": 0.7057
+        },
+        {
+          "economy": "TUR",
+          "group": "Europe",
+          "n_eval_eps": 15,
+          "n_eval_origins": 37,
+          "distortion_identity": 0.273,
+          "G_K_identity": 0.8605,
+          "f0_path_mae": 1.2131,
+          "sn_path_mae": 1.5622
+        },
+        {
+          "economy": "URY",
+          "group": "Other Latin America",
+          "n_eval_eps": 15,
+          "n_eval_origins": 41,
+          "distortion_identity": 0.6955,
+          "G_K_identity": 0.6683,
+          "f0_path_mae": 0.7515,
+          "sn_path_mae": 1.0484
+        }
+      ]
+    }
+  },
+  "e6_w4_pandemic_sensitivity": {
+    "note": "Pandemic 2020Q2-2021Q4 is ONE shared shock (descriptive stress test, never 28 independent shocks).",
+    "w4_train_n": 1628,
+    "w4_pandemic_stress": {
+      "n_episodes": 80,
+      "n_economies": 20,
+      "distortion": 0.4866,
+      "silhouette": 0.376,
+      "mean_margin": 0.5496
+    },
+    "w4_post_replay_2023_2025": {
+      "n_episodes": 324,
+      "n_economies": 28,
+      "distortion": 0.603,
+      "silhouette": 0.2864,
+      "mean_margin": 0.4485
+    },
+    "e5_f0_with_pandemic_train": {
+      "n_train": 1697,
+      "mae_by_lead_cb": [
+        0.3119,
+        0.4134,
+        0.4422,
+        0.4626
+      ],
+      "path_mae_cb": 0.4075,
+      "path_mae_micro": 0.3949,
+      "mae_h1_cb": 0.3119,
+      "mae_h4_cb": 0.4626,
+      "change_mae_cb": 0.3146,
+      "bias_cb": 0.0941
+    },
+    "e5_f0_excl_pandemic_train": {
+      "n_train": 1476,
+      "mae_by_lead_cb": [
+        0.3227,
+        0.4293,
+        0.4426,
+        0.4624
+      ],
+      "path_mae_cb": 0.4143,
+      "path_mae_micro": 0.4006,
+      "mae_h1_cb": 0.3227,
+      "mae_h4_cb": 0.4624,
+      "change_mae_cb": 0.3057,
+      "bias_cb": 0.0899
+    }
+  },
+  "e5_10seed_replay": {
+    "seeds": [
+      1701,
+      1702,
+      1703,
+      1704,
+      1705,
+      1706,
+      1707,
+      1708,
+      1709,
+      1710
+    ],
+    "n_dev_origins": 1697,
+    "n_replay_origins": 212,
+    "n_replay_economies": 28,
+    "deterministic": {
+      "Seasonal-Naive": {
+        "mae_by_lead_cb": [
+          0.5195,
+          0.5331,
+          0.5554,
+          0.5598
+        ],
+        "path_mae_cb": 0.542,
+        "path_mae_micro": 0.5307,
+        "mae_h1_cb": 0.5195,
+        "mae_h4_cb": 0.5598,
+        "change_mae_cb": 0.3401,
+        "bias_cb": 0.1589
+      },
+      "Local-SARIMA(1,0,0)(1,0,0,4)": {
+        "mae_by_lead_cb": [
+          0.311,
+          0.3857,
+          0.4395,
+          0.461
+        ],
+        "path_mae_cb": 0.3993,
+        "path_mae_micro": 0.3961,
+        "mae_h1_cb": 0.311,
+        "mae_h4_cb": 0.461,
+        "change_mae_cb": 0.3196,
+        "bias_cb": -0.096
+      },
+      "F0-Direct-Ridge": {
+        "mae_by_lead_cb": [
+          0.3119,
+          0.4134,
+          0.4422,
+          0.4626
+        ],
+        "path_mae_cb": 0.4075,
+        "path_mae_micro": 0.3949,
+        "mae_h1_cb": 0.3119,
+        "mae_h4_cb": 0.4626,
+        "change_mae_cb": 0.3146,
+        "bias_cb": 0.0941
+      }
+    },
+    "neural_10_seeds": {
+      "Shallow-MLP": {
+        "n_seeds": 10,
+        "path_mae_cb_mean": 0.4286,
+        "path_mae_cb_sd": 0.0044,
+        "mae_h1_cb_mean": 0.3437,
+        "mae_h1_cb_sd": 0.0067,
+        "mae_h4_cb_mean": 0.4623,
+        "mae_h4_cb_sd": 0.0079,
+        "change_mae_cb_mean": 0.3709,
+        "mean_epochs": 79.4,
+        "seed_ensemble_metrics": {
+          "mae_by_lead_cb": [
+            0.342,
+            0.438,
+            0.465,
+            0.4599
+          ],
+          "path_mae_cb": 0.4262,
+          "path_mae_micro": 0.4139,
+          "mae_h1_cb": 0.342,
+          "mae_h4_cb": 0.4599,
+          "change_mae_cb": 0.3689,
+          "bias_cb": 0.1015
+        }
+      },
+      "Compact-N-HiTS": {
+        "n_seeds": 10,
+        "path_mae_cb_mean": 0.4335,
+        "path_mae_cb_sd": 0.0122,
+        "mae_h1_cb_mean": 0.3412,
+        "mae_h1_cb_sd": 0.0193,
+        "mae_h4_cb_mean": 0.4531,
+        "mae_h4_cb_sd": 0.0099,
+        "change_mae_cb_mean": 0.3778,
+        "mean_epochs": 36.3,
+        "seed_ensemble_metrics": {
+          "mae_by_lead_cb": [
+            0.3306,
+            0.4524,
+            0.4655,
+            0.447
+          ],
+          "path_mae_cb": 0.4239,
+          "path_mae_micro": 0.4118,
+          "mae_h1_cb": 0.3306,
+          "mae_h4_cb": 0.447,
+          "change_mae_cb": 0.3693,
+          "bias_cb": 0.0265
+        }
+      },
+      "Compact-TFT": {
+        "n_seeds": 10,
+        "path_mae_cb_mean": 0.4765,
+        "path_mae_cb_sd": 0.0097,
+        "mae_h1_cb_mean": 0.4253,
+        "mae_h1_cb_sd": 0.0231,
+        "mae_h4_cb_mean": 0.4476,
+        "mae_h4_cb_sd": 0.008,
+        "change_mae_cb_mean": 0.4311,
+        "mean_epochs": 37.9,
+        "seed_ensemble_metrics": {
+          "mae_by_lead_cb": [
+            0.4172,
+            0.5143,
+            0.5002,
+            0.4414
+          ],
+          "path_mae_cb": 0.4683,
+          "path_mae_micro": 0.4568,
+          "mae_h1_cb": 0.4172,
+          "mae_h4_cb": 0.4414,
+          "change_mae_cb": 0.4205,
+          "bias_cb": 0.0198
+        }
+      }
+    },
+    "paired_f0_minus_sn_path_mae": {
+      "n_economies": 28,
+      "mean": 0.1344,
+      "ci95_lo": 0.0589,
+      "ci95_hi": 0.2155,
+      "lower_95_one_sided": 0.0698,
+      "p_one_sided_gt0": 0.0004
+    },
+    "paired_f0_minus_sarima_path_mae": {
+      "n_economies": 28,
+      "mean": -0.0082,
+      "ci95_lo": -0.0476,
+      "ci95_hi": 0.0303,
+      "lower_95_one_sided": -0.0406,
+      "p_one_sided_gt0": 0.6634
+    }
+  },
+  "elapsed_seconds": 34.049
+}

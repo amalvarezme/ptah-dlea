@@ -1,0 +1,152 @@
+{
+  "protocol_context": "FG-TPL r09/v10 Q1 UPGRADE: REAL ILOSTAT STRICT PRE-PANDEMIC (tr<=2016Q4, ca=2017Q1-2019Q4) + B9/B10 + 5-seed Transformer",
+  "panel_sha256": "2068f33fb771239df052eda6776a2013aa29a6095ce3b965713bde74c74f5f50",
+  "splits": {
+    "train_eps": 500,
+    "calib_eps_prepand": 148,
+    "replay_eps": 255,
+    "e5_dev_prepand": 1452,
+    "e5_replay": 212
+  },
+  "identity": {
+    "rep": "identity",
+    "seed": 1701,
+    "selected_k": 3,
+    "surrogate_acc_replay": 0.9882,
+    "cf_found_rate_replay": 0.2941,
+    "frac_flip_zero": 0.9044,
+    "frac_mdrop_pos": 0.8735,
+    "h1b_delta_xai_flip": 0.0195,
+    "h1b_delta_xai_mdrop": 0.0301,
+    "h1b_delta_xai_b9_mdrop": 0.0203,
+    "native_coverage": {
+      "B4": 0.3843,
+      "B7_flip_and_B5": 0.0,
+      "B7_margin_dev": 0.2157,
+      "B7_margin_dev+B5_M": 0.0941,
+      "null_placebo_a0.10+B5_M": 0.0627,
+      "B9_flip": 0.0,
+      "B9_margin": 0.1647,
+      "B10_found_ge_tau": 0.1961
+    }
+  },
+  "transformer_5seeds": {
+    "n_seeds": 5,
+    "surrogate_acc_replay": {
+      "n": 5,
+      "mean": 0.931,
+      "sd": 0.0148
+    },
+    "cf_found_rate_replay": {
+      "n": 5,
+      "mean": 0.7482,
+      "sd": 0.0865
+    },
+    "frac_flip_zero": {
+      "n": 5,
+      "mean": 0.5645,
+      "sd": 0.0691
+    },
+    "frac_mdrop_pos": {
+      "n": 5,
+      "mean": 0.9288,
+      "sd": 0.029
+    },
+    "h1b_delta_xai_flip": {
+      "n": 5,
+      "mean": 0.0917,
+      "sd": 0.0242
+    },
+    "h1b_delta_xai_mdrop": {
+      "n": 5,
+      "mean": 0.1211,
+      "sd": 0.0103
+    },
+    "h1b_delta_xai_b9_mdrop": {
+      "n": 5,
+      "mean": 0.0976,
+      "sd": 0.0162
+    },
+    "native_coverage": {
+      "B4": {
+        "n": 5,
+        "mean": 0.4886,
+        "sd": 0.0442
+      },
+      "B7_flip_and_B5": {
+        "n": 5,
+        "mean": 0.0031,
+        "sd": 0.0033
+      },
+      "B7_margin_dev": {
+        "n": 5,
+        "mean": 0.1694,
+        "sd": 0.0115
+      },
+      "B7_margin_dev+B5_M": {
+        "n": 5,
+        "mean": 0.0706,
+        "sd": 0.0242
+      },
+      "null_placebo_a0.10+B5_M": {
+        "n": 5,
+        "mean": 0.0196,
+        "sd": 0.0074
+      },
+      "B9_flip": {
+        "n": 5,
+        "mean": 0.029,
+        "sd": 0.0143
+      },
+      "B9_margin": {
+        "n": 5,
+        "mean": 0.1741,
+        "sd": 0.0249
+      },
+      "B10_found_ge_tau": {
+        "n": 5,
+        "mean": 0.4079,
+        "sd": 0.0448
+      }
+    }
+  },
+  "f5_margin_prepand_replay": {
+    "f0_metrics": {
+      "mae_by_lead_cb": [
+        0.3244,
+        0.4315,
+        0.443,
+        0.4641
+      ],
+      "path_mae_cb": 0.4157,
+      "path_mae_micro": 0.402,
+      "mae_h1_cb": 0.3244,
+      "mae_h4_cb": 0.4641,
+      "change_mae_cb": 0.3064,
+      "bias_cb": 0.0906
+    },
+    "f5_margin_metrics": {
+      "mae_by_lead_cb": [
+        0.3221,
+        0.4313,
+        0.4429,
+        0.4626
+      ],
+      "path_mae_cb": 0.4147,
+      "path_mae_micro": 0.4009,
+      "mae_h1_cb": 0.3221,
+      "mae_h4_cb": 0.4626,
+      "change_mae_cb": 0.3076,
+      "bias_cb": 0.092
+    },
+    "use_rate": 0.0849,
+    "n_used": 18,
+    "f5_minus_f0_h1_pp": {
+      "mean": -0.0023,
+      "upper_95_one_sided": -0.0001,
+      "ci95_lo": -0.0052,
+      "ci95_hi": 0.0003
+    }
+  },
+  "elapsed_seconds": 153.342
+}

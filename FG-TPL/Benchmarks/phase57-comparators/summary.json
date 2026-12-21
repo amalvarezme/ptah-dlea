@@ -1,0 +1,241 @@
+{
+  "mode": "execute",
+  "protocol_context": "FG-TPL v09 Phase 5.7 synthetic comparator smoke verification (no real data, no shift, no PSANH)",
+  "protocol_sha256": "1629f26ea06fc3747ab13759f34e2becd6e5add738a413d2f77fc69f3f6f302a",
+  "seed": 1701,
+  "epochs_smoke": 20,
+  "stamp": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.8.0+cpu"
+  },
+  "counts": {
+    "e2_train_episodes": 168,
+    "e2_eval_episodes": 94,
+    "e5_train_origins": 280,
+    "e5_eval_origins": 112
+  },
+  "e2_comparators": {
+    "k-Shape": {
+      "status": "ok",
+      "distortion_eval": 1.4427,
+      "elapsed_s": 10.953,
+      "n_iter": 13
+    },
+    "UMAP+KMeans": {
+      "status": "ok",
+      "distortion_eval": 0.975,
+      "elapsed_s": 0.852,
+      "embed_dim": 2,
+      "n_neighbors": 10,
+      "eval_embedding_shape": [
+        94,
+        2
+      ]
+    },
+    "Local-Biplot(PCA)": {
+      "status": "ok",
+      "elapsed_s": 0.001,
+      "name": "Local-Biplot(PCA)",
+      "explained_variance_ratio": [
+        0.2686296221477459,
+        0.21977660670130772
+      ],
+      "loadings_shape": [
+        2,
+        8
+      ],
+      "train_scores_shape": [
+        168,
+        2
+      ],
+      "eval_scores_shape": [
+        94,
+        2
+      ]
+    }
+  },
+  "e5_comparators": {
+    "Seasonal-Naive": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 0,
+      "elapsed_s": 0.0,
+      "mae_by_lead": [
+        0.4299,
+        0.453,
+        0.4257,
+        0.425
+      ],
+      "path_mae": 0.4334,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Local-SARIMA(1,0,0)(1,0,0,4)": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 0,
+      "elapsed_s": 0.952,
+      "mae_by_lead": [
+        0.3982,
+        0.4655,
+        0.4259,
+        0.4421
+      ],
+      "path_mae": 0.4329,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "F0-Direct-Ridge": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 44,
+      "elapsed_s": 0.0,
+      "mae_by_lead": [
+        0.288,
+        0.3713,
+        0.3906,
+        0.4348
+      ],
+      "path_mae": 0.3712,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Coupled-Ridge(Eq.38)": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 44,
+      "elapsed_s": 0.0,
+      "mae_by_lead": [
+        0.3093,
+        0.386,
+        0.3905,
+        0.4267
+      ],
+      "path_mae": 0.3781,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "ElasticNet": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 44,
+      "elapsed_s": 0.002,
+      "mae_by_lead": [
+        0.2826,
+        0.367,
+        0.384,
+        0.4306
+      ],
+      "path_mae": 0.3661,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "GP-RBF-Aniso": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 44,
+      "elapsed_s": 0.83,
+      "mae_by_lead": [
+        0.2958,
+        0.3532,
+        0.3584,
+        0.4361
+      ],
+      "path_mae": 0.3609,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Shallow-MLP": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 484,
+      "elapsed_s": 0.369,
+      "mae_by_lead": [
+        0.3228,
+        0.3923,
+        0.3924,
+        0.4296
+      ],
+      "path_mae": 0.3843,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Compact-N-HiTS": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 4171,
+      "elapsed_s": 0.112,
+      "mae_by_lead": [
+        0.2884,
+        0.3884,
+        0.3884,
+        0.4373
+      ],
+      "path_mae": 0.3756,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Compact-TFT": {
+      "status": "ok",
+      "track": "U",
+      "n_params": 3778,
+      "elapsed_s": 0.306,
+      "mae_by_lead": [
+        0.3315,
+        0.4029,
+        0.373,
+        0.4214
+      ],
+      "path_mae": 0.3822,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    },
+    "Compact-iTransformer": {
+      "status": "ok",
+      "track": "X",
+      "n_params": 17508,
+      "elapsed_s": 0.261,
+      "mae_by_lead": [
+        0.3539,
+        0.4585,
+        0.4038,
+        0.4033
+      ],
+      "path_mae": 0.4049,
+      "finite": true,
+      "shape": [
+        112,
+        4
+      ]
+    }
+  },
+  "elapsed_seconds": 14.645
+}

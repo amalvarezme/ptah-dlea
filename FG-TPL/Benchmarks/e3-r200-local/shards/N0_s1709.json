@@ -1,0 +1,96 @@
+{
+  "family": "N0",
+  "seed": 1709,
+  "proposal_sha256": "d44d01a4d7711a09f53c4e3c8c2922066e7267f8ee3e7764c346ebd1554c22bd",
+  "counts": {
+    "train": 211,
+    "calib": 101,
+    "eval": 214
+  },
+  "stamp": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.8.0+cpu",
+    "pid": 98199,
+    "threads": 1
+  },
+  "elapsed_seconds": 345.305,
+  "representations": {
+    "identity": {
+      "selected_k": 3,
+      "ref_epochs": 0,
+      "ref_val_loss": null,
+      "refits_completed": {
+        "calib": 200,
+        "eval": 200
+      },
+      "refit_mean_epochs": null,
+      "mean_b_cond": 0.7126168224299065,
+      "mean_b_full": 0.721752336448598,
+      "cond_vs_full": {
+        "n": 214,
+        "pearson": 0.9280604010472073,
+        "spearman": 0.929502458341392,
+        "mae": 0.06929127725856697
+      },
+      "thresholds": {
+        "margin": 0.2839552579793568,
+        "stability": 0.84,
+        "faithfulness": 0.05,
+        "resistance": 0.96875
+      },
+      "h1b_pre_gate_audit": {
+        "n_raw": 214,
+        "n_auditable": 192,
+        "f_pop": 0.12272135416666667,
+        "delta_f_xai": 0.11767578125
+      },
+      "native_coverage": {
+        "B4": 0.2757009345794392,
+        "B5": 0.5654205607476636,
+        "B7": 0.0,
+        "B7_and_B5": 0.0,
+        "placebo": 0.0
+      },
+      "mean_general_flip": 0.08341121495327103
+    },
+    "transformer": {
+      "selected_k": 2,
+      "ref_epochs": 13,
+      "ref_val_loss": 0.3740570843219757,
+      "refits_completed": {
+        "calib": 200,
+        "eval": 200
+      },
+      "refit_mean_epochs": 23.58,
+      "mean_b_cond": 0.9552959501557633,
+      "mean_b_full": 0.6964018691588787,
+      "cond_vs_full": {
+        "n": 214,
+        "pearson": 0.36855163034442795,
+        "spearman": 0.47990697026647905,
+        "mae": 0.26926791277258566
+      },
+      "thresholds": {
+        "margin": 0.5707173300223255,
+        "stability": 0.78,
+        "faithfulness": 0.05,
+        "resistance": 0.953125
+      },
+      "h1b_pre_gate_audit": {
+        "n_raw": 214,
+        "n_auditable": 192,
+        "f_pop": 0.12076822916666667,
+        "delta_f_xai": 0.10441080729166667
+      },
+      "native_coverage": {
+        "B4": 0.29439252336448596,
+        "B5": 0.5700934579439252,
+        "B7": 0.009345794392523364,
+        "B7_and_B5": 0.004672897196261682,
+        "placebo": 0.004672897196261682
+      },
+      "mean_general_flip": 0.1029643691588785
+    }
+  }
+}

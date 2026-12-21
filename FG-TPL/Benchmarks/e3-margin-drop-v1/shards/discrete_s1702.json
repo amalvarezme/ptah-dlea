@@ -1,0 +1,340 @@
+{
+  "family": "discrete",
+  "seed": 1702,
+  "proposal_sha256": "d44d01a4d7711a09f53c4e3c8c2922066e7267f8ee3e7764c346ebd1554c22bd",
+  "counts": {
+    "train": 92,
+    "calib": 51,
+    "eval": 40
+  },
+  "stamp": {
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "torch": "2.8.0+cpu",
+    "pid": 147319,
+    "threads": 1
+  },
+  "elapsed_seconds": 40.688,
+  "representations": {
+    "identity": {
+      "selected_k": 4,
+      "extraction": "event_aligned",
+      "n_eval": 40,
+      "refits_completed": {
+        "calib": 30,
+        "eval": 30
+      },
+      "thresholds": {
+        "margin": 0.4288329966959904,
+        "stability": 0.9,
+        "fid_flip": 0.05,
+        "fid_mdrop_raw": 0.07162348182491324,
+        "fid_mdrop_f05": 0.07162348182491324,
+        "res_flip": 0.940625,
+        "res_mdrop": 0.9501134060455965
+      },
+      "native_coverage": {
+        "B4": 0.475,
+        "B5": 0.675,
+        "B5_M": 0.325,
+        "B7_flip": 0.0,
+        "B7_flip_and_B5": 0.0,
+        "B7_margin": 0.275,
+        "B7_margin_f05": 0.275,
+        "B7_margin_and_B5": 0.225,
+        "B7_margin_and_B5M": 0.075,
+        "placebo_flip": 0.0,
+        "placebo_margin": 0.025
+      },
+      "h1b_flip": {
+        "n_auditable": 39,
+        "f_pop": 0.03766025641025641,
+        "delta_f_xai": 0.06690705128205128
+      },
+      "h1b_margin": {
+        "n_auditable": 39,
+        "f_pop": 0.06100438169239227,
+        "delta_f_xai": 0.0805004407140518
+      },
+      "diagnostics": {
+        "frac_flip_zero": 0.7,
+        "frac_mdrop_pos": 0.925,
+        "spearman_flip_vs_margin": -0.6288992312555527,
+        "spearman_mdrop_vs_margin": 0.0926829268292683,
+        "mean_gen_flip": 0.05765625,
+        "mean_gen_mdrop": 0.07563844434617634,
+        "spearman_flip_vs_error": 0.2790205298614015,
+        "spearman_mdrop_vs_error": 0.05344637547707985
+      },
+      "classes_covered": 4,
+      "full_mismatch": 0.075,
+      "n_common": 40,
+      "matched_curve": {
+        "0.3": {
+          "B4": 0.0,
+          "B5": 0.08333333333333333,
+          "B5_M": 0.25,
+          "B7_flip": 0.16666666666666666,
+          "B7_flip_and_B5": 0.16666666666666666,
+          "B7_margin": 0.0,
+          "B7_margin_f05": 0.0,
+          "B7_margin_and_B5": 0.0,
+          "B7_margin_and_B5M": 0.0,
+          "placebo_flip": 0.02956989247311828,
+          "placebo_margin": 0.0
+        },
+        "0.4": {
+          "B4": 0.0,
+          "B5": 0.0625,
+          "B5_M": 0.1875,
+          "B7_flip": 0.13392857142857145,
+          "B7_flip_and_B5": 0.13392857142857145,
+          "B7_margin": 0.0,
+          "B7_margin_f05": 0.0,
+          "B7_margin_and_B5": 0.0,
+          "B7_margin_and_B5M": 0.0,
+          "placebo_flip": 0.03024193548387097,
+          "placebo_margin": 0.0
+        },
+        "0.5": {
+          "B4": 0.0,
+          "B5": 0.05,
+          "B5_M": 0.15,
+          "B7_flip": 0.11428571428571428,
+          "B7_flip_and_B5": 0.11428571428571428,
+          "B7_margin": 0.0,
+          "B7_margin_f05": 0.0,
+          "B7_margin_and_B5": 0.0,
+          "B7_margin_and_B5M": 0.0,
+          "placebo_flip": 0.030645161290322583,
+          "placebo_margin": 0.0
+        },
+        "0.6": {
+          "B4": 0.0,
+          "B5": 0.06944444444444443,
+          "B5_M": 0.125,
+          "B7_flip": 0.1011904761904762,
+          "B7_flip_and_B5": 0.1011904761904762,
+          "B7_margin": 0.041666666666666664,
+          "B7_margin_f05": 0.041666666666666664,
+          "B7_margin_and_B5": 0.041666666666666664,
+          "B7_margin_and_B5M": 0.041666666666666664,
+          "placebo_flip": 0.030913978494623656,
+          "placebo_margin": 0.0
+        },
+        "0.7": {
+          "B4": 0.0,
+          "B5": 0.07142857142857142,
+          "B5_M": 0.10714285714285714,
+          "B7_flip": 0.09183673469387754,
+          "B7_flip_and_B5": 0.09183673469387754,
+          "B7_margin": 0.10714285714285714,
+          "B7_margin_f05": 0.10714285714285714,
+          "B7_margin_and_B5": 0.10714285714285714,
+          "B7_margin_and_B5M": 0.10714285714285714,
+          "placebo_flip": 0.03110599078341014,
+          "placebo_margin": 0.07142857142857142
+        },
+        "0.8": {
+          "B4": 0.03125,
+          "B5": 0.078125,
+          "B5_M": 0.09375,
+          "B7_flip": 0.08482142857142858,
+          "B7_flip_and_B5": 0.08482142857142858,
+          "B7_margin": 0.09375,
+          "B7_margin_f05": 0.09375,
+          "B7_margin_and_B5": 0.09375,
+          "B7_margin_and_B5M": 0.09375,
+          "placebo_flip": 0.03125,
+          "placebo_margin": 0.09375
+        },
+        "0.9": {
+          "B4": 0.05555555555555555,
+          "B5": 0.08333333333333333,
+          "B5_M": 0.08333333333333333,
+          "B7_flip": 0.07936507936507936,
+          "B7_flip_and_B5": 0.07936507936507936,
+          "B7_margin": 0.08333333333333333,
+          "B7_margin_f05": 0.08333333333333333,
+          "B7_margin_and_B5": 0.08333333333333333,
+          "B7_margin_and_B5M": 0.08333333333333333,
+          "placebo_flip": 0.05555555555555555,
+          "placebo_margin": 0.08333333333333333
+        }
+      },
+      "native_risk": {
+        "B4": 0.0,
+        "B5": 0.07407407407407407,
+        "B5_M": 0.23076923076923078,
+        "B7_flip": null,
+        "B7_flip_and_B5": null,
+        "B7_margin": 0.0,
+        "B7_margin_f05": 0.0,
+        "B7_margin_and_B5": 0.0,
+        "B7_margin_and_B5M": 0.0,
+        "placebo_flip": null,
+        "placebo_margin": 0.0
+      }
+    },
+    "transformer": {
+      "selected_k": 4,
+      "extraction": "event_aligned",
+      "n_eval": 40,
+      "refits_completed": {
+        "calib": 30,
+        "eval": 30
+      },
+      "thresholds": {
+        "margin": 0.3824527924453498,
+        "stability": 0.6,
+        "fid_flip": 0.0625,
+        "fid_mdrop_raw": 0.1411239160745178,
+        "fid_mdrop_f05": 0.1411239160745178,
+        "res_flip": 0.865625,
+        "res_mdrop": 0.9128083544243766
+      },
+      "native_coverage": {
+        "B4": 0.525,
+        "B5": 0.675,
+        "B5_M": 0.65,
+        "B7_flip": 0.175,
+        "B7_flip_and_B5": 0.15,
+        "B7_margin": 0.225,
+        "B7_margin_f05": 0.225,
+        "B7_margin_and_B5": 0.225,
+        "B7_margin_and_B5M": 0.15,
+        "placebo_flip": 0.05,
+        "placebo_margin": 0.1
+      },
+      "h1b_flip": {
+        "n_auditable": 38,
+        "f_pop": 0.15419407894736842,
+        "delta_f_xai": 0.19325657894736842
+      },
+      "h1b_margin": {
+        "n_auditable": 38,
+        "f_pop": 0.12965477435882214,
+        "delta_f_xai": 0.14809775220277235
+      },
+      "diagnostics": {
+        "frac_flip_zero": 0.28205128205128205,
+        "frac_mdrop_pos": 0.9487179487179487,
+        "spearman_flip_vs_margin": -0.5409672642715004,
+        "spearman_mdrop_vs_margin": -0.33805668016194335,
+        "mean_gen_flip": 0.140859375,
+        "mean_gen_mdrop": 0.07376742734243519,
+        "spearman_flip_vs_error": 0.3791878184825395,
+        "spearman_mdrop_vs_error": 0.21125454544727842
+      },
+      "classes_covered": 4,
+      "full_mismatch": 0.15,
+      "n_common": 38,
+      "matched_curve": {
+        "0.3": {
+          "B4": 0.0,
+          "B5": 0.0,
+          "B5_M": 0.18181818181818182,
+          "B7_flip": 0.0,
+          "B7_flip_and_B5": 0.0,
+          "B7_margin": 0.0,
+          "B7_margin_f05": 0.0,
+          "B7_margin_and_B5": 0.0,
+          "B7_margin_and_B5M": 0.0,
+          "placebo_flip": 0.3806818181818182,
+          "placebo_margin": 0.09090909090909091
+        },
+        "0.4": {
+          "B4": 0.0,
+          "B5": 0.0,
+          "B5_M": 0.2,
+          "B7_flip": 0.06666666666666667,
+          "B7_flip_and_B5": 0.06666666666666667,
+          "B7_margin": 0.06666666666666667,
+          "B7_margin_f05": 0.06666666666666667,
+          "B7_margin_and_B5": 0.06666666666666667,
+          "B7_margin_and_B5M": 0.06666666666666667,
+          "placebo_flip": 0.29583333333333334,
+          "placebo_margin": 0.13333333333333333
+        },
+        "0.5": {
+          "B4": 0.0,
+          "B5": 0.0,
+          "B5_M": 0.15789473684210525,
+          "B7_flip": 0.10526315789473684,
+          "B7_flip_and_B5": 0.10526315789473684,
+          "B7_margin": 0.05263157894736842,
+          "B7_margin_f05": 0.05263157894736842,
+          "B7_margin_and_B5": 0.05263157894736842,
+          "B7_margin_and_B5M": 0.05263157894736842,
+          "placebo_flip": 0.24671052631578946,
+          "placebo_margin": 0.21052631578947367
+        },
+        "0.6": {
+          "B4": 0.0,
+          "B5": 0.08695652173913043,
+          "B5_M": 0.13043478260869565,
+          "B7_flip": 0.21739130434782608,
+          "B7_flip_and_B5": 0.21739130434782608,
+          "B7_margin": 0.08695652173913043,
+          "B7_margin_f05": 0.08695652173913043,
+          "B7_margin_and_B5": 0.08695652173913043,
+          "B7_margin_and_B5M": 0.08695652173913043,
+          "placebo_flip": 0.21467391304347827,
+          "placebo_margin": 0.21739130434782608
+        },
+        "0.7": {
+          "B4": 0.0,
+          "B5": 0.07407407407407407,
+          "B5_M": 0.14814814814814814,
+          "B7_flip": 0.18518518518518517,
+          "B7_flip_and_B5": 0.18518518518518517,
+          "B7_margin": 0.1111111111111111,
+          "B7_margin_f05": 0.1111111111111111,
+          "B7_margin_and_B5": 0.1111111111111111,
+          "B7_margin_and_B5M": 0.1111111111111111,
+          "placebo_flip": 0.18518518518518517,
+          "placebo_margin": 0.18518518518518517
+        },
+        "0.8": {
+          "B4": 0.03333333333333333,
+          "B5": 0.1,
+          "B5_M": 0.13333333333333333,
+          "B7_flip": 0.16666666666666666,
+          "B7_flip_and_B5": 0.16666666666666666,
+          "B7_margin": 0.1,
+          "B7_margin_f05": 0.1,
+          "B7_margin_and_B5": 0.1,
+          "B7_margin_and_B5M": 0.1,
+          "placebo_flip": 0.16666666666666666,
+          "placebo_margin": 0.16666666666666666
+        },
+        "0.9": {
+          "B4": 0.058823529411764705,
+          "B5": 0.08823529411764706,
+          "B5_M": 0.14705882352941177,
+          "B7_flip": 0.14705882352941177,
+          "B7_flip_and_B5": 0.14705882352941177,
+          "B7_margin": 0.11764705882352941,
+          "B7_margin_f05": 0.11764705882352941,
+          "B7_margin_and_B5": 0.11764705882352941,
+          "B7_margin_and_B5M": 0.11764705882352941,
+          "placebo_flip": 0.14705882352941177,
+          "placebo_margin": 0.14705882352941177
+        }
+      },
+      "native_risk": {
+        "B4": 0.0,
+        "B5": 0.07407407407407407,
+        "B5_M": 0.15384615384615385,
+        "B7_flip": 0.0,
+        "B7_flip_and_B5": 0.0,
+        "B7_margin": 0.0,
+        "B7_margin_f05": 0.0,
+        "B7_margin_and_B5": 0.0,
+        "B7_margin_and_B5M": 0.0,
+        "placebo_flip": 0.0,
+        "placebo_margin": 0.0
+      }
+    }
+  }
+}
