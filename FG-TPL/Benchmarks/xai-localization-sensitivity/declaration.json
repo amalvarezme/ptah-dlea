@@ -1,0 +1,77 @@
+{
+  "protocol_context": "post hoc sensitivity of S6 (discriminative ground truth), S8 of the FG-TPL gate-v2 plan",
+  "post_hoc": "post hoc sensitivity of S6, itself post hoc; declared after the S6 results and the round-3 review were known",
+  "spec_S8": "S6 sensitivity (post hoc): top-1 and top-3 discriminative truth, second-nearest-rival subset only, and the share of nominations on the onset quarter per method/encoder.",
+  "spec_S2": "declaration.json is written before any computation; results are reported whatever their sign, including a contradiction of S6.",
+  "reuse": "xai_localization_discriminative._run_seed is called unchanged (its row builder and summarizer are swapped inside the worker); panels, encoders, medoids, edit seeds, candidates and nominees are those of S6",
+  "ground_truths": {
+    "top1": "the single candidate quarter with the largest |shape_true - shape_rival|; chance 1/|candidates|",
+    "top2": "S6's ground truth, recomputed here for comparison; chance 2/|candidates|",
+    "top3": "the three candidate quarters with the largest difference; chance min(3, n)/n",
+    "top2_second_nearest": "top-2 restricted to episodes whose rival medoid is the second-nearest medoid (rule 'second_nearest'); episodes using the fallback 'nearest_other_class' are dropped"
+  },
+  "onset_share": {
+    "definition": "share of nominations equal to the onset quarter (window coordinates), and to the quarter before it",
+    "reference": "share a uniform nominee would put there: 1[onset in candidates] / |candidates|, averaged over episodes",
+    "status": "descriptive, not tested"
+  },
+  "hypotheses": {
+    "H_primary": "per method and encoder, per-seed mean (hit - chance) > 0 on the shift set, for each ground truth in top1, top2, top3, top2_second_nearest",
+    "H_secondary_contrast": "margin_drop minus shapley and margin_drop minus integrated_gradients, paired per seed, two-sided",
+    "H_secondary_set": "same tests on the calibration (discrete) set",
+    "interpretation": "if the S6 conclusion (margin drop above chance on identity, behind Shapley/IG on the Transformer) does not hold under these variants, the paper says so"
+  },
+  "methods": [
+    "margin_drop",
+    "shapley",
+    "integrated_gradients"
+  ],
+  "placebo": "uniform random candidate block (existing placebo phase stream); reported, not tested",
+  "block_length": 1,
+  "edit_rule": "as in S4/S6: xai_localization_q1._draw_phase_edits_window_anchored under block_length_override(1)",
+  "seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725
+  ],
+  "declared_subset": "full 25-seed design",
+  "representations": [
+    "identity",
+    "transformer"
+  ],
+  "sets": {
+    "calibration": "discrete development replicates 20-29, edit seed 3711+seed",
+    "shift": "held-out shift panels, edit seed 6721+seed"
+  },
+  "valid_draws": 64,
+  "max_attempts": 512,
+  "max_episodes_per_set": null,
+  "ig_steps": 64,
+  "tests": {
+    "primary": "one-sided exact Wilcoxon signed-rank over seeds, per-seed mean(hit - chance) > 0; Holm over 3 methods x 2 encoders (6 tests) per ground truth on the shift set; decision: mean > 0 and Holm p < 0.05 (shift is primary)",
+    "secondary_contrast": "two-sided exact Wilcoxon on per-seed (margin_drop - shapley) and (margin_drop - ig), Holm over the two within encoder",
+    "secondary_set": "calibration set, same tests"
+  }
+}
