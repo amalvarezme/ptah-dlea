@@ -1,0 +1,10 @@
+{
+ "context": "Replay origins without a gate decision. A forecast needs 12 contiguous break-free quarters; an episode needs 16.",
+ "n_origins": 212, "n_with_decision": 155, "n_without_decision": 57, "n_economies_without_decision": 10,
+ "path_mae_economy_mean_pp": {
+  "ridge_pooled": {"with_decision": 0.3693, "without_decision": 0.4571},
+  "sarima_local": {"with_decision": 0.3811, "without_decision": 0.3901},
+  "tft": {"with_decision": 0.4460, "without_decision": 0.4780}
+ },
+ "note": "Descriptive; the two groups cover different economies and the difference was not tested."
+}
