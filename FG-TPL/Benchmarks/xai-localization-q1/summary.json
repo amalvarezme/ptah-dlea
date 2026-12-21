@@ -1,0 +1,718 @@
+{
+  "protocol_context": "S4 of the FG-TPL gate-v2 plan: localization with 1-quarter blocks (pre-declared)",
+  "spec_S4": "Localization with 1-quarter blocks (module src/FG_TPL_Benchmark/xai_localization_q1.py, results FG-TPL/Benchmarks/xai-localization-q1/). Same panels and seeds; candidate blocks of length 1 (starts 1..6, exact Shapley over 64 coalitions), methods margin drop, Shapley, IG, plus placebo. Primary per method: per-seed mean of (hit - chance) over episodes with an event; one-sided Wilcoxon over 25 seeds that it exceeds 0, Holm over 3 methods x 2 encoders; secondary paired contrasts margin drop vs Shapley and vs IG. Sets: calibration (discrete) and shift.",
+  "spec_S2": "declaration.json is written before any computation; results are reported whatever their sign.",
+  "hypotheses": {
+    "H_primary": "for each method in {margin_drop, shapley, integrated_gradients} and each encoder, the per-seed mean of (hit - chance) over episodes with a nonempty event in the window is greater than 0 on the shift set",
+    "H_secondary_contrast": "margin_drop vs shapley and margin_drop vs integrated_gradients, paired per seed, two-sided",
+    "H_secondary_set": "the same per-method tests on the calibration (discrete) set are reported as secondary"
+  },
+  "methods": [
+    "margin_drop",
+    "shapley",
+    "integrated_gradients"
+  ],
+  "placebo": "uniform random candidate block (existing 'placebo' phase stream); reported, not tested",
+  "block_length": 1,
+  "candidate_starts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "n_coalitions": 64,
+  "length_override": "block_length_override sets BLOCK_LENGTH in every loaded FG_TPL/FG_TPL_Benchmark module and the attribution_baselines length defaults, inside each worker; existing modules are not modified",
+  "edit_rule": "the existing donor-block edit re-levels to the mean of the edited block, an identity edit for 1-quarter blocks; here repl = donor quarter - mean(donor window) + mean(episode window) (_draw_phase_edits_window_anchored); validity floor, displacement metrics, caliper pairing, draw order and rng streams are unchanged",
+  "hit_definition": "nominee quarter is a planted event quarter (generator segments within the extracted window)",
+  "chance_definition": "share of candidate blocks (with a valid caliper-matched control) whose quarter is an event quarter",
+  "seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725
+  ],
+  "declared_subset": "full 25-seed design",
+  "representations": [
+    "identity",
+    "transformer"
+  ],
+  "sets": {
+    "calibration": "discrete development replicates 20-29 of the seed block, edit seed 3711+seed",
+    "shift": "held-out shift panels of the 25-seed experiment, edit seed 6721+seed"
+  },
+  "valid_draws": 64,
+  "max_attempts": 512,
+  "max_episodes_per_set": null,
+  "ig_steps": 64,
+  "tests": {
+    "primary": "one-sided exact Wilcoxon signed-rank over seeds, per-seed mean(hit - chance) > 0; Holm over 3 methods x 2 encoders (6 tests) on the shift set; decision: mean > 0 and Holm p < 0.05",
+    "secondary_contrast": "two-sided exact Wilcoxon on per-seed (margin_drop - shapley) and (margin_drop - ig), Holm over the two within encoder",
+    "secondary_set": "calibration set, same tests, Holm over the same 6"
+  },
+  "elapsed_seconds": 131.281,
+  "summary": {
+    "identity": {
+      "n_seeds": 25,
+      "calibration": {
+        "mean_hit_rate": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.2959,
+            "sd": 0.0728
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.2691,
+            "sd": 0.0689
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.2819,
+            "sd": 0.1012
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.5421,
+            "sd": 0.0838
+          }
+        },
+        "mean_chance": {
+          "n": 25,
+          "mean": 0.5479,
+          "sd": 0.0119
+        },
+        "mean_hit_minus_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.252,
+            "sd": 0.0677
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.2788,
+            "sd": 0.0656
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.266,
+            "sd": 0.1007
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0058,
+            "sd": 0.0869
+          }
+        },
+        "above_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.252,
+            "sd": 0.0677,
+            "ci95_lo": -0.2773,
+            "ci95_hi": -0.2253,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.2788,
+            "sd": 0.0656,
+            "ci95_lo": -0.3036,
+            "ci95_hi": -0.2539,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.266,
+            "sd": 0.1007,
+            "ci95_lo": -0.3046,
+            "ci95_hi": -0.2271,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0058,
+            "sd": 0.0869,
+            "ci95_lo": -0.0394,
+            "ci95_hi": 0.0271,
+            "p_wilcoxon_two_sided": 0.873988,
+            "p_wilcoxon_greater": 0.5734,
+            "rank_biserial": -0.04
+          }
+        },
+        "margin_drop_minus": {
+          "shapley": {
+            "n": 25,
+            "mean": 0.0268,
+            "sd": 0.0678,
+            "ci95_lo": 0.0009,
+            "ci95_hi": 0.0533,
+            "p_wilcoxon_two_sided": 0.085247,
+            "p_wilcoxon_greater": 0.042623,
+            "rank_biserial": 0.4286,
+            "p_holm_two_sided": 0.170494
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.014,
+            "sd": 0.0946,
+            "ci95_lo": -0.0217,
+            "ci95_hi": 0.0502,
+            "p_wilcoxon_two_sided": 0.415434,
+            "p_wilcoxon_greater": 0.207717,
+            "rank_biserial": 0.19,
+            "p_holm_two_sided": 0.415434
+          }
+        }
+      },
+      "shift": {
+        "mean_hit_rate": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.2976,
+            "sd": 0.0663
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.2787,
+            "sd": 0.0618
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.2937,
+            "sd": 0.081
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.5451,
+            "sd": 0.0603
+          }
+        },
+        "mean_chance": {
+          "n": 25,
+          "mean": 0.5505,
+          "sd": 0.0086
+        },
+        "mean_hit_minus_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.2529,
+            "sd": 0.0661
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.2718,
+            "sd": 0.0587
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.2568,
+            "sd": 0.0808
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0054,
+            "sd": 0.058
+          }
+        },
+        "above_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.2529,
+            "sd": 0.0661,
+            "ci95_lo": -0.2776,
+            "ci95_hi": -0.2261,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.2718,
+            "sd": 0.0587,
+            "ci95_lo": -0.2946,
+            "ci95_hi": -0.2487,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.2568,
+            "sd": 0.0808,
+            "ci95_lo": -0.2876,
+            "ci95_hi": -0.2262,
+            "p_wilcoxon_two_sided": 0.0,
+            "p_wilcoxon_greater": 1.0,
+            "rank_biserial": -1.0,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0054,
+            "sd": 0.058,
+            "ci95_lo": -0.027,
+            "ci95_hi": 0.0175,
+            "p_wilcoxon_two_sided": 0.410765,
+            "p_wilcoxon_greater": 0.802144,
+            "rank_biserial": -0.1938
+          }
+        },
+        "margin_drop_minus": {
+          "shapley": {
+            "n": 25,
+            "mean": 0.0189,
+            "sd": 0.0543,
+            "ci95_lo": -0.0022,
+            "ci95_hi": 0.0388,
+            "p_wilcoxon_two_sided": 0.141155,
+            "p_wilcoxon_greater": 0.070577,
+            "rank_biserial": 0.3433,
+            "p_holm_two_sided": 0.28231
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.0039,
+            "sd": 0.0683,
+            "ci95_lo": -0.0213,
+            "ci95_hi": 0.0307,
+            "p_wilcoxon_two_sided": 0.830316,
+            "p_wilcoxon_greater": 0.584842,
+            "rank_biserial": -0.05,
+            "p_holm_two_sided": 0.830316
+          }
+        }
+      }
+    },
+    "transformer": {
+      "n_seeds": 25,
+      "calibration": {
+        "mean_hit_rate": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.4577,
+            "sd": 0.2023
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.4274,
+            "sd": 0.2068
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.4412,
+            "sd": 0.1946
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.5607,
+            "sd": 0.0778
+          }
+        },
+        "mean_chance": {
+          "n": 25,
+          "mean": 0.547,
+          "sd": 0.0117
+        },
+        "mean_hit_minus_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.0894,
+            "sd": 0.2023
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.1197,
+            "sd": 0.2079
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.1059,
+            "sd": 0.1941
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.0137,
+            "sd": 0.0782
+          }
+        },
+        "above_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.0894,
+            "sd": 0.2023,
+            "ci95_lo": -0.1657,
+            "ci95_hi": -0.0089,
+            "p_wilcoxon_two_sided": 0.045123,
+            "p_wilcoxon_greater": 0.978925,
+            "rank_biserial": -0.4585,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.1197,
+            "sd": 0.2079,
+            "ci95_lo": -0.2001,
+            "ci95_hi": -0.0381,
+            "p_wilcoxon_two_sided": 0.013555,
+            "p_wilcoxon_greater": 0.993767,
+            "rank_biserial": -0.5569,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.1059,
+            "sd": 0.1941,
+            "ci95_lo": -0.1809,
+            "ci95_hi": -0.03,
+            "p_wilcoxon_two_sided": 0.014722,
+            "p_wilcoxon_greater": 0.993223,
+            "rank_biserial": -0.5508,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.0137,
+            "sd": 0.0782,
+            "ci95_lo": -0.0159,
+            "ci95_hi": 0.0436,
+            "p_wilcoxon_two_sided": 0.560171,
+            "p_wilcoxon_greater": 0.280086,
+            "rank_biserial": 0.1385
+          }
+        },
+        "margin_drop_minus": {
+          "shapley": {
+            "n": 25,
+            "mean": 0.0303,
+            "sd": 0.0957,
+            "ci95_lo": -0.0066,
+            "ci95_hi": 0.0664,
+            "p_wilcoxon_two_sided": 0.103214,
+            "p_wilcoxon_greater": 0.051607,
+            "rank_biserial": 0.4113,
+            "p_holm_two_sided": 0.206428
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.0165,
+            "sd": 0.1168,
+            "ci95_lo": -0.0311,
+            "ci95_hi": 0.0594,
+            "p_wilcoxon_two_sided": 0.275627,
+            "p_wilcoxon_greater": 0.137813,
+            "rank_biserial": 0.2727,
+            "p_holm_two_sided": 0.275627
+          }
+        }
+      },
+      "shift": {
+        "mean_hit_rate": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.4752,
+            "sd": 0.1879
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.4059,
+            "sd": 0.1913
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.4427,
+            "sd": 0.166
+          },
+          "placebo": {
+            "n": 25,
+            "mean": 0.5345,
+            "sd": 0.0509
+          }
+        },
+        "mean_chance": {
+          "n": 25,
+          "mean": 0.5507,
+          "sd": 0.0087
+        },
+        "mean_hit_minus_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.0755,
+            "sd": 0.188
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.1448,
+            "sd": 0.1917
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.108,
+            "sd": 0.1676
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0162,
+            "sd": 0.05
+          }
+        },
+        "above_chance": {
+          "margin_drop": {
+            "n": 25,
+            "mean": -0.0755,
+            "sd": 0.188,
+            "ci95_lo": -0.1468,
+            "ci95_hi": -0.0052,
+            "p_wilcoxon_two_sided": 0.07548,
+            "p_wilcoxon_greater": 0.964508,
+            "rank_biserial": -0.4092,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "shapley": {
+            "n": 25,
+            "mean": -0.1448,
+            "sd": 0.1917,
+            "ci95_lo": -0.2162,
+            "ci95_hi": -0.0725,
+            "p_wilcoxon_two_sided": 0.001453,
+            "p_wilcoxon_greater": 0.999352,
+            "rank_biserial": -0.6985,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": -0.108,
+            "sd": 0.1676,
+            "ci95_lo": -0.1728,
+            "ci95_hi": -0.0445,
+            "p_wilcoxon_two_sided": 0.007371,
+            "p_wilcoxon_greater": 0.996637,
+            "rank_biserial": -0.6,
+            "p_holm_greater": 1.0,
+            "above_chance_decision": false
+          },
+          "placebo": {
+            "n": 25,
+            "mean": -0.0162,
+            "sd": 0.05,
+            "ci95_lo": -0.035,
+            "ci95_hi": 0.0032,
+            "p_wilcoxon_two_sided": 0.107315,
+            "p_wilcoxon_greater": 0.949301,
+            "rank_biserial": -0.3723
+          }
+        },
+        "margin_drop_minus": {
+          "shapley": {
+            "n": 25,
+            "mean": 0.0692,
+            "sd": 0.0674,
+            "ci95_lo": 0.0438,
+            "ci95_hi": 0.0954,
+            "p_wilcoxon_two_sided": 0.000115,
+            "p_wilcoxon_greater": 5.7e-05,
+            "rank_biserial": 0.9,
+            "p_holm_two_sided": 0.00023
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.0325,
+            "sd": 0.1064,
+            "ci95_lo": -0.0067,
+            "ci95_hi": 0.0724,
+            "p_wilcoxon_two_sided": 0.164496,
+            "p_wilcoxon_greater": 0.082248,
+            "rank_biserial": 0.3231,
+            "p_holm_two_sided": 0.164496
+          }
+        }
+      }
+    },
+    "reference_2_quarter": {
+      "note": "xai-baselines (2-quarter blocks); 'calibration' here maps to its held-out discrete evaluation set",
+      "identity": {
+        "discrete_eval": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.8021,
+            "sd": 0.0922
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.5589,
+            "sd": 0.1067
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.5916,
+            "sd": 0.081
+          },
+          "placebo_block": {
+            "n": 25,
+            "mean": 0.8082,
+            "sd": 0.0808
+          },
+          "chance": {
+            "n": 25,
+            "mean": 0.826,
+            "sd": 0.012
+          }
+        },
+        "shift": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.7616,
+            "sd": 0.0712
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.5799,
+            "sd": 0.0874
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.5865,
+            "sd": 0.0778
+          },
+          "placebo_block": {
+            "n": 25,
+            "mean": 0.8255,
+            "sd": 0.0376
+          },
+          "chance": {
+            "n": 25,
+            "mean": 0.8259,
+            "sd": 0.0082
+          }
+        }
+      },
+      "transformer": {
+        "discrete_eval": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.859,
+            "sd": 0.0901
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.7156,
+            "sd": 0.1554
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.6852,
+            "sd": 0.1464
+          },
+          "placebo_block": {
+            "n": 25,
+            "mean": 0.8058,
+            "sd": 0.0775
+          },
+          "chance": {
+            "n": 25,
+            "mean": 0.8261,
+            "sd": 0.0127
+          }
+        },
+        "shift": {
+          "margin_drop": {
+            "n": 25,
+            "mean": 0.8747,
+            "sd": 0.0851
+          },
+          "shapley": {
+            "n": 25,
+            "mean": 0.7082,
+            "sd": 0.1448
+          },
+          "integrated_gradients": {
+            "n": 25,
+            "mean": 0.7105,
+            "sd": 0.1316
+          },
+          "placebo_block": {
+            "n": 25,
+            "mean": 0.8231,
+            "sd": 0.0449
+          },
+          "chance": {
+            "n": 25,
+            "mean": 0.8262,
+            "sd": 0.0092
+          }
+        }
+      }
+    }
+  },
+  "per_seed_elapsed_s": {
+    "1701": 82.1,
+    "1702": 60.398,
+    "1703": 62.438,
+    "1704": 54.924,
+    "1705": 54.065,
+    "1706": 54.276,
+    "1707": 55.736,
+    "1708": 45.571,
+    "1709": 65.525,
+    "1710": 44.974,
+    "1711": 43.162,
+    "1712": 44.723,
+    "1713": 54.601,
+    "1714": 48.026,
+    "1715": 40.863,
+    "1716": 62.016,
+    "1717": 62.367,
+    "1718": 41.901,
+    "1719": 56.785,
+    "1720": 56.447,
+    "1721": 51.274,
+    "1722": 52.735,
+    "1723": 41.738,
+    "1724": 41.627,
+    "1725": 45.38
+  }
+}
