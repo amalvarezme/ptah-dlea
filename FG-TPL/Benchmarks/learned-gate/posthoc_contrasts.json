@@ -1,0 +1,33 @@
+{
+  "note": "Post hoc contrasts computed after the declared S3 results (odd/tasks/fgtpl-gate-v2.md S8); paired over 25 seeds from summary.encoders.*.per_seed_risk; bootstrap 4999 resamples seed 1701; two-sided exact Wilcoxon; unadjusted.",
+  "contrasts": {
+    "identity:FGTPL_margin_drop_minus_L2": {
+      "n": 25,
+      "mean": 0.0498,
+      "ci95_lo": 0.0295,
+      "ci95_hi": 0.0674,
+      "p_wilcoxon_two_sided": 0.000103
+    },
+    "identity:B4_minus_L2": {
+      "n": 25,
+      "mean": 0.005,
+      "ci95_lo": 0.0007,
+      "ci95_hi": 0.0096,
+      "p_wilcoxon_two_sided": 0.0553
+    },
+    "transformer:FGTPL_margin_drop_minus_L2": {
+      "n": 25,
+      "mean": 0.0895,
+      "ci95_lo": 0.0686,
+      "ci95_hi": 0.108,
+      "p_wilcoxon_two_sided": 4.17e-07
+    },
+    "transformer:B4_minus_L2": {
+      "n": 25,
+      "mean": 0.0169,
+      "ci95_lo": 0.0037,
+      "ci95_hi": 0.0301,
+      "p_wilcoxon_two_sided": 0.0219
+    }
+  }
+}
