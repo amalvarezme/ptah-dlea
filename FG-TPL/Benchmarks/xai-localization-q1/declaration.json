@@ -1,0 +1,75 @@
+{
+  "protocol_context": "S4 of the FG-TPL gate-v2 plan: localization with 1-quarter blocks (pre-declared)",
+  "spec_S4": "Localization with 1-quarter blocks (module src/FG_TPL_Benchmark/xai_localization_q1.py, results FG-TPL/Benchmarks/xai-localization-q1/). Same panels and seeds; candidate blocks of length 1 (starts 1..6, exact Shapley over 64 coalitions), methods margin drop, Shapley, IG, plus placebo. Primary per method: per-seed mean of (hit - chance) over episodes with an event; one-sided Wilcoxon over 25 seeds that it exceeds 0, Holm over 3 methods x 2 encoders; secondary paired contrasts margin drop vs Shapley and vs IG. Sets: calibration (discrete) and shift.",
+  "spec_S2": "declaration.json is written before any computation; results are reported whatever their sign.",
+  "hypotheses": {
+    "H_primary": "for each method in {margin_drop, shapley, integrated_gradients} and each encoder, the per-seed mean of (hit - chance) over episodes with a nonempty event in the window is greater than 0 on the shift set",
+    "H_secondary_contrast": "margin_drop vs shapley and margin_drop vs integrated_gradients, paired per seed, two-sided",
+    "H_secondary_set": "the same per-method tests on the calibration (discrete) set are reported as secondary"
+  },
+  "methods": [
+    "margin_drop",
+    "shapley",
+    "integrated_gradients"
+  ],
+  "placebo": "uniform random candidate block (existing 'placebo' phase stream); reported, not tested",
+  "block_length": 1,
+  "candidate_starts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "n_coalitions": 64,
+  "length_override": "block_length_override sets BLOCK_LENGTH in every loaded FG_TPL/FG_TPL_Benchmark module and the attribution_baselines length defaults, inside each worker; existing modules are not modified",
+  "edit_rule": "the existing donor-block edit re-levels to the mean of the edited block, an identity edit for 1-quarter blocks; here repl = donor quarter - mean(donor window) + mean(episode window) (_draw_phase_edits_window_anchored); validity floor, displacement metrics, caliper pairing, draw order and rng streams are unchanged",
+  "hit_definition": "nominee quarter is a planted event quarter (generator segments within the extracted window)",
+  "chance_definition": "share of candidate blocks (with a valid caliper-matched control) whose quarter is an event quarter",
+  "seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725
+  ],
+  "declared_subset": "full 25-seed design",
+  "representations": [
+    "identity",
+    "transformer"
+  ],
+  "sets": {
+    "calibration": "discrete development replicates 20-29 of the seed block, edit seed 3711+seed",
+    "shift": "held-out shift panels of the 25-seed experiment, edit seed 6721+seed"
+  },
+  "valid_draws": 64,
+  "max_attempts": 512,
+  "max_episodes_per_set": null,
+  "ig_steps": 64,
+  "tests": {
+    "primary": "one-sided exact Wilcoxon signed-rank over seeds, per-seed mean(hit - chance) > 0; Holm over 3 methods x 2 encoders (6 tests) on the shift set; decision: mean > 0 and Holm p < 0.05",
+    "secondary_contrast": "two-sided exact Wilcoxon on per-seed (margin_drop - shapley) and (margin_drop - ig), Holm over the two within encoder",
+    "secondary_set": "calibration set, same tests, Holm over the same 6"
+  }
+}
