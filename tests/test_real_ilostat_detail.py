@@ -1,6 +1,7 @@
 """Checks for the per-economy forecast detail and the local biplot."""
 
 import numpy as np
+import pytest
 
 from FG_TPL_Benchmark import real_ilostat_embedding as emb
 from FG_TPL_Benchmark import real_ilostat_forecast_detail as det
@@ -82,3 +83,28 @@ def test_grouped_penalty_grid_is_wider_than_the_pooled_one():
     alpha, scores = det.grouped_alpha(x, y, c)
     assert alpha in scores and min(scores) < 0.001 and max(scores) >= 100
     assert scores[alpha] == min(scores.values())
+
+
+def test_group_summary_counts_shares_and_decisive_blocks_per_group():
+    rows = [
+        {"group": "Europe", "cluster": 0, "end": 8092, "margin": 0.4, "stability": 1.0, "flip": 0.0, "margin_drop": 0.02, "decisive_start": 1},
+        {"group": "Europe", "cluster": 2, "end": 8096, "margin": 0.2, "stability": 0.9, "flip": 0.1, "margin_drop": None, "decisive_start": None},
+        {"group": "Balkans", "cluster": 0, "end": 8100, "margin": 0.6, "stability": 0.8, "flip": 0.0, "margin_drop": 0.05, "decisive_start": 3},
+    ]
+    s = emb.group_summary(rows, k=3, blocks=[1, 2, 3])
+    eu, ba = s["Europe"], s["Balkans"]
+    assert eu["n"] == 2 and ba["n"] == 1
+    assert eu["prototype_share"] == [0.5, 0.0, 0.5]
+    assert eu["year_counts"] == {"2023": 1, "2024": 1}
+    assert eu["median_margin"] == pytest.approx(0.3) and eu["median_margin_drop"] == 0.02
+    assert eu["zero_flip_share"] == 0.5
+    assert eu["decisive_share"] == [1.0, 0.0, 0.0]
+    assert ba["decisive_share"] == [0.0, 0.0, 1.0]
+
+
+def test_train_metadata_keeps_economy_group_and_end_quarter():
+    tr = [{"country": "AUT", "group": "Europe", "end": 8052, "shape": None}, {"country": "CHL", "group": "Pacific Alliance", "end": 8060}]
+    assert emb.train_metadata(tr) == [
+        {"country": "AUT", "group": "Europe", "end": 8052, "quarter": "2013Q1"},
+        {"country": "CHL", "group": "Pacific Alliance", "end": 8060, "quarter": "2015Q1"},
+    ]

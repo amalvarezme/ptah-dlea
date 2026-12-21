@@ -81,6 +81,41 @@ def relabel_test(labels: np.ndarray, countries: np.ndarray, attribute: dict[str,
     return {"ami": float(obs), "p": float((1 + (null >= obs - 1e-12).sum()) / (1 + RELABELLINGS))}
 
 
+def quarter_label(q: int) -> str:
+    return f"{q // 4}Q{q % 4 + 1}"
+
+
+def train_metadata(episodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Economy, regional group and end quarter of each training episode, in layout order."""
+    return [{"country": e["country"], "group": e["group"], "end": int(e["end"]), "quarter": quarter_label(int(e["end"]))}
+            for e in episodes]
+
+
+def group_summary(rows: list[dict[str, Any]], *, k: int, blocks: list[int]) -> dict[str, dict[str, Any]]:
+    """Descriptive explanation profile of evaluation episodes by regional group."""
+    out: dict[str, dict[str, Any]] = {}
+    for g in sorted({r["group"] for r in rows}):
+        sub = [r for r in rows if r["group"] == g]
+        n = len(sub)
+        flips = [r["flip"] for r in sub if r["flip"] is not None]
+        drops = [r["margin_drop"] for r in sub if r["margin_drop"] is not None]
+        dec = [r["decisive_start"] for r in sub if r["decisive_start"] is not None]
+        years: dict[str, int] = {}
+        for r in sub:
+            years[str(r["end"] // 4)] = years.get(str(r["end"] // 4), 0) + 1
+        out[g] = {
+            "n": n, "n_economies": len({r["country"] for r in sub if "country" in r}) or None,
+            "prototype_share": [float(np.mean([r["cluster"] == d for r in sub])) for d in range(k)],
+            "year_counts": dict(sorted(years.items())),
+            "median_margin": float(np.median([r["margin"] for r in sub])),
+            "median_stability": float(np.median([r["stability"] for r in sub])),
+            "median_margin_drop": float(np.median(drops)) if drops else None,
+            "zero_flip_share": float(np.mean([f == 0 for f in flips])) if flips else None,
+            "decisive_share": [float(np.mean([d == b for d in dec])) if dec else 0.0 for b in blocks],
+        }
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--panel", type=Path, default=Path("../../.papersmith/cache/oe1-r05/ilostat/panel.csv"))
@@ -157,13 +192,14 @@ def main(argv: list[str] | None = None) -> int:
         "year_by_cluster": pd.crosstab([e["end"] // 4 for e in ev], el).to_dict(),
         "frac_zero_flip": float(np.mean(zero[np.isfinite(flips)])),
         "zero_flip_margin_drop_quantiles": np.nanquantile(drop[zero], [0.05, 0.25, 0.5, 0.75, 0.95]).tolist(),
-        "zero_flip_positive_share": float(np.mean(drop[zero] > 0)), "elapsed_seconds": round(time.perf_counter() - t0, 2),
+        "zero_flip_positive_share": float(np.mean(drop[zero] > 0)),
+        "group_summary": group_summary(rows, k=int(k), blocks=blocks), "elapsed_seconds": round(time.perf_counter() - t0, 2),
     }
     out = a.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(json.dumps(summary, indent=1, default=int) + "\n")
     (out / "embedding.json").write_text(json.dumps({
-        "train_xy": z.tolist(), "train_cluster": tl.tolist(), "eval_xy": ze.tolist(), "episodes": rows}, default=int) + "\n")
+        "train_xy": z.tolist(), "train_cluster": tl.tolist(), "train_meta": train_metadata(tr), "eval_xy": ze.tolist(), "episodes": rows}, default=int) + "\n")
     print(json.dumps({q: v for q, v in summary.items() if q != "clusters"}, indent=1, default=int))
     for c in clusters:
         print({q: (np.round(v, 3).tolist() if isinstance(v, list) else v) for q, v in c.items()})
