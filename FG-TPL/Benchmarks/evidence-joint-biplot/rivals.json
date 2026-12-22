@@ -1,0 +1,276 @@
+{
+ "recent": {
+  "left_out": {
+   "joint": {
+    "shap": 0.5898,
+    "reports": 0.8539,
+    "forecast": 1.0,
+    "forecast_from_reports": 1.0
+   },
+   "joint, 3 neighbourhoods": {
+    "shap": 0.6308,
+    "reports": 0.8438,
+    "forecast": 1.0,
+    "forecast_from_reports": 1.0
+   },
+   "best_shap_plane": {
+    "shap": 0.5962,
+    "reports": 0.884,
+    "forecast": 0.8924,
+    "forecast_from_reports": 0.9581
+   },
+   "best_shap_plane, 3 neighbourhoods": {
+    "shap": 0.5788,
+    "reports": 0.2709,
+    "forecast": 0.7374,
+    "forecast_from_reports": 0.0465
+   },
+   "stacked_pca": {
+    "shap": 0.6043,
+    "reports": 0.8929,
+    "forecast": 0.8567,
+    "forecast_from_reports": 0.9622
+   },
+   "stacked_pca, 3 neighbourhoods": {
+    "shap": 0.6603,
+    "reports": 0.8578,
+    "forecast": 0.6036,
+    "forecast_from_reports": 0.9075
+   },
+   "pls": {
+    "shap": 0.6013,
+    "reports": 0.8844,
+    "forecast": 0.9455,
+    "forecast_from_reports": 0.9664
+   },
+   "pls, 3 neighbourhoods": {
+    "shap": 0.6388,
+    "reports": 0.8703,
+    "forecast": 0.925,
+    "forecast_from_reports": 0.9614
+   },
+   "means_only, 3 neighbourhoods": {
+    "shap": 0.2016,
+    "reports": -0.0518,
+    "forecast": 0.379,
+    "forecast_from_reports": -0.1024
+   }
+  },
+  "ridge": {
+   "agreement": {
+    "all_inputs": {
+     "corr_ci": [
+      0.42553797609517585,
+      0.17789085084433612,
+      0.6168192190932786
+     ],
+     "p": 0.0005
+    },
+    "without_total": {
+     "corr_ci": [
+      0.11571510311261049,
+      -0.11768084767338263,
+      0.3387166085971562
+     ],
+     "p": 0.1815
+    }
+   },
+   "mean_share": [
+    0.327,
+    0.204,
+    0.186,
+    0.109,
+    0.072,
+    0.102
+   ]
+  },
+  "trees": {
+   "agreement": {
+    "all_inputs": {
+     "corr_ci": [
+      0.48053939842404486,
+      0.2772898317335438,
+      0.640191107720279
+     ],
+     "p": 0.0005
+    },
+    "without_total": {
+     "corr_ci": [
+      0.3881145850304606,
+      0.14453874299935635,
+      0.582557210150994
+     ],
+     "p": 0.003
+    }
+   },
+   "mean_share": [
+    0.377,
+    0.182,
+    0.12,
+    0.05,
+    0.164,
+    0.107
+   ],
+   "planes": {
+    "n": 66,
+    "free": {
+     "shap": 0.7783144319175682,
+     "reports": 0.8387415205898315,
+     "forecast": 0.91478873546111,
+     "forecast_from_reports": 0.8931802344386077
+    },
+    "joint": {
+     "shap": 0.7592227860797687,
+     "reports": 0.9041649251332246,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "corr_with_ridge_by_input": [
+    0.7846877329953801,
+    0.7762941708479303,
+    0.522185583961224,
+    0.7073026600205787,
+    0.3655890595757366,
+    0.7720955476520204
+   ]
+  }
+ },
+ "historical": {
+  "left_out": {
+   "joint": {
+    "shap": 0.6991,
+    "reports": 0.7103,
+    "forecast": 1.0,
+    "forecast_from_reports": 1.0
+   },
+   "joint, 3 neighbourhoods": {
+    "shap": 0.7432,
+    "reports": 0.6649,
+    "forecast": 1.0,
+    "forecast_from_reports": 1.0
+   },
+   "best_shap_plane": {
+    "shap": 0.7178,
+    "reports": 0.7151,
+    "forecast": 0.9257,
+    "forecast_from_reports": 0.913
+   },
+   "best_shap_plane, 3 neighbourhoods": {
+    "shap": 0.7554,
+    "reports": 0.4541,
+    "forecast": 0.8119,
+    "forecast_from_reports": 0.357
+   },
+   "stacked_pca": {
+    "shap": 0.7204,
+    "reports": 0.7173,
+    "forecast": 0.93,
+    "forecast_from_reports": 0.9161
+   },
+   "stacked_pca, 3 neighbourhoods": {
+    "shap": 0.7567,
+    "reports": 0.631,
+    "forecast": 0.9551,
+    "forecast_from_reports": 0.8998
+   },
+   "pls": {
+    "shap": 0.6758,
+    "reports": 0.6802,
+    "forecast": 0.9878,
+    "forecast_from_reports": 0.9468
+   },
+   "pls, 3 neighbourhoods": {
+    "shap": 0.7526,
+    "reports": 0.6751,
+    "forecast": 0.9917,
+    "forecast_from_reports": 0.9619
+   },
+   "means_only, 3 neighbourhoods": {
+    "shap": 0.2168,
+    "reports": -0.727,
+    "forecast": 0.4508,
+    "forecast_from_reports": -1.4827
+   }
+  },
+  "ridge": {
+   "agreement": {
+    "all_inputs": {
+     "corr_ci": [
+      0.382807771398819,
+      0.23331122051577177,
+      0.5009307065824987
+     ],
+     "p": 0.0005
+    },
+    "without_total": {
+     "corr_ci": [
+      0.09305667842528124,
+      -0.07500645472445881,
+      0.2607691650228001
+     ],
+     "p": 0.1115
+    }
+   },
+   "mean_share": [
+    0.265,
+    0.2,
+    0.249,
+    0.042,
+    0.07,
+    0.175
+   ]
+  },
+  "trees": {
+   "agreement": {
+    "all_inputs": {
+     "corr_ci": [
+      0.4178796244333983,
+      0.2806060115588626,
+      0.5258238448337267
+     ],
+     "p": 0.0005
+    },
+    "without_total": {
+     "corr_ci": [
+      0.3214414366288254,
+      0.16207836621194638,
+      0.4451335016783117
+     ],
+     "p": 0.0005
+    }
+   },
+   "mean_share": [
+    0.273,
+    0.152,
+    0.169,
+    0.061,
+    0.147,
+    0.198
+   ],
+   "planes": {
+    "n": 179,
+    "free": {
+     "shap": 0.7562302191521061,
+     "reports": 0.5789023007883205,
+     "forecast": 0.9330786083116122,
+     "forecast_from_reports": 0.9019962509994195
+    },
+    "joint": {
+     "shap": 0.7228117255002398,
+     "reports": 0.624406516584369,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "corr_with_ridge_by_input": [
+    0.7472219522351526,
+    0.8289151539749602,
+    0.5592157398650733,
+    0.4440967814406305,
+    0.5512744149526299,
+    0.706066118565301
+   ]
+  }
+ }
+}

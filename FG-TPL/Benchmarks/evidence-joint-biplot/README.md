@@ -44,8 +44,35 @@ Share of variance read with one set of axes. A negative value means worse than t
 
 Intervals resample economies. The permutation, the ceiling, the row without total unemployment and the last row come from `checks.py`, asked for by the plausibility round. In the average with the forecast, own reports do better than swapped ones: -0.054, -0.047 and -0.023, intervals below zero.
 
+## Rival planes on economies left out of the fit (`rivals.py`)
+Share read of SHAP / reports / forecast, all with axes calibrated in the same way.
+
+| Plane | 2022-2024, one | 2022-2024, three neighbourhoods | 2008-2015, one | 2008-2015, three |
+|---|---|---|---|---|
+| Joint | 0.59 / 0.85 / 1 | 0.63 / 0.84 / 1 | 0.70 / 0.71 / 1 | 0.74 / 0.66 / 1 |
+| Best plane of SHAP | 0.60 / 0.88 / 0.89 | 0.58 / 0.27 / 0.74 | 0.72 / 0.72 / 0.93 | 0.76 / 0.45 / 0.81 |
+| PCA of SHAP and reports together | 0.60 / 0.89 / 0.86 | 0.66 / 0.86 / 0.60 | 0.72 / 0.72 / 0.93 | 0.76 / 0.63 / 0.96 |
+| Partial least squares on the forecast | 0.60 / 0.88 / 0.95 | 0.64 / 0.87 / 0.93 | 0.68 / 0.68 / 0.99 | 0.75 / 0.68 / 0.99 |
+| Mean of the neighbourhood only | -- | 0.20 / -0.05 / 0.38 | -- | 0.22 / -0.73 / 0.45 |
+
+Partial least squares is nearly as good. What the joint plane adds is an exact forecast axis, not more SHAP or reports. No intervals were computed here.
+
+## Nonlinear forecaster (`rivals.py`, `trees_check.py`)
+Boosted trees on the same inputs, one setting and no tuning, with exact Shapley values over the six groups of inputs. Correlation of forecast and report contrasts:
+
+| | Claude, recent | GPT, recent | Claude, historical |
+|---|---|---|---|
+| All inputs | 0.53 [0.34, 0.68] | 0.48 [0.29, 0.63] | 0.42 [0.28, 0.53] |
+| Without total unemployment | 0.44 [0.20, 0.61] | 0.39 [0.15, 0.59] | 0.32 [0.16, 0.45] |
+| Without total unemployment and employment | 0.21 [-0.04, 0.47] | 0.02 [-0.20, 0.23] | -0.01 [-0.11, 0.11] |
+
+- Three seeds of the background sample give the same picture.
+- With trees the agreement extends to a second input, employment, to which the ridge gives little weight. It does not reach the other four.
+- The trees were tried after the ridge failed this check, so the result is post hoc and needs a declared confirmation. The origin of 2025 has inputs and reports for 28 economies and was not used here.
+- The joint plane keeps 0.76 of their SHAP values in 2022 to 2024 and 0.72 in 2008 to 2015. Their error is in `../annual-forecast-baselines`.
+
 ## Limits
-- Detectable agreement comes mostly from total unemployment. By input, only total agrees in the three readings; employment does in 2008 to 2015 (0.29 [0.08, 0.49]).
+- With the ridge, detectable agreement comes mostly from total unemployment. By input, only total agrees in the three readings; employment does in 2008 to 2015 (0.29 [0.08, 0.49]).
 - Both vectors use the same forecaster, so a correctly read direction tends to produce agreement. The correlation measures how well reports document the inputs, not independent support for SHAP.
 - What reports add to the outcome beyond the forecast is a hint in recent years only, and the reader may remember those years.
 - Reports state youth and long-term unemployment in 11 to 15% of the cases and education almost never, so on those axes the segment between the two points mostly shows silence, not disagreement.
@@ -55,4 +82,4 @@ Intervals resample economies. The permutation, the ceiling, the row without tota
 - Where the plane keeps little SHAP, single inputs must be read from the contrast panel, which has no projection error. In the figure the axes of participation, employment and long-term unemployment are too short to read.
 
 ## Run
-`PYTHONPATH=src .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/study.py` (and `baselines.py`, `checks.py`), then `PYTHONPATH=src:../../paper/scripts .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/figure_joint.py`. The figure draws the smaller neighbourhood because its labels can be read; the pair in (b) is the one of the last origin with the largest forecast difference.
+`PYTHONPATH=src .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/study.py` (and `baselines.py`, `checks.py`, `rivals.py`, `trees_check.py`), then `PYTHONPATH=src:../../paper/scripts .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/figure_joint.py`. The figure draws the smaller neighbourhood because its labels can be read; the pair in (b) is the one of the last origin with the largest forecast difference.
