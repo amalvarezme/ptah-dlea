@@ -5,20 +5,26 @@ Exploratory. It uses the stored readings of `evidence-rag-recent` (66 cases, 28 
 ## Construction
 - **SHAP vector**: contribution of each of six inputs to the forecast change in unemployment, in points.
 - **Report vector**: contribution that the same forecaster gives, on average over the origins already known, to an input that moved in the direction the reports state. An input that they do not state contributes zero. The data of the case do not enter.
-- **Joint plane**: the horizontal is the sum of the contributions, so the forecast is read without error for both vectors. The vertical is the direction that keeps most of the rest of both. The axis of the forecast is the sum of the input axes.
+- **Joint plane**: the horizontal is the sum of the contributions, so the forecast is read without error for both vectors. The vertical is the direction that keeps most of what the forecast leaves unexplained in both. The input axes are calibrated by least squares, one set for SHAP and reports, and they add up to the axis of the forecast.
 - **Contrast**: the difference between two economies splits by input, for the data and for the reports.
 
 ## What the plane keeps (recent, both readers)
+Share of variance read with one set of axes. A negative value means worse than the mean.
+
 | Neighbourhood | Cases | Best plane of SHAP: SHAP / reports / forecast | Joint plane: SHAP / reports / forecast |
 |---|---|---|---|
-| all | 66 | 0.73 / 0.84 / 0.90 | 0.60 / 0.74 / 1 |
-| similar forecasts, larger | 47 | 0.74 / 0.13 / 0.57 | 0.36 / 0.86 / 1 |
-| similar forecasts, smaller | 18 | 0.73 / 0.64 / 0.78 | 0.62 / 0.65 / 1 |
-| Balkans | 7 | 0.95 / 0.69 / 0.72 | 0.85 / 0.86 / 1 |
-| Pacific Alliance | 7 | 0.92 / 0.82 / 0.22 | 0.84 / 0.88 / 1 |
-| Europe | 49 | 0.67 / 0.89 / 0.92 | 0.48 / 0.88 / 1 |
+| all | 66 | 0.73 / 0.83 / 0.90 | 0.71 / 0.86 / 1 |
+| similar forecasts, larger | 47 | 0.74 / -0.16 / 0.57 | 0.47 / 0.88 / 1 |
+| similar forecasts, smaller | 18 | 0.73 / 0.18 / 0.78 | 0.68 / 0.70 / 1 |
+| Balkans | 7 | 0.95 / -1.84 / 0.72 | 0.86 / 0.48 / 1 |
+| Pacific Alliance | 7 | 0.92 / 0.79 / 0.22 | 0.86 / 0.94 / 1 |
+| Europe | 49 | 0.67 / 0.88 / 0.92 | 0.64 / 0.90 / 1 |
 
-The best plane of SHAP can lose the forecast and the reports inside a neighbourhood. The joint plane pays for them with SHAP variance, up to half of it in the larger neighbourhood. Planes of 7 cases fit easily. For economies left out of the fit, three neighbourhoods keep 0.56 of SHAP against 0.48 for one plane (historical 0.66 against 0.58).
+- For economies left out of the fit, the joint plane keeps as much SHAP as the best plane: 0.59 and 0.59 (2008 to 2015: 0.70 and 0.71). With three neighbourhoods it keeps 0.63 (0.74), a small gain without an interval.
+- The larger recent neighbourhood is the exception: the exact forecast costs 27 points of SHAP.
+- In 2008 to 2015 the reports are read badly in two small sets: 0.23 (38 cases) and -0.29 (Balkans, 12 cases).
+- Multiple factor analysis, which also gives each source its own point (`baselines.py`), keeps similar shares of SHAP and reports, but its forecast ranges from 0.11 to 0.98 by set, and one axis for both sources reads it with 0.06 to 0.89. The joint plane is exact by construction, so this shows what fixing the axis buys, not a test won.
+- The first version projected at right angles instead of calibrating the axes, and kept 0.60 of SHAP in all cases; that figure is superseded.
 
 ## Contrasts between economies of the same origin
 | | Claude, recent | GPT, recent | Claude, historical |
@@ -37,7 +43,7 @@ Intervals resample economies.
 - Reports give directions, not sizes: report points fall on few positions.
 - Averaging with the reports does not improve the forecast detectably.
 - The report vector uses the coefficients of the forecaster. It does not validate SHAP.
-- The larger neighbourhood keeps only 0.36 of SHAP in the joint plane; its figure would need the reading of single inputs from the contrast panel, which has no projection error.
+- Where the plane keeps little SHAP, single inputs must be read from the contrast panel, which has no projection error. In the figure the axes of participation, employment and long-term unemployment are too short to read.
 
 ## Run
-`PYTHONPATH=src .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/study.py`, then `PYTHONPATH=src:../../paper/scripts .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/figure_joint.py`. The figure draws the smaller neighbourhood because its labels can be read; the pair in (b) is the one of the last origin with the largest forecast difference.
+`PYTHONPATH=src .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/study.py` (and `baselines.py`), then `PYTHONPATH=src:../../paper/scripts .venv/bin/python -B FG-TPL/Benchmarks/evidence-joint-biplot/figure_joint.py`. The figure draws the smaller neighbourhood because its labels can be read; the pair in (b) is the one of the last origin with the largest forecast difference.

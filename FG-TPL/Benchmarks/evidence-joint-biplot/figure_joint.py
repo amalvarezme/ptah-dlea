@@ -54,13 +54,15 @@ def main():
         boxes.append((x, y, w, .11))
         return rf"\node[{style},inner sep=0.5pt] at ({x:.2f},{y:.2f}) {{{t}}};"
 
-    # only the direction of an axis matters, so the axes are drawn beside the points
+    # only the direction and the relative length of an axis matter, so the axes are drawn beside the points
     late, o, L = [], np.array([W - 2.9, 2.1]), 1.75 / np.linalg.norm(b["axes"], axis=1).max()
     T.append(rf"\node[anchor=south,align=center] at ({W-2.05:.2f},{o[1]+1.75:.2f}) {{Input axes}};")
     tips, y = o + b["axes"] * L, np.inf
-    for k in np.argsort(-tips[:, 1]):  # names in one column, in the order of the tips
+    size = np.linalg.norm(b["axes"], axis=1) / np.linalg.norm(b["axes"], axis=1).max()
+    for k in (k for k in np.argsort(-tips[:, 1]) if size[k] >= .3):  # names in one column, in the order of the tips
         (s, t), y = tips[k], min(y - .29, tips[k, 1])
-        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor=west,font=\scriptsize\bfseries,inner sep=1pt] at ({tips[:, 0].max() + .12:.2f},{y:.2f}) {{{INPUTS[k]}}};")
+        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor=west,font=\scriptsize\bfseries,inner sep=1pt] at ({s + .08:.2f},{y:.2f}) {{{INPUTS[k]}}};")
+    tiny = ", ".join(INPUTS[k].lower() for k in range(len(INPUTS)) if size[k] < .3)
     for i, p, q in zip(at, a, r):
         (x, y), (s, t) = pos(p), pos(q)
         T.append(rf"\draw[{fe.GROUPS[P[i]['group']]}!55,line width=0.5pt] ({x:.2f},{y:.2f}) -- ({s:.2f},{t:.2f});")
@@ -73,6 +75,7 @@ def main():
         T.append(fe.mark(gr, .15 + 2.6 * n, y, .085) + rf"\node[anchor=west] at ({.25+2.6*n:.2f},{y}) {{{gr}}};")
     T.append(rf"\fill[cDark] (.15,{y-.4}) circle (.09);\node[anchor=west] at (.25,{y-.4}) {{data (SHAP)}};\filldraw[fill=white,draw=cDark,line width=.8pt] (2.75,{y-.4}) circle (.075);\node[anchor=west] at (2.85,{y-.4}) {{what its reports state}};\draw[->,cDark!75,line width=.8pt] (6.0,{y-.4}) -- +(.4,0);\node[anchor=west] at (6.42,{y-.4}) {{input axis}};")
     T.append(rf"\node[anchor=west] at (0,{y-.8}) {{Kept by the plane: forecast 100\%, SHAP {100*keep['shap']:.0f}\%, reports {100*keep['reports']:.0f}\%. Label: economy and origin year.}};")
+    T.append(rf"\node[anchor=west] at (0,{y-1.18:.2f}) {{Axes too short to read on the plane: {tiny}.}};")
     # (b) contrast of the two economies of the last origin whose forecasts differ most; the rule was fixed before looking at the pair
     last = [i for i in at if P[i]["end"] == max(P[j]["end"] for j in at)]
     i, j = max(last, key=lambda q: phi[q].sum()), min(last, key=lambda q: phi[q].sum())

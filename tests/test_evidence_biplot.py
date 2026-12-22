@@ -49,7 +49,7 @@ def test_rank_two_contributions_and_forecast_are_read_without_error():
     phi = rng.normal(size=(20, 2)) @ rng.normal(size=(2, K)) + 0.3
     b = eb.fit(phi)
     z = eb.place(b, phi)
-    assert np.allclose(z @ b["axes"].T + b["centre"], phi)
+    assert np.allclose(eb.recover(b, z), phi)
     assert np.allclose(eb.read_forecast(b, z), phi.sum(1))
     assert eb.fidelity(b, phi)["contributions"] == pytest.approx(1) and eb.fidelity(b, phi)["forecast"] == pytest.approx(1)
 
@@ -60,15 +60,14 @@ def test_joint_plane_reads_every_forecast_exactly_for_both_vectors_of_an_economy
     assert np.allclose(b["axes"].sum(0), b["forecast_axis"]) and b["forecast_axis"][0] == pytest.approx(K ** .5) and abs(b["forecast_axis"][1]) < 1e-12
     assert np.allclose(eb.read_forecast(b, eb.place(b, phi)), phi.sum(1)) and np.allclose(eb.read_forecast(b, eb.place(b, doc)), doc.sum(1))
     assert np.allclose(b["centre"], phi.mean(0))  # the reports turn the plane, they do not move its origin
-    lost = lambda q: sum((1 - eb.fidelity(q, x)["contributions"]) * ((x - q["centre"]) ** 2).sum() for x in (phi, doc))  # noqa: E731
-    t = np.linspace(0, np.pi, 50)
-    assert all(lost({**b, "plane": np.vstack([b["plane"][0], w])}) >= lost(b) - 1e-9 for w in (np.cos(t)[:, None] * b["plane"][1] + np.sin(t)[:, None] * _other(b["plane"])))
-
-
-def _other(plane):
-    q = np.random.default_rng(6).normal(size=K)
-    q -= plane.T @ (plane @ q)
-    return q / np.linalg.norm(q)
+    x = np.vstack([phi, doc])
+    miss = lambda h: ((x - h) ** 2).sum()  # noqa: E731
+    got = miss(eb.recover(b, eb.place(b, x)))
+    c = x - b["centre"]
+    assert got <= miss(b["centre"] + c @ b["plane"].T @ b["plane"]) + 1e-9  # calibrated axes read no worse than a perpendicular projection
+    for w in np.random.default_rng(6).normal(size=(200, K)):  # no other vertical, read with its own best axes, keeps more
+        d = np.column_stack([np.ones(len(x)), x.sum(1), x @ w])
+        assert got <= miss(d @ np.linalg.lstsq(d, x, rcond=None)[0]) + 1e-9
 
 
 def test_contrast_of_two_economies_adds_up_to_the_difference_of_their_forecasts():

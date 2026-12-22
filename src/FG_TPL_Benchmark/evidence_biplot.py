@@ -36,32 +36,43 @@ def fit(phi: np.ndarray, doc: np.ndarray | None = None) -> dict[str, np.ndarray]
     """Plane of the contributions, turned so that the forecast grows to the right.
 
     Without `doc`, the best plane of the SHAP vectors.  With it, the joint plane: the horizontal is the forecast itself, so it is read without
-    error for both vectors of a case, and the vertical is the direction that keeps most of what is left of SHAP and reports together."""
+    error for both vectors of a case, and the vertical keeps most of what the forecast leaves unexplained in SHAP and reports together.  The
+    axes are calibrated: the least-squares reading of each input from the two coordinates, which still add up to the axis of the forecast."""
     centre = phi.mean(0)
     if doc is None:
         v = np.linalg.svd(phi - centre, full_matrices=False)[2][:2]
         a, b = v.sum(1) / np.linalg.norm(v.sum(1))
         v = np.array([[a, b], [-b, a]]) @ v
     else:
-        u, x = np.full(phi.shape[1], phi.shape[1] ** -.5), np.vstack([phi, doc]) - centre
-        v = np.vstack([u, np.linalg.svd(x - np.outer(x @ u, u), full_matrices=False)[2][0]])
+        x = np.vstack([phi, doc])
+        c = x - x.mean(0)
+        f = c.sum(1)
+        v = np.vstack([np.full(phi.shape[1], phi.shape[1] ** -.5), np.linalg.svd(c - np.outer(f, f @ c / (f @ f)), full_matrices=False)[2][0]])
     v[1] *= np.sign(v[1][np.abs(v[1]).argmax()])
-    return {"centre": centre, "plane": v, "axes": v.T, "forecast_axis": v.sum(1)}
+    if doc is None:
+        return {"centre": centre, "plane": v, "origin": centre, "axes": v.T, "forecast_axis": v.sum(1)}
+    fitted = np.linalg.lstsq(np.column_stack([np.ones(len(x)), (x - centre) @ v.T]), x, rcond=None)[0]
+    return {"centre": centre, "plane": v, "origin": fitted[0], "axes": fitted[1:].T, "forecast_axis": fitted[1:].sum(1)}
 
 
 def place(b: dict[str, np.ndarray], x: np.ndarray) -> np.ndarray:
     return (x - b["centre"]) @ b["plane"].T
 
 
+def recover(b: dict[str, np.ndarray], z: np.ndarray) -> np.ndarray:
+    """Contributions that a reader takes from the position on the plane."""
+    return b["origin"] + z @ b["axes"].T
+
+
 def read_forecast(b: dict[str, np.ndarray], z: np.ndarray) -> np.ndarray:
     """Forecast, without its base value, that a reader takes from the position on the plane."""
-    return z @ b["forecast_axis"] + b["centre"].sum()
+    return z @ b["forecast_axis"] + b["origin"].sum()
 
 
 def fidelity(b: dict[str, np.ndarray], x: np.ndarray) -> dict[str, float]:
-    """Share of the variance of the contributions, and of their sum, that the plane keeps."""
-    z, c = place(b, x), x - b["centre"]
-    return {"contributions": float(1 - ((c - z @ b["plane"]) ** 2).sum() / (c ** 2).sum()),
+    """Share of the variance of the contributions, and of their sum, that is read from the plane."""
+    z, c = place(b, x), x - x.mean(0)
+    return {"contributions": float(1 - ((x - recover(b, z)) ** 2).sum() / (c ** 2).sum()),
             "forecast": float(1 - ((x.sum(1) - read_forecast(b, z)) ** 2).sum() / (c.sum(1) ** 2).sum())}
 
 
@@ -87,7 +98,7 @@ def held_out(phi: np.ndarray, country: np.ndarray, k: int, doc: np.ndarray | Non
         near = km.predict(te)
         for g in set(near):
             m = tr[km.labels_ == g]
-            b = fit(m, None if text is None else text[km.labels_ == g]) if len(m) > 5 else {**whole, "centre": m.mean(0)}
-            z = te[near == g] - b["centre"]
-            lost += ((z - z @ b["plane"].T @ b["plane"]) ** 2).sum()
+            b = fit(m, None if text is None else text[km.labels_ == g]) if len(m) > 5 else {**whole, "centre": m.mean(0), "origin": m.mean(0)}
+            x = te[near == g]
+            lost += ((x - recover(b, place(b, x))) ** 2).sum()
     return float(1 - lost / ((phi - phi.mean(0)) ** 2).sum())
