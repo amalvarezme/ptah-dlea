@@ -12,6 +12,23 @@ The packets hold third-party text and stay outside the repository; `declaration.
 
 Agreement of the readers on the direction: kappa 0.88 over 396 pairs. All stated quotes are verbatim.
 
+## What the test measures: the inputs, not the attribution
+
+The score compares each report with the observed direction of the input; SHAP enters only as a weight. `attribution_check.py`, post hoc and asked for by the plausibility round, replaces those weights:
+
+| Weights | Claude, recent | GPT, recent | Claude, 2008 to 2015 |
+|---|---|---|---|
+| Own SHAP (declared) | 0.101 | 0.088 | 0.070 |
+| Size of the standardised input, no model | 0.087 | 0.080 | 0.081 |
+| Own SHAP minus that | +0.015 [-0.006, 0.036] | +0.007 [-0.014, 0.028] | -0.011 [-0.027, 0.006] |
+| Own SHAP minus SHAP of the peers | +0.014 [-0.007, 0.033] | +0.005 [-0.017, 0.025] | +0.013 [-0.004, 0.030] |
+| Gain without total unemployment | 0.037 [-0.001, 0.080] | 0.029 [-0.012, 0.076] | 0.030 [0.003, 0.062] |
+| Gain against the same group and year | 0.089 [0.039, 0.145] | 0.074 [0.015, 0.139] | 0.047 [0.006, 0.088] |
+
+The declared test passed and stands, but it does not validate the explanation: no gain of SHAP over weights taken from the data alone was detected in any sample.
+It supports this: the reports of an economy document the recent direction of the inputs of its forecast, mainly total unemployment, more than those of other economies of the same year or group do.
+A reader model may also remember the economy, which the swap of documents does not cancel; this was not tested.
+
 What the result does not show:
 
 - Most of the gain comes from total unemployment (confirmed 0.58 and 0.60 of the times it is stated, against 0.36 and 0.35 with other reports). Education is almost never stated and holds 19% of SHAP.
