@@ -1,11 +1,18 @@
 # Documented causes: contrast between providers
 
-Same 66 packets, prompt and schema as `episode-causes-pilot`. `declaration.json` was committed before any answer of GPT Astra 6.3.
+Same 66 packets, prompt and schema as `episode-causes-pilot`. `declaration.json` was committed before any answer of GPT Astra 6.3;
+its Gemini Helium amendment was committed after the GPT result and before any Gemini answer.
 
-- Agreement of Claude Opus 5.6 and GPT Astra 6.3 on 56 episodes: kappa 0.67, 95% interval [0.52, 0.80]. The declared criterion (at least 0.60) is met by the point estimate; the interval includes lower values.
-- Among the 39 episodes labelled by both, 31 have the same cause; `secondary` in `summary.json` gives the kappa.
-- GPT Astra 6.3: 73% of episodes labelled, 96% of quotes verified, 10 of 10 decoys rejected, direction correct in 97% of the 31 moved episodes with a stated direction.
-- `coverage` counts episodes where both give the same verified cause: 0.55.
-- The no-go decision of the pilot stands. Gemini Helium is pending: the Gemini CLI has no active session.
+| Pair, 56 episodes | Kappa [95% interval] | Same cause, of those both labelled |
+|---|---|---|
+| Claude Opus 5.6, GPT Astra 6.3 | 0.67 [0.52, 0.80] | 31 of 39 |
+| Claude Opus 5.6, Gemini Helium | 0.80 [0.67, 0.91] | 35 of 41 |
+| GPT Astra 6.3, Gemini Helium | 0.76 [0.62, 0.87] | 32 of 39 |
 
-Codex ran without tools, web search or personal instructions (`ask_codex`).
+- The declared criterion (kappa with Claude Opus 5.6 at least 0.60) is met for both providers; the GPT interval includes lower values.
+- Fleiss kappa of the three: 0.74 [0.63, 0.84]. Majority coverage: 0.71 (40 of 56). All three give the same cause in 29 episodes.
+- Every provider rejected the 10 decoys. Quotes verified: 100%, 96% and 99% (Claude, GPT, Gemini).
+- The no-go decision of the pilot stands. Agreement is not accuracy: all providers read the same passages.
+
+GPT ran through Codex and Gemini (medium effort) through Antigravity, both without tools or personal instructions (`ask_codex`, `ask_agy`).
+Any answer that used a tool would have been rejected.
