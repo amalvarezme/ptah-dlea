@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures as cf
+import functools
 import hashlib
 import json
 import re
@@ -181,6 +182,7 @@ def tabular(p: str) -> bool:
     return sum(ch.isdigit() for ch in p) > 0.12 * len(p)
 
 
+@functools.lru_cache(maxsize=None)  # windows of one economy share documents; callers do not change the list
 def passages(text: str, radius: int = 450, by_mention: bool = False, find: re.Pattern = LABOUR, need: re.Pattern = UNEMP) -> list[tuple[float, int, str]]:
     """Merged windows around labour-market terms, scored by unemployment and causal wording; tables are dropped.
 
