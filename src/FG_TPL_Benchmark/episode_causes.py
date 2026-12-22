@@ -250,6 +250,39 @@ def ask_claude(text: str, model: str) -> dict[str, Any]:
     return {"answer": d["structured_output"], "models": sorted(d.get("modelUsage", {}))}
 
 
+def parse_codex(events: str) -> dict[str, Any]:
+    """Final message of a `codex exec --json` run; any item other than reasoning or a message means that a tool was used."""
+    rows = [json.loads(x) for x in events.splitlines() if x.startswith("{")]
+    items = [x["item"] for x in rows if x.get("type") == "item.completed"]
+    if tools := {i["type"] for i in items} - {"agent_message", "reasoning"}:
+        raise RuntimeError(f"tool use: {sorted(tools)}")
+    if not items or rows[-1]["type"] != "turn.completed":
+        raise RuntimeError(f"no answer: {events[-300:]}")
+    return json.loads(items[-1]["text"])
+
+
+def ask_codex(text: str, model: str) -> dict[str, Any]:
+    """Codex with the user's session, in a mount namespace where personal instructions, skills, plugins and rules are empty."""
+    home, off = Path.home() / ".codex", ("apps", "plugins", "shell_tool", "browser_use", "computer_use", "image_generation")
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "empty").write_text("")
+        (t / "hooks").write_text("{}")
+        (t / "schema").write_text(json.dumps(SCHEMA))
+        (t / "work").mkdir()
+        cmd = ["bwrap", "--dev-bind", "/", "/", "--bind", str(home), "/mnt", "--ro-bind", f"{t}/hooks", "/mnt/hooks.json"]
+        for f in ("AGENTS.md", "config.toml"):
+            cmd += ["--ro-bind", f"{t}/empty", f"/mnt/{f}"]
+        for d in ("skills", "plugins", "rules"):
+            cmd += ["--tmpfs", f"/mnt/{d}"]
+        cmd += ["--setenv", "CODEX_HOME", "/mnt", "--setenv", "HOME", "/tmp", "--chdir", f"{t}/work", "codex", "exec", "--ephemeral",
+                "--skip-git-repo-check", "-s", "read-only", "-c", 'web_search="disabled"', "-m", model, "--output-schema", f"{t}/schema", "--json"]
+        for f in off:
+            cmd += ["--disable", f]
+        r = subprocess.run([*cmd, "-"], input=text, capture_output=True, text=True, timeout=400)
+    return {"answer": parse_codex(r.stdout), "models": [model]}
+
+
 def annotate(packets: list[dict[str, Any]], out: Path, ask, variant: str, workers: int) -> None:
     """Append one answer per packet; finished packets are skipped, so a run can resume."""
     done = {json.loads(x)["id"] for x in out.read_text().splitlines()} if out.exists() else set()
@@ -356,7 +389,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     packets = json.loads(f.read_text())
     if a.step == "annotate":
-        annotate(packets, a.output_dir / f"{a.model}-{a.variant}.jsonl", lambda t: ask_claude(t, a.model), a.variant, a.workers)
+        annotate(packets, a.output_dir / f"{a.model}-{a.variant}.jsonl", lambda t: (ask_codex if a.model.startswith("gpt-") else ask_claude)(t, a.model), a.variant, a.workers)
         return 0
     ans = {n: {r["id"]: r["answer"] for r in map(json.loads, (a.output_dir / f"{n}.jsonl").read_text().splitlines())} for n in a.annotators}
     out = score(packets, ans)

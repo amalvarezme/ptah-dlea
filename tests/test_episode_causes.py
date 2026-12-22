@@ -92,3 +92,13 @@ def test_chapters_accept_the_heading_styles_of_older_editions():
     t = "\f6. Greece\nOld prose.\n\f3. THE CZECH REPUBLIC\nCzech prose.\n\f29. THE FORMER YUGOSLAV REPUBLIC OF\nMACEDONIA\nProse.\n\f30. The euro area\nOther.\n"
     ch = ec.ec_chapters(t)
     assert set(ch) == {"GRC", "CZE", "MKD"} and "Other" not in ch["MKD"]
+
+
+def test_codex_events_give_the_answer_and_reject_tool_use():
+    msg = '{"type":"item.completed","item":{"type":"agent_message","text":"{\\"direction\\":\\"rise\\"}"}}'
+    end = '{"type":"turn.completed","usage":{}}'
+    assert ec.parse_codex(f"{msg}\n{end}") == {"direction": "rise"}
+    with pytest.raises(RuntimeError, match="command_execution"):
+        ec.parse_codex('{"type":"item.completed","item":{"type":"command_execution"}}\n' + f"{msg}\n{end}")
+    with pytest.raises(RuntimeError):
+        ec.parse_codex('{"type":"error","message":"limit"}')
