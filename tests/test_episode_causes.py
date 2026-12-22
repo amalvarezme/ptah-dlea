@@ -102,3 +102,13 @@ def test_codex_events_give_the_answer_and_reject_tool_use():
         ec.parse_codex('{"type":"item.completed","item":{"type":"command_execution"}}\n' + f"{msg}\n{end}")
     with pytest.raises(RuntimeError):
         ec.parse_codex('{"type":"error","message":"limit"}')
+
+
+def test_antigravity_events_give_the_answer_and_reject_tool_use():
+    step = '{"event":"step_update","step_update":{"step_type":"%s"}}'
+    end = '{"event":"result","result":{"status":"SUCCESS","structured_output":{"direction":"rise"}}}'
+    assert ec.parse_agy("\n".join([step % "user_input", step % "agent_response", step % "finish", end])) == {"direction": "rise"}
+    with pytest.raises(RuntimeError, match="run_command"):
+        ec.parse_agy("\n".join([step % "run_command", end]))
+    with pytest.raises(RuntimeError):
+        ec.parse_agy('{"event":"result","result":{"status":"ERROR"}}')

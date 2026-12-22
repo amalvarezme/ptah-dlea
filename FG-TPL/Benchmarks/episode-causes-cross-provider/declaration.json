@@ -2,9 +2,18 @@
  "status": "Declared after the Claude pilot (no-go by one episode) and before any answer from another provider on these packets.",
  "question": "Do annotators from another provider reproduce the documented causes given by Claude?",
  "packets": "Same 66 packets, prompt a, schema and quote check as the pilot.",
- "annotators": ["claude-opus-5-6 prompt a (from the pilot)", "gpt-6.3-astra prompt a", "gemini-helium prompt a, when access exists"],
+ "annotators": [
+  "claude-opus-5-6 prompt a (from the pilot)",
+  "gpt-6.3-astra prompt a",
+  "gemini-helium prompt a, when access exists"
+ ],
  "primary": "Cohen-type kappa (Fleiss, two raters) between claude-opus-5-6 and each other provider on the 56 real episodes, 95% bootstrap interval over episodes.",
  "criterion": "Agreement across providers is adequate iff kappa is at least 0.60.",
- "secondary": ["coverage, decoys rejected, quotes verified and direction of each provider", "kappa among episodes labelled by both", "coverage of the majority of the providers"],
- "does_not_change": "The no-go decision of the pilot stands whatever the result."
+ "secondary": [
+  "coverage, decoys rejected, quotes verified and direction of each provider",
+  "kappa among episodes labelled by both",
+  "coverage of the majority of the providers"
+ ],
+ "does_not_change": "The no-go decision of the pilot stands whatever the result.",
+ "amendment_gemini_helium": "Added after the GPT Astra 6.3 result and before any Gemini answer on these packets. Client: Antigravity CLI 1.6.1, model gemini-helium-medium, prompt a, no tools. Same primary measure and criterion, against claude-opus-5-6. Also reported: Helium against GPT Astra 6.3, Fleiss kappa of the three providers, and coverage of their majority."
 }

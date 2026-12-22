@@ -18,6 +18,7 @@ import concurrent.futures as cf
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -283,6 +284,36 @@ def ask_codex(text: str, model: str) -> dict[str, Any]:
     return {"answer": parse_codex(r.stdout), "models": [model]}
 
 
+def parse_agy(events: str) -> dict[str, Any]:
+    """Structured output of an Antigravity `stream-json` run; any step other than a message means that a tool was used."""
+    rows = [json.loads(x) for x in events.splitlines() if x.startswith("{")]
+    steps = {x["step_update"]["step_type"] for x in rows if x.get("event") == "step_update"}
+    if tools := steps - {"user_input", "agent_response", "finish"}:
+        raise RuntimeError(f"tool use: {sorted(tools)}")
+    if not rows or rows[-1].get("event") != "result" or rows[-1]["result"].get("status") != "SUCCESS":
+        raise RuntimeError(f"no answer: {events[-300:]}")
+    return rows[-1]["result"]["structured_output"]
+
+
+def ask_agy(text: str, model: str) -> dict[str, Any]:
+    """Antigravity with the user's session, in a mount namespace with an empty /home where only the session file is visible."""
+    token, state = Path.home() / ".gemini/antigravity-cli/antigravity-oauth-token", "/tmp/h/.gemini/antigravity-cli"
+    with tempfile.TemporaryDirectory() as tmp:
+        schema = Path(tmp) / "schema"
+        schema.write_text(json.dumps(SCHEMA))
+        cmd = ["bwrap", "--unshare-pid", "--dev-bind", "/", "/", "--proc", "/proc", "--tmpfs", "/home", "--tmpfs", "/tmp", "--tmpfs", "/mnt",
+               "--ro-bind", str(Path(shutil.which("agy")).resolve()), "/mnt/agy", "--ro-bind", str(schema), "/mnt/schema",
+               "--dir", state, "--dir", "/tmp/w", "--ro-bind", str(token), f"{state}/{token.name}", "--clearenv", "--setenv", "HOME", "/tmp/h",
+               "--setenv", "PATH", "/usr/bin:/bin", "--setenv", "USER", "user", "--setenv", "LANG", "C.UTF-8", "--chdir", "/tmp/w",
+               "/mnt/agy", "--no-server", "--disable-slash-commands", "--model", model, "--json-schema", "/mnt/schema",
+               "--output-format", "stream-json", "-p", text]
+        r = subprocess.run(cmd, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=400)
+    return {"answer": parse_agy(r.stdout), "models": [model]}
+
+
+ASK = {"gpt": ask_codex, "gemini": ask_agy, "claude": ask_claude}
+
+
 def annotate(packets: list[dict[str, Any]], out: Path, ask, variant: str, workers: int) -> None:
     """Append one answer per packet; finished packets are skipped, so a run can resume."""
     done = {json.loads(x)["id"] for x in out.read_text().splitlines()} if out.exists() else set()
@@ -389,7 +420,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     packets = json.loads(f.read_text())
     if a.step == "annotate":
-        annotate(packets, a.output_dir / f"{a.model}-{a.variant}.jsonl", lambda t: (ask_codex if a.model.startswith("gpt-") else ask_claude)(t, a.model), a.variant, a.workers)
+        annotate(packets, a.output_dir / f"{a.model}-{a.variant}.jsonl", lambda t: ASK[a.model.split("-")[0]](t, a.model), a.variant, a.workers)
         return 0
     ans = {n: {r["id"]: r["answer"] for r in map(json.loads, (a.output_dir / f"{n}.jsonl").read_text().splitlines())} for n in a.annotators}
     out = score(packets, ans)
