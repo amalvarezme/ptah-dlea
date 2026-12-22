@@ -53,5 +53,6 @@
   "A confirmed input is documented as a fact of the year; it is not shown to be a cause of the change in unemployment.",
   "Three quarters of the cases are European. The other groups have 7, 7 and 3 cases.",
   "The models may remember these years; the check of the quotes limits this but does not remove it."
- ]
+ ],
+ "amendment": "After the reading and before any result was seen: the first run of the score stopped while drawing the SHAP map, because one K-means cluster held a single case and has no local biplot. Clusters of fewer than four cases now get none. Descriptive part only; the measure, the interval, the rule and the historical summary do not change."
 }

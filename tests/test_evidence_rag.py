@@ -149,3 +149,9 @@ def test_score_with_two_models_writes_the_declared_test(tmp_path):
     er.main(["score", "--work", str(tmp_path / "w"), "--output-dir", str(tmp_path / "o"), "--model", "a", "b"])
     s = er.json.loads((tmp_path / "o/summary.json").read_text())
     assert s["pass"] and s["readers"]["a"]["reading"] == {"model": "a", "answers": 30, "packets": 30, "verbatim": 1.0}
+
+
+def test_map_leaves_a_cluster_of_one_case_without_a_biplot():
+    phi = np.vstack([np.random.default_rng(0).normal(size=(40, 6)) + np.repeat([[0.0], [6.0]], 20, 0), np.full((1, 6), 90.0)])
+    m = er.shap_map(phi)
+    assert sorted(np.bincount(m["cluster"])) == [1, 20, 20] and len(m["biplots"]) == 2 and np.isfinite(m["xy"]).all()

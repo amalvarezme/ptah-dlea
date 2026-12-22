@@ -210,7 +210,7 @@ def boot(values: np.ndarray, country: np.ndarray, draws: int, seed: int = 0) -> 
 
 
 def shap_map(phi: np.ndarray, k: int = 3) -> dict[str, Any]:
-    """UMAP of the signed SHAP vectors, with one local biplot for each K-means cluster."""
+    """UMAP of the signed SHAP vectors, with one local biplot for each K-means cluster of at least four cases."""
     import umap
     from sklearn.cluster import KMeans
 
@@ -219,7 +219,7 @@ def shap_map(phi: np.ndarray, k: int = 3) -> dict[str, Any]:
     x = phi / phi.std()  # one scale for all variables: a small SHAP value stays small
     xy = umap.UMAP(n_neighbors=15, min_dist=0.3, random_state=0, n_jobs=1).fit_transform(x).astype(float)
     lab = KMeans(k, n_init=20, random_state=0).fit_predict(x)
-    fits = [{a: np.asarray(b).tolist() for a, b in local_biplot(x[lab == c], xy[lab == c]).items()} for c in range(k)]
+    fits = [{a: np.asarray(b).tolist() for a, b in local_biplot(x[lab == c], xy[lab == c]).items()} for c in range(k) if (lab == c).sum() > 3]
     return {"xy": xy.round(4).tolist(), "cluster": lab.tolist(), "biplots": fits}
 
 
