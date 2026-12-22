@@ -26,4 +26,37 @@ Mean absolute error in points, averaged over the four horizons, each economy wit
 - Pre-training data of Chronos-2 may include public labour series; TabICLv2 was pre-trained on synthetic tables only.
 - The nets are compact versions written here (32 units, three seeds averaged) with one setting each, not the published code; tuning was not explored.
 
-Run from this folder, predictions in `.papersmith/cache/oe1-r05/multi-output`: `tables.py` (reference, ridge, trees; seconds), `nets.py` (ten minutes, 20 processes), `series.py sarima`, and `series.py chronos` and `tables.py tabicl` with an environment that has `chronos-forecasting` and `tabicl` (ten minutes). Then `score.py dev`, `choose.py`, `held.py`. `checks.py` reruns two nets and replaces the future with noise: no forecast changes.
+Run from this folder, predictions in `.papersmith/cache/oe1-r05/multi-output`: `tables.py` (reference, ridge, trees; seconds), `nets.py` (ten minutes, 20 processes), `series.py sarima`, and `series.py chronos` and `tables.py tabicl` with an environment that has `chronos-forecasting` and `tabicl` (ten minutes). Then `score.py dev`, `choose.py`, `held.py`. `checks.py` reruns two nets and replaces the future with noise: no forecast changes.  `checks.py tabicl/x` does the same for TabICLv2.
+
+## What the chosen forecaster uses, and how it compares with the reports
+
+Exact Shapley values of the six groups of inputs for the mean of the three models (`shapley.py`): third-quarter origins of 2005-2025 (545 cases), 16 past windows per year as background, all 64 sets of groups. Economy, region, quarter, breaks and scale stay those of the case, so the base value differs by economy. The analysis (`explain.py`, results in `explain.json`) was fixed before any value was computed, with the change four quarters ahead as the main quantity; reports and earlier agreements were already known, so it is exploratory. The tests of groups and stability were added afterwards.
+
+Share of the absolute contribution, four quarters ahead, 2012-2025:
+
+| Economies | Total | Youth | Education | Participation | Employment | Long-term |
+|---|---|---|---|---|---|---|
+| All 28, equal weight | 0.34 | 0.09 | 0.24 | 0.09 | 0.11 | 0.13 |
+| Balkans | 0.46 | 0.09 | 0.26 | 0.05 | 0.08 | 0.07 |
+| Europe | 0.32 | 0.09 | 0.23 | 0.10 | 0.12 | 0.14 |
+| Pacific Alliance | 0.36 | 0.08 | 0.25 | 0.10 | 0.11 | 0.11 |
+| Other Latin America | 0.27 | 0.09 | 0.25 | 0.11 | 0.14 | 0.15 |
+
+- The profile belongs to the economy rather than to the region: what is particular to an economy repeats in other years (correlation 0.63 between even and odd years), while regions do not differ more than relabelled economies (p 0.17). Total unemployment weighs most in North Macedonia (0.49), Montenegro, Colombia and Germany (0.46), least in Finland (0.19), Sweden (0.20) and Uruguay (0.21).
+- Two halves of the background give the same contributions with correlations of 0.79 to 0.92.
+
+Agreement of contrasts between economies of the same origin year, data (SHAP) against what the reports state; correlation, 95% interval over economies:
+
+| Four quarters ahead | All inputs | Without total unemployment |
+|---|---|---|
+| Recent, Claude (66 cases) | 0.32 [0.04, 0.54] | 0.10 [-0.14, 0.34] |
+| Recent, GPT (66) | 0.21 [-0.09, 0.47] | 0.01 [-0.25, 0.27] |
+| Recent, where both readers agree (66) | 0.22 [-0.10, 0.48] | 0.01 [-0.25, 0.27] |
+| Historical, Claude (179) | 0.28 [0.07, 0.45] | 0.15 [-0.01, 0.27] |
+
+- **Weaker than in the yearly ridge** (0.53, 0.48 and 0.42), and carried by total unemployment and employment. Over the mean of the four horizons the intervals exclude zero for recent Claude (0.29 [0.14, 0.44]) but not for GPT (0.15) or the historical set (0.08).
+- A likely part of the reason: a stated direction says little about this forecaster. Its average effect is 0.21 points at most, so contributions vary with a standard deviation of 0.59 points and the report side with 0.13. In the biplot the report points stay close together.
+- The joint plane keeps the forecast exactly, 0.83 of SHAP and 0.74 of the reports in the recent set (0.85 and 0.60 in the historical one). Inside the neighbourhood of `fig_joint_biplot.pdf` it keeps 0.77 and 0.52; in one other neighbourhood of a single reader the reports are not represented (negative).
+- Contributions describe the forecaster, not causes, and the extra inputs do not make it more accurate (table above).
+
+`shapley.py OUT trees|timexer|tabicl [YEAR ...]` takes about 90 minutes for TabICLv2 on this CPU, minutes for the others; then `explain.py` and `figure.py`.

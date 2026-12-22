@@ -24,11 +24,12 @@ def features(d, idx, stats, extra, s):
     return np.column_stack([f, np.log(s[d["country"][idx]])]), stats
 
 
-def fit_predict(kind, extra, d, part, idx, penalty=None):
-    tr, y = part
+def fit_predict(kind, extra, d, part, idx, penalty=None, at=None, **options):
+    """Forecasts of the samples `idx` of `at`, by default the same data; `options` reach TabICLv2 only."""
+    (tr, y), at = part, at or d
     s = cm.scales(d, tr, y)
     a, stats = features(d, tr, None, extra, s)
-    b, t, out = features(d, idx, stats, extra, s)[0], y[tr] / s[d["country"][tr]][:, None], []
+    b, t, out = features(at, idx, stats, extra, s)[0], y[tr] / s[d["country"][tr]][:, None], []
     for h in range(cm.H):
         ok = ~np.isnan(t[:, h])
         if kind == "ridge":
@@ -43,8 +44,9 @@ def fit_predict(kind, extra, d, part, idx, penalty=None):
         else:
             from tabicl import TabICLRegressor
 
-            out.append(TabICLRegressor(n_estimators=4, device="cpu", random_state=0, n_jobs=1).fit(a[ok], t[ok, h]).predict(b, output_type="median"))
-    return np.column_stack(out) * s[d["country"][idx]][:, None]
+            fit = TabICLRegressor(**{"n_estimators": 4, "device": "cpu", "random_state": 0, "n_jobs": 1, **options}).fit(a[ok], t[ok, h])
+            out.append(np.concatenate([fit.predict(q, output_type="median") for q in np.array_split(b, -(-len(b) // 4000))]))
+    return np.column_stack(out) * s[at["country"][idx]][:, None]
 
 
 def run(name, year):

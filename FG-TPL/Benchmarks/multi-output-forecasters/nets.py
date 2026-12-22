@@ -137,17 +137,18 @@ def train(d, kind, mode, seed, tr, va, epochs):
     return net, chosen, stats, s
 
 
-def run(name, year, seed):
+def run(name, year, seed, at=None):
+    """Forecasts of the year's origins, or of the samples `at`, by a net fitted before that year."""
     torch.set_num_threads(1)
     d, (kind, mode) = cm.load(), name.split("/")
     p = cm.fold(d, year)
     chosen = train(d, kind, mode, seed, p["inner"], p["valid"], EPOCHS)[1]
     net, _, stats, s = train(d, kind, mode, seed, p["train"], None, chosen)
-    idx = p["test"][0]
+    at, idx = (d, p["test"][0]) if at is None else (at, np.arange(len(at["end"])))
     net.eval()
     with torch.no_grad():
-        out = net(*tensors(d, idx, stats, mode != "u")[0])[:, 0].numpy()
-    return name, seed, idx, out * s[d["country"][idx]][:, None]
+        out = net(*tensors(at, idx, stats, mode != "u")[0])[:, 0].numpy()
+    return name, seed, idx, out * s[at["country"][idx]][:, None]
 
 
 if __name__ == "__main__":
