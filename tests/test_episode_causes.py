@@ -112,6 +112,8 @@ def test_antigravity_events_give_the_answer_and_reject_tool_use():
         ec.parse_agy("\n".join([step % "run_command", end]))
     with pytest.raises(RuntimeError):
         ec.parse_agy('{"event":"result","result":{"status":"ERROR"}}')
+    with pytest.raises(RuntimeError, match="no answer"):  # a service error, such as an exhausted quota, is not tool use
+        ec.parse_agy("\n".join([step % "error_message", '{"event":"result","result":{"status":"ERROR"}}']))
 
 
 def test_second_pilot_windows_stay_away_from_the_first(tmp_path):

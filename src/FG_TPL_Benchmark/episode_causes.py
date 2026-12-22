@@ -397,7 +397,7 @@ def parse_agy(events: str) -> dict[str, Any]:
     """Structured output of an Antigravity `stream-json` run; any step other than a message means that a tool was used."""
     rows = [json.loads(x) for x in events.splitlines() if x.startswith("{")]
     steps = {x["step_update"]["step_type"] for x in rows if x.get("event") == "step_update"}
-    if tools := steps - {"user_input", "agent_response", "finish"}:
+    if tools := steps - {"user_input", "agent_response", "finish", "error_message"}:
         raise RuntimeError(f"tool use: {sorted(tools)}")
     if not rows or rows[-1].get("event") != "result" or rows[-1]["result"].get("status") != "SUCCESS":
         raise RuntimeError(f"no answer: {events[-300:]}")
