@@ -81,7 +81,18 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - The three members have similar errors (0.722, 0.729 and 0.734 in 2012-2021) and explain their forecasts differently: the extra inputs make 0.84 of the forecast in the trees, 0.82 in TabICLv2 and 0.36 in TimeXer. Their shortfall is below zero in the trees (-0.47 [-0.83, -0.21]) and TabICLv2 (-0.70 [-1.07, -0.40]), and nearly so in TimeXer (-0.10 [-0.21, 0.00]). A small saving is seen only in TimeXer (0.12 [0.01, 0.26]). Added after the results of the mean.
 - **The shortfall is not only general overshoot** (`overshoot.py`, added after the novelty screen asked for it). The whole forecast overshoots, by 0.58 [0.24, 1.03] of its promise. Beyond their part of that, the extra inputs fall short by a further 0.08 [0.03, 0.13] in 2012-2024, 0.08 [0.03, 0.14] in 2012-2021 and 0.05 [0.01, 0.10] in 2022-2024. In a joint regression of the outcome on the contributions, where one means right on average and zero means noise, total unemployment has a slope of 1.52 [1.12, 1.95] and the sum of the others -0.04 [-0.36, 0.31]. Taken one by one, education keeps a positive slope (1.20 [0.54, 2.29]).
 - By member the excess is established in the trees (-0.06 [-0.11, -0.03]) and not in TabICLv2 (-0.03 [-0.07, 0.00]) or TimeXer (-0.03 [-0.09, 0.04]); in TimeXer the others keep a slope of 0.63 [0.24, 1.01].
-- The split of the error is that of Borup et al. (2022, eq. 22, working paper 10.29338/wp2022-16) applied to given group contributions; the regression follows Joseph (2019, 1903.04209).
+- **What survives direct tests** (`direct.py`, added after a review of the draft). The excess above only says that the slope of the others is below that of the total, so the tests here are the slope of the others against one and their shortfall against zero, at every horizon, resampling economies and also economies and years together.
+
+| 2012-2024 | One quarter | Two | Three | Four |
+|---|---|---|---|---|
+| Use of the other five | 0.63 | 0.70 | 0.67 | 0.64 |
+| Slope of the other five | 0.32 [-0.09, 0.76] | 0.51 [0.15, 1.05] | 0.61 [0.29, 1.11] | -0.04 [-0.36, 0.31] |
+| same, economies and years | [-0.33, 1.00] | [-0.14, 1.44] | [0.09, 1.47] | [-1.00, 0.67] |
+| Shortfall, economies and years | [-0.14, 0.00] | [-0.38, 0.07] | [-0.71, 0.04] | -0.30 [-0.66, -0.05] |
+| Squared error saved by the whole forecast, economies and years | [-0.06, 0.14] | [-0.12, 0.35] | [-0.25, 0.70] | [-0.23, 0.89] |
+
+  Overshoot on the extra inputs is established at four quarters only, and there it needs the origins of 2019-2020 for the shortfall (without them [-0.40, 0.04]) but not for the slope (0.31, [-0.32, 0.87]). With third-quarter origins alone not even the whole forecast has an established saving against its base, so "no established saving" of an input says little. Keeping education with the total makes the slope of the other four negative (-0.80 [-1.47, -0.14]), but not with years resampled ([-2.22, 0.31]) nor in 2022-2024 (0.55).
+- The split of the error is that of Borup et al. (2022, working paper 10.29338/wp2022-16; equation 22 in the first version, A.4 of the appendix in the current one) applied to given group contributions; the regression follows Joseph (2019, 1903.04209).
 - An input can save error here and still be dispensable: education rates carry much of the total rate, and the models trained without the extra inputs are as accurate. This is value inside this forecaster, not value of the data.
 - One quarter ahead no input has a saving clear of zero in 2012-2024; participation has a small one in 2012-2021 (0.01).
 
