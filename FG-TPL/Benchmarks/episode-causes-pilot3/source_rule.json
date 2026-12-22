@@ -1,0 +1,9 @@
+{
+ "status": "Fixed with sample.json before any report was sought for these windows.",
+ "sample": "One historical and one recent window per economy, seed 2831, away from the windows of the first two pilots. Where the panel allows no disjoint window the farthest one is used; DOM-historical is the only window available and repeats.",
+ "base_corpus": "IMF reports, European Economic Forecasts, ECLAC notes and the national reports of the second pilot whose dates fall in the window.",
+ "national_reports": "For every episode, in this order: (1) the central bank's regular economic, inflation or annual report; (2) if it refuses automated access or has no edition in range, the regular economic or fiscal report of the finance ministry, fiscal council or public planning bureau; (3) the regular labour-market report of the statistics office or labour ministry.",
+ "editions": "Published from the first quarter of the window to four quarters after its end. At most four per episode, spread over the range. English edition, or Spanish for Latin America.",
+ "not_allowed": "Choosing or dropping an edition for the cause it states; sites that refuse automated access; news media; academic papers.",
+ "no_source": "An episode without a national report stays in the sample and is listed."
+}

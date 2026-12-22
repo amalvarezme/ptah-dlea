@@ -151,3 +151,35 @@ def test_prose_next_to_a_table_is_kept_when_mentions_are_filtered_one_by_one():
     assert ec.passages(prose + table) == []
     kept = ec.passages(prose + table, by_mention=True)
     assert len(kept) == 1 and "because exports fell" in kept[0][2]
+
+
+def test_third_pilot_windows_stay_away_from_both_earlier_ones():
+    old = [{"start": 100, "end": 107}, {"start": 116, "end": 123}]
+    assert ec.away([(100, 107), (108, 115), (116, 123)], *old) == [(108, 115)]
+    assert ec.away([(100, 107), (110, 117), (116, 123)], *old) == [(110, 117)]  # none disjoint: farthest from its nearest pilot
+
+
+def answer(prox, orig, quote="exports fell and output shrank in all regions"):
+    q = lambda c: {"cause": c, "document": "R", "quote": quote if c != ec.NONE else ""}  # noqa: E731
+    return {"direction": "rise", "proximate": q(prox), "origin": q(orig)}
+
+
+def test_two_level_label_needs_the_origin_when_activity_is_the_proximate_cause():
+    ep = {"text": "[R]\nReport says exports fell and output shrank in all regions."}
+    assert ec.final_label(ep, answer("activity", "external_demand_trade")) == "external_demand_trade"
+    assert ec.final_label(ep, answer("activity", ec.NONE)) == ec.NONE
+    assert ec.final_label(ep, answer("labour_supply", "external_demand_trade")) == "labour_supply"
+    assert ec.final_label(ep, answer("activity", "external_demand_trade", "words that are not in the text at all")) == ec.NONE
+    assert len(ec.quotes(answer("activity", ec.NONE))) == 1
+
+
+def test_third_packets_hold_labour_and_macro_passages():
+    doc = {"id": "R", "quarter": 10, "text": "Unemployment rose because activity fell. " + "Nothing else is said here. " * 60 + "GDP contracted due to the debt crisis. " + "The end of it. " * 40}
+    text, ids = ec.packet_text([doc], 10, 12, macro=True)
+    assert "because activity fell" in text and "debt crisis" in text and ids == ["R"]
+    assert "debt crisis" not in ec.packet_text([doc], 10, 12, balanced=True)[0]
+
+
+def test_chance_match_is_the_share_of_recent_historical_pairs_with_one_cause():
+    lab = {"AAA-recent": "x", "BBB-recent": "y", "AAA-historical": "x", "BBB-historical": "x", "CCC-historical": ec.NONE}
+    assert ec.chance_match(lab) == 0.5  # AAA/BBB agree, BBB/AAA do not; pairs of one economy and unlabelled episodes are left out
