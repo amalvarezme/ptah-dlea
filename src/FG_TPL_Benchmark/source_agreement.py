@@ -33,6 +33,7 @@ WIDTH = 8
 NEAR_DATE = 2
 DECLARED = ("national", "national3")  # folders behind the declared sample
 AMENDED = (*DECLARED, "national-bank")  # amendment-1.json
+CHANGED = ("COL-8023", "COL-8062", "CHL-8061", "CHL-8099")  # windows whose national packet the amendment changed
 
 
 def packet(docs: list[dict[str, Any]], start: int, end: int) -> tuple[str, list[str]]:
@@ -179,6 +180,12 @@ def score(packets: list[dict[str, Any]], answers: dict[str, dict[str, dict[str, 
     return out
 
 
+def without_changed(packets: list[dict[str, Any]], answers: dict[str, dict[str, dict[str, Any]]], n_boot: int = 4999) -> dict[str, Any]:
+    """Sensitivity announced in amendment-1.json: the criteria without the windows it changed.  It does not enter the decision."""
+    s = score([p for p in packets if p["window"] not in CHANGED], answers, n_boot)
+    return {k: s[k] for k in ("n_windows", "n_both", "joint_coverage", "kappa", "kappa_ci95", "own_minus_same_date", "criteria")}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("step", choices=("sample", "packets", "annotate", "score"))
@@ -207,7 +214,7 @@ def main(argv: list[str] | None = None) -> int:
         ec.annotate(packets, a.output_dir / f"{a.model}.jsonl", lambda t, s: ec.ASK[a.model.split("-")[0]](t, a.model, s), "a", a.workers)
         return 0
     ans = {n: {r["id"]: r["answer"] for r in map(json.loads, (a.output_dir / f"{n}.jsonl").read_text().splitlines())} for n in a.annotators}
-    out = score(packets, ans)
+    out = {**score(packets, ans), "without_changed_windows": without_changed(packets, ans)}
     (a.output_dir / "summary.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k != "labels"}, indent=1, ensure_ascii=False))
     return 0

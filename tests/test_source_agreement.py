@@ -114,3 +114,12 @@ def test_bank_reports_enter_the_packets_and_the_declared_sources_stay_reproducib
     ids = lambda **k: {d["id"].split()[-1] for d in sa.load_sources(tmp_path, **k)["national"]["COL"]}  # noqa: E731
     assert ids() == {"office", "council", "bank"}
     assert ids(national=sa.DECLARED) == {"office", "council"}
+
+
+def test_the_sensitivity_leaves_out_only_the_windows_that_the_amendment_changed(monkeypatch):
+    p = packets()
+    monkeypatch.setattr(sa, "CHANGED", (p[0]["window"], p[2]["window"]))
+    a = answers(p, lambda x: CAUSES[int(x["country"][1:]) // 3 % 4])
+    assert sa.score(p, a, n_boot=9)["n_windows"] == 16
+    r = sa.without_changed(p, a, n_boot=9)
+    assert r["n_windows"] == 14 and "decision" not in r
