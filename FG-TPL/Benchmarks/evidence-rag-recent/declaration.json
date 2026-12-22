@@ -1,0 +1,57 @@
+{
+ "status": "Declared after the packets were built and before any model read them. The reading needs a separate authorization of the user.",
+ "question": "On recent years, do the reports of an economy confirm the inputs that moved its forecast more than the reports of other economies in the same year do?",
+ "why": "The historical prototype (evidence-rag-historical) suggested the measure: gain 0.070 [0.034, 0.105] over 179 cases of 2008 to 2015. This is its one test on years that did not suggest it.",
+ "cases": {
+  "origins": "Third quarter of 2022, 2023 and 2024; target: change of the mean unemployment rate of the next calendar year (2023 to 2025). 2025 has no complete target.",
+  "number": 66,
+  "by_year": {
+   "2022": 13,
+   "2023": 25,
+   "2024": 28
+  },
+  "economies": 28,
+  "by_group": {
+   "Europe": 49,
+   "Pacific Alliance": 7,
+   "Balkans": 7,
+   "Other Latin America": 3
+  },
+  "eligibility": "Every economy without a survey break or a gap in the window and with at least one report dated in the last four quarters of data or the next one."
+ },
+ "unchanged": "Ridge, features, exact SHAP, retrieval, queries, prompt, schema, check of the quotes and tolerance of 0.3 points are those of the prototype.",
+ "packets_sha256": "8fc2d1a046ccb42aabebbc5b7340477505e11413728ca80cbfcb4b2534b8fd07",
+ "cases_sha256": "c6489da389f7bf5aa517782b4e0c946faf6ba572093a6f73b840a9217c27d079",
+ "readers": [
+  "claude-opus-5-6",
+  "gpt-6.3-astra through Codex"
+ ],
+ "blinding": "The readers get the excerpts, the name of the economy and the dates. They never get the data, the forecast or the SHAP values.",
+ "measure": "Share of |SHAP| on variables whose direction the own reports confirm with a verbatim quote, minus the same share with the reports of the other economies of the year; mean over cases.",
+ "interval": "95% percentile interval, 2000 resamples of whole economies, seed 0.",
+ "rule": {
+  "pass": "The interval of the gain is above zero for each reader separately.",
+  "fail": "Any other outcome. It is reported as it is, with no retuning and no second run."
+ },
+ "one_run": "One answer per packet and reader. A technical failure (no answer or an invalid one) is retried; a valid answer is never replaced. The score refuses to run while an answer is missing and is computed once.",
+ "secondary": [
+  "Agreement between readers: kappa of the direction over cases and variables",
+  "Gain by economy and by group",
+  "Relabelling test of the SHAP profiles by group",
+  "Both readers combined: a direction counts only if both verify it"
+ ],
+ "secondary_note": "Descriptive. None of them can change the outcome.",
+ "power": "With the historical answers, 86% of the 2-year and 93% of the 3-year subsets had an interval above zero. Those subsets share the data that suggested the measure, so this is optimistic.",
+ "seen_before": [
+  "Recent reports were already read for cause labels in the source-agreement pilot, by the same models.",
+  "The paper already evaluates forecasts on recent quarters. No support of SHAP by reports had been computed there.",
+  "Counts of cases, missing changes and lengths of the packets were seen before this declaration; forecasts, SHAP values and errors of these cases were computed but not looked at."
+ ],
+ "limits": [
+  "One to three cases by economy: results by economy are weak.",
+  "The panel holds current data, not first releases.",
+  "A confirmed input is documented as a fact of the year; it is not shown to be a cause of the change in unemployment.",
+  "Three quarters of the cases are European. The other groups have 7, 7 and 3 cases.",
+  "The models may remember these years; the check of the quotes limits this but does not remove it."
+ ]
+}
