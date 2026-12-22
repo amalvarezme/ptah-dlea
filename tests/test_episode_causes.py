@@ -112,3 +112,26 @@ def test_antigravity_events_give_the_answer_and_reject_tool_use():
         ec.parse_agy("\n".join([step % "run_command", end]))
     with pytest.raises(RuntimeError):
         ec.parse_agy('{"event":"result","result":{"status":"ERROR"}}')
+
+
+def test_second_pilot_windows_stay_away_from_the_first(tmp_path):
+    first = [{"id": "AAA-historical", "start": 100, "end": 107}]
+    assert ec.away([(100, 107), (103, 110), (108, 115)], first[0]) == [(108, 115)]
+    assert ec.away([(100, 107), (103, 110), (99, 106)], first[0]) == [(103, 110)]  # no disjoint window: the farthest ones
+    assert ec.away([(100, 107)], first[0]) == [(100, 107)]
+
+
+def test_second_taxonomy_splits_demand_and_leaves_the_first_prompt_alone():
+    ep = {"country": "FIN", "start": 8000, "end": 8007, "text": "[R]\nx"}
+    one, two = ec.prompt(ep), ec.prompt({**ep, "taxonomy": "v2"})
+    assert "domestic_demand" in one and "household_consumption" not in one
+    assert "domestic_demand" not in two and all(k in two for k in ("household_consumption", "investment_construction", "general_activity"))
+    assert set(ec.schema("v2")["properties"]["primary_cause"]["enum"]) == {*ec.TAXONOMY["v2"], ec.NONE}
+    assert ec.schema("v1") == ec.SCHEMA
+
+
+def test_national_reports_are_read_by_country_and_date(tmp_path):
+    (tmp_path / "national").mkdir()
+    (tmp_path / "national" / "COL_2024-04_banrep-labour-report.plain").write_text("El desempleo")
+    d = ec.load_national(tmp_path)
+    assert d["COL"] == [{"id": "National report COL 2024-04 banrep-labour-report", "quarter": 4 * 2024 + 1, "text": "El desempleo"}]
