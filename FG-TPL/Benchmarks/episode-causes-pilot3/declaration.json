@@ -1,0 +1,35 @@
+{
+ "status": "Declared after the packets were built and before any annotation of them.",
+ "question": "Do labels at two levels (the proximate cause, and the documented origin of the change in activity) keep coverage and agreement across providers while telling episodes apart?",
+ "sample": "sample.json and source_rule.json, committed before reports for these windows were sought. 56 episodes and 10 decoys.",
+ "packets_sha256": "5530de0c13750ca2bf128ee6c9192a5ed702eb3ac354c897359a523aced06557",
+ "packets": "Half of each packet for passages on the labour market, half for passages on economic activity, taken in turns between documents.",
+ "annotators": [
+  "claude-opus-5-6",
+  "gpt-6.3-astra through Codex",
+  "gemini-helium-medium through Antigravity"
+ ],
+ "label": "The proximate cause, replaced by the origin when it is activity. Activity without a stated origin counts as no label. Each level needs a quote that is verbatim in the cited document. The episode's label is the majority of the three.",
+ "go_criteria": {
+  "coverage": "majority label in at least 0.80 of the 56 episodes",
+  "agreement": "Fleiss kappa of the three annotators at least 0.60",
+  "variety": "largest label at most 0.50 of the labelled episodes",
+  "chance_match": "at most 0.25 of the pairs of a recent and a historical episode of different economies share the label"
+ },
+ "decision_rule": "Scale up only if the four criteria hold.",
+ "reported": [
+  "pairwise kappa with intervals",
+  "decoys rejected",
+  "quotes verified",
+  "direction against ILOSTAT",
+  "kappa of each level by itself",
+  "coverage of the origin level"
+ ],
+ "seen_before": "The design was developed on the 56 episodes of the second pilot with claude-opus-5-6 alone, in one run without later changes: coverage 0.84, chance match 0.09, 10 of 10 decoys rejected. DOM-historical is common to all pilots and some recent windows overlap. The ceiling of 0.25 was chosen knowing 0.17 (first pilot), 0.37 (second) and 0.09 (development).",
+ "limits": [
+  "Agreement is not accuracy: the three read the same passages.",
+  "An origin of the change in activity is not shown to have moved unemployment.",
+  "LTU has no national report.",
+  "Causes are those stated in reports, not identified causal effects."
+ ]
+}
