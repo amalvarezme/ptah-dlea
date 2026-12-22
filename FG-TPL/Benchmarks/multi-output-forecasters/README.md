@@ -59,4 +59,26 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - The joint plane keeps the forecast exactly, 0.83 of SHAP and 0.74 of the reports in the recent set (0.85 and 0.60 in the historical one). Inside the neighbourhood of `fig_joint_biplot.pdf` it keeps 0.77 and 0.52; in one other neighbourhood of a single reader the reports are not represented (negative).
 - Contributions describe the forecaster, not causes, and the extra inputs do not make it more accurate (table above).
 
+## Do the inputs that move the forecast also make it more accurate?
+
+`value.py`, results in `value.json`. The squared error saved against the base value splits exactly into Shapley values computed from the same contributions, so each input has a share of the forecast and a share of the error saved. The rule was fixed before computing it (task log, L21). The column of the error it promises, what an input would save if the forecast were right on average, was added after the first results, because absolute values and squares give different shares even then. Four quarters ahead, 2012-2024, 340 cases, 28 economies.
+
+| Input | Share of the forecast | Share of the error it promises to save | Share of the error saved | Squared error saved | Shortfall |
+|---|---|---|---|---|---|
+| Total | 0.36 | 0.44 | 0.71 | 0.21 [0.05, 0.41] | -0.10 [-0.18, -0.03] |
+| Youth | 0.08 | 0.09 | 0.09 | 0.03 [-0.01, 0.07] | -0.03 [-0.06, -0.01] |
+| Education | 0.26 | 0.33 | 0.50 | 0.15 [0.04, 0.28] | -0.08 [-0.18, -0.02] |
+| Participation | 0.08 | 0.01 | -0.16 | -0.05 [-0.08, -0.02] | -0.06 [-0.09, -0.03] |
+| Employment | 0.10 | 0.07 | -0.09 | -0.03 [-0.06, 0.01] | -0.07 [-0.12, -0.03] |
+| Long-term | 0.12 | 0.06 | -0.05 | -0.01 [-0.05, 0.02] | -0.05 [-0.10, -0.02] |
+| All but total | 0.64 [0.60, 0.67] | 0.56 [0.52, 0.60] | 0.29 [-1.67, 0.45] | 0.09 [-0.08, 0.29] | -0.30 [-0.49, -0.14] |
+
+- The five extra inputs make 0.64 of the forecast and no established saving of error. They promise more than they give in both periods: -0.37 [-0.60, -0.17] in 2012-2021 and -0.10 [-0.19, -0.01] in 2022-2024.
+- Participation adds error in both periods (-0.05 [-0.09, -0.02] and -0.04 [-0.08, -0.01]). Education saves error in 2012-2021 only.
+- Shares of the error saved have wide intervals because the total saved is small against its uncertainty; 3.7% of the draws save nothing and leave no share. Read the squared error, not the ratio.
+- Greece, North Macedonia and Serbia, where unemployment was high and falling, hold the saving of the extra inputs: 1.95, 1.32 and 1.04. In the other 25 economies they add error, 0.077 [0.011, 0.148] (selected after seeing the values). The median economy gains nothing (-0.01).
+- What an economy's forecast uses repeats in other years (0.63 above); how useful the extra inputs are to it is not shown to repeat (rank correlation 0.26 between 2012-2021 and 2022-2024, 28 economies).
+- An input can save error here and still be dispensable: education rates carry much of the total rate, and the models trained without the extra inputs are as accurate. This is value inside this forecaster, not value of the data.
+- One quarter ahead no input has a saving clear of zero in 2012-2024; participation has a small one in 2012-2021 (0.01).
+
 `shapley.py OUT trees|timexer|tabicl [YEAR ...]` takes about 90 minutes for TabICLv2 on this CPU, minutes for the others; then `explain.py` and `figure.py`.
