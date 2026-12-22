@@ -67,6 +67,11 @@ if __name__ == "__main__":
         per = [compare(e["phi"][full][..., h], e["base"][full][:, h], e["y"][full][:, h], e["country"][full], 1) for h in range(4)]
         g = np.array([[v[0] for v in p["squared_error_saved"]] for p in per]).mean(0)
         res[f"{name} / mean_of_path"] = {"share_of_error_saved": (g / g.sum()).tolist(), "squared_error_saved": g.tolist(), "share_of_forecast": np.mean([[v[0] for v in p["share_of_forecast"]] for p in per], 0).tolist()}
+    for part in ex.PARTS:  # added after the results of the mean were seen
+        q = ex.load((part,))
+        for name, years in (("2012-2024", range(2012, 2025)), ("2012-2021", range(2012, 2022)), ("2022-2024", range(2022, 2025))):
+            m = np.isin(q["year"], list(years))
+            res[f"{part} / {name} / four_quarters"] = compare(q["phi"][m][..., 3], q["base"][m][:, 3], q["y"][m][:, 3], q["country"][m], 2000)
     (Path(__file__).parent / "value.json").write_text(json.dumps(res, indent=1) + "\n")
     f = lambda t: f"{t[0]:.2f} [{t[1]:.2f}, {t[2]:.2f}]"
     for k, r in res.items():
