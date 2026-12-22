@@ -1,0 +1,104 @@
+{
+ "amends": "declaration.json, committed as 1d7fd98",
+ "date": "2026-12-22",
+ "status": "Written before any annotation: no model has labelled any packet of this pilot. The annotation still needs a separate authorization.",
+ "change": "Seven central bank reports of Colombia and Chile join the national sources. This replaces the sentence 'No new download' of the declaration.",
+ "why": "The source rule of the third pilot puts the regular report of the central bank first. The sites of these two banks refused automated access, so statistics offices and fiscal reports took their place. The user has now downloaded the reports by hand.",
+ "selection": "The editions are those the user supplied; they were not chosen or dropped for the origin they state. Only Colombia and Chile gain sources: other economies whose central bank refused access, Peru among them, stay as declared.",
+ "known_when_written": "Which windows gain documents, the length of the packets and the identity of the documents. The labels that analogy-context gave to 40 of the 60 windows were already known, as the declaration says.",
+ "unchanged": [
+  "the 60 windows of sample.json and the seed",
+  "the 20 decoys and the order of the packets",
+  "the prompt, the label, the annotators and the majority rule",
+  "criteria, thresholds, decision rule and the list of reported results",
+  "the cut at the end of each window"
+ ],
+ "sample_kept": "With the new reports 723 windows would be eligible instead of 714, and a new draw would change five of the 60 windows. The sample is kept, so eligibility stays that of the declared sources and the `sample` step still reproduces sample.json.",
+ "packets_changed": {
+  "COL-8023-national": "adds the inflation reports of December 2004 and June 2005; 24337 to 23721 characters",
+  "COL-8062-national": "adds the inflation reports of December 2013 and December 2014; 13482 to 24625 characters",
+  "CHL-8061-national": "adds the monetary policy report of March 2014; 24217 to 24642 characters",
+  "CHL-8099-national": "adds the reports of December 2023 and September 2024; 24051 to 24369 characters"
+ },
+ "packets_sha256": "521fe0113d2c0f83c904f425e39ffa0a8468bd889a73eff3a5790b7e7a7c8100",
+ "packets_sha256_declared": "bb6b0090321ceec11e1f768d01f4420c92f01f9086f9381048914f88cbcff5ca",
+ "still_true": "Median length 23957 characters for national and 16933 for international packets; 27 of 60 national packets name the IMF or the European Commission; shared wording below 0.1%.",
+ "no_longer_true": "The national packet of COL-8062 is no longer only a statistical bulletin.",
+ "reported_in_addition": "The three criteria without the four changed windows, as a sensitivity. It does not enter the decision.",
+ "limits": [
+  "The report of December 2013 exceeds the download limit of the connector. Its text comes from the text reader of Google Drive, not from pdftotext, and its PDF has no checksum here. The reader stops at 80 pages; the text reaches page 77, the end of the annex that closes the table of contents.",
+  "Better sources for two economies may raise their agreement relative to the others."
+ ],
+ "documents": [
+  {
+   "file": "COL_2005-03_banrep-inflation-report-2004-12.pdf",
+   "economy": "COL",
+   "title": "Inflation Report, December 2004 (English edition)",
+   "publisher": "Banco de la Republica, Colombia",
+   "published": "2005-03",
+   "date_basis": "file created 2005-03-16",
+   "sha256": "67dbfa19981ae5320dce742986cadaa40eb181149d713f628e9d061f816d2cc3",
+   "sha256_text": "8553852b211c47cabd0c8d47227f561a5836cfaab1f6ffe9b0f81be915ab0fc5"
+  },
+  {
+   "file": "COL_2005-08_banrep-informe-inflacion-2005-06.pdf",
+   "economy": "COL",
+   "title": "Informe sobre Inflacion, junio de 2005",
+   "publisher": "Banco de la Republica, Colombia",
+   "published": "2005-08",
+   "date_basis": "file created 2005-08-09",
+   "sha256": "9b5cafbd158e11207403e1017ad9ed174594954515edc1f43d92287f79cede02",
+   "sha256_text": "abacf034df70cc3834afa1601848813e503f55c34f33df9c0adcc99aee91d701"
+  },
+  {
+   "file": "COL_2014-02_banrep-informe-inflacion-2013-12.pdf",
+   "economy": "COL",
+   "title": "Informe sobre Inflacion, diciembre de 2013",
+   "publisher": "Banco de la Republica, Colombia",
+   "published": "2014-02",
+   "date_basis": "written for the board meeting of 2014-01-31; month of publication assumed, the quarter does not depend on it",
+   "sha256": null,
+   "sha256_text": "085d54508e9ee4219660fbca26d59c6b717b4fcb24c514427611c5a12f9f5606"
+  },
+  {
+   "file": "COL_2015-02_banrep-informe-inflacion-2014-12.pdf",
+   "economy": "COL",
+   "title": "Informe sobre Inflacion, diciembre de 2014",
+   "publisher": "Banco de la Republica, Colombia",
+   "published": "2015-02",
+   "date_basis": "file created 2015-02-20",
+   "sha256": "ac10a25a89386a95aa736853c7088897b09feb5229c19c5dd28359f1c1f835a4",
+   "sha256_text": "94903f5196219177e94dcc73ab55d214c5f5d7ebe5c57067b8d5982def88ca96"
+  },
+  {
+   "file": "CHL_2014-03_bcch-monetary-policy-report-2014-03.pdf",
+   "economy": "CHL",
+   "title": "Monetary Policy Report, March 2014 (English translation)",
+   "publisher": "Banco Central de Chile",
+   "published": "2014-03",
+   "date_basis": "presented to the Senate on 2014-03-31; the file of the translation was created on 2014-05-07",
+   "sha256": "24b6f3b586da55db305922addb213ef058503b50233ad77a7f164a6a78f51318",
+   "sha256_text": "55d2dcf1bdbc3689f9db57eed4cae90a36ff4b473725a70703fda0bc8f19f71a"
+  },
+  {
+   "file": "CHL_2023-12_bcch-ipom-2023-12.pdf",
+   "economy": "CHL",
+   "title": "Informe de Politica Monetaria, diciembre de 2023",
+   "publisher": "Banco Central de Chile",
+   "published": "2023-12",
+   "date_basis": "file created 2023-12-19",
+   "sha256": "8a9e773dddd875c381d2e0733bbdffac1c46bf9b83069945e31a82c32e90c579",
+   "sha256_text": "e7e50eca31e068432608c11ec4f356eb2ac49164a012ee6b498b20533fffdfc8"
+  },
+  {
+   "file": "CHL_2024-09_bcch-ipom-2024-09.pdf",
+   "economy": "CHL",
+   "title": "Informe de Politica Monetaria, septiembre de 2024",
+   "publisher": "Banco Central de Chile",
+   "published": "2024-09",
+   "date_basis": "statistical closing date 2024-08-28",
+   "sha256": "8687a0a7f8c4c7ab64f74e6c88af0b1b8e6dd96b28194d63fd81ad819775afcb",
+   "sha256_text": "7bcd116a1ba2e8e976ab15231d38484293733abb46b4e6c758bd8353fe4f5ebb"
+  }
+ ]
+}

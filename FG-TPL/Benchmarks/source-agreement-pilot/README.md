@@ -1,6 +1,7 @@
 # Do international and national reports document the same origin?
 
 **Status: declared, not annotated.** The design, thresholds and decision rule are in `declaration.json`; the windows are in `sample.json`.
+`amendment-1.json`, written before any annotation, adds seven central bank reports of Colombia and Chile to the national sources; it changes four packets and nothing else.
 The packets hold third-party text and stay outside the repository.
 
 From the root of the repository, with `PYTHONPATH=src`:

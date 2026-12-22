@@ -31,6 +31,8 @@ MIN_CHARS, MIN_MACRO = 3000, 5
 FOCUS = "COL"
 WIDTH = 8
 NEAR_DATE = 2
+DECLARED = ("national", "national3")  # folders behind the declared sample
+AMENDED = (*DECLARED, "national-bank")  # amendment-1.json
 
 
 def packet(docs: list[dict[str, Any]], start: int, end: int) -> tuple[str, list[str]]:
@@ -45,8 +47,8 @@ def usable(text: str, country: str = "") -> bool:
     return len(text) >= MIN_CHARS and (country == FOCUS or len(ec.MACRO.findall(text)) >= MIN_MACRO)
 
 
-def load_sources(root: Path) -> dict[str, dict[str, list[dict[str, Any]]]]:
-    return {"international": ec.load_corpus(root), "national": ec.load_national(root, ("national", "national3"))}
+def load_sources(root: Path, national: tuple[str, ...] = AMENDED) -> dict[str, dict[str, list[dict[str, Any]]]]:
+    return {"international": ec.load_corpus(root), "national": ec.load_national(root, national)}
 
 
 def candidates(df: pd.DataFrame) -> list[dict[str, Any]]:
@@ -190,7 +192,7 @@ def main(argv: list[str] | None = None) -> int:
     a.output_dir.mkdir(parents=True, exist_ok=True)
     fs, fk = a.output_dir / "sample.json", a.corpus / "packets-source-agreement.json"  # packets hold third-party text and stay outside the repository
     if a.step == "sample":
-        kept, funnel = frame(pd.read_csv(a.panel), load_sources(a.corpus))
+        kept, funnel = frame(pd.read_csv(a.panel), load_sources(a.corpus, DECLARED))
         w = [{**x, "window": f"{ec.quarter(x['start'])}-{ec.quarter(x['end'])}"} for x in draw(kept)]
         fs.write_text(json.dumps({"seed": SEED, "funnel": funnel, "windows": w}, indent=1) + "\n")
         print(json.dumps(funnel), len(w), "windows")

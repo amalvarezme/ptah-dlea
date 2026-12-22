@@ -104,3 +104,13 @@ def test_a_missing_answer_stops_the_scoring():
     a["b"] = {k: v for k, v in a["b"].items() if k != p[0]["id"]}
     with pytest.raises(ValueError, match="answers are missing"):
         sa.score(p, a, n_boot=9)
+
+
+def test_bank_reports_enter_the_packets_and_the_declared_sources_stay_reproducible(tmp_path, monkeypatch):
+    monkeypatch.setattr(ec, "load_corpus", lambda root: {})
+    for folder, name in (("national", "COL_2005-06_office"), ("national3", "COL_2005-07_council"), ("national-bank", "COL_2005-08_bank")):
+        (tmp_path / folder).mkdir()
+        (tmp_path / folder / f"{name}.plain").write_text(PROSE)
+    ids = lambda **k: {d["id"].split()[-1] for d in sa.load_sources(tmp_path, **k)["national"]["COL"]}  # noqa: E731
+    assert ids() == {"office", "council", "bank"}
+    assert ids(national=sa.DECLARED) == {"office", "council"}
