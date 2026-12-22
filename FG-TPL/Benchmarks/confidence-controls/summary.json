@@ -1,0 +1,483 @@
+{
+ "context": "Does the confidence layer of margin + stability survive controls for economy, calendar quarter and recent volatility?",
+ "n_origins": 155,
+ "n_reported": 68,
+ "reported_by_quarter": {
+  "8092": [
+   9,
+   18
+  ],
+  "8093": [
+   11,
+   18
+  ],
+  "8094": [
+   5,
+   18
+  ],
+  "8095": [
+   2,
+   18
+  ],
+  "8096": [
+   9,
+   20
+  ],
+  "8097": [
+   13,
+   20
+  ],
+  "8098": [
+   15,
+   21
+  ],
+  "8099": [
+   4,
+   22
+  ]
+ },
+ "overlap_with_low_volatility": 33,
+ "forecasters": {
+  "sarima_local": {
+   "flag_economy_quarter": {
+    "estimate": -0.037152315167216135,
+    "ci95": [
+     -0.09216483875845283,
+     0.017543368241580457
+    ],
+    "p": 0.1876,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.033948454491557443,
+    "ci95": [
+     -0.0886072983683839,
+     0.019633528795358412
+    ],
+    "p": 0.2184,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.1028695699332929,
+    "ci95": [
+     0.005846550286672025,
+     0.23821266532520483
+    ],
+    "p": 0.033606721344268856,
+    "n_boot": 4998,
+    "p_holm": 0.3024604920984197
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.09710354778911566,
+    "ci95": [
+     0.005825859693877587,
+     0.19075417789115642
+    ],
+    "p": 0.0428,
+    "mean_accepted": 0.3176987988095238,
+    "mean_refused": 0.408186227734375
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3320378603174603,
+    "low_volatility": 0.3176987988095238
+   }
+  },
+  "ridge_pooled": {
+   "flag_economy_quarter": {
+    "estimate": -0.017462874501180243,
+    "ci95": [
+     -0.06821499922808298,
+     0.038440788073556414
+    ],
+    "p": 0.5128,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.019422083542332238,
+    "ci95": [
+     -0.07815937954157268,
+     0.040692225102406186
+    ],
+    "p": 0.502,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.021175401804395564,
+    "ci95": [
+     -0.06548754805028778,
+     0.13857548913685078
+    ],
+    "p": 0.6937387477495499,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.01704539115646258,
+    "ci95": [
+     -0.06236900170068027,
+     0.09907662670068025
+    ],
+    "p": 0.6812,
+    "mean_accepted": 0.2817271505265568,
+    "mean_refused": 0.420156818359375
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3556772492063492,
+    "low_volatility": 0.2817271505265568
+   }
+  },
+  "elastic_net": {
+   "flag_economy_quarter": {
+    "estimate": -0.008008097181423581,
+    "ci95": [
+     -0.07032061346776793,
+     0.05957121889500063
+    ],
+    "p": 0.7972,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.0034333617940135184,
+    "ci95": [
+     -0.06992988907820466,
+     0.06642331341681584
+    ],
+    "p": 0.8904,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.03542246941745515,
+    "ci95": [
+     -0.08338016929997617,
+     0.20195246280661766
+    ],
+    "p": 0.6441288257651531,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.04451005552721088,
+    "ci95": [
+     -0.08185854151785714,
+     0.17376110195578226
+    ],
+    "p": 0.5,
+    "mean_accepted": 0.31662457348901096,
+    "mean_refused": 0.42946192604166666
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3808411871031746,
+    "low_volatility": 0.31662457348901096
+   }
+  },
+  "gaussian_process": {
+   "flag_economy_quarter": {
+    "estimate": -0.02777958817975277,
+    "ci95": [
+     -0.13885476290297855,
+     0.08596109619621735
+    ],
+    "p": 0.61,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.037170751966114454,
+    "ci95": [
+     -0.15529756108532736,
+     0.07994069743896853
+    ],
+    "p": 0.5144,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": -0.034782775962793756,
+    "ci95": [
+     -0.18345689200078866,
+     0.11003433615974874
+    ],
+    "p": 0.6285257051410282,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": -0.06139570926870746,
+    "ci95": [
+     -0.20159551020408162,
+     0.06563461364370758
+    ],
+    "p": 0.3872,
+    "mean_accepted": 0.3460508810668498,
+    "mean_refused": 0.524571397265625
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.44564371369047634,
+    "low_volatility": 0.3460508810668498
+   }
+  },
+  "mlp": {
+   "flag_economy_quarter": {
+    "estimate": -0.0027582984228491656,
+    "ci95": [
+     -0.057268364916666974,
+     0.05523165363649058
+    ],
+    "p": 0.9064,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.0024289185702358568,
+    "ci95": [
+     -0.05856454881882582,
+     0.05818080212971089
+    ],
+    "p": 0.896,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.07178761509498437,
+    "ci95": [
+     -0.01973697282918325,
+     0.18635773910118028
+    ],
+    "p": 0.1304260852170434,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.07801176309523812,
+    "ci95": [
+     -0.004825771785714281,
+     0.15154181190476188
+    ],
+    "p": 0.0668,
+    "mean_accepted": 0.303454484775641,
+    "mean_refused": 0.40971804830729164
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3764557799603175,
+    "low_volatility": 0.303454484775641
+   }
+  },
+  "nhits": {
+   "flag_economy_quarter": {
+    "estimate": -0.034246399425069476,
+    "ci95": [
+     -0.09541230706611968,
+     0.03465098471139087
+    ],
+    "p": 0.296,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.03964736929290904,
+    "ci95": [
+     -0.10555492969587117,
+     0.0335441681544793
+    ],
+    "p": 0.2656,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.07442277607673328,
+    "ci95": [
+     -0.03838606597652698,
+     0.2164989074621511
+    ],
+    "p": 0.19723944788957792,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.07794470799319729,
+    "ci95": [
+     -0.024954256828231266,
+     0.15959034713435383
+    ],
+    "p": 0.1092,
+    "mean_accepted": 0.3190084914835165,
+    "mean_refused": 0.40193821458333334
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3625688781746031,
+    "low_volatility": 0.3190084914835165
+   }
+  },
+  "tft": {
+   "flag_economy_quarter": {
+    "estimate": -0.05056299871241355,
+    "ci95": [
+     -0.11339463403776176,
+     0.00975658304112999
+    ],
+    "p": 0.0976,
+    "n_boot": 4999,
+    "p_holm": 0.8784000000000001
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.05049639768230838,
+    "ci95": [
+     -0.11602249153800413,
+     0.012614446629789272
+    ],
+    "p": 0.1048,
+    "n_boot": 4999,
+    "p_holm": 0.9432
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.055557712581052625,
+    "ci95": [
+     -0.07754123636472558,
+     0.204546165025099
+    ],
+    "p": 0.4424884976995399,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.05859089617346941,
+    "ci95": [
+     -0.06270337023809523,
+     0.1733082461734694
+    ],
+    "p": 0.3136,
+    "mean_accepted": 0.3592245205357143,
+    "mean_refused": 0.475615884375
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.413440616468254,
+    "low_volatility": 0.3592245205357143
+   }
+  },
+  "seasonal_naive": {
+   "flag_economy_quarter": {
+    "estimate": 0.015156832037477462,
+    "ci95": [
+     -0.027278855911599717,
+     0.06366712227649082
+    ],
+    "p": 0.5268,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": 0.013765435020968437,
+    "ci95": [
+     -0.03618904572745147,
+     0.07002558363495315
+    ],
+    "p": 0.6416,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": -0.019097600008286322,
+    "ci95": [
+     -0.09278165524823342,
+     0.058147905404651465
+    ],
+    "p": 0.5545109021804361,
+    "n_boot": 4998,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 68,
+    "n_refused": 87,
+    "n_economies_both": 7,
+    "diff": 0.03697976190476191,
+    "ci95": [
+     -0.013442857142857154,
+     0.09743767857142864
+    ],
+    "p": 0.1636,
+    "mean_accepted": 0.3422195512820514,
+    "mean_refused": 0.5094684895833334
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.47154484126984136,
+    "low_volatility": 0.3422195512820514
+   }
+  },
+  "itransformer": {
+   "flag_economy_quarter": {
+    "estimate": -0.042004886863714265,
+    "ci95": [
+     -0.11173747230067547,
+     0.039661659198765964
+    ],
+    "p": 0.29,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "flag_economy_quarter_volatility": {
+    "estimate": -0.031060269000889273,
+    "ci95": [
+     -0.10197474256801849,
+     0.04874324218375766
+    ],
+    "p": 0.408,
+    "n_boot": 4999,
+    "p_holm": 1.0
+   },
+   "low_volatility_economy_quarter": {
+    "estimate": 0.05284994765795476,
+    "ci95": [
+     -0.046338244642384945,
+     0.18106203693258174
+    ],
+    "p": 0.36094437775110044,
+    "n_boot": 4997,
+    "p_holm": 1.0
+   },
+   "low_volatility_accepted_minus_refused": {
+    "n_accepted": 64,
+    "n_refused": 75,
+    "n_economies_both": 6,
+    "diff": 0.028104459623015877,
+    "ci95": [
+     -0.058378662698412666,
+     0.12519566976686528
+    ],
+    "p": 0.5804,
+    "mean_accepted": 0.2827389949156746,
+    "mean_refused": 0.41737921160714286
+   },
+   "path_mae_reported": {
+    "margin_stability": 0.3324478359649123,
+    "low_volatility": 0.2827389949156746
+   }
+  }
+ }
+}

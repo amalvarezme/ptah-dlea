@@ -1,0 +1,167 @@
+{
+ "context": "Which added condition makes the conjunctive gate lose to margin + stability, on the 25 generator-shift seeds.",
+ "encoders": {
+  "identity": {
+   "n_seeds": 25,
+   "mean_risk": {
+    "base": {
+     "n": 25,
+     "mean": 0.1444,
+     "sd": 0.1038
+    },
+    "base+margin_drop": {
+     "n": 25,
+     "mean": 0.1898,
+     "sd": 0.0947
+    },
+    "base+resistance": {
+     "n": 25,
+     "mean": 0.1466,
+     "sd": 0.1075
+    },
+    "conjunctive": {
+     "n": 25,
+     "mean": 0.1892,
+     "sd": 0.0946
+    }
+   },
+   "contrasts": {
+    "base+margin_drop_minus_base": {
+     "n": 25,
+     "mean": 0.0454,
+     "sd": 0.05,
+     "ci95_lo": 0.025,
+     "ci95_hi": 0.0637,
+     "p_wilcoxon_two_sided": 0.000162,
+     "p_wilcoxon_greater": 8.1e-05,
+     "rank_biserial": 0.8031,
+     "p_holm": 0.000486
+    },
+    "base+resistance_minus_base": {
+     "n": 25,
+     "mean": 0.0022,
+     "sd": 0.0182,
+     "ci95_lo": -0.0047,
+     "ci95_hi": 0.0092,
+     "p_wilcoxon_two_sided": 0.375458,
+     "p_wilcoxon_greater": 0.187729,
+     "rank_biserial": 0.2647,
+     "p_holm": 0.375458
+    }
+   },
+   "conjunctive_minus": {
+    "base": {
+     "n": 25,
+     "mean": 0.0448,
+     "sd": 0.0503,
+     "ci95_lo": 0.0242,
+     "ci95_hi": 0.0633,
+     "p_wilcoxon_two_sided": 0.000162,
+     "p_wilcoxon_greater": 8.1e-05,
+     "rank_biserial": 0.8031
+    },
+    "base+margin_drop": {
+     "n": 25,
+     "mean": -0.0006,
+     "sd": 0.0017,
+     "ci95_lo": -0.0013,
+     "ci95_hi": 0.0,
+     "p_wilcoxon_two_sided": 1.0,
+     "p_wilcoxon_greater": 1.0,
+     "rank_biserial": 0.0
+    },
+    "base+resistance": {
+     "n": 25,
+     "mean": 0.0426,
+     "sd": 0.0514,
+     "ci95_lo": 0.0208,
+     "ci95_hi": 0.0601,
+     "p_wilcoxon_two_sided": 0.001027,
+     "p_wilcoxon_greater": 0.000514,
+     "rank_biserial": 0.7169
+    }
+   }
+  },
+  "transformer": {
+   "n_seeds": 25,
+   "mean_risk": {
+    "base": {
+     "n": 25,
+     "mean": 0.2406,
+     "sd": 0.1381
+    },
+    "base+margin_drop": {
+     "n": 25,
+     "mean": 0.3137,
+     "sd": 0.1462
+    },
+    "base+resistance": {
+     "n": 25,
+     "mean": 0.2526,
+     "sd": 0.1453
+    },
+    "conjunctive": {
+     "n": 25,
+     "mean": 0.3132,
+     "sd": 0.1465
+    }
+   },
+   "contrasts": {
+    "base+margin_drop_minus_base": {
+     "n": 25,
+     "mean": 0.0731,
+     "sd": 0.0568,
+     "ci95_lo": 0.0498,
+     "ci95_hi": 0.0931,
+     "p_wilcoxon_two_sided": 3.2e-05,
+     "p_wilcoxon_greater": 1.6e-05,
+     "rank_biserial": 0.8646,
+     "p_holm": 0.000128
+    },
+    "base+resistance_minus_base": {
+     "n": 25,
+     "mean": 0.0119,
+     "sd": 0.0249,
+     "ci95_lo": 0.0029,
+     "ci95_hi": 0.0222,
+     "p_wilcoxon_two_sided": 0.003504,
+     "p_wilcoxon_greater": 0.001752,
+     "rank_biserial": 0.66,
+     "p_holm": 0.007008
+    }
+   },
+   "conjunctive_minus": {
+    "base": {
+     "n": 25,
+     "mean": 0.0726,
+     "sd": 0.0553,
+     "ci95_lo": 0.05,
+     "ci95_hi": 0.0923,
+     "p_wilcoxon_two_sided": 2.2e-05,
+     "p_wilcoxon_greater": 1.1e-05,
+     "rank_biserial": 0.8769
+    },
+    "base+margin_drop": {
+     "n": 25,
+     "mean": -0.0005,
+     "sd": 0.0038,
+     "ci95_lo": -0.002,
+     "ci95_hi": 0.0009,
+     "p_wilcoxon_two_sided": 0.5,
+     "p_wilcoxon_greater": 0.78125,
+     "rank_biserial": -0.3214
+    },
+    "base+resistance": {
+     "n": 25,
+     "mean": 0.0606,
+     "sd": 0.0537,
+     "ci95_lo": 0.0382,
+     "ci95_hi": 0.0795,
+     "p_wilcoxon_two_sided": 5.4e-05,
+     "p_wilcoxon_greater": 2.7e-05,
+     "rank_biserial": 0.8462
+    }
+   }
+  }
+ }
+}
