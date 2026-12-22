@@ -1,0 +1,8 @@
+{
+ "note": "Committed before the run. Results are reported whatever their sign.",
+ "status": "Declared before the run on stored rows; exploratory, because the risks of the two extreme arms and the learned coefficients were known.",
+ "arms": "Min-ratio scores with calibration medians: margin + stability; plus margin drop; plus resistance; plus both (conjunctive gate).",
+ "primary": "Risk of base+margin drop minus base, and of base+resistance minus base; mean over seven coverages per seed; two-sided Wilcoxon over 25 seeds; Holm over 2 contrasts x 2 encoders.",
+ "decision_rule": "A condition raises risk by itself iff its contrast is positive and Holm p < 0.05.",
+ "secondary": "Conjunctive gate minus each smaller arm, unadjusted."
+}

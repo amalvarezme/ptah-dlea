@@ -1,0 +1,10 @@
+{
+ "note": "Committed before the run. Results are reported whatever their sign.",
+ "status": "Pre-declared.",
+ "null": "Linear model without episode classes fitted per economy: AR(4) on quarterly changes with quarter-of-year effects; residuals resampled by calendar quarter jointly for all economies; gaps and break flags kept. 199 null panels, each through the full pipeline (encoder, K, prototypes, assay).",
+ "primary": "Selectivity over placebo of margin drop on the headline rate, observed against null; one-sided p = (1 + #null >= observed)/200; Holm over the two encoders.",
+ "decision_rule": "Real-panel selectivity exceeds the fitted null for an encoder iff Holm p < 0.05.",
+ "secondary": "Share of episodes with positive margin drop, same test, unadjusted.",
+ "seen_before_declaring": "Observed values 0.033 (identity) and 0.104 (Transformer), already published. Three null panels per encoder (indices 100000-100002, not reused) were run for timing; their values were not inspected.",
+ "limits": "One null family; residuals are resampled independently over calendar quarters."
+}
