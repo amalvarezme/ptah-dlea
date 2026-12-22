@@ -22,8 +22,8 @@ def hollow(group, x, y, s=.07):
     return fe.mark(group, x, y, s).replace(f"fill={c},draw=white,line width=0.25pt", f"fill=white,draw={c},line width=0.8pt")
 
 
-def main():
-    P, said, doc, _ = st.load("recent", "both")
+def main(load=st.load, out=HERE):
+    P, said, doc, _ = load("recent", "both")
     phi = np.array([c["shap"] for c in P])
     lab = eb.neighbourhoods(phi, 3).labels_
     g = min((k for k in range(3) if (lab == k).sum() > 5), key=lambda k: (lab == k).sum())
@@ -38,7 +38,7 @@ def main():
     T = [r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", rf"\draw[cGray!60,line width=0.4pt] (0,0) rectangle ({W},{H});"]
     T.append(rf"\node[anchor=south west,font=\footnotesize\bfseries,inner sep=0pt] at (0,{H+.14}) {{(a) Data and reports of each economy in one local biplot}};")
     k6 = len(INPUTS) ** .5
-    for t in np.arange(-1, 3, .5):  # calibrated in points of the forecast
+    for t in np.arange(-4, 5, .5):  # calibrated in points of the forecast
         x = pos([(t - b["centre"].sum()) / k6, 0])[0]
         if .1 < x < W - .1:
             T.append(rf"\draw[cGray!25,line width=0.35pt] ({x:.2f},0) -- ({x:.2f},{H});\node[anchor=north] at ({x:.2f},-.03) {{{f'{t:+.1f}' if abs(t) > 1e-9 else 0}}};")
@@ -61,7 +61,7 @@ def main():
     size = np.linalg.norm(b["axes"], axis=1) / np.linalg.norm(b["axes"], axis=1).max()
     for k in (k for k in np.argsort(-tips[:, 1]) if size[k] >= .3):  # names in one column, in the order of the tips
         (s, t), y = tips[k], min(y - .29, tips[k, 1])
-        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor=west,font=\scriptsize\bfseries,inner sep=1pt] at ({s + .08:.2f},{y:.2f}) {{{INPUTS[k]}}};")
+        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor={'west' if s > o[0] else 'east'},font=\scriptsize\bfseries,inner sep=1pt] at ({s + (.08 if s > o[0] else -.08):.2f},{y:.2f}) {{{INPUTS[k]}}};")
     tiny = ", ".join(INPUTS[k].lower() for k in range(len(INPUTS)) if size[k] < .3)
     for i, p, q in zip(at, a, r):
         (x, y), (s, t) = pos(p), pos(q)
@@ -87,7 +87,8 @@ def main():
     low = min(0, *(min(q[1:3]) for q in rows))
     dx = lambda v: X + .1 + (v - low) / (top - low) * (S - .2)  # noqa: E731
     base = H - .55 - R * (len(rows) - 1) - .55
-    for t in np.arange(np.ceil(low / .5) * .5, top + 1e-9, .5):
+    step = .5 if top - low > 1 else .2
+    for t in np.arange(np.ceil(low / step) * step, top + 1e-9, step):
         T.append(rf"\draw[cGray!{'70' if abs(t) < 1e-9 else '25'},line width=0.4pt] ({dx(t):.2f},{base:.2f}) -- ({dx(t):.2f},{H-.1:.2f});\node[anchor=north] at ({dx(t):.2f},{base:.2f}) {{{f'{t:+.1f}' if abs(t) > 1e-9 else 0}}};")
     T.append(rf"\node[anchor=south] at ({X+S+.95:.2f},{H-.3:.2f}) {{Stated ({A} / {B})}};")
     for n, (v, p, q, words) in enumerate(rows):
@@ -96,9 +97,9 @@ def main():
         T.append(rf"\draw[cGray!60,line width=0.7pt] ({dx(p):.2f},{y:.2f}) -- ({dx(q):.2f},{y:.2f});\filldraw[fill=white,draw=cDark,line width=.8pt] ({dx(q):.2f},{y:.2f}) circle (.08);\fill[cDark] ({dx(p):.2f},{y:.2f}) circle (.085);\node at ({X+S+.95:.2f},{y:.2f}) {{{words}}};")
     T.append(rf"\node[anchor=north] at ({X+S/2:.2f},{base-.38:.2f}) {{Difference between economies (points)}};")
     T.append(r"\end{tikzpicture}")
-    gf.OUT = gf.ROOT = HERE
+    gf.OUT = gf.ROOT = out
     gf.compile_tikz("fig_joint_biplot", "\n".join(T))
-    (HERE / "fig_joint_biplot.tex").unlink(missing_ok=True)
+    (out / "fig_joint_biplot.tex").unlink(missing_ok=True)
     print(A, B, {k: np.round(v, 2).tolist() for k, v in c.items()}, P[i]["target"], P[j]["target"], len(at), keep)
 
 
