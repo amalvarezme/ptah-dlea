@@ -16,3 +16,18 @@ The main measure was committed before the reading (`10018b4`, workspace `103916e
 Limits: 4 to 8 cases by economy; two Balkan economies and one in Other Latin America; reports hardly mention unemployment by education (1% of cases), which holds 25% of SHAP.
 
 Steps: `python -m FG_TPL_Benchmark.evidence_rag cases`, `evidence_embed.py` on the GPU, then `packets`, `read`, `score`. Figure: `paper/scripts/figure_evidence.py`.
+
+## Projections read with rules (exploratory, after the prototype)
+
+`projections.py` reads the annex table of unemployment rates of the European Economic Forecasts: 126 cases, 16 economies, against 26 read by the model.
+Both give the same change in 16 of 22 shared cases; in the other six the model quoted another edition or another institution.
+
+| Forecast of the change in unemployment | Mean absolute error |
+|---|---|
+| Ridge | 1.050 |
+| Commission | 1.060, minus ridge +0.011 [-0.103, 0.131] |
+| Average of both | 0.982, minus ridge -0.068 [-0.136, 0.005] |
+
+Error of the ridge when it is near the Commission / far from it: 0.89 / 1.21; rank correlation of the gap with the error +0.19, without an interval.
+For Latin America nothing was found to read: a pattern search of the 2008 to 2015 reports gives no row of unemployment rates, and the few sentences that match are about other matters.
+The annex table leaves out Switzerland, Norway, Türkiye and the Balkan economies.
