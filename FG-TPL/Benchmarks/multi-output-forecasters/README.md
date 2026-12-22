@@ -42,7 +42,7 @@ Share of the absolute contribution, four quarters ahead, 2012-2025:
 | Pacific Alliance | 0.36 | 0.08 | 0.25 | 0.10 | 0.11 | 0.11 |
 | Other Latin America | 0.27 | 0.09 | 0.25 | 0.11 | 0.14 | 0.15 |
 
-- The profile belongs to the economy rather than to the region: what is particular to an economy repeats in other years (correlation 0.63 between even and odd years), while regions do not differ more than relabelled economies (p 0.17). Total unemployment weighs most in North Macedonia (0.49), Montenegro, Colombia and Germany (0.46), least in Finland (0.19), Sweden (0.20) and Uruguay (0.21).
+- The profile belongs to the economy rather than to the region: what is particular to an economy repeats in other years (correlation 0.63 between even and odd years, but 0.30 [0.09, 0.49] between 2012-2018 and 2019-2025, because neighbouring years resemble each other; `persistence.py`), while regions do not differ more than relabelled economies (p 0.17). Total unemployment weighs most in North Macedonia (0.49), Montenegro, Colombia and Germany (0.46), least in Finland (0.19), Sweden (0.20) and Uruguay (0.21).
 - Two halves of the background give the same contributions with correlations of 0.79 to 0.92.
 
 Agreement of contrasts between economies of the same origin year, data (SHAP) against what the reports state; correlation, 95% interval over economies:
@@ -77,7 +77,7 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - Participation adds error in both periods (-0.05 [-0.09, -0.02] and -0.04 [-0.08, -0.01]). Education saves error in 2012-2021 only.
 - Shares of the error saved have wide intervals because the total saved is small against its uncertainty; 3.7% of the draws save nothing and leave no share. Read the squared error, not the ratio.
 - Greece, North Macedonia and Serbia, where unemployment was high and falling, hold the saving of the extra inputs: 1.95, 1.32 and 1.04. In the other 25 economies they add error, 0.077 [0.011, 0.148] (selected after seeing the values). The median economy gains nothing (-0.01).
-- What an economy's forecast uses repeats in other years (0.63 above); how useful the extra inputs are to it is not shown to repeat (rank correlation 0.26 between 2012-2021 and 2022-2024, 28 economies).
+- What an economy's forecast uses repeats weakly in later years (0.27 [0.08, 0.44] between 2012-2021 and 2022-2025, p 0.01); how useful the extra inputs are to it is not shown to repeat (rank correlation 0.26 between 2012-2021 and 2022-2024, 28 economies).
 - An input can save error here and still be dispensable: education rates carry much of the total rate, and the models trained without the extra inputs are as accurate. This is value inside this forecaster, not value of the data.
 - One quarter ahead no input has a saving clear of zero in 2012-2024; participation has a small one in 2012-2021 (0.01).
 
