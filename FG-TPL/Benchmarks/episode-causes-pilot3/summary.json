@@ -1,0 +1,541 @@
+{
+ "n_episodes": 56,
+ "n_decoys": 10,
+ "coverage": 0.7857142857142857,
+ "kappa": 0.7179361179361178,
+ "kappa_ci95": [
+  0.6130268321273311,
+  0.8144971716539879
+ ],
+ "largest_cause_share": 0.3181818181818182,
+ "chance_match": 0.09247311827956989,
+ "criteria": {
+  "coverage_at_least_0.8": false,
+  "kappa_at_least_0.6": true,
+  "largest_cause_at_most_0.5": true,
+  "chance_match_at_most_0.25": true
+ },
+ "go": false,
+ "pairwise_kappa": {
+  "claude-opus-5-6-a / gpt-6.3-astra-a": 0.6515373352855051,
+  "claude-opus-5-6-a / gemini-helium-medium-a": 0.6910060695236343,
+  "gpt-6.3-astra-a / gemini-helium-medium-a": 0.8117647058823529
+ },
+ "annotators": {
+  "claude-opus-5-6-a": {
+   "n_quotes": 102,
+   "quotes_verified": 1.0,
+   "labelled": 0.8571428571428571,
+   "decoys_rejected": 1.0,
+   "direction_stated": 54,
+   "direction_correct": 0.7592592592592593,
+   "n_moved": 37,
+   "direction_correct_when_moved": 0.8918918918918919
+  },
+  "gpt-6.3-astra-a": {
+   "n_quotes": 99,
+   "quotes_verified": 1.0,
+   "labelled": 0.8035714285714286,
+   "decoys_rejected": 1.0,
+   "direction_stated": 51,
+   "direction_correct": 0.7450980392156863,
+   "n_moved": 36,
+   "direction_correct_when_moved": 0.9444444444444444
+  },
+  "gemini-helium-medium-a": {
+   "n_quotes": 97,
+   "quotes_verified": 0.979381443298969,
+   "labelled": 0.7678571428571429,
+   "decoys_rejected": 1.0,
+   "direction_stated": 55,
+   "direction_correct": 0.6909090909090909,
+   "n_moved": 38,
+   "direction_correct_when_moved": 0.8947368421052632
+  }
+ },
+ "coverage_by_period": {
+  "historical": 0.75,
+  "recent": 0.8214285714285714
+ },
+ "without_text": [],
+ "causes": {
+  "labour_supply": 14,
+  "no_evidence": 11,
+  "external_demand_trade": 7,
+  "energy_inflation_monetary": 5,
+  "household_consumption": 4,
+  "financial_debt_crisis": 4,
+  "sectoral_shock": 3,
+  "pandemic": 2,
+  "commodity_prices": 1,
+  "structural_reform_integration": 1,
+  "disagreement": 1,
+  "investment_construction": 1,
+  "labour_policy": 1,
+  "fiscal_policy": 1
+ },
+ "labels": {
+  "AUT-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "AUT-recent": {
+   "majority": "pandemic",
+   "claude-opus-5-6-a": "pandemic",
+   "gpt-6.3-astra-a": "pandemic",
+   "gemini-helium-medium-a": "pandemic"
+  },
+  "BEL-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "BEL-recent": {
+   "majority": "energy_inflation_monetary",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "energy_inflation_monetary",
+   "gemini-helium-medium-a": "energy_inflation_monetary"
+  },
+  "CHE-historical": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "CHE-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "CHL-historical": {
+   "majority": "household_consumption",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "household_consumption",
+   "gemini-helium-medium-a": "household_consumption"
+  },
+  "CHL-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "COL-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "COL-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "CYP-historical": {
+   "majority": "sectoral_shock",
+   "claude-opus-5-6-a": "sectoral_shock",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "sectoral_shock"
+  },
+  "CYP-recent": {
+   "majority": "household_consumption",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "household_consumption",
+   "gemini-helium-medium-a": "household_consumption"
+  },
+  "CZE-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "CZE-recent": {
+   "majority": "energy_inflation_monetary",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "energy_inflation_monetary",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "DEU-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "DEU-recent": {
+   "majority": "energy_inflation_monetary",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "energy_inflation_monetary",
+   "gemini-helium-medium-a": "energy_inflation_monetary"
+  },
+  "DOM-historical": {
+   "majority": "commodity_prices",
+   "claude-opus-5-6-a": "commodity_prices",
+   "gpt-6.3-astra-a": "commodity_prices",
+   "gemini-helium-medium-a": "commodity_prices"
+  },
+  "DOM-recent": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "FIN-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "FIN-recent": {
+   "majority": "energy_inflation_monetary",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "energy_inflation_monetary",
+   "gemini-helium-medium-a": "energy_inflation_monetary"
+  },
+  "GRC-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "GRC-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "HUN-historical": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "HUN-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "ITA-historical": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "ITA-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "LTU-historical": {
+   "majority": "structural_reform_integration",
+   "claude-opus-5-6-a": "structural_reform_integration",
+   "gpt-6.3-astra-a": "structural_reform_integration",
+   "gemini-helium-medium-a": "structural_reform_integration"
+  },
+  "LTU-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "MEX-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "MEX-recent": {
+   "majority": "household_consumption",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "household_consumption",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "MKD-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "MKD-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "MNE-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "investment_construction",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "MNE-recent": {
+   "majority": "pandemic",
+   "claude-opus-5-6-a": "pandemic",
+   "gpt-6.3-astra-a": "pandemic",
+   "gemini-helium-medium-a": "pandemic"
+  },
+  "NLD-historical": {
+   "majority": "disagreement",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "household_consumption",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "NLD-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "NOR-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "NOR-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "PER-historical": {
+   "majority": "investment_construction",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "investment_construction",
+   "gemini-helium-medium-a": "investment_construction"
+  },
+  "PER-recent": {
+   "majority": "sectoral_shock",
+   "claude-opus-5-6-a": "sectoral_shock",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "sectoral_shock"
+  },
+  "POL-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "POL-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "PRT-historical": {
+   "majority": "labour_policy",
+   "claude-opus-5-6-a": "labour_policy",
+   "gpt-6.3-astra-a": "labour_policy",
+   "gemini-helium-medium-a": "labour_policy"
+  },
+  "PRT-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "ROU-historical": {
+   "majority": "household_consumption",
+   "claude-opus-5-6-a": "household_consumption",
+   "gpt-6.3-astra-a": "household_consumption",
+   "gemini-helium-medium-a": "household_consumption"
+  },
+  "ROU-recent": {
+   "majority": "fiscal_policy",
+   "claude-opus-5-6-a": "fiscal_policy",
+   "gpt-6.3-astra-a": "fiscal_policy",
+   "gemini-helium-medium-a": "fiscal_policy"
+  },
+  "SRB-historical": {
+   "majority": "sectoral_shock",
+   "claude-opus-5-6-a": "sectoral_shock",
+   "gpt-6.3-astra-a": "fiscal_policy",
+   "gemini-helium-medium-a": "sectoral_shock"
+  },
+  "SRB-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "SVN-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "fiscal_policy",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "SVN-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "investment_construction",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "SWE-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "SWE-recent": {
+   "majority": "energy_inflation_monetary",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "energy_inflation_monetary",
+   "gemini-helium-medium-a": "energy_inflation_monetary"
+  },
+  "TUR-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "TUR-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "energy_inflation_monetary",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "URY-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "URY-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "no_evidence"
+  }
+ },
+ "secondary": {
+  "pair_ci95": {
+   "claude-opus-5-6-a / gpt-6.3-astra-a": [
+    0.5037411473220216,
+    0.7880613351602587
+   ],
+   "claude-opus-5-6-a / gemini-helium-medium-a": [
+    0.5471625388800746,
+    0.809029398344306
+   ],
+   "gpt-6.3-astra-a / gemini-helium-medium-a": [
+    0.6851441230764382,
+    0.9156324727986408
+   ]
+  },
+  "proximate": {
+   "kappa": 0.7663746349603672,
+   "ci95": [
+    0.6276327347520939,
+    0.8881372152538944
+   ],
+   "coverage": 0.8928571428571429,
+   "causes": {
+    "activity": 35,
+    "labour_supply": 14,
+    "no_evidence": 6,
+    "labour_policy": 1
+   }
+  },
+  "origin": {
+   "kappa": 0.7201365187713311,
+   "ci95": [
+    0.6116892322166696,
+    0.8160158051876495
+   ],
+   "coverage": 0.8571428571428571,
+   "causes": {
+    "external_demand_trade": 12,
+    "energy_inflation_monetary": 9,
+    "no_evidence": 7,
+    "household_consumption": 7,
+    "sectoral_shock": 4,
+    "financial_debt_crisis": 4,
+    "pandemic": 3,
+    "fiscal_policy": 3,
+    "investment_construction": 3,
+    "commodity_prices": 2,
+    "structural_reform_integration": 1,
+    "disagreement": 1
+   },
+   "chance_match": 0.08828828828828829,
+   "largest_share": 0.25,
+   "n": 48,
+   "decoys_rejected": {
+    "claude-opus-5-6-a": 10,
+    "gpt-6.3-astra-a": 10,
+    "gemini-helium-medium-a": 10
+   },
+   "labels": {
+    "AUT-historical": "no_evidence",
+    "AUT-recent": "pandemic",
+    "BEL-historical": "no_evidence",
+    "BEL-recent": "energy_inflation_monetary",
+    "CHE-historical": "external_demand_trade",
+    "CHE-recent": "external_demand_trade",
+    "CHL-historical": "household_consumption",
+    "CHL-recent": "no_evidence",
+    "COL-historical": "commodity_prices",
+    "COL-recent": "pandemic",
+    "CYP-historical": "sectoral_shock",
+    "CYP-recent": "household_consumption",
+    "CZE-historical": "external_demand_trade",
+    "CZE-recent": "energy_inflation_monetary",
+    "DEU-historical": "external_demand_trade",
+    "DEU-recent": "energy_inflation_monetary",
+    "DOM-historical": "commodity_prices",
+    "DOM-recent": "external_demand_trade",
+    "FIN-historical": "external_demand_trade",
+    "FIN-recent": "energy_inflation_monetary",
+    "GRC-historical": "external_demand_trade",
+    "GRC-recent": "no_evidence",
+    "HUN-historical": "external_demand_trade",
+    "HUN-recent": "household_consumption",
+    "ITA-historical": "no_evidence",
+    "ITA-recent": "fiscal_policy",
+    "LTU-historical": "structural_reform_integration",
+    "LTU-recent": "energy_inflation_monetary",
+    "MEX-historical": "external_demand_trade",
+    "MEX-recent": "household_consumption",
+    "MKD-historical": "financial_debt_crisis",
+    "MKD-recent": "external_demand_trade",
+    "MNE-historical": "investment_construction",
+    "MNE-recent": "pandemic",
+    "NLD-historical": "disagreement",
+    "NLD-recent": "external_demand_trade",
+    "NOR-historical": "no_evidence",
+    "NOR-recent": "energy_inflation_monetary",
+    "PER-historical": "investment_construction",
+    "PER-recent": "sectoral_shock",
+    "POL-historical": "household_consumption",
+    "POL-recent": "no_evidence",
+    "PRT-historical": "household_consumption",
+    "PRT-recent": "energy_inflation_monetary",
+    "ROU-historical": "household_consumption",
+    "ROU-recent": "fiscal_policy",
+    "SRB-historical": "sectoral_shock",
+    "SRB-recent": "fiscal_policy",
+    "SVN-historical": "financial_debt_crisis",
+    "SVN-recent": "investment_construction",
+    "SWE-historical": "external_demand_trade",
+    "SWE-recent": "energy_inflation_monetary",
+    "TUR-historical": "financial_debt_crisis",
+    "TUR-recent": "energy_inflation_monetary",
+    "URY-historical": "financial_debt_crisis",
+    "URY-recent": "sectoral_shock"
+   }
+  },
+  "unanimous_label": 29,
+  "disagreement": {
+   "NLD-historical": [
+    "financial_debt_crisis",
+    "household_consumption",
+    "no_evidence"
+   ]
+  }
+ }
+}
