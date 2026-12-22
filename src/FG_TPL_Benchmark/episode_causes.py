@@ -162,12 +162,20 @@ def load_national(root: Path) -> dict[str, list[dict[str, Any]]]:
     return docs
 
 
-def passages(text: str, radius: int = 450) -> list[tuple[float, int, str]]:
-    """Merged windows around labour-market terms, scored by unemployment and causal wording; tables are dropped."""
+def tabular(p: str) -> bool:
+    return sum(ch.isdigit() for ch in p) > 0.12 * len(p)
+
+
+def passages(text: str, radius: int = 450, by_mention: bool = False) -> list[tuple[float, int, str]]:
+    """Merged windows around labour-market terms, scored by unemployment and causal wording; tables are dropped.
+
+    The first pilot tested the merged window, which also dropped prose next to a table; `by_mention` tests each mention first."""
     text = re.sub(r"\s+", " ", text)
     spans: list[list[int]] = []
     for m in LABOUR.finditer(text):
         a, b = max(0, m.start() - radius), min(len(text), m.end() + radius)
+        if by_mention and tabular(text[a:b]):
+            continue
         if spans and a <= spans[-1][1] and b - spans[-1][0] < 3000:
             spans[-1][1] = b
         else:
@@ -175,17 +183,27 @@ def passages(text: str, radius: int = 450) -> list[tuple[float, int, str]]:
     out = []
     for a, b in spans:
         p = text[a:b].strip()
-        if sum(ch.isdigit() for ch in p) > 0.12 * len(p) or not UNEMP.search(p):
+        if (not by_mention and tabular(p)) or not UNEMP.search(p):
             continue
         out.append(((len(UNEMP.findall(p)) + 1.5 * len(CAUSAL.findall(p))) / len(p) ** 0.5, a, p))
     return out
 
 
-def packet_text(docs: list[dict[str, Any]], start: int, end: int, limit: int = MAX_CHARS) -> tuple[str, list[str]]:
-    """Best passages of the documents dated in [start, end + 4], without near copies, in date order."""
-    pool = [(s, d["quarter"], d["id"], a, p) for d in docs if start <= d["quarter"] <= end + 4 for s, a, p in passages(d["text"])]
+def packet_text(docs: list[dict[str, Any]], start: int, end: int, limit: int = MAX_CHARS, balanced: bool = False) -> tuple[str, list[str]]:
+    """Best passages of the documents dated in [start, end + 4], without near copies, in date order.
+
+    `balanced`, used in the second pilot, filters tables by mention and takes the best passage of each document, then the second of each, and so on, so that no source fills the packet."""
+    pool = [(s, d["quarter"], d["id"], a, p) for d in docs if start <= d["quarter"] <= end + 4 for s, a, p in passages(d["text"], by_mention=balanced)]
+    pool.sort(key=lambda r: (-r[0], r[2], r[3]))
+    if balanced:
+        turn = Counter()
+        ranked = []
+        for r in pool:
+            ranked.append((turn[r[2]], r))
+            turn[r[2]] += 1
+        pool = [r for _, r in sorted(ranked, key=lambda t: t[0])]  # stable: score order within a turn
     kept, seen, size = [], set(), 0
-    for s, q, i, a, p in sorted(pool, key=lambda r: (-r[0], r[2], r[3])):
+    for s, q, i, a, p in pool:
         words = re.findall(r"[a-záéíóúñ]+", p.lower())
         grams = {" ".join(words[j:j + 6]) for j in range(0, max(1, len(words) - 5))}
         if size + len(p) > limit or len(grams & seen) > 0.3 * len(grams):
@@ -249,7 +267,7 @@ def build_packets(df: pd.DataFrame, root: Path, n_decoy: int = 10, seed: int = S
     for e in eps:
         if first:
             e["taxonomy"] = "v2"
-        e["text"], e["documents"] = packet_text(docs[e["country"]], e["start"], e["end"])
+        e["text"], e["documents"] = packet_text(docs[e["country"]], e["start"], e["end"], balanced=bool(first))
         s = df[df.country == e["country"]].set_index("quarter")["une15"].astype(float)
         e["true_direction"], e["true_change"] = true_direction(s, e["start"], e["end"])
         e["decoy"] = False

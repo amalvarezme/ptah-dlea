@@ -135,3 +135,19 @@ def test_national_reports_are_read_by_country_and_date(tmp_path):
     (tmp_path / "national" / "COL_2024-04_banrep-labour-report.plain").write_text("El desempleo")
     d = ec.load_national(tmp_path)
     assert d["COL"] == [{"id": "National report COL 2024-04 banrep-labour-report", "quarter": 4 * 2024 + 1, "text": "El desempleo"}]
+
+
+def test_balanced_packets_take_turns_between_documents():
+    words = ["alpha", "beta", "gamma", "delta", "omega", "sigma"]
+    long = (" filler" * 200).join(f"Unemployment rose because {w} {w}x {w}y {w}z due to {w}q." for w in words)
+    docs = [{"id": "Long", "quarter": 10, "text": long}, {"id": "Short", "quarter": 10, "text": "Unemployment and exports. " + "Plain text without reasons. " * 20}]
+    one, two = ec.packet_text(docs, 10, 12, 2000), ec.packet_text(docs, 10, 12, 2000, balanced=True)
+    assert one[1] == ["Long"] and two[1] == ["Long", "Short"]
+
+
+def test_prose_next_to_a_table_is_kept_when_mentions_are_filtered_one_by_one():
+    prose = "Growth was weak in every branch of the economy. " * 8 + "Unemployment rose because exports fell. " + "Hiring slowed in towns. " * 16
+    table = "Unemployment rate " + "10.4 11.2 9.8 12.1 " * 60
+    assert ec.passages(prose + table) == []
+    kept = ec.passages(prose + table, by_mention=True)
+    assert len(kept) == 1 and "because exports fell" in kept[0][2]
