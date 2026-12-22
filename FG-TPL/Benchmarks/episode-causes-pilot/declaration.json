@@ -1,0 +1,30 @@
+{
+ "status": "Declared before any annotation of these packets.",
+ "question": "Can language models label the documented causes of unemployment episodes of the 28 economies from official reports, well enough to scale up?",
+ "sample": "56 episodes: one window of eight quarters ending 2005Q4-2016Q4 and one ending 2023Q1-2025Q4 per economy, drawn at random (seed 2811). Five economy-periods have no eligible evaluation window and use a break-free window of levels (eligible: false). Plus 10 decoys: text of another economy under this economy's name.",
+ "packets_sha256": "b48c05bdadfd5f765b8087ecb74a7fee38124e5b8698407b2571e47f6c41b3d7",
+ "annotators": [
+  "claude-opus-5-6 with prompt a",
+  "claude-opus-5-6 with prompt b (other wording, causes in reverse order)",
+  "claude-sonnet-5-6 with prompt a"
+ ],
+ "label": "Primary cause, kept only if a quote for it is found verbatim in the cited document; otherwise no_evidence. Majority of the three annotators.",
+ "go_criteria": {
+  "coverage": "majority cause with verified quote in at least 0.80 of the 56 episodes",
+  "agreement": "Fleiss kappa of the three annotators at least 0.60",
+  "variety": "largest cause at most 0.50 of the labelled episodes"
+ },
+ "decision_rule": "Scale up only if the three criteria hold.",
+ "reported_controls": [
+  "share of decoys answered no_evidence",
+  "share of quotes verified",
+  "stated direction of unemployment against the ILOSTAT series, which annotators do not see (mean of last four minus first four quarters, 0.3 pp for stable)"
+ ],
+ "limits": [
+  "Three Claude runs share a provider and may share errors; agreement is not accuracy. GPT Astra 6.3 and Google Helium are to annotate the same packets later.",
+  "Models may know these economies; decoys test that only in part.",
+  "Reports are mostly annual or twice a year.",
+  "Causes are those stated in the reports, not identified causal effects."
+ ],
+ "corpus_findings_before_declaring": "Many files of the IMF raw text archive are stored under the wrong country or date; documents are assigned by content and dropped when their date disagrees with the years they discuss."
+}
