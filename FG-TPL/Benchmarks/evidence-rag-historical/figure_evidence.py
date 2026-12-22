@@ -1,4 +1,6 @@
-"""Compact view of the explanations: SHAP map with local biplots and events, and support by economy.  python figure_evidence.py [output dir]"""
+"""Compact view of the explanations: SHAP map with local biplots and events, and support by economy.  python figure_evidence.py [output dir [study]]
+
+A study read by two models is drawn from their combined reading."""
 import json
 import pathlib
 import sys
@@ -23,8 +25,9 @@ def mark(group, x, y, s=0.06):
     return rf"\path[{st}] ({x:.3f},{y:.3f}) circle ({s*1.1:.3f});" if pts is None else rf"\path[{st}] " + " -- ".join(f"({x+a*s:.3f},{y+b*s:.3f})" for a, b in pts) + " -- cycle;"
 
 
-def main(out=None):
-    s = json.loads((gf.B / "evidence-rag-historical/summary.json").read_text())
+def main(out=None, study="evidence-rag-historical"):
+    s = json.loads((gf.B / study / "summary.json").read_text())
+    s = s.get("combined", s)
     if out:
         gf.OUT = pathlib.Path(out)
     m, T = s["map"], [r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]"]
@@ -129,4 +132,4 @@ def _compile(g, body):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:2])
+    main(*sys.argv[1:3])
