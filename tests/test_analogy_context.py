@@ -46,3 +46,11 @@ def test_effect_recovers_a_planted_difference():
     r = ac.contrast(pairs, y, "margin_stability", n_boot=199)
     assert r["controlled"]["estimate"] == pytest.approx(1) and r["controlled"]["ci95"][0] > 0
     assert (r["reported"], r["refused"], r["raw"]["estimate"]) == (1, 0, 1)
+
+
+def test_quarter_only_interval_resamples_economies():
+    rng = np.random.default_rng(3)
+    pairs = [pair(f"C{c}", e, bool((c + e) % 2), []) for c in range(8) for e in range(4)]
+    y = rng.random(len(pairs))
+    lo, hi = ac.contrast(pairs, y, "margin_stability", n_boot=199)["quarter"]["ci95"]
+    assert lo < hi

@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 from FG_TPL_Benchmark import episode_causes as ec
-from FG_TPL_Benchmark.confidence_controls import clustered
+from FG_TPL_Benchmark.confidence_controls import clustered, flag_effect
 
 SPLIT = "disagreement"
 K = 3
@@ -111,14 +111,20 @@ def contrast(pairs: list[dict[str, Any]], y: np.ndarray, rule: str, n_boot: int 
     f, c, q = (np.array([p[k] for p in pairs])[ok] for k in (rule, "country", "end"))
     y = y[ok]
     zero = np.zeros(len(y), int)
-    rng, idx, draws = np.random.default_rng(1701), [np.flatnonzero(c == k) for k in np.unique(c)], []
+    rng, idx, draws, within = np.random.default_rng(1701), [np.flatnonzero(c == k) for k in np.unique(c)], [], []
     for _ in range(n_boot):
         ix = np.concatenate([idx[j] for j in rng.integers(len(idx), size=len(idx))])
         if f[ix].any() and not f[ix].all():
             draws.append(y[ix][f[ix]].mean() - y[ix][~f[ix]].mean())
+        b = flag_effect(y[ix], f[ix], zero[ix], q[ix])  # quarter effects only, still resampling economies
+        if b is not None:
+            within.append(b)
     raw = {"estimate": float(y[f].mean() - y[~f].mean()), "ci95": [float(v) for v in np.quantile(draws, [0.025, 0.975])]}
+    d = np.array(within)
+    quarter = {"estimate": flag_effect(y, f, zero, q), "ci95": [float(v) for v in np.quantile(d, [0.025, 0.975])],
+               "p": float(min(1.0, 2 * min((1 + (d <= 0).sum()) / (len(d) + 1), (1 + (d >= 0).sum()) / (len(d) + 1)))), "n_boot": len(d)}
     return {"n_reported": int(f.sum()), "n_refused": int((~f).sum()), "reported": float(y[f].mean()), "refused": float(y[~f].mean()),
-            "n_matches": float((y > 0).sum()), "raw": raw, "quarter": clustered(y, f, zero, q, n_boot=n_boot), "controlled": clustered(y, f, c, q, n_boot=n_boot)}
+            "n_matches": float((y > 0).sum()), "raw": raw, "quarter": quarter, "controlled": clustered(y, f, c, q, n_boot=n_boot)}
 
 
 def score(pairs: list[dict[str, Any]], packets: list[dict[str, Any]], answers: dict[str, dict[str, dict[str, Any]]], n_boot: int = 4999) -> dict[str, Any]:
