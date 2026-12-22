@@ -21,16 +21,17 @@ Share of variance read with one set of axes. A negative value means worse than t
 | Europe | 49 | 0.67 / 0.88 / 0.92 | 0.64 / 0.90 / 1 |
 
 - For economies left out of the fit, the joint plane keeps as much SHAP as the best plane: 0.59 and 0.59 (2008 to 2015: 0.70 and 0.71). With three neighbourhoods it keeps 0.63 (0.74). Against one global plane of the same kind the gain is 0.040 [-0.015, 0.124] (0.044 [0.004, 0.094]); against the best global plane of SHAP it is 0.039 [-0.025, 0.127] (0.031 [-0.015, 0.087]). The recent sample has two usable neighbourhoods; the third holds one case.
-- The larger recent neighbourhood is the exception: the exact forecast costs 27 points of SHAP.
+- The larger recent neighbourhood is the exception: the exact forecast costs 26 points of SHAP. The 38 cases of 2008 to 2015 and the recent Balkans lose about 8.
 - In 2008 to 2015 the reports are read badly in two small sets: 0.23 (38 cases) and -0.29 (Balkans, 12 cases).
-- Multiple factor analysis, which also gives each source its own point (`baselines.py`), keeps similar shares of SHAP and reports, but its forecast ranges from 0.11 to 0.98 by set, and one axis for both sources reads it with 0.06 to 0.89. The joint plane is exact by construction, so this shows what fixing the axis buys, not a test won.
+- Multiple factor analysis, which also gives each source its own point (`baselines.py`), keeps more SHAP than the joint plane in the larger recent neighbourhood (0.72 against 0.50, each source with its own axes) and similar shares elsewhere, but its forecast ranges from 0.11 to 0.98 by set, and one axis for both sources reads it with 0.06 to 0.89. The joint plane is exact by construction, so this shows what fixing the axis buys, not a test won.
+- In the pooled sets the best plane of SHAP already reads both forecasts on one axis with 0.92 and 0.93. The exact axis matters inside neighbourhoods. Part of its poor reading of the reports comes from axes fitted on SHAP alone.
 - The first version projected at right angles instead of calibrating the axes, and kept 0.60 of SHAP in all cases; that figure is superseded.
 
 ## Contrasts between economies of the same origin
 | | Claude, recent | GPT, recent | Claude, historical |
 |---|---|---|---|
 | Correlation of forecast and reports | 0.46 [0.23, 0.64] | 0.43 [0.20, 0.62] | 0.38 [0.23, 0.50] |
-| p, reports exchanged within the origin | 0.001 | 0.001 | 0.001 |
+| p, reports exchanged within the origin | 0.0005 | 0.0005 | 0.0005 |
 | Same group of economies | 0.44 [0.18, 0.63] | 0.41 [0.16, 0.60] | 0.28 [0.03, 0.48] |
 | Without total unemployment | 0.17 [-0.06, 0.37] | 0.12 [-0.12, 0.34] | 0.09 [-0.08, 0.26] |
 | Ceiling: every direction as seen in the data | 0.73 [0.63, 0.81] | 0.73 [0.63, 0.81] | 0.61 [0.54, 0.68] |
