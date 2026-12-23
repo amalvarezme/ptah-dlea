@@ -165,3 +165,11 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Reports.** Between economies of a year, the last-year parts go with what the reports state, 0.33 [0.15, 0.50], and without the total 0.26 [0.02, 0.45]; whole parts 0.30 and 0.09 [-0.15, 0.27]. The gain without the total, 0.175, holds over economies [0.053, 0.317] and not with years resampled [-0.016, 0.381]. It was compared after seeing the results.
 - **Dates of the reports.** 221 of the 552 statements come from documents after September of the origin year, or undated. Without them the correlation is 0.17 [-0.02, 0.36], p 0.01, and without the total 0.14 [-0.08, 0.34], p 0.04 (reports exchanged within the year).
 - **Figure.** `fig_coupled_biplots.pdf`: the last-year parts with the report points, the levels, and the contrast of two economies with the base included.
+
+### After the review of r12
+
+`after_review.py`; the review is in `docs/EXPLAINED-FORECAST-r12-REVIEW.md` of the workspace.
+
+- **The coupling beats a rival with the same totals.** Against an equal correction of the same shape: trees 0.179 against 0.212, -0.033 [-0.042, -0.025]; TimeXer 0.369 against 0.391, -0.021 [-0.033, -0.011]. This is the fair comparison, because the raw shapes do not receive the totals of the reference.
+- **Reports document the inputs, not the attribution.** Standardised last-year changes with no forecaster agree with them by 0.48 [0.32, 0.62], against 0.33 for the coupled parts; without the total 0.37 against 0.26.
+- **The older piece is not free of the last year.** It is the distance of the three oldest quarters from the last value, so it contains the last-year change: correlation 0.65 with it in the total.
