@@ -138,6 +138,26 @@
      "act_among_shared": 0.5558048233314639,
      "act_among_others": 0.04701397712833545
     }
+   },
+   "same_cuts_for_all": {
+    "small": {
+     "act_among_shared": 0.06575963718820861,
+     "act_among_others": 0.06350148367952523,
+     "shared": 882,
+     "others": 1685
+    },
+    "medium": {
+     "act_among_shared": 0.2605177993527508,
+     "act_among_others": 0.19774436090225564,
+     "shared": 1236,
+     "others": 1330
+    },
+    "large": {
+     "act_among_shared": 0.9349112426035503,
+     "act_among_others": 0.745945945945946,
+     "shared": 2197,
+     "others": 370
+    }
    }
   },
   "product of youth and education": {
@@ -161,6 +181,26 @@
      "right_sign_others": 0.6875,
      "act_among_shared": 0.5565819861431871,
      "act_among_others": 0.07637231503579953
+    }
+   },
+   "same_cuts_for_all": {
+    "small": {
+     "act_among_shared": 0.1442663378545006,
+     "act_among_others": 0.10478359908883828,
+     "shared": 811,
+     "others": 1756
+    },
+    "medium": {
+     "act_among_shared": 0.3355263157894737,
+     "act_among_others": 0.24,
+     "shared": 1216,
+     "others": 1350
+    },
+    "large": {
+     "act_among_shared": 0.8625180897250362,
+     "act_among_others": 0.5242914979757085,
+     "shared": 2073,
+     "others": 494
     }
    }
   }

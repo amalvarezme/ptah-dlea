@@ -60,6 +60,9 @@ def read_known(q):
     for k, n in enumerate(("small", "medium", "large")):
         m = third == k
         out["by_size"][n] = {"right_sign_shared": float(right[:, act][(m & same)[:, act]].mean()), "right_sign_others": float(right[:, act][(m & ~same)[:, act]].mean()), "act_among_shared": float((m & same)[:, act].sum() / (m & same).sum()), "act_among_others": float((m & ~same)[:, act].sum() / (m & ~same).sum())}
+    cuts = np.quantile(size, [1 / 3, 2 / 3])  # the same cuts for every input, added after the review
+    third = np.digitize(size, cuts)
+    out["same_cuts_for_all"] = {n: {"act_among_shared": float((m & same)[:, act].sum() / (m & same).sum()), "act_among_others": float((m & ~same)[:, act].sum() / (m & ~same).sum()), "shared": int((m & same).sum()), "others": int((m & ~same).sum())} for k, n in enumerate(("small", "medium", "large")) for m in [third == k]}
     return out
 
 

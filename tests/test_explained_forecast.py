@@ -146,3 +146,20 @@ def test_exchanged_labels_see_through_size(mods, monkeypatch):
     assert ac.exchanged(phi, real, target, unit, 300)["p"] < .01
     for name in ("agreed_checks", "agreed", "exact_checks", "sums", "shapley", "exact"):
         sys.modules.pop(name, None)
+
+
+def test_excess_of_sharing_is_zero_when_labels_follow_size_only(mods, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import judged
+
+    rng, n = np.random.default_rng(2), 6000
+    phi = rng.normal(size=(n, 6))
+    label = rng.random((n, 5)) < np.where(np.abs(phi[:, 1:]) > .8, .9, .2)
+    noise = phi.sum(1) + rng.normal(size=n)
+    x = judged.excess(phi, label, noise)
+    assert abs(x.mean()) < 4 * x.std() / np.sqrt(n)
+    real = rng.random((n, 5)) < .5
+    x = judged.excess(phi, real, phi[:, 0] + (phi[:, 1:] * real).sum(1))
+    assert x.mean() > 10 * x.std() / np.sqrt(n)
+    for name in ("judged", "agreed", "exact_read", "exact_checks", "exact", "choose"):
+        sys.modules.pop(name, None)
