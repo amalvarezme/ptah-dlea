@@ -25,6 +25,32 @@
 },
 "documented in reports issued after December": 66,
 "employment documents that name a rate": 19,
+"last-year weight of each input": {
+"forecaster": {
+"total": 0.32541084594763536,
+"youth": 0.08510613669325826,
+"education": 0.20567696030468002,
+"participation": 0.06429213596356903,
+"employment": 0.13977604299228735,
+"long_term": 0.17973787809857003
+},
+"trees": {
+"total": 0.07937033668191676,
+"youth": 0.1207621034364304,
+"education": 0.32662471165260015,
+"participation": 0.07007242387125885,
+"employment": 0.18694188504175094,
+"long_term": 0.21622853931604366
+},
+"transformer": {
+"total": 0.5295275210753564,
+"youth": 0.06879237083272147,
+"education": 0.10665235247279493,
+"participation": 0.08400262835270542,
+"employment": 0.08388759873276395,
+"long_term": 0.1271375285336578
+}
+},
 "documented cases by December": 153,
 "documented cases of 2024": 6,
 "share of the weight": {
@@ -195,11 +221,667 @@
 }
 }
 },
-"without the weak quotes": {
-"value": 0.04710148717150532,
+"share by source and date": {
+"all": {
+"cases": 480,
+"own minus others": {
+"value": 0.0481374941273826,
 "both": [
-0.009581987719965329,
-0.08864223524693247
+0.009278705755523241,
+0.0907476776821325
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.03960789565582703,
+"both": [
+0.00868168193607856,
+0.07272352164358728
+]
+}
+},
+"all, by December": {
+"cases": 421,
+"own minus others": {
+"value": 0.03261343428698989,
+"both": [
+-0.006642538814240219,
+0.07746955881405004
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.03820199914732902,
+"both": [
+0.0038503672737344027,
+0.07426606173897377
+]
+}
+},
+"all, after December": {
+"cases": 59,
+"own minus others": {
+"value": 0.15891087027662557,
+"both": [
+0.08289229415845549,
+0.22843445890318653
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.049639801250363685,
+"both": [
+-0.032961480469213,
+0.12464835763453837
+]
+}
+},
+"all, 2008-2016": {
+"cases": 230,
+"own minus others": {
+"value": 0.06381035427509815,
+"both": [
+0.019166453470350894,
+0.11487435559750137
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.058065363039667854,
+"both": [
+0.019529207517723638,
+0.10168862656147036
+]
+}
+},
+"all, 2017-2025": {
+"cases": 250,
+"own minus others": {
+"value": 0.03371846279148431,
+"both": [
+-0.01504183606091172,
+0.0881621177038711
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.022627025662693468,
+"both": [
+-0.018379682099536207,
+0.07011260561065637
+]
+}
+},
+"Commission": {
+"cases": 381,
+"own minus others": {
+"value": 0.00871839694736055,
+"both": [
+-0.024954111635460473,
+0.046278622977990964
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.026292454540529572,
+"both": [
+-0.006460428004112076,
+0.062399930089639837
+]
+}
+},
+"Commission, by December": {
+"cases": 381,
+"own minus others": {
+"value": 0.00871839694736055,
+"both": [
+-0.024954111635460473,
+0.046278622977990964
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.026292454540529572,
+"both": [
+-0.006460428004112076,
+0.062399930089639837
+]
+}
+},
+"Commission, 2008-2016": {
+"cases": 186,
+"own minus others": {
+"value": 0.02356293527420434,
+"both": [
+-0.015423754563148536,
+0.06698210473058902
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.03557505843340509,
+"both": [
+-0.0015379142984121717,
+0.07730312280900026
+]
+}
+},
+"Commission, 2017-2025": {
+"cases": 195,
+"own minus others": {
+"value": -0.005441008841321223,
+"both": [
+-0.05535122160297935,
+0.05088840408067947
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.017438278519632925,
+"both": [
+-0.026953706115656322,
+0.0708487194715822
+]
+}
+},
+"ECLAC or national": {
+"cases": 99,
+"own minus others": {
+"value": 0.19984129236564935,
+"both": [
+0.12745612361755576,
+0.2719152649304714
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.09085216903894147,
+"both": [
+0.021983813356293604,
+0.16296566513915706
+]
+}
+},
+"ECLAC or national, by December": {
+"cases": 40,
+"own minus others": {
+"value": 0.26021366494695936,
+"both": [
+0.1298730250788275,
+0.39515221296506653
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.15164041152709373,
+"both": [
+0.024470133948901036,
+0.27807108052442014
+]
+}
+},
+"ECLAC or national, after December": {
+"cases": 59,
+"own minus others": {
+"value": 0.15891087027662557,
+"both": [
+0.08289229415845549,
+0.22843445890318653
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.049639801250363685,
+"both": [
+-0.032961480469213,
+0.12464835763453837
+]
+}
+},
+"ECLAC or national, 2008-2016": {
+"cases": 44,
+"own minus others": {
+"value": 0.23394717096069464,
+"both": [
+0.11678009461714349,
+0.35577611904313683
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.15313801432977867,
+"both": [
+0.03439974847433168,
+0.26152639276576234
+]
+}
+},
+"ECLAC or national, 2017-2025": {
+"cases": 55,
+"own minus others": {
+"value": 0.17255658948961303,
+"both": [
+0.08308804827851997,
+0.2577568729735003
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.04102349280627175,
+"both": [
+-0.04206889961204907,
+0.12755347694145597
+]
+}
+}
+},
+"statements": {
+"all": {
+"cases": 480,
+"statements": 425,
+"statements for each case": 0.8854166666666666,
+"right": {
+"value": 0.6894117647058824,
+"both": [
+0.6049057474756918,
+0.76957576654823
+]
+},
+"own minus others": {
+"value": 0.21906435802957916,
+"both": [
+0.1322447949858214,
+0.3099697458307927
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.19014515949999822,
+"both": [
+0.10222241441164412,
+0.2838342896566314
+]
+}
+},
+"all, by December": {
+"cases": 421,
+"statements": 323,
+"statements for each case": 0.7672209026128266,
+"right": {
+"value": 0.7027863777089783,
+"both": [
+0.5994650281242357,
+0.7952472530411802
+]
+},
+"own minus others": {
+"value": 0.2471188846995299,
+"both": [
+0.15060497919989285,
+0.3531306270257742
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.20523005227923263,
+"both": [
+0.10070901803741476,
+0.3153791170821416
+]
+}
+},
+"all, after December": {
+"cases": 59,
+"statements": 102,
+"statements for each case": 1.728813559322034,
+"right": {
+"value": 0.6470588235294118,
+"both": [
+0.48382776497695856,
+0.7963293650793649
+]
+},
+"own minus others": {
+"value": 0.1329564048841859,
+"both": [
+-0.00052807831152408,
+0.2690612075207023
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.14319727891156467,
+"both": [
+-0.03122915536263338,
+0.3135569955406911
+]
+}
+},
+"all, 2008-2016": {
+"cases": 230,
+"statements": 209,
+"statements for each case": 0.908695652173913,
+"right": {
+"value": 0.69377990430622,
+"both": [
+0.5784742372285238,
+0.803111409368042
+]
+},
+"own minus others": {
+"value": 0.30983062952759927,
+"both": [
+0.19071703299266413,
+0.42007891781246914
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2793075088411876,
+"both": [
+0.14673921675950075,
+0.3981669473102981
+]
+}
+},
+"all, 2017-2025": {
+"cases": 250,
+"statements": 216,
+"statements for each case": 0.864,
+"right": {
+"value": 0.6851851851851852,
+"both": [
+0.5528174936921784,
+0.8192543859649122
+]
+},
+"own minus others": {
+"value": 0.13469007748212392,
+"both": [
+0.021034068904092217,
+0.26222539973777587
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.10820071462928604,
+"both": [
+0.0016548132183908072,
+0.21954818483486516
+]
+}
+},
+"Commission": {
+"cases": 381,
+"statements": 243,
+"statements for each case": 0.6377952755905512,
+"right": {
+"value": 0.6748971193415638,
+"both": [
+0.577980779293264,
+0.7717062033634035
+]
+},
+"own minus others": {
+"value": 0.19417312379497256,
+"both": [
+0.10624275412376907,
+0.2943118263198846
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.13338569002285816,
+"both": [
+0.02787959496333275,
+0.25720425827827137
+]
+}
+},
+"Commission, by December": {
+"cases": 381,
+"statements": 243,
+"statements for each case": 0.6377952755905512,
+"right": {
+"value": 0.6748971193415638,
+"both": [
+0.577980779293264,
+0.7717062033634035
+]
+},
+"own minus others": {
+"value": 0.19417312379497256,
+"both": [
+0.10624275412376907,
+0.2943118263198846
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.13338569002285816,
+"both": [
+0.02787959496333275,
+0.25720425827827137
+]
+}
+},
+"Commission, 2008-2016": {
+"cases": 186,
+"statements": 126,
+"statements for each case": 0.6774193548387096,
+"right": {
+"value": 0.6666666666666666,
+"both": [
+0.5287828947368421,
+0.8
+]
+},
+"own minus others": {
+"value": 0.2626845376845377,
+"both": [
+0.12162901620798242,
+0.3970487847488174
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.20707323865218602,
+"both": [
+0.033154094713544885,
+0.38806321946946937
+]
+}
+},
+"Commission, 2017-2025": {
+"cases": 195,
+"statements": 117,
+"statements for each case": 0.6,
+"right": {
+"value": 0.6837606837606838,
+"both": [
+0.5070167995927372,
+0.8354586013695787
+]
+},
+"own minus others": {
+"value": 0.12385877796094517,
+"both": [
+3.629852676364832e-05,
+0.2590456809326294
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.05838229231086375,
+"both": [
+-0.06534926289926288,
+0.19885846959080133
+]
+}
+},
+"ECLAC or national": {
+"cases": 99,
+"statements": 182,
+"statements for each case": 1.8383838383838385,
+"right": {
+"value": 0.7087912087912088,
+"both": [
+0.589070453655535,
+0.8292682926829268
+]
+},
+"own minus others": {
+"value": 0.25100810863065764,
+"both": [
+0.12964071637613983,
+0.38758847497282534
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.262617702448211,
+"both": [
+0.1310280606439868,
+0.40608242343972073
+]
+}
+},
+"ECLAC or national, by December": {
+"cases": 40,
+"statements": 80,
+"statements for each case": 2.0,
+"right": {
+"value": 0.7875,
+"both": [
+0.5866666666666667,
+0.9555637254901961
+]
+},
+"own minus others": {
+"value": 0.401934970382476,
+"both": [
+0.23193211780235515,
+0.5768953314277936
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.4107594936708861,
+"both": [
+0.2462094257178527,
+0.5876630036630034
+]
+}
+},
+"ECLAC or national, after December": {
+"cases": 59,
+"statements": 102,
+"statements for each case": 1.728813559322034,
+"right": {
+"value": 0.6470588235294118,
+"both": [
+0.48382776497695856,
+0.7963293650793649
+]
+},
+"own minus others": {
+"value": 0.1329564048841859,
+"both": [
+-0.00052807831152408,
+0.2690612075207023
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.14319727891156467,
+"both": [
+-0.03122915536263338,
+0.3135569955406911
+]
+}
+},
+"ECLAC or national, 2008-2016": {
+"cases": 44,
+"statements": 83,
+"statements for each case": 1.8863636363636365,
+"right": {
+"value": 0.7349397590361446,
+"both": [
+0.5692045454545455,
+0.8863743567753001
+]
+},
+"own minus others": {
+"value": 0.37793053996757703,
+"both": [
+0.19143409835369818,
+0.5500052053302581
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.38354430379746834,
+"both": [
+0.15158189273049646,
+0.5725983436852998
+]
+}
+},
+"ECLAC or national, 2017-2025": {
+"cases": 55,
+"statements": 99,
+"statements for each case": 1.8,
+"right": {
+"value": 0.6868686868686869,
+"both": [
+0.4998913043478261,
+0.8636473962930273
+]
+},
+"own minus others": {
+"value": 0.14716248299135998,
+"both": [
+-0.0004104300192242729,
+0.3378632492812044
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1651360544217687,
+"both": [
+-5.341880341879877e-06,
+0.3502822370704612
+]
+}
+}
+},
+"wider rule by source": {
+"all": {
+"own minus others": {
+"value": 0.09271486145224571,
+"both": [
+0.058189286761696414,
+0.1312414866888058
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.08161718350772652,
+"both": [
+0.04742149483049617,
+0.1187920340169134
+]
+}
+},
+"Commission": {
+"own minus others": {
+"value": 0.0872551383487766,
+"both": [
+0.047964204594562514,
+0.13076589182978424
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0779041217469227,
+"both": [
+0.03845926099311124,
+0.12126392048766614
+]
+}
+},
+"ECLAC or national": {
+"own minus others": {
+"value": 0.11372652309286921,
+"both": [
+0.03560663366489517,
+0.19443620802411418
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.09590684543566848,
+"both": [
+0.024303073015589944,
+0.167299280473943
+]
+}
+}
+},
+"without the weak quotes": {
+"value": 0.04655605822360251,
+"both": [
+0.009415324108495781,
+0.08707696407399863
 ]
 },
 "without employment quotes that name no rate": {
@@ -208,6 +890,32 @@
 0.0018199443175216689,
 0.07747086612637397
 ]
+},
+"statements without the weak quotes": {
+"cases": 480,
+"statements": 413,
+"statements for each case": 0.8604166666666667,
+"right": {
+"value": 0.6803874092009685,
+"both": [
+0.5956375400002434,
+0.7619114499732477
+]
+},
+"own minus others": {
+"value": 0.22002975089750743,
+"both": [
+0.13118534531566167,
+0.3144038595364351
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1919708842493653,
+"both": [
+0.10133123585844223,
+0.2881219217502449
+]
+}
 }
 },
 "rows": [
@@ -5970,7 +6678,8 @@
 "document": "European Economic Forecast autumn 2010",
 "issued": "2010-11",
 "quote": "Unemployment recorded a sharp increase when the\neconomic and financial crisis unfolded at the end\nof 2008 and has since become entrenched with\nmore than half of the unemployed now being out\nof work for longer than one year.",
-"class": "documented"
+"class": "documented",
+"note": "a level"
 },
 {
 "case": "ROU-2010",
@@ -11716,7 +12425,8 @@
 "document": "European Economic Forecast autumn 2013",
 "issued": "2013-11",
 "quote": "The\nlarge share of part-time workers in the growth of\nheadcount employment is a further illustration that\nthe recovery has yet to gain pace.",
-"class": "documented"
+"class": "documented",
+"note": "speaks of part-time work"
 },
 {
 "case": "CZE-2013",
@@ -26283,7 +26993,8 @@
 "document": "ECLAC Preliminary Overview 2019",
 "issued": "2019-12",
 "quote": "La menor presión por parte de la demanda interna, una mayor competencia entre oferentes y una\ncreciente oferta de trabajadores debido a la inmigración, han llevado a un mayor control de costos y a la\ncontención de los salarios.",
-"class": "documented"
+"class": "documented",
+"note": "speaks of the supply of workers from immigration"
 },
 {
 "case": "CHL-2019",
@@ -33319,7 +34030,8 @@
 "document": "ECLAC Preliminary Overview 2021",
 "issued": "2022-01",
 "quote": "Tras una fuerte caída en la tasa de empleo en los primeros meses de la pandemia, la recuperación\nde la misma ha sido gradual. Con datos a septiembre, la tasa de empleo se ubica medio punto porcentual\npor debajo de la de febrero de 2020.",
-"class": "documented"
+"class": "documented",
+"note": "compares with February 2020"
 },
 {
 "case": "URY-2021",
@@ -38360,7 +39072,8 @@
 "document": "ECLAC Preliminary Overview 2023",
 "issued": "2023-12",
 "quote": "Por otra parte, la tasa de empleo alcanzó en octubre\nel 58,6% y también hubo una recuperación de la demanda de empleo por encima de los niveles previos\na la pandemia.",
-"class": "documented"
+"class": "documented",
+"note": "a level"
 },
 {
 "case": "URY-2023",
@@ -39080,7 +39793,8 @@
 "document": "European Economic Forecast autumn 2024",
 "issued": "2024-11",
 "quote": "As employment growth flattened, the unemployment rate increased by 0.5 pps y-o-y\nto 3.5% by September 2024.",
-"class": "documented"
+"class": "documented",
+"note": "says in passing that growth flattened"
 },
 {
 "case": "DEU-2024",

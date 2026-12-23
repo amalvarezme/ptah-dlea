@@ -229,3 +229,8 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **Reports by source**, observed sentences, own minus others: ECLAC and national 0.200 [0.127, 0.272], 99 cases; European Commission 0.009 [-0.025, 0.046], 381 cases.
 - **`ltu12` is the share of the unemployed who are long-term**, not a rate.
 - **Within economies** 17 of the 18 firm relations stay clear. Slopes of outcomes within economies are not evidence: random walks with the dates of the panel give -0.50 at four quarters.
+
+### After the review of r16
+
+- **Two measures of the reports**, `gains.statements` in `observed.json`: how often a report states an observed movement of the last year and how often that movement is the one of the data. Own minus others, on the same input: 0.219 [0.132, 0.310]; Commission 0.194 [0.106, 0.294]; ECLAC and national 0.251 [0.130, 0.388]; issued by December 0.247 [0.151, 0.353]. The documented share joins both measures and is not established by December nor in 2017-2025.
+- **Slopes within economies** in the unit of the panel, `within economies` in `robust.json`: with level and last-year change together the whole forecast falls with the level within economies too, except in the trees at one quarter. Slopes standardised again after removing the means are not comparable with the pooled ones: the deviation of the level is 0.55 of that of the panel.

@@ -141,3 +141,16 @@ def test_class_of_a_reason(mods):
     assert ob.kind(row("documented", "table"), "not_stated", 0) == "only a row of a table"
     assert ob.kind(row("not stated"), "fall", 1) == "another period"
     assert ob.kind(row("documented", moved="unknown"), "fall", 3) == "no data"
+
+
+def test_a_statement_is_compared_with_those_of_others_on_the_same_input(mods):
+    import observed as ob
+
+    said, word = np.array([["rise", "none"], ["fall", "rise"], ["rise", "rise"], ["fall", "none"]]), np.array([["rise", "fall"], ["rise", "rise"], ["fall", "rise"], ["fall", "rise"]])
+    keep = said != "none"
+    right = lambda i, j, p=None: said[i, j] == word[i, j] if p is None else said[p, j] == word[i, j]  # noqa: E731
+    own, less = ob.accuracy(keep, right, np.array([2020, 2020, 2020, 2021]), np.arange(4))
+    assert np.array_equal(own[:, 0], [1, 0, 0, 1]) and np.isnan(own[0, 1])
+    assert np.allclose(less[:3, 0], [1 - .5, 0 - 1, 0 - .5])  # others of the same year only
+    assert np.isnan(less[3, 0]) and less[1, 1] == 0  # nobody to compare with; both say the same
+    assert np.isnan(ob.accuracy(keep, right, np.full(4, 2020), np.arange(4), np.arange(4))[1]).all()

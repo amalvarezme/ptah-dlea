@@ -88,3 +88,15 @@ def test_joint_slopes_separate_level_and_change(rb):
     got = rr.joint(level, change, t, np.repeat(np.arange(20), 20), np.tile(np.arange(20), 20))
     assert np.allclose(got["level"]["value"], -.5 * level.std()) and np.allclose(got["last year"]["value"], .2 * change.std())
     assert [rr.V[j] for j in rr.RATES] == ["total", "youth", "education"]
+
+
+def test_slopes_within_economies_keep_the_unit_of_the_panel(rb):
+    import robust_read as rr
+
+    rng, co = np.random.default_rng(1), np.repeat(np.arange(20), 20)
+    level = 3 * rng.normal(size=20)[co] + rng.normal(size=400)
+    change = rng.normal(size=400)
+    t = np.column_stack([-.5 * level + .2 * change + 7 * rng.normal(size=20)[co]] * 4)
+    got = rr.inner(level, change, t, co, np.tile(np.arange(20), 20))
+    assert got["level"]["deviation within over panel"] < .6
+    assert np.allclose(got["level"]["value"], -.5 * level.std()) and np.allclose(got["last year"]["value"], .2 * change.std())

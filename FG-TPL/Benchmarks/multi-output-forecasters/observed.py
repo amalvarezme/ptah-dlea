@@ -18,9 +18,11 @@ import numpy as np
 import quarters_read as qr
 
 HERE, V, NONE = Path(__file__).resolve().parent, ar.V, ("not_stated", 0, "none")
-WEAK = {  # quotes named by the review of r15 that do not show the movement of the input; they stay in the record with this note
+WEAK = {  # quotes named by the reviews of r15 and r16 that do not show the movement of the input, or barely; they stay in the record with this note
     ("PER-2021", "employment"): "compares with 2019", ("ITA-2011", "youth"): "a level", ("URY-2023", "participation"): "compares with the years before the pandemic", ("COL-2010", "employment"): "cut before its figure",
-    ("PRT-2017", "long_term"): "speaks of a rate, the input is a share", ("CYP-2018", "long_term"): "speaks of a rate, the input is a share"}
+    ("PRT-2017", "long_term"): "speaks of a rate, the input is a share", ("CYP-2018", "long_term"): "speaks of a rate, the input is a share",
+    ("PRT-2010", "long_term"): "a level", ("URY-2021", "employment"): "compares with February 2020", ("URY-2023", "employment"): "a level", ("CHL-2019", "participation"): "speaks of the supply of workers from immigration",
+    ("CZE-2013", "employment"): "speaks of part-time work", ("DEU-2024", "employment"): "says in passing that growth flattened"}
 RATE = re.compile(r"employment rate|tasa de (?:empleo|ocupaci)|taxa de|occupation rate", re.I)
 KINDS = ("documented", "states another movement", "only an estimate for the year", "only a row of a table", "estimate or table that states another", "another period", "not stated", "no data")
 
@@ -50,6 +52,18 @@ def gain(weight, right, other, year, co, region=None):
     own = (a * right).sum(1)
     peers = [(year == year[i]) & (co != co[i]) & (True if region is None else region == region[i]) for i in range(len(a))]
     return own, own - np.array([(a[i] * other(i, p)).sum(1).mean() if p.any() else np.nan for i, p in enumerate(peers)])
+
+
+def accuracy(keep, right, year, co, group=None):
+    """Each statement of a report about the last year: whether it is right for its own economy, less the share right for it among the statements on the same input of the other economies of its year (and group).
+
+    Matrices of cases by inputs, empty where the report, or every other one, says nothing."""
+    own, less = np.where(keep, right(np.arange(len(co)), slice(None)), np.nan).astype(float), np.full(keep.shape, np.nan)
+    for i, j in zip(*np.nonzero(keep)):
+        p = np.flatnonzero((year == year[i]) & (co != co[i]) & keep[:, j] & (True if group is None else group == group[i]))
+        if len(p):
+            less[i, j] = own[i, j] - right(i, j, p).mean()
+    return own, less
 
 
 def main(work):
@@ -93,6 +107,22 @@ def main(work):
     source = np.array(["Commission" if data[k]["document"].startswith("European Economic Forecast") else "ECLAC or national" for k in ids])
     same = read(most, where=source)[1]
     res["by source"] = {k: {"cases": int(m.sum()), "documented share": both(own, m), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k in np.unique(source) for m in [source == k]} | {"all": {"own minus others of the same kind of source": both(same)}}
+    # after the review of r16: how often a report states an observed movement of the last year, and how often that movement is the one of the data
+    parts = {"all": source != "", **{k: source == k for k in np.unique(source)}}
+    cuts = {f"{k}{t}": m & c for k, m in parts.items() for t, c in (("", source != ""), (", by December", december), (", after December", ~december), (", 2008-2016", year <= 2016), (", 2017-2025", year > 2016)) if (m & c).any()}
+
+    def truth(reads):
+        said, n = (np.array([[x[v][k] for v in V] for x in reads]) for k in (0, 1))
+        keep = (said != "not_stated") & (n >= 2) & (word != "unknown")
+        right = lambda i, j, p=None: said[i, j] == word[i, j] if p is None else said[p, j] == word[i, j]  # noqa: E731
+        ratio = lambda z, m: (lambda a, b: (lambda i: {"value": i["value"], "both": i["both"]})(hy.interval(lambda w: (w @ a) / (w @ b), co[m], year[m])))(np.nansum(z[m], 1), (~np.isnan(z[m])).sum(1))  # noqa: E731
+        (own_, less), (_, near) = accuracy(keep, right, year, co), accuracy(keep, right, year, co, source)
+        return {k: {"cases": int(m.sum()), "statements": int(keep[m].sum()), "statements for each case": float(keep[m].sum() / m.sum()), "right": ratio(own_, m), "own minus others": ratio(less, m), "own minus others of the same kind of source": ratio(near, m)} for k, m in cuts.items()}
+
+    res["share by source and date"] = {k: {"cases": int(m.sum()), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k, m in cuts.items()}
+    res["statements"] = truth(most)
+    wide = [{v: (r["stated"], r["quarters"], "wide") if r["quarters"] >= 2 else NONE for v, r in zip(V, rows_[6 * k:6 * k + 6])} for rows_ in [json.loads((HERE / "autumn_record.json").read_text())["rows"]] for k in range(len(ids))]
+    res["wider rule by source"] = {k: {"own minus others": both(read(wide)[1], m), "own minus others of the same kind of source": both(read(wide, where=source)[1], m)} for k, m in parts.items()}
     ok = [r for r in rows if r["class"] == "documented"]
     for r in rows:
         if note := WEAK.get((r["case"], r["input"])):
@@ -101,10 +131,12 @@ def main(work):
     drop = lambda f: [{v: NONE if f(rows[6 * k + j]) else x[v] for j, v in enumerate(V)} for k, x in enumerate(most)]  # noqa: E731
     people = lambda r: r["class"] in ("documented", "states another movement") and r["input"] == "employment" and not RATE.search(r["quote"].replace("unemployment", ""))  # noqa: E731
     res["without the weak quotes"], res["without employment quotes that name no rate"] = both(read(drop(lambda r: "note" in r))[1]), both(read(drop(people))[1])
+    res["statements without the weak quotes"] = truth(drop(lambda r: "note" in r))["all"]
     count = lambda f: dict(Counter(map(f, ok)))
     out = {"reasons": len(rows), "classes": {k: sum(r["class"] == k for r in rows) for k in KINDS}, "cases with a documented reason": len({r["case"] for r in ok}), "documented by input": count(lambda r: r["input"]),
            "documented by quarters covered": count(lambda r: r["quarters"]), "documented in reports issued after December": sum(r["issued"] > f"{r['case'][-4:]}-12" for r in ok),
            "employment documents that name a rate": sum(r["input"] == "employment" and not people(r) for r in ok),
+           "last-year weight of each input": {m: dict(zip(V, (weights[m] / weights[m].sum(1, keepdims=True)).mean(0).tolist())) for m in ("forecaster", "trees", "transformer")},
            "documented cases by December": len({r["case"] for r in ok if r["issued"] <= f"{r['case'][-4:]}-12"}), "documented cases of 2024": len({r["case"] for r in ok if r["case"].endswith("2024")}),
            "share of the weight": {c: float(np.mean([sum(abs(r["part"]) * (r["class"] == c) for r in rows[i:i + 6]) / sum(abs(r["part"]) for r in rows[i:i + 6]) for i in range(0, len(rows), 6)])) for c in KINDS}, "gains": res}
     assert sum(out["classes"].values()) == len(rows)
