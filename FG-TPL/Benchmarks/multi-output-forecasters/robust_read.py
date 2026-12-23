@@ -11,6 +11,7 @@ import quarters_read as qr
 import robust as rb
 
 HERE, V, P, M = Path(__file__).resolve().parent, qr.V, qr.P[:2], ("trees", "timexer")
+RATES = [qr.V.index(v) for v in ("total", "youth", "education")]
 
 
 def seasonless(x, unit, quarter):
@@ -56,6 +57,28 @@ def slopes(u, t, co, year):
     return {"value": s(np.ones(len(u))).tolist(), "both": np.percentile(draws, [2.5, 97.5], 0).T.tolist()}
 
 
+def joint(level, change, t, co, year):
+    """Slopes of t on level and last-year change together, each in standard deviations, with intervals over economies and years."""
+    ok = ~np.isnan(level) & ~np.isnan(change)
+    x, t, c, y = np.column_stack([(u[ok] - u[ok].mean()) / u[ok].std() for u in (level, change)]), t[ok], co[ok], year[ok]
+
+    def fit(w):
+        w = w / w.sum()
+        a, b = x - w @ x, t - w @ t
+        return np.linalg.solve((a * w[:, None]).T @ a, (a * w[:, None]).T @ b)
+
+    rng, one = np.random.default_rng(0), fit(np.ones(len(x)))
+    draws = np.array([fit(hy.weights(c, y, rng)[1]) for _ in range(hy.DRAWS)])
+    return {n: {"value": one[i].tolist(), "both": np.percentile(draws[:, i], [2.5, 97.5], 0).T.tolist()} for i, n in enumerate(P)}
+
+
+def rise(s, name, d):
+    """After the review of r15: what the last-year change of the total does to the whole forecast and to the last-year parts of the three unemployment rates together."""
+    idx, z, t = reading(s, name, d)
+    co, year = d["country"][idx], d["end"][idx] // 4
+    return {m: {"three rates together": slopes(z[1][:, 0], t[m]["owen"][:, RATES, 1].sum(1), co, year), "forecast": slopes(z[1][:, 0], t[m]["forecast"], co, year)} for m in M}
+
+
 def table(s, name, d):
     idx, z, t = reading(s, name, d)
     co, year = d["country"][idx], d["end"][idx] // 4
@@ -92,9 +115,12 @@ def beside(s, d):
     ok = ~np.isnan(y).any(1)
     seen, level = seasonless(y[ok], co[ok], quarter[ok]), z[0][:, 0]
     mean = (t["trees"]["forecast"] + t["timexer"]["forecast"]) / 2
-    inside = lambda x, m=slice(None): slopes(bf.within(level[m], co[m]), bf.within(x, co[m]), co[m], year[m])  # noqa: E731
+    inside = lambda u, x: slopes(bf.within(u, co), bf.within(x, co), co, year)  # noqa: E731
+    full = lambda j, k: ~np.isnan(z[k][:, j])  # noqa: E731
+    own = {p: {v: {m: slopes(bf.within(z[k][full(j, k), j], co[full(j, k)]), bf.within(t[m]["owen"][full(j, k), j, k], co[full(j, k)]), co[full(j, k)], year[full(j, k)]) for m in M} for j, v in enumerate(V)} for k, p in enumerate(P)}
     return {"cases with the four outcomes": int(ok.sum()), "observed changes": {p: {v: slopes(z[k][ok, j], seen, co[ok], year[ok]) for j, v in enumerate(V)} for k, p in enumerate(P)},
-            "within economies, on the level of the total": {**{f"level part, {m}": inside(t[m]["owen"][:, 0, 0]) for m in M}, "forecast": inside(mean), "observed changes": inside(seen, ok)}}
+            "level and last-year change together": {**{m: joint(z[0][:, 0], z[1][:, 0], t[m]["forecast"], co, year) for m in M}, "observed changes": joint(z[0][ok, 0], z[1][ok, 0], seen, co[ok], year[ok])},
+            "within economies": {"relations": own, "forecast on the level of the total": inside(level, mean)}}
 
 
 if __name__ == "__main__":
@@ -107,5 +133,5 @@ if __name__ == "__main__":
     assert max(gap.values()) < 1e-4
     names = ("stored", *rb.DRAWS, "near", "own", "quarters")
     res = dict(zip(names, Parallel(7)(delayed(table)(s, n, d) for n in names)))
-    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "beside, after scoring": beside(s, d), "readings": res}, indent=1) + "\n")
+    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "beside, after scoring": beside(s, d), "recent rise, after the review of r15": dict(zip(names, Parallel(7)(delayed(rise)(s, n, d) for n in names))), "readings": res}, indent=1) + "\n")
     print(json.dumps(verdict(res), indent=1))

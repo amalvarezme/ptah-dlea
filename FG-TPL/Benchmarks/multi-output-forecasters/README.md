@@ -220,3 +220,12 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **The whole forecast falls with the level of the total at every horizon once the season is removed**: -0.07, -0.14, -0.24, -0.30, all clear; outcomes -0.09, -0.18, -0.27, -0.36. With third quarters alone it does so only at three and four.
 - **Within economies** the level part is negative, the whole forecast is not clearly so: -0.08 [-0.24, 0.02] at four quarters.
 - **The last-year change of the total** is positive in TimeXer in every reading and negative in the trees up to three quarters, except with the near replacement.
+
+### After the review of r15
+
+Readings added after seeing results, in `robust.json` (`recent rise, after the review of r15`, `beside, after scoring`) and `observed.json` (`by source`).
+
+- **Both forecasters expect a recent rise to go on.** Whole forecast on the last-year change of the total, every quarter without season: trees +0.06, +0.16, +0.21, +0.30; TimeXer +0.12, +0.20, +0.26, +0.30, all clear; with the level in the same regression, the same. The parts of the three unemployment rates together are clear in both from three quarters on in the seven readings. The trees credit low education and TimeXer the total: always read the whole forecast before saying what a forecaster expects.
+- **Reports by source**, observed sentences, own minus others: ECLAC and national 0.200 [0.127, 0.272], 99 cases; European Commission 0.009 [-0.025, 0.046], 381 cases.
+- **`ltu12` is the share of the unemployed who are long-term**, not a rate.
+- **Within economies** 17 of the 18 firm relations stay clear. Slopes of outcomes within economies are not evidence: random walks with the dates of the panel give -0.50 at four quarters.

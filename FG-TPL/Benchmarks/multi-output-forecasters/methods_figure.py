@@ -47,9 +47,9 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit):
         if len(q) > 1:
             T.append(r"\draw[cGray!80,line width=0.5pt] " + " -- ".join(f"({x:.2f},{y:.2f})" for x, y in q) + " -- cycle;")
     for i, t in enumerate(labels):
-        (x, y), w = pos(z[main][i]), .075 * len(t) + .05
+        (x, y), w = pos(z[main][i]), .095 * len(t) + .05
         spots = [(x + dx * (w + .16 * f), y + dy * f) for f in (1, 1.7, 2.6, 3.6) for dx, dy in ((1, 0), (-1, 0), (0, .26), (0, -.26), (1, .2), (-1, .2), (1, -.2), (-1, -.2))]
-        cost = lambda s: sum(abs(s[0] - p) < w + a and abs(s[1] - q) < .13 + c for p, q, a, c in boxes) + 9 * (not (x0 + w < s[0] < x0 + SIDE - w and .15 < s[1] < SIDE - .15))  # noqa: E731
+        cost = lambda s: sum(abs(s[0] - p) < w + a and abs(s[1] - q) < .15 + c for p, q, a, c in boxes) + 9 * (not (x0 + w < s[0] < x0 + SIDE - w and .15 < s[1] < SIDE - .15))  # noqa: E731
         s = min(spots, key=cost)
         boxes.append((*s, w, .11))
         if np.hypot(max(abs(s[0] - x) - w, 0), abs(s[1] - y)) > .3:

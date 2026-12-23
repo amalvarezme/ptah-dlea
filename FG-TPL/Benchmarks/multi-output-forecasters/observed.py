@@ -4,6 +4,7 @@ A reader's statement counts if its quote is a sentence about a movement that had
 least two of the four quarters.  Estimates for the year and rows of tables are counted apart.
 PYTHONPATH=../../../src python observed.py WORK     writes observed.json"""
 import json
+import re
 import sys
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,10 @@ import numpy as np
 import quarters_read as qr
 
 HERE, V, NONE = Path(__file__).resolve().parent, ar.V, ("not_stated", 0, "none")
+WEAK = {  # quotes named by the review of r15 that do not show the movement of the input; they stay in the record with this note
+    ("PER-2021", "employment"): "compares with 2019", ("ITA-2011", "youth"): "a level", ("URY-2023", "participation"): "compares with the years before the pandemic", ("COL-2010", "employment"): "cut before its figure",
+    ("PRT-2017", "long_term"): "speaks of a rate, the input is a share", ("CYP-2018", "long_term"): "speaks of a rate, the input is a share"}
+RATE = re.compile(r"employment rate|tasa de (?:empleo|ocupaci)|taxa de|occupation rate", re.I)
 KINDS = ("documented", "states another movement", "only an estimate for the year", "only a row of a table", "estimate or table that states another", "another period", "not stated", "no data")
 
 
@@ -84,10 +89,23 @@ def main(work):
            "against economies of its region": both(read(most, where=region)[1]), "without the total": both(read(most, cols=slice(1, None))[1]), "issued by December": both(more, december),
            "2008-2016": both(more, year <= 2016), "2017-2025": both(more, year > 2016), **{f"weights of the {k}": both(read(most, k)[1]) for k in ("trees", "transformer")},
            **{f"reader {m}": both(read(a)[1]) for m, a in zip(ar.READERS, alone)}}
+    # after the review of r15: by source of the report, and without the weak quotes or those that count people
+    source = np.array(["Commission" if data[k]["document"].startswith("European Economic Forecast") else "ECLAC or national" for k in ids])
+    same = read(most, where=source)[1]
+    res["by source"] = {k: {"cases": int(m.sum()), "documented share": both(own, m), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k in np.unique(source) for m in [source == k]} | {"all": {"own minus others of the same kind of source": both(same)}}
     ok = [r for r in rows if r["class"] == "documented"]
+    for r in rows:
+        if note := WEAK.get((r["case"], r["input"])):
+            assert r["class"] == "documented", (r["case"], r["class"])
+            r["note"] = note
+    drop = lambda f: [{v: NONE if f(rows[6 * k + j]) else x[v] for j, v in enumerate(V)} for k, x in enumerate(most)]  # noqa: E731
+    people = lambda r: r["class"] in ("documented", "states another movement") and r["input"] == "employment" and not RATE.search(r["quote"].replace("unemployment", ""))  # noqa: E731
+    res["without the weak quotes"], res["without employment quotes that name no rate"] = both(read(drop(lambda r: "note" in r))[1]), both(read(drop(people))[1])
     count = lambda f: dict(Counter(map(f, ok)))
     out = {"reasons": len(rows), "classes": {k: sum(r["class"] == k for r in rows) for k in KINDS}, "cases with a documented reason": len({r["case"] for r in ok}), "documented by input": count(lambda r: r["input"]),
            "documented by quarters covered": count(lambda r: r["quarters"]), "documented in reports issued after December": sum(r["issued"] > f"{r['case'][-4:]}-12" for r in ok),
+           "employment documents that name a rate": sum(r["input"] == "employment" and not people(r) for r in ok),
+           "documented cases by December": len({r["case"] for r in ok if r["issued"] <= f"{r['case'][-4:]}-12"}), "documented cases of 2024": len({r["case"] for r in ok if r["case"].endswith("2024")}),
            "share of the weight": {c: float(np.mean([sum(abs(r["part"]) * (r["class"] == c) for r in rows[i:i + 6]) / sum(abs(r["part"]) for r in rows[i:i + 6]) for i in range(0, len(rows), 6)])) for c in KINDS}, "gains": res}
     assert sum(out["classes"].values()) == len(rows)
     (HERE / "observed.json").write_text(json.dumps(out | {"rows": rows}, indent=0, ensure_ascii=False))

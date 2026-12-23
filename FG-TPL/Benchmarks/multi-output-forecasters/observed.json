@@ -24,6 +24,9 @@
 "4": 55
 },
 "documented in reports issued after December": 66,
+"employment documents that name a rate": 19,
+"documented cases by December": 153,
+"documented cases of 2024": 6,
 "share of the weight": {
 "documented": 0.13480611477581406,
 "states another movement": 0.04998691419518466,
@@ -131,6 +134,79 @@
 "both": [
 0.006595961281385569,
 0.08671549349790361
+]
+},
+"by source": {
+"Commission": {
+"cases": 381,
+"documented share": {
+"value": 0.0937710596608274,
+"both": [
+0.0595864293478308,
+0.13248497447212523
+]
+},
+"own minus others": {
+"value": 0.00871839694736055,
+"both": [
+-0.024954111635460473,
+0.046278622977990964
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.026292454540529572,
+"both": [
+-0.006460428004112076,
+0.062399930089639837
+]
+}
+},
+"ECLAC or national": {
+"cases": 99,
+"documented share": {
+"value": 0.29284466630984274,
+"both": [
+0.21010357865583473,
+0.37550711790307856
+]
+},
+"own minus others": {
+"value": 0.19984129236564935,
+"both": [
+0.12745612361755576,
+0.2719152649304714
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.09085216903894147,
+"both": [
+0.021983813356293604,
+0.16296566513915706
+]
+}
+},
+"all": {
+"own minus others of the same kind of source": {
+"value": 0.03960789565582703,
+"both": [
+0.00868168193607856,
+0.07272352164358728
+]
+}
+}
+},
+"without the weak quotes": {
+"value": 0.04710148717150532,
+"both": [
+0.009581987719965329,
+0.08864223524693247
+]
+},
+"without employment quotes that name no rate": {
+"value": 0.037592049430021826,
+"both": [
+0.0018199443175216689,
+0.07747086612637397
 ]
 }
 },
@@ -4528,7 +4604,8 @@
 "document": "ECLAC Preliminary Overview 2010",
 "issued": "2011-01",
 "quote": "A pesar de la generación\nde empleos, la tasa de desempleo nacional se mantuvo en",
-"class": "documented"
+"class": "documented",
+"note": "cut before its figure"
 },
 {
 "case": "COL-2010",
@@ -7363,7 +7440,8 @@
 "document": "European Economic Forecast autumn 2011",
 "issued": "2011-11",
 "quote": "However, the\nyouth unemployment rate is still more than 6 pps.\nhigher than before the crisis, at 27.6% in August\n2011.",
-"class": "documented"
+"class": "documented",
+"note": "a level"
 },
 {
 "case": "ITA-2011",
@@ -22813,7 +22891,8 @@
 "document": "European Economic Forecast autumn 2017",
 "issued": "2017-11",
 "quote": "The job-rich recovery reduced substantially both\nthe headline and long-term unemployment rates\nand supported economic activity as the labour\nforce increased despite a drop in the working age\npopulation.",
-"class": "documented"
+"class": "documented",
+"note": "speaks of a rate, the input is a share"
 },
 {
 "case": "ROU-2017",
@@ -23893,7 +23972,8 @@
 "document": "European Economic Forecast autumn 2018",
 "issued": "2018-11",
 "quote": "The strong expansion of the economy, and\nin particular the construction sector, provided\nemployment opportunities also for the most\nvulnerable groups – young and long-term\nunemployed – reducing their unemployment rates\nto 19% and 2.5%, respectively.",
-"class": "documented"
+"class": "documented",
+"note": "speaks of a rate, the input is a share"
 },
 {
 "case": "CZE-2018",
@@ -32518,7 +32598,8 @@
 "document": "ECLAC Preliminary Overview 2021",
 "issued": "2022-01",
 "quote": "Si bien la brecha respecto de los niveles observados en 2019 se ha reducido\nconforme se han ido normalizando las actividades productivas y ha avanzado el proceso de vacunación,\na noviembre de 2021 seguían sin recuperarse más de 149.000 puestos de trabajo, en comparación con el\nnúmero de ocupados en el mismo período de 2019.",
-"class": "documented"
+"class": "documented",
+"note": "compares with 2019"
 },
 {
 "case": "PER-2021",
@@ -38263,7 +38344,8 @@
 "document": "ECLAC Preliminary Overview 2023",
 "issued": "2023-12",
 "quote": "En octubre de 2023 la tasa de actividad se situó en el 64,1%, más de 1 punto porcentual\npor encima de la cifra anotada previo a la pandemia.",
-"class": "documented"
+"class": "documented",
+"note": "compares with the years before the pandemic"
 },
 {
 "case": "URY-2023",

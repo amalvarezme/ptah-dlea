@@ -76,3 +76,15 @@ def test_season_leaves_the_mean_of_each_economy(rb):
     for u in (0, 1):
         assert np.isclose(y[unit == u].mean(), x[unit == u].mean())
         assert np.allclose([y[(unit == u) & (quarter == q)].mean() for q in range(4)], x[unit == u].mean())
+
+
+def test_joint_slopes_separate_level_and_change(rb):
+    import robust_read as rr
+
+    rng = np.random.default_rng(0)
+    level = rng.normal(size=400)
+    change = .6 * level + rng.normal(size=400)
+    t = np.column_stack([-.5 * level + .2 * change] * 4)
+    got = rr.joint(level, change, t, np.repeat(np.arange(20), 20), np.tile(np.arange(20), 20))
+    assert np.allclose(got["level"]["value"], -.5 * level.std()) and np.allclose(got["last year"]["value"], .2 * change.std())
+    assert [rr.V[j] for j in rr.RATES] == ["total", "youth", "education"]
