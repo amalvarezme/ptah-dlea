@@ -97,3 +97,25 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - One quarter ahead no input has a saving clear of zero in 2012-2024; participation has a small one in 2012-2021 (0.01).
 
 `shapley.py OUT trees|timexer|tabicl [YEAR ...]` takes about 90 minutes for TabICLv2 on this CPU, minutes for the others; then `explain.py` and `figure.py`.
+
+## A forecaster that is an exact sum by input
+
+`calibrate.py`, `additive.py`, `exact.py`, `exact_read.py` and `exact_checks.py`; rules in the task log (L25 to L28). Exploratory: every outcome had been used before.
+
+- **Correcting contributions by their past worth does not help** (`calibrate.py`): path error -0.002 [-0.009, 0.005] in 2012-2021, and the joint slopes do not come closer to one at every horizon. Not adopted.
+- **Trees that never join two groups of inputs are as accurate as free ones** (`additive.py`): path 0.000 [-0.010, 0.012] in 2012-2021 and 0.002 [-0.005, 0.009] in 2022-2025.
+- **The exact forecaster** (`exact.py`) is the mean of TabICLv2 and TimeXer on the total rate only and those trees. The first two add to the part of the total alone, so the forecast is base + one part per group; the sum closes to 1e-15. The composition was chosen after the previous result and before reading its error.
+
+| Mean absolute error | One quarter | Two | Three | Four | Path | Path minus it: economies; economies and years |
+|---|---|---|---|---|---|---|
+| Exact, 2012-2021 | 0.458 | 0.639 | 0.780 | 0.914 | 0.697 | |
+| Mean of the full models | 0.464 | 0.637 | 0.788 | 0.911 | 0.700 | -0.003 [-0.015, 0.008]; [-0.022, 0.015] |
+| Exact, 2022-2025 | 0.310 | 0.395 | 0.449 | 0.490 | 0.411 | |
+| Mean of the full models | 0.311 | 0.395 | 0.448 | 0.504 | 0.415 | -0.003 [-0.016, 0.011]; [-0.025, 0.022] |
+
+  Against the same mean on the total rate only it gains 0.009 one quarter ahead in 2012-2021 (economies and years [-0.017, -0.002]) and 0.001 [-0.012, 0.008] in 2022-2025.
+- **What the parts say** (`exact_read.py`, all quarters, 2012-2025). The five inputs other than the total carry 0.35, 0.27, 0.27 and 0.29 of the weight. They save squared error with economies and years resampled at one, two and three quarters: 0.030 [0.011, 0.053], 0.039 [0.008, 0.074] and 0.054 [0.007, 0.107]; at four 0.083 [-0.001, 0.191]. Their joint slope is 1.13 [0.09, 2.58] at one quarter and is not distinguishable from zero or one later. In 2022-2025 the saving at one quarter is 0.013 [0.001, 0.026], with years resampled [-0.004, 0.033].
+- Profiles repeat between 2012-2018 and 2019-2025: 0.47 [0.27, 0.64] at one quarter, 0.41 [0.05, 0.66] at four. Regions are not told apart from relabelled ones (p 0.12 and 0.06).
+- **Against Shapley values computed afterwards** (`exact_checks.py posthoc`, same third-quarter origins): at four quarters the shortfall of the five inputs goes from -0.29 to -0.07, difference 0.23 [0.05, 0.45] with years resampled. Part of it is mechanical, since those inputs enter one member of three and weigh 0.27 instead of 0.64. The saving does not differ at any horizon.
+- **Training again without a group** (`exact_checks.py retrain`, additive trees): only the five together (0.017 [0.005, 0.031]) and youth (0.011 [0.002, 0.020]) are missed, one quarter ahead in 2012-2021, not with years resampled nor in 2022-2025. Without the total nothing is lost, since the other rates carry it. A part describes this forecaster; it does not say that the input is irreplaceable.
+- **Known parts** (`exact_checks.py known`, real windows and an invented target): both explanations recover the parts equally well (difference -0.001 [-0.003, 0.002] of the signal), and each gives a tenth of the weight to inputs that do nothing. With a product of two groups the additive form forecasts worse, 0.025 [0.006, 0.045].
