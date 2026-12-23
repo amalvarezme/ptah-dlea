@@ -94,6 +94,11 @@ def flat(t):
     return re.sub(r"\W+", "", t).lower()
 
 
+def block(quote):
+    """A quote with a line that holds only a number is a piece of a table, whatever its words (added after scoring; the mark `table` missed it)."""
+    return bool(re.search(r"(?m)^\s*[-–]?\d+(?:[.,]\d+)?\s*$", quote))
+
+
 def checked(case, answer):
     """Direction, quarters covered and kind by input; a quote that is not in the text counts as not stated, one that is a row of a table is marked."""
     out = {}
@@ -159,12 +164,15 @@ def score(work):
            "decoys with any statement": {r: sum(any(s["direction"] != "not_stated" for s in raw[r][c["id"]]["variables"].values()) for c in cases if c["id"].startswith("decoy") and c["id"] in raw[r]) for r in READERS},
            "kappa of the direction": {f"{a} / {b}": kappa([x[v][0] for x in got[a] for v in V], [x[v][0] for x in got[b] for v in V]) for i, a in enumerate(READERS) for b in READERS[i + 1:]}}
     december = np.array([c["issued"] <= f"{c['id'][-4:]}-12" for c in real])
+    clean = {r: [{v: ("not_stated", 0, "none") if block(raw[r][c["id"]]["variables"][v]["quote"]) else x[v] for v in V} for c, x in zip(real, got[r])] for r in READERS}
+    res["quotes that are a block of a table"] = {r: float(np.mean([block(raw[r][c["id"]]["variables"][v]["quote"]) for c, x in zip(real, got[r]) for v in V if x[v][0] != "not_stated"])) for r in READERS}
+    got["majority without blocks of tables, after scoring"] = [majority(x) for x in zip(*(clean[r] for r in READERS))]
     for name, reads in got.items():
         c = base | {"said": np.array([[x[v][0] for v in V] for x in reads])}
         n, seen = np.array([[x[v][1] for v in V] for x in reads]), np.array([[x[v][2] for v in V] for x in reads])
         says = c["said"] != "not_stated"
         rules = {"period of the reason": n >= 2, "any period": says, "observed only": (n >= 2) & (seen == "observed"), "sentences only": (n >= 2) & (seen != "table"), "three or four quarters": n >= 3, "background": says & (n < 2)}
-        for rule, keep in (rules if name == "majority" else {"period of the reason": n >= 2}).items():
+        for rule, keep in (rules if name == "majority" else {k: rules[k] for k in ("period of the reason", "sentences only")} if "blocks" in name else {"period of the reason": n >= 2}).items():
             keep = keep & says
             right = keep & (c["said"] == c["word"])
             r = {"statements": int(keep.sum()), "right": float((c["said"] == c["word"])[keep].mean()), "cases with one right": int(right.any(1).sum()), "by input": {v: [int(right[:, j].sum()), int(keep[:, j].sum())] for j, v in enumerate(V)},

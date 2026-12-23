@@ -103,3 +103,16 @@ def test_a_later_document_adds_its_case_and_keeps_the_packets_already_read(readi
     assert [x["id"] for x in first[:2]] == ["AAA-2013", "BBB-2013"] and len(first) == 3
     later = reading.packets(None, first)
     assert later[:3] == first and [x["id"] for x in later[3:]] == ["CCC-2013"]
+
+
+def test_status_of_a_reason_asks_for_the_period_before_the_direction(reading):
+    import autumn_record as rec
+
+    assert rec.status("fall", 3, "fall") == "documented" and rec.status("fall", 1, "fall") == "background"
+    assert rec.status("rise", 2, "fall") == "opposite" and rec.status("stable", 2, "fall") == rec.status("rise", 4, "stable") == "stable or not"
+    assert rec.status("not_stated", 0, "fall") == "not stated"
+    assert rec.status("fall", 4, "unknown") == "no data"
+
+
+def test_a_quote_with_a_number_alone_in_a_line_is_a_table(reading):
+    assert reading.block("Unemployment rate (a)\nGDP deflator\n\n9.6\n\n9.5") and not reading.block("The rate fell to 6.1%\nin 2024.")

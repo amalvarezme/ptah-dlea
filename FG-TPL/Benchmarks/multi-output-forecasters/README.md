@@ -192,4 +192,14 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Most quotes describe another period.** 201 statements cover the period; they agree with the data in 0.65, the rest in 0.52.
 - **The gain is halved.** Documented share 0.12, 0.043 [0.006, 0.087] above reports of other economies (any period: 0.30 and 0.092). Without the total 0.021 [-0.003, 0.054]; 66 recent cases 0.063 [-0.012, 0.157]; dated up to September 0.017 [-0.006, 0.054]; no forecaster 0.043.
 
-`autumn_corpus.py EVENT_TEXT_FOLDER` lists a corpus with one report per economy and year, all published after the third quarter: European Economic Forecast of autumn, ECLAC Preliminary Overview, and national reports in the gaps; for Peru 2024 and 2025 the chapter on economic activity of the central bank's December report. It covers the 480 cases (245 had a reading before); 421 were issued by December of the origin year. Not read yet. A search by words finds a dated sentence on total unemployment in 288 cases, employment in 274, participation in 73, and almost none on youth, education or long-term unemployment.
+`autumn_corpus.py EVENT_TEXT_FOLDER` lists a corpus with one report per economy and year, all published after the third quarter: European Economic Forecast of autumn, ECLAC Preliminary Overview, and national reports in the gaps; for Peru 2024 and 2025 the chapter on economic activity of the central bank's December report. It covers the 480 cases (245 had a reading before); 421 were issued by December of the origin year. A search by words finds a dated sentence on total unemployment in 288 cases, employment in 274, participation in 73, and almost none on youth, education or long-term unemployment.
+
+## One autumn report for each case, read by three models
+
+`autumn_reading.py packets|read|score`, `autumn_record.py`, `documented_figure.py`; `autumn_reading.json`, `autumn_record.json`; rule in L70 and L71, fixed before any answer. Readers: claude-opus-5-6, gpt-6.3-astra, gemini-helium-medium; 480 cases and 20 decoys, no failures. A statement needs two readers and at least two of the four quarters of the reason.
+
+- **H5 holds.** Documented share 0.291 [0.241, 0.339], 0.093 [0.058, 0.131] above reports of other economies; without the total 0.032 [0.009, 0.059]; each reader alone 0.097, 0.095, 0.082; 2008-2016 0.117, 2017-2025 0.071, both above zero. No forecaster: 0.071 [0.041, 0.104], so reports document the inputs and not the attribution.
+- **Stricter statements.** Three or four quarters 0.086, observed only 0.048 [0.009, 0.091], issued by December 0.093, another period 0.015 [-0.002, 0.036].
+- **Tables.** The mark `table` missed blocks of tables with many words: 0.12 to 0.23 of the quotes. Without them, a contrast added after scoring, 0.067 [0.025, 0.110].
+- **Readers.** Kappa 0.92 to 0.95; quotes found in the text 0.91 to 0.99; no statement in the decoys.
+- **Record.** Of 2,880 reasons 601 documented, 309 stated otherwise (73 opposite), 140 about another period, 1,768 not stated, 62 without data; 371 cases have one documented. Youth, long-term and low education, 0.47 of the weight, are almost never stated.

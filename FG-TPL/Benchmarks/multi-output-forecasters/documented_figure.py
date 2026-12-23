@@ -19,12 +19,11 @@ def data():
     phi, e = qr.value(q)[..., H4], ex.load(("trees", "timexer"))
     m = np.isin(e["idx"], q["idx"])
     e = {k: v[m] for k, v in e.items()}
-    i, said = ex.with_reports(e, e["phi"][..., H4], "recent", "both")[:2]
-    said = pr.by_september([f"{a}-{b}" for a, b in zip(e["country"][i], e["year"][i])], said, "recent")
-    now = e["year"][i] == YEAR
-    i, said = i[now], np.array(said, str)[now]
-    says = np.isin(said, ("rise", "fall", "stable"))
-    return phi[i], e["base"][i][:, H4], e["forecast"][i][:, H4], np.where(~says, "silent", np.where(said == e["word"][i], "documented", "contradicted")), list(e["country"][i])
+    rows = json.loads((HERE / "autumn_record.json").read_text())["rows"]
+    i = np.flatnonzero(e["year"] == YEAR)
+    record = [[r for r in rows if r["case"] == f"{e['country'][k]}-{YEAR}"] for k in i]
+    of = lambda r: {"documented": "documented", "opposite": "contradicted", "stable or not": "contradicted"}.get(r["status"], "silent") if r["issued"] <= f"{YEAR}-12" else "silent"  # noqa: E731
+    return phi[i], e["base"][i][:, H4], e["forecast"][i][:, H4], np.array([[of(r) for r in c] for c in record]), list(e["country"][i]), record
 
 
 def plane(title, cloud, unit, corner, x, share=None):
@@ -65,25 +64,24 @@ def contrast(x):
     T += [rf"\fill[{c}] ({x+.1+s:.2f},-1.0) circle (.085);\node[anchor=west] at ({x+.2+s:.2f},-1.0) {{{t}}};" for (t, c), s in zip((("level", "cBlue"), ("changes of the last year", "cOrange"), ("older changes", "cGray")), (0, 1.5, 5.0))]
     T.append(rf"\filldraw[fill=cGreen,draw=cGreen] ({x+.1},-1.4) circle (.1);\node[anchor=west] at ({x+.2},-1.4) {{a report documents the movement}};")
     T.append(rf"\filldraw[fill=white,draw=cDark,line width=.8pt] ({x+5.1},-1.4) circle (.1);\draw[cDark,line width=.8pt] ({x+5.02},-1.48) -- ({x+5.18},-1.32);\node[anchor=west] at ({x+5.2},-1.4) {{states another}};")
-    T.append(rf"\draw[cGray,line width=.8pt] ({x+8.0},-1.4) -- ({x+8.2},-1.4);\node[anchor=west] at ({x+8.2},-1.4) {{does not state it}};")
+    T.append(rf"\draw[cGray,line width=.8pt] ({x+8.0},-1.4) -- ({x+8.2},-1.4);\node[anchor=west] at ({x+8.2},-1.4) {{none on the period}};")
     return T
 
 
 if __name__ == "__main__":
-    phi, base, f, status, NAMES = data()
+    phi, base, f, status, NAMES, record = data()
     assert np.allclose(base + phi.sum((1, 2)), f)
     size = np.abs(phi[:, :, 1])
     share = (size * (status == "documented")).sum(1) / size.sum(1)
-    ok = np.flatnonzero((status == "documented").sum(1) >= 2)
+    ok = [k for k in range(len(f)) if status[k, 0] == "documented" and record[k][0]["kind"] == "observed"]  # total unemployment, with a movement that had already happened
     a, b = max(((i, j) for i in ok for j in ok), key=lambda p: f[p[0]] - f[p[1]])
     mf.gf.OUT = mf.gf.ROOT = HERE
     one = plane("(a) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (2.2, 9.4), 0, (status == "documented").any(1))
     two = plane("(b) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (2.2, 2.2), SIDE + 1)
     mf.gf.compile_tikz("fig_documented_biplots", "\n".join([r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *one, *two, *contrast(2 * SIDE + 2), r"\end{tikzpicture}"]))
     (HERE / "fig_documented_biplots.tex").unlink(missing_ok=True)
-    A = {r["id"]: r["answer"] for r in map(json.loads, (HERE.parent / "evidence-rag-recent/claude-opus-5-6.jsonl").read_text().splitlines())}
     print("economies with a documented reason", int((status == "documented").any(1).sum()), "of", len(share), "| reasons", {k: int((status == k).sum()) for k in ("documented", "contradicted", "silent")})
     for k in (a, b):
         print(NAMES[k], "forecast", f[k].round(2), "base", base[k].round(2), "documented", share[k].round(2), "\n", phi[k].round(2).tolist())
-        for j, (v, r) in enumerate(A[f"{NAMES[k]}-{YEAR}"]["variables"].items()):
-            print("   ", v, status[k, j], r["direction"], "|", r["document"], "|", r["quote"][:260])
+        for r in record[k]:
+            print("   ", {x: r[x] for x in ("input", "status", "stated", "quarters", "kind", "change", "part", "document", "issued", "quote")})
