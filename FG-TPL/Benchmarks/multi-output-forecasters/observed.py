@@ -172,6 +172,10 @@ def main(work):
     assert (at(.3) == word).all()
     res["statements by the cut of a movement"] = {str(c): truth(most, at(c), {"": source != ""})[""] for c in (0, .1, .2, .3, .5, .7, 1.)}
     res["report minus the commonest movement in the data of the other economies"] = {n: against(x, word, year, co, parts) for n, x in (("observed", most), ("wider rule", wide))}
+    # after the review of r18: the same by period, and H5 without the years of common shocks
+    apart = {f"{k}{t}": m & c for k, m in parts.items() for t, c in ((", 2008-2016", year <= 2016), (", 2017-2025", year > 2016), (", 2022-2025", year > 2021), (", 2017-2025 without 2020-2022", (year > 2016) & ((year < 2020) | (year > 2022))))}
+    res["report minus the commonest movement in the data of the other economies, by period"] = {n: against(x, word, year, co, apart) for n, x in (("observed", most), ("wider rule", wide))}
+    res["statements without 2020-2022"] = {n: truth(x, cuts={k: m for k, m in apart.items() if k.endswith("2020-2022")}) for n, x in (("observed", most), ("wider rule", wide))}
     res["years of new origins for a test"] = {n: {k: years(res[g][k]["own minus others"], len(np.unique(year[cuts[k]]))) for k in ("all, 2017-2025", "all, 2022-2025")} for n, g in (("observed", "statements"), ("wider rule", "statements, wider rule"))}
     res["yearly means against third quarters, wider rule"] = yearly(wide, word, d, idx)
     ok = [r for r in rows if r["class"] == "documented"]

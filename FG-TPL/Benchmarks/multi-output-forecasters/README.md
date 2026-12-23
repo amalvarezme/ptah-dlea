@@ -256,3 +256,9 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 ## A person checks the quotes (X6)
 
 `quote_check.py draw PACKETS SHEET.xlsx KEY.json`, `quote_check.py score SHEET.xlsx KEY.json [OUT.json]`; needs openpyxl. Rule in L111, fixed before drawing: 100 of the 423 statements with an observed sentence, seed 20261223, and 12 rows that are wrong on purpose (another economy or another input). The person sees the sentence with its context and answers five questions; the answers of the readers, the data and the forecast are not in the sheet. A quote is right when input and economy are right, the direction is that of the readers, it is observed and it covers two quarters or more. The check is used only if every row is answered and 10 of the 12 wrong rows are refused. The sheet and the key stay outside the repositories, because they hold passages of the reports.
+
+## After the review of r18
+
+- **A rival without reports, by period** (`observed.json`, "report minus the commonest movement in the data of the other economies, by period"). The gain over the guess "the same as the other economies" is 0.261 [0.081, 0.404] in 2008-2016 and is not established since: 0.046 [-0.088, 0.210] in 2017-2025 and -0.036 [-0.224, 0.157] in 2022-2025, with observed sentences; the rule fixed before reading says the same.
+- **H5 without the years of common shocks.** In 2017-2025 without 2020 to 2022 it is 0.214 [0.077, 0.352] with observed sentences and 0.165 [0.080, 0.255] with the first rule. The years left out were chosen after seeing the values by year.
+- **Level or distance** (`robust.json`, "level, last-year change and distance to the past mean together"). With the distance to the past mean beside it, the level keeps its slope at every horizon in both forecasters, -0.31 [-0.56, -0.23] and -0.30 [-0.50, -0.22] at four quarters: they do not answer to the distance alone.

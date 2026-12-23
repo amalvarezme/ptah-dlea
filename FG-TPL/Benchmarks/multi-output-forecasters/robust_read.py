@@ -85,7 +85,8 @@ def usual(s, d, least=12):
     unit = {"level": np.nanstd(level), "last year": np.nanstd(change), "past mean": np.nanstd(level)}
     k = ~np.isnan(own)
     far = {m: joint((level - own)[k], change[k], t[m]["forecast"][k], co[k], year[k], unit=unit) for m in M}
-    return {"cases": int((k & ~np.isnan(level) & ~np.isnan(change)).sum()), "level, last-year change and past mean together": {m: joint(level, change, t[m]["forecast"], co, year, {"past mean": own}, unit) for m in M}, "distance to the past mean and last-year change together": far}
+    apart = {m: joint(level, change, t[m]["forecast"], co, year, {"distance to the past mean": level - own}, unit | {"distance to the past mean": unit["level"]}) for m in M}  # after the review of r18: a forecaster that answers to the distance alone has no slope on the level here
+    return {"level, last-year change and distance to the past mean together": apart, "cases": int((k & ~np.isnan(level) & ~np.isnan(change)).sum()), "level, last-year change and past mean together": {m: joint(level, change, t[m]["forecast"], co, year, {"past mean": own}, unit) for m in M}, "distance to the past mean and last-year change together": far}
 
 
 def rise(s, name, d):
