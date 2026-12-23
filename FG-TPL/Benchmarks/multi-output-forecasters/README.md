@@ -173,3 +173,14 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **The coupling beats a rival with the same totals.** Against an equal correction of the same shape: trees 0.179 against 0.212, -0.033 [-0.042, -0.025]; TimeXer 0.369 against 0.391, -0.021 [-0.033, -0.011]. This is the fair comparison, because the raw shapes do not receive the totals of the reference.
 - **Reports document the inputs, not the attribution.** Standardised last-year changes with no forecaster agree with them by 0.48 [0.32, 0.62], against 0.33 for the coupled parts; without the total 0.37 against 0.26.
 - **The older piece is not free of the last year.** It is the distance of the three oldest quarters from the last value, so it contains the last-year change: correlation 0.65 with it in the total.
+
+## Exact parts by quarterly changes, and their documents
+
+`quarters.py run|known|budget`, `quarters_read.py`, `documented_figure.py`; `quarters.json`; rules in L59 and L60, fixed before computing. Each input is its last value and seven quarterly changes, so the older piece no longer holds the last-year change (correlation 0.29 in the total, 0.65 before). Brackets resample economies and years.
+
+- **Same totals, three pieces.** Error over the mean size of the exact nested Shapley values. Trees: coupling 0.232, equal correction 0.296, -0.064 [-0.082, -0.050]. TimeXer: 0.353 and 0.377, -0.024 [-0.037, -0.013]; with the path only 0.295, so relevance makes it worse, +0.058 [0.028, 0.082].
+- **Same cost, eight atoms, 54 cases.** Sampled nested Shapley values are better than the coupling: 0.146 against 0.442 in the trees (6,224 passes), 0.444 against 0.499 in TimeXer (1,017 passes, interval includes zero), and also better at 1 to 24 steps with exact totals. The coupling is not cheaper. The parts of r13 are the exact values.
+- **Known parts.** Exact values of the trained models miss the parts of the target by 0.86 (trees) and 1.17 (TimeXer) of their size: they explain the model, not the target.
+- **Relations at four quarters.** Level negative in seven readings for five of six inputs; 21 of 24 firm over the horizons. Last-year change: total +0.184 [0.144, 0.231], long-term -0.058 [-0.092, -0.033], employment -0.049 [-0.095, -0.030] are firm; low education +0.084 is not given by three readings of TimeXer.
+- **Documents.** Of 1,470 last-year reasons, 336 have a report that states the movement, 263 one that states another, 871 none. Share of the weight documented 0.301, 0.092 [0.048, 0.144] above reports of other economies; dated up to September 0.163 and 0.042 [0.008, 0.080]. Weights without a forecaster give 0.085: reports document the inputs, not the attribution.
+- **Accuracy**, stored under `accuracy`: path error minus SARIMA holds over economies and not with years resampled.

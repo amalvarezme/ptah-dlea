@@ -251,3 +251,76 @@ def test_firm_reasons_need_the_sign_of_every_reading(mods):
     p["timexer lrp"] = np.array([[[1.0], [-1.0]]])
     value, firm = hy.hybrid(p)
     assert value.ravel().tolist() == [1, 1] and firm.ravel().tolist() == [True, False]
+
+
+def test_quarterly_atoms_rebuild_the_window_with_its_gaps(mods):
+    pytest.importorskip("torch")
+    import quarters as qu
+
+    rng = np.random.default_rng(0)
+    x = rng.normal(size=(5, 8, len(qu.OWNER)))
+    x[0, 2:4, 0] = x[1, 0, 3] = x[2, :, 5] = np.nan
+    a, b = qu.atoms(x), qu.atoms(rng.normal(size=x.shape))
+    np.testing.assert_allclose(qu.build(a, b, np.ones(x.shape, bool)), x)
+    np.testing.assert_allclose(a[1][3, 3:, 0].sum(), x[3, 7, 0] - x[3, 3, 0])  # the last year is the last four changes
+    on = np.zeros(x.shape, bool)
+    on[:, qu.PIECES["older"]] = True
+    y, z = qu.build(a, b, on), qu.build(b, b, on)
+    np.testing.assert_allclose(y[3:, 3:], z[3:, 3:])  # the older piece does not touch the last five quarters
+
+
+def test_values_of_atoms_match_a_known_sum_exactly_and_by_sampling(mods):
+    pytest.importorskip("torch")
+    import common as cm
+    import quarters as qu
+
+    rng = np.random.default_rng(0)
+    n = 5
+    d = {"x": rng.normal(size=(n, 8, len(qu.OWNER))), "brk": np.zeros((n, 8), bool), "country": np.arange(n), "region": np.zeros(n, int), "end": np.full(n, 8002), "names": list("abcde"), "regions": ["r"]}
+    d["atoms"] = qu.atoms(d["x"])
+    f = lambda z: np.repeat((2 * (z["x"][:, 7, 0] - z["x"][:, 6, 0]) + z["x"][:, 7, 1] * (z["x"][:, 3, 1] - z["x"][:, 2, 1]))[:, None], cm.H, 1)
+    idx, back = np.array([0]), np.array([1, 2, 3, 4])
+    each = qu.owen(f, d, idx, back, [[a] for a in range(8)])[0]
+    np.testing.assert_allclose(each.sum((0, 1)), f({"x": d["x"][idx]})[0] - f({"x": d["x"][back]}).mean(0))
+    move = d["x"][:, 7, 0] - d["x"][:, 6, 0]
+    np.testing.assert_allclose(each[0, 7], 2 * (move[0] - move[back].mean()))
+    assert (np.abs(each[1, [0, 3]]) > 1e-9).all() and np.abs(np.delete(each[1], [0, 3], 0)).max() < 1e-12
+    np.testing.assert_allclose(qu.owen(f, d, idx, back, list(qu.PIECES.values()))[0].sum(1), each.sum(1))
+    tables = [qu.table(f, d, idx, back, j, [[a] for a in range(8)])[0] for j in range(6)]
+    np.testing.assert_allclose(qu.sampled(tables, 4000, np.random.default_rng(0)), each, atol=.12)
+
+
+def test_attributions_by_atom_add_up_to_those_by_input(mods):
+    torch = pytest.importorskip("torch")
+    import methods as me
+    import nets
+    import quarters as qu
+
+    torch.manual_seed(0)
+    c = len(qu.OWNER)
+    net = nets.Net("timexer", c, 3, 2, 1).eval()
+    torch.nn.init.normal_(net.head.weight, std=.1)
+
+    def tensors(n):
+        m = (torch.rand(n, 8, c) > .2).float()
+        m[:, -1] = 1
+        z = torch.randn(n, 8, c) * m
+        z[:, -1] = 0
+        return z, m, torch.randn(n, c), torch.zeros(n, 8), torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long), torch.zeros(n, dtype=torch.long)
+
+    x, b = tensors(2), tensors(3)
+    path, lrp, _ = me.net_parts(net, x, b, 4)
+    new, rel = qu.net_atoms(net, x, b, (4,))
+    np.testing.assert_allclose(new[4].sum(2), path.sum(2), atol=1e-5)
+    np.testing.assert_allclose(rel.sum(2), lrp.sum(2), atol=1e-5)
+
+
+def test_equal_correction_never_moves_away_from_values_with_the_same_total(mods):
+    pytest.importorskip("torch")
+    import quarters_read as qr
+
+    rng = np.random.default_rng(0)
+    real, shape = rng.normal(size=(20, 6, 3, 4)), rng.normal(size=(20, 6, 3, 4))
+    fixed = qr.equal(real.sum(2), shape)
+    np.testing.assert_allclose(fixed.sum(2), real.sum(2))
+    assert (((fixed - real) ** 2).sum(2) <= ((shape - real) ** 2).sum(2) + 1e-12).all()
