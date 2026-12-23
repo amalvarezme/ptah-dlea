@@ -128,7 +128,7 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **They do not give the same reasons** (`sums_parts.py`): the parts of the total correlate 0.97 to 1.00, youth 0.48 to 0.80, education 0.44 to 0.88, participation and employment 0.01 to 0.67.
 - **Shared reasons** (`agreed.py`; the three sums give the part the same sign): 0.78, 0.97, 0.91 and 0.90 of the saving of the five inputs by horizon, with 0.68, 0.73, 0.75 and 0.79 of their size. Their joint slope is not established as higher, against what was expected.
 - **Beyond size** (`judged.py`): with the shocks of economies and years, shared parts save 0.007 more than size explains as a mean of the horizons, [-0.005, 0.019], and 0.004 to 0.006 with four other draws of past origins. Not established. `agreed_checks.py` gives p values that ignore those shocks (0.0005 at two quarters) and should not be cited. On known targets, with the same size cuts for every input, inputs that act are 0.93 of the large shared parts and 0.75 of the other large ones; cuts by input gave a misleading 0.56 against 0.05.
-- **How far unrestricted models join their inputs** (`joined.py`): 0.33 to 0.46 of the movement of the trees and 0.33 to 0.41 of that of TimeXer is not a sum of single effects.
+- **How far unrestricted models join their inputs** (`joined.py`): what a sum of single effects misses, over the size of the movement, is 0.33 to 0.46 in the trees, 0.33 to 0.41 in TimeXer, 1.16 to 1.37 in TabICLv2 and 0.56 to 0.79 in their mean. It passes one when single effects miss by more than the forecast moves.
 
 ### After the review
 
