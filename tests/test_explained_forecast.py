@@ -208,3 +208,46 @@ def test_saving_of_the_parts_adds_up_to_the_error_saved(mods):
     f = b + parts.sum(1)
     total = sum(opened.saved(parts[:, j], f, y, b) for j in range(4))
     np.testing.assert_allclose(total, (y - b) ** 2 - (y - f) ** 2)
+
+
+def test_nested_shapley_values_add_up_and_find_a_product_inside_one_input(mods):
+    pytest.importorskip("torch")
+    import common as cm
+    import pieces as pc
+
+    rng = np.random.default_rng(0)
+    n, series = 6, len(cm.CHANNELS)
+    d = {"x": rng.normal(size=(n, 8, series)), "brk": np.zeros((n, 8), bool), "country": np.arange(n), "region": np.zeros(n, int), "end": np.full(n, 8002), "names": list("abcdef"), "regions": ["r"]}
+
+    def f(z):  # level of the total times its last-year change, plus the level of employment
+        x = z["x"]
+        k = cm.CHANNELS.index("emp15")
+        return np.repeat((x[:, -1, 0] * (x[:, -1, 0] - x[:, 3, 0]) + x[:, -1, k])[:, None], cm.H, 1)
+
+    idx, back = np.array([0, 1]), np.array([2, 3, 4])
+    phi = pc.owen(f, d, idx, back)
+    np.testing.assert_allclose(phi.sum((1, 2)), f({"x": d["x"][idx]}) - f({"x": d["x"][back]}).mean(0))
+    used = np.abs(phi).max((0, 3)) > 1e-12
+    emp = list(cm.GROUPS).index("employment")
+    assert used[0].tolist() == [True, True, False] and used[emp].tolist() == [True, False, False] and used.sum() == 3
+
+
+def test_coupled_pieces_add_up_to_the_part_of_each_input(mods):
+    pytest.importorskip("torch")
+    import pieces_read as pr
+
+    rng = np.random.default_rng(0)
+    part, shape = rng.normal(size=(5, 6, 4)), rng.normal(size=(5, 6, 3, 4))
+    np.testing.assert_allclose(pr.placed(part, shape).sum(2), part)
+    np.testing.assert_allclose(pr.placed(shape.sum(2), shape), shape)
+    np.testing.assert_allclose(pr.placed(part, np.zeros_like(shape)), np.repeat(part[:, :, None] / 3, 3, 2))
+
+
+def test_firm_reasons_need_the_sign_of_every_reading(mods):
+    pytest.importorskip("torch")
+    import hybrid as hy
+
+    p = {r: np.ones((1, 2, 1)) for r in hy.READINGS}
+    p["timexer lrp"] = np.array([[[1.0], [-1.0]]])
+    value, firm = hy.hybrid(p)
+    assert value.ravel().tolist() == [1, 1] and firm.ravel().tolist() == [True, False]

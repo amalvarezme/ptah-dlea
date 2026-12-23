@@ -35,14 +35,15 @@ def tree_models(d, part, allowed=None):
     cst = [set(map(int, [*g, *context])) for g in own] if allowed else None
     t = y[tr] / s[d["country"][tr]][:, None]
     m = [HistGradientBoostingRegressor(loss="absolute_error", max_iter=200, learning_rate=.05, max_leaf_nodes=8, min_samples_leaf=20, l2_regularization=1, random_state=0, interaction_cst=cst).fit(a[~np.isnan(t[:, h])], t[~np.isnan(t[:, h]), h]) for h in range(cm.H)]
-    return m, own, lambda idx: tables.features(d, idx, stats, True, s)[0], s
+    return m, own, lambda idx, at=d: tables.features(at, idx, stats, True, s)[0], s
 
 
-def tree_path(model, d, idx, back):
-    m, own, feat, s = model
+def tree_path(model, d, idx, back, own=None):
+    m, groups, feat, s = model
+    own = own or groups
     a, b = feat(idx), feat(back)
     ctx = np.setdiff1d(np.arange(a.shape[1]), np.concatenate(own))
-    out = np.zeros((len(idx), K, cm.H))
+    out = np.zeros((len(idx), len(own), cm.H))
     f = lambda x: np.column_stack([q.predict(x) for q in m])
     for i in range(len(idx)):
         at = lambda t: np.where(np.isnan(a[i] + b) | (t in (0, 1)), np.where(t < .5, b, a[i]), b + t * (a[i] - b))  # exact ends: rounding can cross a split
@@ -56,7 +57,7 @@ def tree_path(model, d, idx, back):
                 up[:, g], down[:, g] = hi[:, g], lo[:, g]
                 rows += [up, down]
         p = f(np.concatenate(rows)).reshape(-1, n, cm.H).mean(1)
-        base, moved = p[:STEPS + 1], p[STEPS + 1:].reshape(STEPS, K, 2, cm.H)
+        base, moved = p[:STEPS + 1], p[STEPS + 1:].reshape(STEPS, len(own), 2, cm.H)
         out[i] = .5 * ((moved[:, :, 0] - base[:-1, None]) + (base[1:, None] - moved[:, :, 1])).sum(0)
     return out * s[d["country"][idx]][:, None, None]
 
