@@ -88,3 +88,18 @@ def test_relation_inside_economies_ignores_their_means(mods):
     x = u + 3 * unit
     inside = np.divide(*bf.slope(np.ones(20), bf.within(x, unit), bf.within(t, unit)))
     assert inside == pytest.approx(-2) and np.divide(*bf.slope(np.ones(20), x, t)) > 0
+
+
+def test_a_later_document_adds_its_case_and_keeps_the_packets_already_read(reading, monkeypatch):
+    names, ends = np.array(["AAA", "BBB", "CCC"]), np.array([2013 * 4 + 2] * 3)
+    docs = {(c, 2013): ("report", "2013-11", f"text of {c}") for c in ("AAA", "BBB")}
+    monkeypatch.setattr(reading.ac, "documents", lambda root: docs)
+    monkeypatch.setattr(reading.cm, "load", lambda: {"names": names, "country": np.arange(3), "end": ends})
+    monkeypatch.setattr(reading.qr, "load", lambda: {"idx": np.arange(3)})
+    monkeypatch.setattr(reading, "DECOYS", 1)
+    first = reading.packets(None)
+    docs["CCC", 2013] = ("report", "2013-12", "text of CCC")
+    docs["AAA", 2013] = ("report", "2013-11", "changed")
+    assert [x["id"] for x in first[:2]] == ["AAA-2013", "BBB-2013"] and len(first) == 3
+    later = reading.packets(None, first)
+    assert later[:3] == first and [x["id"] for x in later[3:]] == ["CCC-2013"]

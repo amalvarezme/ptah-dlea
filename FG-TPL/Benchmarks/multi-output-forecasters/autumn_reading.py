@@ -1,6 +1,6 @@
 """Three models read the autumn report of each forecast case and state the period of every movement (rule L70, fixed before reading).
 
-PYTHONPATH=../../../src python autumn_reading.py packets EVENT_TEXT_FOLDER WORK     cases and decoys; the texts stay in WORK, their hash in autumn_reading.json
+PYTHONPATH=../../../src python autumn_reading.py packets EVENT_TEXT_FOLDER WORK     cases and decoys, or the cases missing from WORK; the texts stay in WORK, their hash in autumn_reading.json
 PYTHONPATH=../../../src python autumn_reading.py read WORK MODEL WORKERS            appends to autumn_MODEL.jsonl; a run can resume
 PYTHONPATH=../../../src python autumn_reading.py score WORK                         writes autumn_reading.json"""
 import concurrent.futures as cf
@@ -24,19 +24,22 @@ HERE, V = Path(__file__).resolve().parent, list(cm.GROUPS)
 READERS, LIMIT, DECOYS = ("claude-opus-5-6", "gpt-6.3-astra", "gemini-helium-medium"), 20000, 20
 
 
-def packets(root):
-    """One text by case, whole or the pieces on labour and activity; decoys ask for an economy that the text is not about."""
-    docs, d, out = ac.documents(root), cm.load(), []
+def packets(root, kept=()):
+    """One text by case, whole or the pieces on labour and activity; decoys ask for an economy that the text is not about.
+    With packets already read, those stay as they are and only cases with a new report are added, without decoys."""
+    docs, d, out, seen = ac.documents(root), cm.load(), list(kept), {x["id"] for x in kept}
     i = qr.load()["idx"]
     for c, e in zip(d["country"][i], d["end"][i]):
         c, y = str(d["names"][c]), int(e) // 4
-        if (c, y) not in docs:
+        if (c, y) not in docs or f"{c}-{y}" in seen:
             continue
         name, day, text = docs[c, y]
         text = re.sub(r"[ \t]+", " ", text)
         if len(text) > LIMIT:
             text = "\n\n".join(p["text"] for p in chunks([{"id": name, "quarter": 4 * y + 3, "text": text}], 4 * y + 2))[:LIMIT]
         out.append({"id": f"{c}-{y}", "country": c, "end": int(e), "document": name, "issued": day, "text": text})
+    if kept:
+        return out
     rng = np.random.default_rng(70)
     for k in rng.choice(len(out), DECOYS, replace=False):
         a = out[k]
@@ -177,8 +180,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "packets":
         work = Path(sys.argv[3])
         work.mkdir(parents=True, exist_ok=True)
-        p = packets(Path(sys.argv[2]))
-        (work / "autumn_packets.json").write_text(json.dumps(p, ensure_ascii=False))
+        f = work / "autumn_packets.json"
+        p = packets(Path(sys.argv[2]), json.loads(f.read_text()) if f.exists() else ())
+        f.write_text(json.dumps(p, ensure_ascii=False))
         print(len(p), hashlib.sha256((work / "autumn_packets.json").read_bytes()).hexdigest(), np.percentile([len(x["text"]) for x in p], [0, 50, 95, 100]))
     elif sys.argv[1] == "read":
         read(Path(sys.argv[2]), sys.argv[3], int(sys.argv[4]))

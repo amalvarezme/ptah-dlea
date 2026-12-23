@@ -1,17 +1,14 @@
 {
  "cases": 480,
- "with a report": 478,
- "missing": [
-  "PER-2024",
-  "PER-2025"
- ],
- "issued by December": 419,
+ "with a report": 480,
+ "missing": [],
+ "issued by December": 421,
  "with a sentence": {
   "total": 288,
   "youth": 4,
   "education": 0,
   "participation": 73,
-  "employment": 272,
+  "employment": 274,
   "long_term": 2
  },
  "by year": {
@@ -80,11 +77,11 @@
    28
   ],
   "2024": [
-   27,
+   28,
    28
   ],
   "2025": [
-   27,
+   28,
    28
   ]
  },
@@ -5405,6 +5402,18 @@
     "long_term": 0
    }
   },
+  "PER-2024": {
+   "document": "National report bcrp-reporte-inflacion",
+   "issued": "2024-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
   "POL-2024": {
    "document": "European Economic Forecast autumn 2024",
    "issued": "2024-11",
@@ -5726,6 +5735,18 @@
     "education": 0,
     "participation": 0,
     "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2025": {
+   "document": "National report bcrp-reporte-inflacion",
+   "issued": "2025-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
     "long_term": 0
    }
   },
