@@ -29,11 +29,11 @@ def load():
     return {k: np.concatenate([a[k] for a in f]) for k in f[0].files}
 
 
-def reading(s, name, d):
+def reading(s, name, d, members=M):
     """Origins, moves [pieces, cases, inputs] and targets of a reading; `quarters` joins the four and takes the season away."""
     names = ("stored", *rb.QUARTERS) if name == "quarters" else (name,)
     join = lambda k: np.concatenate([s[f"{n}_{k}"] for n in names])
-    idx, t = join("idx"), {m: {k: join(f"{m}_{k}") for k in ("owen", "base", "forecast")} for m in M}
+    idx, t = join("idx"), {m: {k: join(f"{m}_{k}") for k in ("owen", "base", "forecast")} for m in members}
     z = list(qr.moves(d, idx))
     if name == "quarters":
         a, q = d["country"][idx], d["end"][idx] % 4

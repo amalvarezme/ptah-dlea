@@ -234,3 +234,12 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 
 - **Two measures of the reports**, `gains.statements` in `observed.json`: how often a report states an observed movement of the last year and how often that movement is the one of the data. Own minus others, on the same input: 0.219 [0.132, 0.310]; Commission 0.194 [0.106, 0.294]; ECLAC and national 0.251 [0.130, 0.388]; issued by December 0.247 [0.151, 0.353]. The documented share joins both measures and is not established by December nor in 2017-2025.
 - **Slopes within economies** in the unit of the panel, `within economies` in `robust.json`: with level and last-year change together the whole forecast falls with the level within economies too, except in the trees at one quarter. Slopes standardised again after removing the means are not comparable with the pooled ones: the deviation of the level is 0.55 of that of the panel.
+
+### X5: a linear forecaster as a third reader
+
+`linear.py run`, `linear.py read`, `linear.json`; rule in L104, fixed before computing. A ridge on the features of the trees, with exact nested values in the readings of X2 and X3. Its sum misses the forecast by 3e-15.
+
+- **It expects the same of level and recent rise.** Whole forecast, every quarter without season, both in one regression: level -0.06, -0.12, -0.18, -0.23, last-year change +0.06, +0.16, +0.26, +0.39, all clear. Within economies the last-year change is clear at the four horizons and the level at two and three quarters.
+- **13 of the 18 firm relations are clear with the same sign in it, in every reading**: 12 of 14 levels (not the total at three and four quarters) and 1 of 4 last-year changes (the long-term share; employment is not).
+- **It divides the rise as the trees do**: low education +0.26 at four quarters, the total -0.01.
+- **It is the worse forecaster in 2012-2021**, path 0.771 against 0.706, difference -0.064 [-0.116, -0.024]; in 2022-2025 0.442 against 0.418, not established, -0.025 [-0.066, 0.015].

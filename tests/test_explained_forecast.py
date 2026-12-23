@@ -324,3 +324,34 @@ def test_equal_correction_never_moves_away_from_values_with_the_same_total(mods)
     fixed = qr.equal(real.sum(2), shape)
     np.testing.assert_allclose(fixed.sum(2), real.sum(2))
     assert (((fixed - real) ** 2).sum(2) <= ((shape - real) ** 2).sum(2) + 1e-12).all()
+
+
+def test_linear_reader_is_the_ridge_of_the_tables_and_its_parts_add_up(mods):
+    pytest.importorskip("torch")
+    import common as cm
+    import linear
+    import quarters as qu
+    import tables
+
+    rng = np.random.default_rng(0)
+    n = 160
+    d = {"x": rng.normal(size=(n, 8, len(qu.OWNER))), "brk": np.zeros((n, 8), bool), "country": np.arange(n) % 4, "region": np.arange(n) % 2, "end": 8000 + np.arange(n) // 4, "names": list("abcd"), "regions": ["r", "s"]}
+    d["x"][3, 2, 1] = np.nan
+    y = np.repeat((d["x"][:, 7, 0] - d["x"][:, 3, 0])[:, None], cm.H, 1)
+    part, idx = (np.arange(120), y), np.arange(120, n)
+    f = linear.model(d, part, 1.0)
+    at = {k: d[k][idx] for k in ("x", "brk", "country", "region", "end")} | {"names": d["names"], "regions": d["regions"]}
+    np.testing.assert_allclose(f(at), tables.fit_predict("ridge", True, d, part, idx, 1.0))
+    d["atoms"] = qu.atoms(d["x"])
+    back = np.arange(5)
+    owen, base, whole = linear.rb.parts(f, d, 130, lambda on: np.repeat(back[None], len(on), 0))
+    np.testing.assert_allclose(owen.sum((0, 1)) + base, whole)
+    np.testing.assert_allclose(whole, f(at)[10])
+    assert np.abs(owen[0, 1]).min() > 3 * np.abs(owen[1:]).max()  # the last-year change of the first input is what made the target
+
+
+def test_sign_of_a_slope_is_zero_when_its_interval_holds_zero(mods):
+    pytest.importorskip("torch")
+    import linear
+
+    assert linear.sign({"both": [[.1, .2], [-.2, -.1], [-.1, .1], [0., .1]]}) == [1, -1, 0, 0]
