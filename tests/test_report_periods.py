@@ -78,3 +78,13 @@ def test_a_row_of_a_table_is_marked_and_a_sentence_with_figures_is_not(reading):
     text = "Employment\n\n0.7\n\n1.4\n\n1.6 The unemployment rate rose from 5.6% in 2012 to 5.9% in 2013."
     kind = lambda q: reading.checked({"end": 2013 * 4 + 2, "text": text}, {"variables": dict.fromkeys(reading.V, {"direction": "rise", "from_quarter": "2013Q1", "to_quarter": "2013Q4", "kind": "estimate", "quote": q})})["total"][2]  # noqa: E731
     assert kind("Employment\n\n0.7\n\n1.4\n\n1.6") == "table" and kind("The unemployment rate rose from 5.6% in 2012 to 5.9% in 2013.") == "estimate"
+
+
+def test_relation_inside_economies_ignores_their_means(mods):
+    import by_forecaster as bf
+
+    unit, u = np.repeat(np.arange(4), 5), np.tile(np.arange(5.), 4)
+    t = -2 * u + 10 * unit
+    x = u + 3 * unit
+    inside = np.divide(*bf.slope(np.ones(20), bf.within(x, unit), bf.within(t, unit)))
+    assert inside == pytest.approx(-2) and np.divide(*bf.slope(np.ones(20), x, t)) > 0
