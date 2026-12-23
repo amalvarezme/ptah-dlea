@@ -307,6 +307,40 @@
 ]
 }
 },
+"all, 2022-2025": {
+"cases": 112,
+"own minus others": {
+"value": 0.03921006479518667,
+"both": [
+-0.030007353308562208,
+0.11099898536320194
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.031026287878720114,
+"both": [
+-0.029229353162141095,
+0.09870203340301144
+]
+}
+},
+"all, 2022-2025, by December": {
+"cases": 102,
+"own minus others": {
+"value": 0.026028813074161744,
+"both": [
+-0.05527516689473761,
+0.107536541251775
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.03241736502154314,
+"both": [
+-0.0325210935329868,
+0.10190767357925415
+]
+}
+},
 "Commission": {
 "cases": 381,
 "own minus others": {
@@ -372,6 +406,40 @@
 "both": [
 -0.026953706115656322,
 0.0708487194715822
+]
+}
+},
+"Commission, 2022-2025": {
+"cases": 87,
+"own minus others": {
+"value": 0.0023870232179689626,
+"both": [
+-0.08039785538463534,
+0.09742104789964458
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0296929511747716,
+"both": [
+-0.039638209280002897,
+0.11561493946228077
+]
+}
+},
+"Commission, 2022-2025, by December": {
+"cases": 87,
+"own minus others": {
+"value": 0.0023870232179689626,
+"both": [
+-0.08039785538463534,
+0.09742104789964458
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0296929511747716,
+"both": [
+-0.039638209280002897,
+0.11561493946228077
 ]
 }
 },
@@ -459,110 +527,152 @@
 0.12755347694145597
 ]
 }
+},
+"ECLAC or national, 2022-2025": {
+"cases": 25,
+"own minus others": {
+"value": 0.16735424948390432,
+"both": [
+0.004844626637774056,
+0.3116735508323505
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.03566629960846096,
+"both": [
+-0.11968594727984967,
+0.1639003790967972
+]
+}
+},
+"ECLAC or national, 2022-2025, by December": {
+"cases": 15,
+"own minus others": {
+"value": 0.16315119424007996,
+"both": [
+-0.041725209830508245,
+0.3743550372466627
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.04821896533281803,
+"both": [
+-0.1743599081294195,
+0.23921289873904517
+]
+}
 }
 },
 "statements": {
 "all": {
 "cases": 480,
-"statements": 425,
-"statements for each case": 0.8854166666666666,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
 "right": {
-"value": 0.6894117647058824,
+"value": 0.6926713947990544,
 "both": [
-0.6049057474756918,
-0.76957576654823
+0.6089080262192886,
+0.7720462844106869
 ]
 },
 "own minus others": {
-"value": 0.21906435802957916,
+"value": 0.22048971251833324,
 "both": [
-0.1322447949858214,
-0.3099697458307927
+0.13275552570069918,
+0.31156389520599326
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.19014515949999822,
+"value": 0.19171695580673137,
 "both": [
-0.10222241441164412,
-0.2838342896566314
+0.10255280790835529,
+0.2872484296112581
 ]
 }
 },
 "all, by December": {
 "cases": 421,
-"statements": 323,
-"statements for each case": 0.7672209026128266,
+"statements": 322,
+"statements for each case": 0.7648456057007126,
+"compared": 309,
+"compared in the same kind of source": 304,
 "right": {
-"value": 0.7027863777089783,
+"value": 0.7049689440993789,
 "both": [
-0.5994650281242357,
-0.7952472530411802
+0.6039535520372313,
+0.7969519704433496
 ]
 },
 "own minus others": {
-"value": 0.2471188846995299,
+"value": 0.24835140587567775,
 "both": [
-0.15060497919989285,
-0.3531306270257742
+0.15169647487577842,
+0.35364557119343215
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.20523005227923263,
+"value": 0.20617927394243185,
 "both": [
-0.10070901803741476,
+0.10085685817554825,
 0.3153791170821416
 ]
 }
 },
 "all, after December": {
 "cases": 59,
-"statements": 102,
-"statements for each case": 1.728813559322034,
+"statements": 101,
+"statements for each case": 1.7118644067796611,
+"compared": 100,
+"compared in the same kind of source": 97,
 "right": {
-"value": 0.6470588235294118,
+"value": 0.6534653465346535,
 "both": [
-0.48382776497695856,
-0.7963293650793649
+0.48957779255319145,
+0.808522591441549
 ]
 },
 "own minus others": {
-"value": 0.1329564048841859,
+"value": 0.1343970800441389,
 "both": [
--0.00052807831152408,
-0.2690612075207023
+-0.0005240815089661266,
+0.27220047757475063
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.14319727891156467,
+"value": 0.14639175257731962,
 "both": [
 -0.03122915536263338,
-0.3135569955406911
+0.32674462854448705
 ]
 }
 },
 "all, 2008-2016": {
 "cases": 230,
-"statements": 209,
-"statements for each case": 0.908695652173913,
+"statements": 207,
+"statements for each case": 0.9,
+"compared": 196,
+"compared in the same kind of source": 191,
 "right": {
-"value": 0.69377990430622,
+"value": 0.7004830917874396,
 "both": [
-0.5784742372285238,
-0.803111409368042
+0.585635359116022,
+0.8080444022668948
 ]
 },
 "own minus others": {
-"value": 0.30983062952759927,
+"value": 0.3137311526342139,
 "both": [
-0.19071703299266413,
-0.42007891781246914
+0.19751049565151693,
+0.42440627728851976
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.2793075088411876,
+"value": 0.2835410953212001,
 "both": [
-0.14673921675950075,
-0.3981669473102981
+0.14921709878920125,
+0.40468195124053513
 ]
 }
 },
@@ -570,6 +680,8 @@
 "cases": 250,
 "statements": 216,
 "statements for each case": 0.864,
+"compared": 213,
+"compared in the same kind of source": 210,
 "right": {
 "value": 0.6851851851851852,
 "both": [
@@ -592,81 +704,143 @@
 ]
 }
 },
-"Commission": {
-"cases": 381,
-"statements": 243,
-"statements for each case": 0.6377952755905512,
+"all, 2022-2025": {
+"cases": 112,
+"statements": 111,
+"statements for each case": 0.9910714285714286,
+"compared": 111,
+"compared in the same kind of source": 111,
 "right": {
-"value": 0.6748971193415638,
+"value": 0.5855855855855856,
 "both": [
-0.577980779293264,
-0.7717062033634035
+0.3979533858998145,
+0.7666729323308271
 ]
 },
 "own minus others": {
-"value": 0.19417312379497256,
+"value": 0.09173904615081087,
 "both": [
-0.10624275412376907,
-0.2943118263198846
+-0.06891984085621919,
+0.2400041800077802
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.13338569002285816,
+"value": 0.09508079508079507,
 "both": [
-0.02787959496333275,
-0.25720425827827137
+-0.07134012345679012,
+0.23502386274927253
+]
+}
+},
+"all, 2022-2025, by December": {
+"cases": 102,
+"statements": 88,
+"statements for each case": 0.8627450980392157,
+"compared": 88,
+"compared in the same kind of source": 88,
+"right": {
+"value": 0.6136363636363636,
+"both": [
+0.4,
+0.8048999824530618
+]
+},
+"own minus others": {
+"value": 0.14720582447855177,
+"both": [
+0.0030051922084623275,
+0.2859942670903262
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.14625721500721503,
+"both": [
+-0.00291533957845434,
+0.2837490323983474
+]
+}
+},
+"Commission": {
+"cases": 381,
+"statements": 242,
+"statements for each case": 0.6351706036745407,
+"compared": 230,
+"compared in the same kind of source": 225,
+"right": {
+"value": 0.6776859504132231,
+"both": [
+0.5829069259340179,
+0.7742004118050789
+]
+},
+"own minus others": {
+"value": 0.19559879024073398,
+"both": [
+0.10731100426887585,
+0.2967795823911124
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.134348885682219,
+"both": [
+0.029550862822973676,
+0.2579566654130992
 ]
 }
 },
 "Commission, by December": {
 "cases": 381,
-"statements": 243,
-"statements for each case": 0.6377952755905512,
+"statements": 242,
+"statements for each case": 0.6351706036745407,
+"compared": 230,
+"compared in the same kind of source": 225,
 "right": {
-"value": 0.6748971193415638,
+"value": 0.6776859504132231,
 "both": [
-0.577980779293264,
-0.7717062033634035
+0.5829069259340179,
+0.7742004118050789
 ]
 },
 "own minus others": {
-"value": 0.19417312379497256,
+"value": 0.19559879024073398,
 "both": [
-0.10624275412376907,
-0.2943118263198846
+0.10731100426887585,
+0.2967795823911124
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.13338569002285816,
+"value": 0.134348885682219,
 "both": [
-0.02787959496333275,
-0.25720425827827137
+0.029550862822973676,
+0.2579566654130992
 ]
 }
 },
 "Commission, 2008-2016": {
 "cases": 186,
-"statements": 126,
-"statements for each case": 0.6774193548387096,
+"statements": 125,
+"statements for each case": 0.6720430107526881,
+"compared": 116,
+"compared in the same kind of source": 113,
 "right": {
-"value": 0.6666666666666666,
+"value": 0.672,
 "both": [
-0.5287828947368421,
-0.8
+0.5333223684210526,
+0.800031055900621
 ]
 },
 "own minus others": {
-"value": 0.2626845376845377,
+"value": 0.26610190575707815,
 "both": [
-0.12162901620798242,
-0.3970487847488174
+0.12591131194902203,
+0.40355664456980767
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.20707323865218602,
+"value": 0.2096432083157747,
 "both": [
-0.033154094713544885,
-0.38806321946946937
+0.03407209038306599,
+0.3890978335462038
 ]
 }
 },
@@ -674,6 +848,8 @@
 "cases": 195,
 "statements": 117,
 "statements for each case": 0.6,
+"compared": 114,
+"compared in the same kind of source": 112,
 "right": {
 "value": 0.6837606837606838,
 "both": [
@@ -696,29 +872,87 @@
 ]
 }
 },
-"ECLAC or national": {
-"cases": 99,
-"statements": 182,
-"statements for each case": 1.8383838383838385,
+"Commission, 2022-2025": {
+"cases": 87,
+"statements": 60,
+"statements for each case": 0.6896551724137931,
+"compared": 60,
+"compared in the same kind of source": 60,
 "right": {
-"value": 0.7087912087912088,
+"value": 0.5666666666666667,
 "both": [
-0.589070453655535,
-0.8292682926829268
+0.36363636363636365,
+0.75
 ]
 },
 "own minus others": {
-"value": 0.25100810863065764,
+"value": 0.12303009082420847,
 "both": [
-0.12964071637613983,
-0.38758847497282534
+-0.07847902319743195,
+0.32899848027180123
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.262617702448211,
+"value": 0.11201058201058202,
 "both": [
-0.1310280606439868,
-0.40608242343972073
+-0.09389902255060419,
+0.3163836477987417
+]
+}
+},
+"Commission, 2022-2025, by December": {
+"cases": 87,
+"statements": 60,
+"statements for each case": 0.6896551724137931,
+"compared": 60,
+"compared in the same kind of source": 60,
+"right": {
+"value": 0.5666666666666667,
+"both": [
+0.36363636363636365,
+0.75
+]
+},
+"own minus others": {
+"value": 0.12303009082420847,
+"both": [
+-0.07847902319743195,
+0.32899848027180123
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.11201058201058202,
+"both": [
+-0.09389902255060419,
+0.3163836477987417
+]
+}
+},
+"ECLAC or national": {
+"cases": 99,
+"statements": 181,
+"statements for each case": 1.8282828282828283,
+"compared": 179,
+"compared in the same kind of source": 176,
+"right": {
+"value": 0.712707182320442,
+"both": [
+0.59106988783434,
+0.8372181560618581
+]
+},
+"own minus others": {
+"value": 0.2524724618135726,
+"both": [
+0.12964071637613983,
+0.3900583600609791
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2650568181818182,
+"both": [
+0.13403303303303302,
+0.4156361788617885
 ]
 }
 },
@@ -726,6 +960,8 @@
 "cases": 40,
 "statements": 80,
 "statements for each case": 2.0,
+"compared": 79,
+"compared in the same kind of source": 79,
 "right": {
 "value": 0.7875,
 "both": [
@@ -736,7 +972,7 @@
 "own minus others": {
 "value": 0.401934970382476,
 "both": [
-0.23193211780235515,
+0.23314711374391364,
 0.5768953314277936
 ]
 },
@@ -750,53 +986,57 @@
 },
 "ECLAC or national, after December": {
 "cases": 59,
-"statements": 102,
-"statements for each case": 1.728813559322034,
+"statements": 101,
+"statements for each case": 1.7118644067796611,
+"compared": 100,
+"compared in the same kind of source": 97,
 "right": {
-"value": 0.6470588235294118,
+"value": 0.6534653465346535,
 "both": [
-0.48382776497695856,
-0.7963293650793649
+0.48957779255319145,
+0.808522591441549
 ]
 },
 "own minus others": {
-"value": 0.1329564048841859,
+"value": 0.1343970800441389,
 "both": [
--0.00052807831152408,
-0.2690612075207023
+-0.0005240815089661266,
+0.27220047757475063
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.14319727891156467,
+"value": 0.14639175257731962,
 "both": [
 -0.03122915536263338,
-0.3135569955406911
+0.32674462854448705
 ]
 }
 },
 "ECLAC or national, 2008-2016": {
 "cases": 44,
-"statements": 83,
-"statements for each case": 1.8863636363636365,
+"statements": 82,
+"statements for each case": 1.8636363636363635,
+"compared": 80,
+"compared in the same kind of source": 78,
 "right": {
-"value": 0.7349397590361446,
+"value": 0.7439024390243902,
 "both": [
-0.5692045454545455,
-0.8863743567753001
+0.5894427244582043,
+0.8974999999999996
 ]
 },
 "own minus others": {
-"value": 0.37793053996757703,
+"value": 0.3827935606060606,
 "both": [
-0.19143409835369818,
-0.5500052053302581
+0.19751073523250945,
+0.5574833288955309
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.38354430379746834,
+"value": 0.3905982905982906,
 "both": [
-0.15158189273049646,
-0.5725983436852998
+0.1574830262930289,
+0.5896579071969698
 ]
 }
 },
@@ -804,6 +1044,8 @@
 "cases": 55,
 "statements": 99,
 "statements for each case": 1.8,
+"compared": 99,
+"compared in the same kind of source": 98,
 "right": {
 "value": 0.6868686868686869,
 "both": [
@@ -823,6 +1065,62 @@
 "both": [
 -5.341880341879877e-06,
 0.3502822370704612
+]
+}
+},
+"ECLAC or national, 2022-2025": {
+"cases": 25,
+"statements": 51,
+"statements for each case": 2.04,
+"compared": 51,
+"compared in the same kind of source": 51,
+"right": {
+"value": 0.6078431372549019,
+"both": [
+0.3,
+0.848522727272727
+]
+},
+"own minus others": {
+"value": 0.054926052417401915,
+"both": [
+-0.17205182786280654,
+0.23643361650880443
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.07516339869281048,
+"both": [
+-0.19844878472222222,
+0.26596173644474946
+]
+}
+},
+"ECLAC or national, 2022-2025, by December": {
+"cases": 15,
+"statements": 28,
+"statements for each case": 1.8666666666666667,
+"compared": 28,
+"compared in the same kind of source": 28,
+"right": {
+"value": 0.7142857142857143,
+"both": [
+0.2100369458128079,
+1.0
+]
+},
+"own minus others": {
+"value": 0.19901096802357313,
+"both": [
+0.049344544344544355,
+0.29670329670329676
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2196428571428571,
+"both": [
+0.06072989510489511,
+0.32142857142857145
 ]
 }
 }
@@ -877,6 +1175,1937 @@
 }
 }
 },
+"statements, wider rule": {
+"all": {
+"cases": 480,
+"statements": 910,
+"statements for each case": 1.8958333333333333,
+"compared": 898,
+"compared in the same kind of source": 892,
+"right": {
+"value": 0.6604395604395604,
+"both": [
+0.5872992801771871,
+0.7310937116187667
+]
+},
+"own minus others": {
+"value": 0.18734424123465324,
+"both": [
+0.12808095212597517,
+0.25025032978832384
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.16517029235790948,
+"both": [
+0.10558739362284407,
+0.22977695806965226
+]
+}
+},
+"all, by December": {
+"cases": 421,
+"statements": 801,
+"statements for each case": 1.9026128266033253,
+"compared": 789,
+"compared in the same kind of source": 786,
+"right": {
+"value": 0.6604244694132334,
+"both": [
+0.5808397783808231,
+0.7395796539587952
+]
+},
+"own minus others": {
+"value": 0.18922176897286258,
+"both": [
+0.12994060225125645,
+0.25538540418621164
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1664315955681789,
+"both": [
+0.10399458096697238,
+0.2335631780462407
+]
+}
+},
+"all, after December": {
+"cases": 59,
+"statements": 109,
+"statements for each case": 1.847457627118644,
+"compared": 109,
+"compared in the same kind of source": 106,
+"right": {
+"value": 0.6605504587155964,
+"both": [
+0.5042735042735043,
+0.8034188034188035
+]
+},
+"own minus others": {
+"value": 0.17375369641403693,
+"both": [
+0.03520157718931048,
+0.30785844659951783
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.15581761006289313,
+"both": [
+0.007022727272727278,
+0.3227708333333333
+]
+}
+},
+"all, 2008-2016": {
+"cases": 230,
+"statements": 426,
+"statements for each case": 1.8521739130434782,
+"compared": 417,
+"compared in the same kind of source": 414,
+"right": {
+"value": 0.6737089201877934,
+"both": [
+0.5747923386006955,
+0.7701727450892772
+]
+},
+"own minus others": {
+"value": 0.2662209772383446,
+"both": [
+0.18831354632819142,
+0.3375682308344772
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.24062276013497583,
+"both": [
+0.16569133594831564,
+0.3162225552453817
+]
+}
+},
+"all, 2017-2025": {
+"cases": 250,
+"statements": 484,
+"statements for each case": 1.936,
+"compared": 481,
+"compared in the same kind of source": 478,
+"right": {
+"value": 0.6487603305785123,
+"both": [
+0.537493083501006,
+0.7522541401155898
+]
+},
+"own minus others": {
+"value": 0.11896253871170258,
+"both": [
+0.044999011405850685,
+0.20275937194982888
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.09982024704471822,
+"both": [
+0.031591430653317924,
+0.17358542616769743
+]
+}
+},
+"all, 2022-2025": {
+"cases": 112,
+"statements": 218,
+"statements for each case": 1.9464285714285714,
+"compared": 218,
+"compared in the same kind of source": 217,
+"right": {
+"value": 0.5412844036697247,
+"both": [
+0.3933438897993533,
+0.669629365645046
+]
+},
+"own minus others": {
+"value": 0.11145857200903073,
+"both": [
+-0.020476730732897717,
+0.2390559594378029
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.11558937666747515,
+"both": [
+-0.01214851719718797,
+0.2338473030212215
+]
+}
+},
+"all, 2022-2025, by December": {
+"cases": 102,
+"statements": 195,
+"statements for each case": 1.911764705882353,
+"compared": 195,
+"compared in the same kind of source": 194,
+"right": {
+"value": 0.5487179487179488,
+"both": [
+0.4,
+0.6812375942834458
+]
+},
+"own minus others": {
+"value": 0.14256529794991332,
+"both": [
+0.031540519689213335,
+0.25042323379626885
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.14123485259540602,
+"both": [
+0.029351474954261818,
+0.24260373351218412
+]
+}
+},
+"Commission": {
+"cases": 381,
+"statements": 717,
+"statements for each case": 1.8818897637795275,
+"compared": 706,
+"compared in the same kind of source": 703,
+"right": {
+"value": 0.6471408647140865,
+"both": [
+0.567948092619835,
+0.7274193896630494
+]
+},
+"own minus others": {
+"value": 0.1646385281055342,
+"both": [
+0.1113900651641253,
+0.2269840612040984
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.13916344350391932,
+"both": [
+0.08053480360338822,
+0.2057962600062292
+]
+}
+},
+"Commission, by December": {
+"cases": 381,
+"statements": 717,
+"statements for each case": 1.8818897637795275,
+"compared": 706,
+"compared in the same kind of source": 703,
+"right": {
+"value": 0.6471408647140865,
+"both": [
+0.567948092619835,
+0.7274193896630494
+]
+},
+"own minus others": {
+"value": 0.1646385281055342,
+"both": [
+0.1113900651641253,
+0.2269840612040984
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.13916344350391932,
+"both": [
+0.08053480360338822,
+0.2057962600062292
+]
+}
+},
+"Commission, 2008-2016": {
+"cases": 186,
+"statements": 339,
+"statements for each case": 1.8225806451612903,
+"compared": 331,
+"compared in the same kind of source": 330,
+"right": {
+"value": 0.6548672566371682,
+"both": [
+0.537354090811737,
+0.7666896024464831
+]
+},
+"own minus others": {
+"value": 0.22758096950954493,
+"both": [
+0.146979521691384,
+0.307446227588591
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.20045804857337368,
+"both": [
+0.11761777855035534,
+0.28450633528173536
+]
+}
+},
+"Commission, 2017-2025": {
+"cases": 195,
+"statements": 378,
+"statements for each case": 1.9384615384615385,
+"compared": 375,
+"compared in the same kind of source": 373,
+"right": {
+"value": 0.6402116402116402,
+"both": [
+0.5169583897940973,
+0.7467856710271317
+]
+},
+"own minus others": {
+"value": 0.10908133315959401,
+"both": [
+0.0429676525128955,
+0.18593230836138475
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0849349725309436,
+"both": [
+0.013903474521294394,
+0.16509472838178332
+]
+}
+},
+"Commission, 2022-2025": {
+"cases": 87,
+"statements": 166,
+"statements for each case": 1.9080459770114941,
+"compared": 166,
+"compared in the same kind of source": 165,
+"right": {
+"value": 0.5240963855421686,
+"both": [
+0.37573863636363636,
+0.6506356919390266
+]
+},
+"own minus others": {
+"value": 0.1379185246393209,
+"both": [
+0.01247743847517943,
+0.26251309416705687
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1299973418394471,
+"both": [
+-0.0053646247858125905,
+0.2547243168987442
+]
+}
+},
+"Commission, 2022-2025, by December": {
+"cases": 87,
+"statements": 166,
+"statements for each case": 1.9080459770114941,
+"compared": 166,
+"compared in the same kind of source": 165,
+"right": {
+"value": 0.5240963855421686,
+"both": [
+0.37573863636363636,
+0.6506356919390266
+]
+},
+"own minus others": {
+"value": 0.1379185246393209,
+"both": [
+0.01247743847517943,
+0.26251309416705687
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1299973418394471,
+"both": [
+-0.0053646247858125905,
+0.2547243168987442
+]
+}
+},
+"ECLAC or national": {
+"cases": 99,
+"statements": 193,
+"statements for each case": 1.9494949494949494,
+"compared": 192,
+"compared in the same kind of source": 189,
+"right": {
+"value": 0.7098445595854922,
+"both": [
+0.5954960263085777,
+0.8171008869179599
+]
+},
+"own minus others": {
+"value": 0.2708350405531848,
+"both": [
+0.14704266409398667,
+0.40164987686952314
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2619047619047619,
+"both": [
+0.1383366363939557,
+0.39375217048145217
+]
+}
+},
+"ECLAC or national, by December": {
+"cases": 40,
+"statements": 84,
+"statements for each case": 2.1,
+"compared": 83,
+"compared in the same kind of source": 83,
+"right": {
+"value": 0.7738095238095238,
+"both": [
+0.5882119514472456,
+0.920015873015873
+]
+},
+"own minus others": {
+"value": 0.3983274081576079,
+"both": [
+0.21714342499358752,
+0.5809671322943245
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.39738955823293176,
+"both": [
+0.23734212924025794,
+0.5776279909973939
+]
+}
+},
+"ECLAC or national, after December": {
+"cases": 59,
+"statements": 109,
+"statements for each case": 1.847457627118644,
+"compared": 109,
+"compared in the same kind of source": 106,
+"right": {
+"value": 0.6605504587155964,
+"both": [
+0.5042735042735043,
+0.8034188034188035
+]
+},
+"own minus others": {
+"value": 0.17375369641403693,
+"both": [
+0.03520157718931048,
+0.30785844659951783
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.15581761006289313,
+"both": [
+0.007022727272727278,
+0.3227708333333333
+]
+}
+},
+"ECLAC or national, 2008-2016": {
+"cases": 44,
+"statements": 87,
+"statements for each case": 1.9772727272727273,
+"compared": 86,
+"compared in the same kind of source": 84,
+"right": {
+"value": 0.7471264367816092,
+"both": [
+0.6,
+0.8918918918918919
+]
+},
+"own minus others": {
+"value": 0.414940076752678,
+"both": [
+0.26046189353804533,
+0.5638098885526818
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.39841269841269844,
+"both": [
+0.20769067796610174,
+0.5735401348039215
+]
+}
+},
+"ECLAC or national, 2017-2025": {
+"cases": 55,
+"statements": 106,
+"statements for each case": 1.9272727272727272,
+"compared": 106,
+"compared in the same kind of source": 105,
+"right": {
+"value": 0.6792452830188679,
+"both": [
+0.5077983469202899,
+0.8431409130816505
+]
+},
+"own minus others": {
+"value": 0.15391963382529417,
+"both": [
+0.004016587797054326,
+0.3426366913670578
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.15269841269841272,
+"both": [
+0.0032401819923371703,
+0.3121393469931698
+]
+}
+},
+"ECLAC or national, 2022-2025": {
+"cases": 25,
+"statements": 52,
+"statements for each case": 2.08,
+"compared": 52,
+"compared in the same kind of source": 52,
+"right": {
+"value": 0.5961538461538461,
+"both": [
+0.3,
+0.8333333333333334
+]
+},
+"own minus others": {
+"value": 0.026990261689258346,
+"both": [
+-0.1964349917793072,
+0.21522071678321672
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.06987179487179489,
+"both": [
+-0.19844878472222222,
+0.25680010893246186
+]
+}
+},
+"ECLAC or national, 2022-2025, by December": {
+"cases": 15,
+"statements": 29,
+"statements for each case": 1.9333333333333333,
+"compared": 29,
+"compared in the same kind of source": 29,
+"right": {
+"value": 0.6896551724137931,
+"both": [
+0.2100369458128079,
+0.9655172413793104
+]
+},
+"own minus others": {
+"value": 0.16916406931399436,
+"both": [
+0.03002070393374742,
+0.2721091137123746
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.20517241379310344,
+"both": [
+0.06072989510489511,
+0.30378561253561254
+]
+}
+}
+},
+"forecaster minus no forecaster, wider rule": {
+"value": 0.021942610560525377,
+"both": [
+0.0007260509737647354,
+0.04535903241686852
+]
+},
+"statements by year": {
+"2008": {
+"observed": {
+"cases": 23,
+"statements": 28,
+"statements for each case": 1.2173913043478262,
+"compared": 27,
+"compared in the same kind of source": 26,
+"right": {
+"value": 0.7142857142857143,
+"both": [
+0.5454545454545454,
+0.8572420634920629
+]
+},
+"own minus others": {
+"value": 0.391358024691358,
+"both": [
+0.2446807359307359,
+0.5369276556776555
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.398962148962149,
+"both": [
+0.21107560568086886,
+0.5761445957693421
+]
+}
+},
+"wider rule": {
+"cases": 23,
+"statements": 48,
+"statements for each case": 2.0869565217391304,
+"compared": 47,
+"compared in the same kind of source": 47,
+"right": {
+"value": 0.6458333333333334,
+"both": [
+0.5192307692307693,
+0.7755102040816326
+]
+},
+"own minus others": {
+"value": 0.2986322188449848,
+"both": [
+0.18128324468085108,
+0.42907469833171336
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2993324989570296,
+"both": [
+0.1527698579431773,
+0.45166771165830677
+]
+}
+}
+},
+"2009": {
+"observed": {
+"cases": 23,
+"statements": 18,
+"statements for each case": 0.782608695652174,
+"compared": 18,
+"compared in the same kind of source": 17,
+"right": {
+"value": 0.9444444444444444,
+"both": [
+0.8181818181818182,
+1.0
+]
+},
+"own minus others": {
+"value": 0.45694444444444443,
+"both": [
+0.3269230769230769,
+0.5673940217391304
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.23529411764705882,
+"both": [
+9.234066502891928e-18,
+0.4333333333333334
+]
+}
+},
+"wider rule": {
+"cases": 23,
+"statements": 40,
+"statements for each case": 1.7391304347826086,
+"compared": 40,
+"compared in the same kind of source": 39,
+"right": {
+"value": 0.95,
+"both": [
+0.8709040747028862,
+1.0
+]
+},
+"own minus others": {
+"value": 0.2455882352941176,
+"both": [
+0.1503191380718954,
+0.34690867337926157
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.10256410256410256,
+"both": [
+2.9197666926292495e-18,
+0.20743055555555545
+]
+}
+}
+},
+"2010": {
+"observed": {
+"cases": 23,
+"statements": 22,
+"statements for each case": 0.9565217391304348,
+"compared": 20,
+"compared in the same kind of source": 19,
+"right": {
+"value": 0.6363636363636364,
+"both": [
+0.5,
+0.75
+]
+},
+"own minus others": {
+"value": 0.30625,
+"both": [
+0.155448717948718,
+0.49264972293265136
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.23508771929824562,
+"both": [
+-0.03924406604747161,
+0.451529356060606
+]
+}
+},
+"wider rule": {
+"cases": 23,
+"statements": 50,
+"statements for each case": 2.1739130434782608,
+"compared": 48,
+"compared in the same kind of source": 48,
+"right": {
+"value": 0.68,
+"both": [
+0.56,
+0.7959183673469388
+]
+},
+"own minus others": {
+"value": 0.32664473684210527,
+"both": [
+0.2472475589426054,
+0.4010355263157895
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2569444444444445,
+"both": [
+0.1666542658730159,
+0.34653486394557803
+]
+}
+}
+},
+"2011": {
+"observed": {
+"cases": 26,
+"statements": 19,
+"statements for each case": 0.7307692307692307,
+"compared": 16,
+"compared in the same kind of source": 16,
+"right": {
+"value": 0.6842105263157895,
+"both": [
+0.5454545454545454,
+0.875
+]
+},
+"own minus others": {
+"value": 0.2838541666666667,
+"both": [
+0.10936879960317461,
+0.4833449074074074
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.31770833333333337,
+"both": [
+0.1388888888888889,
+0.5098192401960783
+]
+}
+},
+"wider rule": {
+"cases": 26,
+"statements": 43,
+"statements for each case": 1.6538461538461537,
+"compared": 41,
+"compared in the same kind of source": 41,
+"right": {
+"value": 0.6976744186046512,
+"both": [
+0.5681664619164619,
+0.828588850174216
+]
+},
+"own minus others": {
+"value": 0.3239908714876622,
+"both": [
+0.19259596970007864,
+0.44908077485380116
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.3307926829268293,
+"both": [
+0.20535714285714285,
+0.45102289789789785
+]
+}
+}
+},
+"2012": {
+"observed": {
+"cases": 26,
+"statements": 22,
+"statements for each case": 0.8461538461538461,
+"compared": 21,
+"compared in the same kind of source": 19,
+"right": {
+"value": 0.6818181818181818,
+"both": [
+0.4230769230769231,
+0.8947368421052632
+]
+},
+"own minus others": {
+"value": 0.32789115646258504,
+"both": [
+0.0676043956043956,
+0.5672767857142855
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.3649122807017544,
+"both": [
+0.07072916666666669,
+0.6194115942028982
+]
+}
+},
+"wider rule": {
+"cases": 26,
+"statements": 50,
+"statements for each case": 1.9230769230769231,
+"compared": 49,
+"compared in the same kind of source": 48,
+"right": {
+"value": 0.62,
+"both": [
+0.4650737379466818,
+0.7555555555555555
+]
+},
+"own minus others": {
+"value": 0.27096963187188744,
+"both": [
+0.14343286892279053,
+0.393028612786908
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.24542483660130723,
+"both": [
+0.1236286219033068,
+0.3668344474153298
+]
+}
+}
+},
+"2013": {
+"observed": {
+"cases": 26,
+"statements": 19,
+"statements for each case": 0.7307692307692307,
+"compared": 17,
+"compared in the same kind of source": 17,
+"right": {
+"value": 0.5789473684210527,
+"both": [
+0.34746376811594204,
+0.7727272727272727
+]
+},
+"own minus others": {
+"value": 0.23319327731092437,
+"both": [
+0.05951450892857144,
+0.39288340336134436
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.25882352941176473,
+"both": [
+0.06921296296296295,
+0.4400185185185185
+]
+}
+},
+"wider rule": {
+"cases": 26,
+"statements": 43,
+"statements for each case": 1.6538461538461537,
+"compared": 42,
+"compared in the same kind of source": 41,
+"right": {
+"value": 0.6046511627906976,
+"both": [
+0.4418604651162791,
+0.75
+]
+},
+"own minus others": {
+"value": 0.28794207741576167,
+"both": [
+0.18144212358121464,
+0.39058189284485717
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.25281425891181986,
+"both": [
+0.15567614950838637,
+0.35438300767749575
+]
+}
+}
+},
+"2014": {
+"observed": {
+"cases": 27,
+"statements": 25,
+"statements for each case": 0.9259259259259259,
+"compared": 24,
+"compared in the same kind of source": 24,
+"right": {
+"value": 0.56,
+"both": [
+0.35,
+0.7568033550792169
+]
+},
+"own minus others": {
+"value": 0.18346560846560847,
+"both": [
+-0.07003306878306877,
+0.42679081632653043
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.16388888888888895,
+"both": [
+-0.1333333333333333,
+0.43178571428571416
+]
+}
+},
+"wider rule": {
+"cases": 27,
+"statements": 48,
+"statements for each case": 1.7777777777777777,
+"compared": 47,
+"compared in the same kind of source": 47,
+"right": {
+"value": 0.5208333333333334,
+"both": [
+0.3673469387755102,
+0.6888888888888889
+]
+},
+"own minus others": {
+"value": 0.16536020903322138,
+"both": [
+0.02266398833578979,
+0.31314418859649096
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.17943262411347527,
+"both": [
+0.0294455679137176,
+0.3313875550220088
+]
+}
+}
+},
+"2015": {
+"observed": {
+"cases": 28,
+"statements": 28,
+"statements for each case": 1.0,
+"compared": 28,
+"compared in the same kind of source": 28,
+"right": {
+"value": 0.6785714285714286,
+"both": [
+0.5161045943304008,
+0.8484848484848485
+]
+},
+"own minus others": {
+"value": 0.26594516594516593,
+"both": [
+0.11947530864197531,
+0.43012205387205343
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.29166666666666663,
+"both": [
+0.10665151515151515,
+0.4866710526315789
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 53,
+"statements for each case": 1.8928571428571428,
+"compared": 53,
+"compared in the same kind of source": 53,
+"right": {
+"value": 0.660377358490566,
+"both": [
+0.5262726488352027,
+0.7924690956408588
+]
+},
+"own minus others": {
+"value": 0.20316711590296496,
+"both": [
+0.10407258318752854,
+0.31076392489845295
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.21741559086395237,
+"both": [
+0.10420292658834965,
+0.3412702164375011
+]
+}
+}
+},
+"2016": {
+"observed": {
+"cases": 28,
+"statements": 26,
+"statements for each case": 0.9285714285714286,
+"compared": 25,
+"compared in the same kind of source": 25,
+"right": {
+"value": 0.8461538461538461,
+"both": [
+0.7058823529411765,
+0.96
+]
+},
+"own minus others": {
+"value": 0.37333333333333335,
+"both": [
+0.19302083333333334,
+0.5400831280788178
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.272,
+"both": [
+0.03744485294117647,
+0.4679199735449733
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 51,
+"statements for each case": 1.8214285714285714,
+"compared": 50,
+"compared in the same kind of source": 50,
+"right": {
+"value": 0.7254901960784313,
+"both": [
+0.6071428571428571,
+0.8409090909090909
+]
+},
+"own minus others": {
+"value": 0.285629290617849,
+"both": [
+0.18094919037906676,
+0.4000536187014848
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.2710245098039217,
+"both": [
+0.16154357698961938,
+0.3795086318841262
+]
+}
+}
+},
+"2017": {
+"observed": {
+"cases": 28,
+"statements": 28,
+"statements for each case": 1.0,
+"compared": 27,
+"compared in the same kind of source": 27,
+"right": {
+"value": 0.7857142857142857,
+"both": [
+0.6,
+0.9333333333333333
+]
+},
+"own minus others": {
+"value": 0.18694885361552027,
+"both": [
+0.027432712215320947,
+0.31260225770728395
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.1691919191919192,
+"both": [
+-0.014788306451612906,
+0.3263062169312169
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 54,
+"statements for each case": 1.9285714285714286,
+"compared": 53,
+"compared in the same kind of source": 53,
+"right": {
+"value": 0.7592592592592593,
+"both": [
+0.625,
+0.875
+]
+},
+"own minus others": {
+"value": 0.10244540802375089,
+"both": [
+0.031043919177977143,
+0.1719797901538399
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.09547416450857071,
+"both": [
+-0.00649415316143073,
+0.20497110263858614
+]
+}
+}
+},
+"2018": {
+"observed": {
+"cases": 28,
+"statements": 22,
+"statements for each case": 0.7857142857142857,
+"compared": 20,
+"compared in the same kind of source": 20,
+"right": {
+"value": 0.6363636363636364,
+"both": [
+0.3888888888888889,
+0.8666666666666667
+]
+},
+"own minus others": {
+"value": 0.2479166666666667,
+"both": [
+0.07594100140056025,
+0.4363299486461249
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.08,
+"both": [
+-0.1473684210526316,
+0.3428857142857142
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 55,
+"statements for each case": 1.9642857142857142,
+"compared": 53,
+"compared in the same kind of source": 53,
+"right": {
+"value": 0.7090909090909091,
+"both": [
+0.550970388155262,
+0.864406779661017
+]
+},
+"own minus others": {
+"value": 0.11320754716981132,
+"both": [
+0.016480978260869583,
+0.20914997493391663
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.016981132075471708,
+"both": [
+-0.08818560606060609,
+0.12685185185185185
+]
+}
+}
+},
+"2019": {
+"observed": {
+"cases": 28,
+"statements": 17,
+"statements for each case": 0.6071428571428571,
+"compared": 17,
+"compared in the same kind of source": 17,
+"right": {
+"value": 0.7647058823529411,
+"both": [
+0.5,
+0.9444444444444444
+]
+},
+"own minus others": {
+"value": 0.5,
+"both": [
+0.239546130952381,
+0.6905219780219779
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.35294117647058826,
+"both": [
+0.083203125,
+0.5800833333333328
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 54,
+"statements for each case": 1.9285714285714286,
+"compared": 54,
+"compared in the same kind of source": 53,
+"right": {
+"value": 0.6666666666666666,
+"both": [
+0.5172413793103449,
+0.8035714285714286
+]
+},
+"own minus others": {
+"value": 0.2827482555018786,
+"both": [
+0.1600667112597547,
+0.4089462629240079
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.20829195630585898,
+"both": [
+0.0973124367408907,
+0.3305715592457077
+]
+}
+}
+},
+"2020": {
+"observed": {
+"cases": 27,
+"statements": 22,
+"statements for each case": 0.8148148148148148,
+"compared": 22,
+"compared in the same kind of source": 22,
+"right": {
+"value": 0.9545454545454546,
+"both": [
+0.8421052631578947,
+1.0
+]
+},
+"own minus others": {
+"value": 0.0,
+"both": [
+0.0,
+0.0
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0,
+"both": [
+0.0,
+0.0
+]
+}
+},
+"wider rule": {
+"cases": 27,
+"statements": 51,
+"statements for each case": 1.8888888888888888,
+"compared": 51,
+"compared in the same kind of source": 51,
+"right": {
+"value": 0.8627450980392157,
+"both": [
+0.7692307692307693,
+0.9444444444444444
+]
+},
+"own minus others": {
+"value": 0.05098039215686274,
+"both": [
+-0.019209795918367353,
+0.11539999999999989
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.051599587203302356,
+"both": [
+-0.024922771213748654,
+0.11824064236678648
+]
+}
+}
+},
+"2021": {
+"observed": {
+"cases": 27,
+"statements": 16,
+"statements for each case": 0.5925925925925926,
+"compared": 16,
+"compared in the same kind of source": 13,
+"right": {
+"value": 0.8125,
+"both": [
+0.5789473684210527,
+1.0
+]
+},
+"own minus others": {
+"value": 0.0,
+"both": [
+0.0,
+0.0
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0,
+"both": [
+0.0,
+0.0
+]
+}
+},
+"wider rule": {
+"cases": 27,
+"statements": 52,
+"statements for each case": 1.9259259259259258,
+"compared": 52,
+"compared in the same kind of source": 51,
+"right": {
+"value": 0.6923076923076923,
+"both": [
+0.5535714285714286,
+0.8261078595317725
+]
+},
+"own minus others": {
+"value": 0.06971153846153848,
+"both": [
+-0.0036308791359037423,
+0.14116487740929703
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0588235294117647,
+"both": [
+-0.01518962848297214,
+0.13108242303872888
+]
+}
+}
+},
+"2022": {
+"observed": {
+"cases": 28,
+"statements": 34,
+"statements for each case": 1.2142857142857142,
+"compared": 34,
+"compared in the same kind of source": 34,
+"right": {
+"value": 0.5882352941176471,
+"both": [
+0.4146131202691337,
+0.7333823529411762
+]
+},
+"own minus others": {
+"value": -0.0449826989619377,
+"both": [
+-0.17976170710219572,
+0.07227046374105198
+]
+},
+"own minus others of the same kind of source": {
+"value": -0.02941176470588235,
+"both": [
+-0.17781944444444442,
+0.09783043478260868
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 55,
+"statements for each case": 1.9642857142857142,
+"compared": 55,
+"compared in the same kind of source": 54,
+"right": {
+"value": 0.6,
+"both": [
+0.48214285714285715,
+0.7090909090909091
+]
+},
+"own minus others": {
+"value": -0.041351981351981364,
+"both": [
+-0.1370255250701679,
+0.03902264614637056
+]
+},
+"own minus others of the same kind of source": {
+"value": -0.0154320987654321,
+"both": [
+-0.1173148148148148,
+0.07304545454545446
+]
+}
+}
+},
+"2023": {
+"observed": {
+"cases": 28,
+"statements": 29,
+"statements for each case": 1.0357142857142858,
+"compared": 29,
+"compared in the same kind of source": 29,
+"right": {
+"value": 0.7931034482758621,
+"both": [
+0.6110507246376812,
+0.9354838709677419
+]
+},
+"own minus others": {
+"value": 0.13054187192118227,
+"both": [
+0.005270337301587333,
+0.21107186732186717
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.14750957854406133,
+"both": [
+0.012131880144032936,
+0.23611111111111108
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 59,
+"statements for each case": 2.107142857142857,
+"compared": 59,
+"compared in the same kind of source": 59,
+"right": {
+"value": 0.6610169491525424,
+"both": [
+0.5384259259259259,
+0.7741935483870968
+]
+},
+"own minus others": {
+"value": 0.17879578049069578,
+"both": [
+0.10505579326334046,
+0.24210644920917263
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.18693502824858754,
+"both": [
+0.1092683301390732,
+0.2518998618738055
+]
+}
+}
+},
+"2024": {
+"observed": {
+"cases": 28,
+"statements": 22,
+"statements for each case": 0.7857142857142857,
+"compared": 22,
+"compared in the same kind of source": 22,
+"right": {
+"value": 0.4090909090909091,
+"both": [
+0.15384615384615385,
+0.6666666666666666
+]
+},
+"own minus others": {
+"value": 0.0359848484848485,
+"both": [
+-0.2109375,
+0.2946934523809521
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.0409090909090909,
+"both": [
+-0.21450000000000002,
+0.30266499582289036
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 51,
+"statements for each case": 1.8214285714285714,
+"compared": 51,
+"compared in the same kind of source": 51,
+"right": {
+"value": 0.37254901960784315,
+"both": [
+0.22727272727272727,
+0.5263397129186601
+]
+},
+"own minus others": {
+"value": 0.055080213903743305,
+"both": [
+-0.06806930333460945,
+0.19275212630506744
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.050245098039215674,
+"both": [
+-0.08933649047186933,
+0.18651768931256713
+]
+}
+}
+},
+"2025": {
+"observed": {
+"cases": 28,
+"statements": 26,
+"statements for each case": 0.9285714285714286,
+"compared": 26,
+"compared in the same kind of source": 26,
+"right": {
+"value": 0.5,
+"both": [
+0.3157894736842105,
+0.6842927631578943
+]
+},
+"own minus others": {
+"value": 0.2744255744255744,
+"both": [
+0.14337509549274255,
+0.4134212662337663
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.24523809523809523,
+"both": [
+0.1305544532627866,
+0.3837628384687207
+]
+}
+},
+"wider rule": {
+"cases": 28,
+"statements": 53,
+"statements for each case": 1.8928571428571428,
+"compared": 53,
+"compared in the same kind of source": 53,
+"right": {
+"value": 0.5094339622641509,
+"both": [
+0.375,
+0.6470588235294118
+]
+},
+"own minus others": {
+"value": 0.24932614555256066,
+"both": [
+0.1413918200338606,
+0.3548523783198052
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.23253889440582587,
+"both": [
+0.12829467890572668,
+0.3397288676236045
+]
+}
+}
+}
+},
+"statements by the cut of a movement": {
+"0": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.7659574468085106,
+"both": [
+0.683736121885505,
+0.8384442985085152
+]
+},
+"own minus others": {
+"value": 0.2082517870451137,
+"both": [
+0.1251105746774169,
+0.29669767891568816
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.17541445808278727,
+"both": [
+0.09371049846416533,
+0.25437429616488894
+]
+}
+},
+"0.1": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.7304964539007093,
+"both": [
+0.6528535674559034,
+0.802296685415119
+]
+},
+"own minus others": {
+"value": 0.20882590051653768,
+"both": [
+0.1293593627960489,
+0.29113713046703066
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.17851187327496554,
+"both": [
+0.09739471698168521,
+0.2578509035203028
+]
+}
+},
+"0.2": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.7186761229314421,
+"both": [
+0.6433581873057848,
+0.7899404599093466
+]
+},
+"own minus others": {
+"value": 0.21912300668952478,
+"both": [
+0.1370532452147282,
+0.30886082801921994
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.19409790818768374,
+"both": [
+0.10839180266225691,
+0.2776936833310895
+]
+}
+},
+"0.3": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.6926713947990544,
+"both": [
+0.6089080262192886,
+0.7720462844106869
+]
+},
+"own minus others": {
+"value": 0.22048971251833324,
+"both": [
+0.13275552570069918,
+0.31156389520599326
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.19171695580673137,
+"both": [
+0.10255280790835529,
+0.2872484296112581
+]
+}
+},
+"0.5": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.6028368794326241,
+"both": [
+0.5202254335260115,
+0.6826139628423673
+]
+},
+"own minus others": {
+"value": 0.19874596056100444,
+"both": [
+0.13208948966251902,
+0.27557451506761044
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.17970135987592345,
+"both": [
+0.1003003337477533,
+0.26559430944438805
+]
+}
+},
+"0.7": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.5319148936170213,
+"both": [
+0.4446459734572673,
+0.6204331583044586
+]
+},
+"own minus others": {
+"value": 0.17861604373541667,
+"both": [
+0.11292473945799456,
+0.24790014794409154
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.16178295243133148,
+"both": [
+0.09384858155472267,
+0.23756362583400273
+]
+}
+},
+"1.0": {
+"cases": 480,
+"statements": 423,
+"statements for each case": 0.88125,
+"compared": 409,
+"compared in the same kind of source": 401,
+"right": {
+"value": 0.42789598108747046,
+"both": [
+0.33152854583690317,
+0.5301545606821989
+]
+},
+"own minus others": {
+"value": 0.13105441628381367,
+"both": [
+0.0689449014783981,
+0.20455663837810995
+]
+},
+"own minus others of the same kind of source": {
+"value": 0.12888197975479773,
+"both": [
+0.06161458378624278,
+0.20940929332532904
+]
+}
+}
+},
+"report minus the commonest movement in the data of the other economies": {
+"observed": {
+"all": {
+"right, rival": {
+"value": 0.541371158392435,
+"both": [
+0.4176493397977615,
+0.6651933736994712
+]
+},
+"report minus rival": {
+"value": 0.15130023640661938,
+"both": [
+0.0282487922705314,
+0.27665410339644014
+]
+}
+},
+"Commission": {
+"right, rival": {
+"value": 0.6033057851239669,
+"both": [
+0.45480332545133806,
+0.7423653031081427
+]
+},
+"report minus rival": {
+"value": 0.0743801652892562,
+"both": [
+-0.0546382120687471,
+0.21499815846415887
+]
+}
+},
+"ECLAC or national": {
+"right, rival": {
+"value": 0.4585635359116022,
+"both": [
+0.29364648033126295,
+0.6512983425414364
+]
+},
+"report minus rival": {
+"value": 0.2541436464088398,
+"both": [
+0.047762488436632757,
+0.4310384372034166
+]
+}
+}
+},
+"wider rule": {
+"all": {
+"right, rival": {
+"value": 0.5384615384615384,
+"both": [
+0.43756754637542095,
+0.6386740986717266
+]
+},
+"report minus rival": {
+"value": 0.12197802197802197,
+"both": [
+0.03248947932357097,
+0.21647318817029573
+]
+}
+},
+"Commission": {
+"right, rival": {
+"value": 0.5578800557880056,
+"both": [
+0.45591916207868943,
+0.6620517260949484
+]
+},
+"report minus rival": {
+"value": 0.08926080892608089,
+"both": [
+0.0056492446357097725,
+0.18458830731557996
+]
+}
+},
+"ECLAC or national": {
+"right, rival": {
+"value": 0.46632124352331605,
+"both": [
+0.30094660194174755,
+0.6560102564102563
+]
+},
+"report minus rival": {
+"value": 0.24352331606217617,
+"both": [
+0.04633341147054228,
+0.4124551825293349
+]
+}
+}
+}
+},
+"years of new origins for a test": {
+"observed": {
+"all, 2017-2025": 14.72443435867006,
+"all, 2022-2025": 23.14189064955829
+},
+"wider rule": {
+"all, 2017-2025": 8.075357745448203,
+"all, 2022-2025": 11.06524686672573
+}
+},
+"yearly means against third quarters, wider rule": {
+"statements": 645,
+"with the two apart": 138,
+"follow the yearly means": 67,
+"follow the third quarters": 38
+},
 "without the weak quotes": {
 "value": 0.04655605822360251,
 "both": [
@@ -893,27 +3122,29 @@
 },
 "statements without the weak quotes": {
 "cases": 480,
-"statements": 413,
-"statements for each case": 0.8604166666666667,
+"statements": 411,
+"statements for each case": 0.85625,
+"compared": 401,
+"compared in the same kind of source": 393,
 "right": {
-"value": 0.6803874092009685,
+"value": 0.683698296836983,
 "both": [
-0.5956375400002434,
-0.7619114499732477
+0.5982502142594783,
+0.7642721448260448
 ]
 },
 "own minus others": {
-"value": 0.22002975089750743,
+"value": 0.22148835631305924,
 "both": [
-0.13118534531566167,
-0.3144038595364351
+0.13249116762359112,
+0.3172585103869008
 ]
 },
 "own minus others of the same kind of source": {
-"value": 0.1919708842493653,
+"value": 0.19358396762976915,
 "both": [
-0.10133123585844223,
-0.2881219217502449
+0.10358168943539578,
+0.2911666635531216
 ]
 }
 }

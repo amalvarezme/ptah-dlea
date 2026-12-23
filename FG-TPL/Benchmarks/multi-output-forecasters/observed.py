@@ -66,6 +66,46 @@ def accuracy(keep, right, year, co, group=None):
     return own, less
 
 
+def against(reads, word, year, co, parts):
+    """Right statements less the right guesses of a rival without reports: the commonest movement of the input in the data of the other economies of the year."""
+    said, n = (np.array([[x[v][k] for v in V] for x in reads]) for k in (0, 1))
+    keep, guess = (said != "not_stated") & (n >= 2) & (word != "unknown"), np.empty(word.shape, word.dtype)
+    for i, j in zip(*np.nonzero(keep)):
+        k, c = np.unique(word[(year == year[i]) & (co != co[i]) & (word[:, j] != "unknown"), j], return_counts=True)
+        guess[i, j] = k[c.argmax()]
+    a, b, z = ((x * keep).sum(1).astype(float) for x in (said == word, guess == word, keep))
+    ratio = lambda x, m: (lambda i: {"value": i["value"], "both": i["both"]})(hy.interval(lambda w: (w @ x[m]) / (w @ z[m]), co[m], year[m]))  # noqa: E731
+    return {k: {"right, rival": ratio(b, m), "report minus rival": ratio(a - b, m)} for k, m in parts.items()}
+
+
+def yearly(reads, word, d, idx):
+    """Statements that cover three quarters, where the yearly means and the two third quarters move in different ways: how many follow each."""
+    x, col = d["x"][:, -1], [cm.CHANNELS.index(g[0]) for g in cm.GROUPS.values()]
+    at = {(c, t): v for c, t, v in zip(d["country"], d["end"], x[:, col])}
+    n = Counter()
+    for k, i in enumerate(idx):
+        c, y = d["country"][i], d["end"][i] // 4
+        rows = [at.get((c, 4 * (y - 1) + h), np.full(len(V), np.nan)) for h in range(8)]
+        change = np.mean(rows[4:], 0) - np.mean(rows[:4], 0)
+        for j, v in enumerate(V):
+            said, quarters, _ = reads[k][v]
+            if said == "not_stated" or quarters != 3 or np.isnan(change[j]) or word[k, j] == "unknown":
+                continue
+            mean = "rise" if change[j] > .3 else "fall" if change[j] < -.3 else "stable"
+            n["statements"] += 1
+            if mean != word[k, j]:
+                n["with the two apart"] += 1
+                n["follow the yearly means"] += said == mean
+                n["follow the third quarters"] += said == word[k, j]
+    return dict(n)
+
+
+def years(gain, seen):
+    """Years of origins that a test needs for an interval above zero in eight of ten cases, if the gain is this one and the width falls with the root of the years."""
+    se = (gain["both"][1] - gain["both"][0]) / 3.92
+    return float(seen * (2.8 * se / gain["value"]) ** 2)
+
+
 def main(work):
     data = {c["id"]: c for c in json.loads((work / "autumn_packets.json").read_text())}
     raw = [{x["id"]: x["answer"] for x in map(json.loads, (HERE / f"autumn_{r}.jsonl").read_text().splitlines())} for r in ar.READERS]
@@ -79,6 +119,7 @@ def main(work):
     most = [ar.majority(r) for r in zip(*alone)]
     e = ex.load(("trees", "timexer"))
     word = e["word"][np.isin(e["idx"], idx)]
+    word = np.where(word == "not_stated", "unknown", word)  # an input without data: no statement on it can be right or wrong
 
     for n, r in enumerate(rows):
         k, v = divmod(n, 6)
@@ -109,20 +150,30 @@ def main(work):
     res["by source"] = {k: {"cases": int(m.sum()), "documented share": both(own, m), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k in np.unique(source) for m in [source == k]} | {"all": {"own minus others of the same kind of source": both(same)}}
     # after the review of r16: how often a report states an observed movement of the last year, and how often that movement is the one of the data
     parts = {"all": source != "", **{k: source == k for k in np.unique(source)}}
-    cuts = {f"{k}{t}": m & c for k, m in parts.items() for t, c in (("", source != ""), (", by December", december), (", after December", ~december), (", 2008-2016", year <= 2016), (", 2017-2025", year > 2016)) if (m & c).any()}
+    cuts = {f"{k}{t}": m & c for k, m in parts.items() for t, c in (("", source != ""), (", by December", december), (", after December", ~december), (", 2008-2016", year <= 2016), (", 2017-2025", year > 2016), (", 2022-2025", year > 2021), (", 2022-2025, by December", (year > 2021) & december)) if (m & c).any()}
 
-    def truth(reads):
+    def truth(reads, word=word, cuts=cuts):
         said, n = (np.array([[x[v][k] for v in V] for x in reads]) for k in (0, 1))
         keep = (said != "not_stated") & (n >= 2) & (word != "unknown")
         right = lambda i, j, p=None: said[i, j] == word[i, j] if p is None else said[p, j] == word[i, j]  # noqa: E731
         ratio = lambda z, m: (lambda a, b: (lambda i: {"value": i["value"], "both": i["both"]})(hy.interval(lambda w: (w @ a) / (w @ b), co[m], year[m])))(np.nansum(z[m], 1), (~np.isnan(z[m])).sum(1))  # noqa: E731
         (own_, less), (_, near) = accuracy(keep, right, year, co), accuracy(keep, right, year, co, source)
-        return {k: {"cases": int(m.sum()), "statements": int(keep[m].sum()), "statements for each case": float(keep[m].sum() / m.sum()), "right": ratio(own_, m), "own minus others": ratio(less, m), "own minus others of the same kind of source": ratio(near, m)} for k, m in cuts.items()}
+        return {k: {"cases": int(m.sum()), "statements": int(keep[m].sum()), "statements for each case": float(keep[m].sum() / m.sum()), "compared": int((~np.isnan(less[m])).sum()), "compared in the same kind of source": int((~np.isnan(near[m])).sum()), "right": ratio(own_, m), "own minus others": ratio(less, m), "own minus others of the same kind of source": ratio(near, m)} for k, m in cuts.items()}
 
     res["share by source and date"] = {k: {"cases": int(m.sum()), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k, m in cuts.items()}
     res["statements"] = truth(most)
     wide = [{v: (r["stated"], r["quarters"], "wide") if r["quarters"] >= 2 else NONE for v, r in zip(V, rows_[6 * k:6 * k + 6])} for rows_ in [json.loads((HERE / "autumn_record.json").read_text())["rows"]] for k in range(len(ids))]
     res["wider rule by source"] = {k: {"own minus others": both(read(wide)[1], m), "own minus others of the same kind of source": both(read(wide, where=source)[1], m)} for k, m in parts.items()}
+    # after the review of r17: H5 by the rule fixed before reading (L70, estimates and tables count), by year, by the cut of a movement, against a rival, and the size of a new test
+    res["statements, wider rule"] = truth(wide)
+    res["forecaster minus no forecaster, wider rule"] = both(read(wide)[1] - read(wide, "no forecaster")[1])
+    res["statements by year"] = {str(y): {k: truth(x, cuts={"": year == y})[""] for k, x in (("observed", most), ("wider rule", wide))} for y in np.unique(year)}
+    at = lambda c: np.where(np.isnan(change), "unknown", np.where(change > c, "rise", np.where(change < -c, "fall", "stable")))  # noqa: E731
+    assert (at(.3) == word).all()
+    res["statements by the cut of a movement"] = {str(c): truth(most, at(c), {"": source != ""})[""] for c in (0, .1, .2, .3, .5, .7, 1.)}
+    res["report minus the commonest movement in the data of the other economies"] = {n: against(x, word, year, co, parts) for n, x in (("observed", most), ("wider rule", wide))}
+    res["years of new origins for a test"] = {n: {k: years(res[g][k]["own minus others"], len(np.unique(year[cuts[k]]))) for k in ("all, 2017-2025", "all, 2022-2025")} for n, g in (("observed", "statements"), ("wider rule", "statements, wider rule"))}
+    res["yearly means against third quarters, wider rule"] = yearly(wide, word, d, idx)
     ok = [r for r in rows if r["class"] == "documented"]
     for r in rows:
         if note := WEAK.get((r["case"], r["input"])):

@@ -355,3 +355,30 @@ def test_sign_of_a_slope_is_zero_when_its_interval_holds_zero(mods):
     import linear
 
     assert linear.sign({"both": [[.1, .2], [-.2, -.1], [-.1, .1], [0., .1]]}) == [1, -1, 0, 0]
+
+
+def test_slopes_taken_together_tell_the_level_from_the_past_of_the_economy(mods):
+    pytest.importorskip("torch")
+    import robust_read as rr
+
+    rng = np.random.default_rng(0)
+    co, year = (q.ravel() for q in np.meshgrid(np.arange(12), np.arange(2000, 2020), indexing="ij"))
+    past, change = rng.normal(size=12)[co], rng.normal(size=len(co))
+    level = past + rng.normal(size=len(co))
+    t = np.repeat((-2 * level + change)[:, None], 4, 1)
+    got = rr.joint(level, change, t, co, year, {"past mean": past}, {"level": 1, "last year": 1, "past mean": 1})
+    np.testing.assert_allclose([got[k]["value"][0] for k in ("level", "last year", "past mean")], [-2, 1, 0], atol=1e-9)
+    np.testing.assert_allclose(rr.joint(level, change, t, co, year)["level"]["value"], -2 * level.std())
+
+
+def test_rival_without_reports_guesses_the_commonest_movement_and_skips_inputs_without_data(mods):
+    pytest.importorskip("torch")
+    import observed as ob
+
+    V, none = ob.V, ("not_stated", 0, "none")
+    word = np.full((4, len(V)), "unknown")
+    word[:, 0] = ["rise", "rise", "rise", "fall"]
+    reads = [{v: ("fall", 3, "observed") if k in (0, 3) and v == V[0] else ("rise", 3, "observed") if v == V[1] else none for v in V} for k in range(4)]
+    got = ob.against(reads, word, np.full(4, 2010), np.arange(4), {"all": np.ones(4, bool)})["all"]
+    assert got["right, rival"]["value"] == .5 and got["report minus rival"]["value"] == 0  # the rival is right for the first, the report for the last
+    assert ob.years({"value": 1, "both": [0, 3.92]}, 5) == pytest.approx(5 * 2.8**2)

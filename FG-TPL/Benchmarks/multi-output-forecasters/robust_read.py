@@ -57,10 +57,11 @@ def slopes(u, t, co, year):
     return {"value": s(np.ones(len(u))).tolist(), "both": np.percentile(draws, [2.5, 97.5], 0).T.tolist()}
 
 
-def joint(level, change, t, co, year):
-    """Slopes of t on level and last-year change together, each in standard deviations, with intervals over economies and years."""
-    ok = ~np.isnan(level) & ~np.isnan(change)
-    x, t, c, y = np.column_stack([(u[ok] - u[ok].mean()) / u[ok].std() for u in (level, change)]), t[ok], co[ok], year[ok]
+def joint(level, change, t, co, year, more=(), unit=None):
+    """Slopes of t on level, last-year change and `more` = {name: values} together, each in standard deviations or in `unit`, with intervals over economies and years."""
+    use = dict(zip(P, (level, change))) | dict(more)
+    ok = ~np.isnan(np.column_stack([*use.values()])).any(1)
+    x, t, c, y = np.column_stack([(u[ok] - u[ok].mean()) / (unit[n] if unit else u[ok].std()) for n, u in use.items()]), t[ok], co[ok], year[ok]
 
     def fit(w):
         w = w / w.sum()
@@ -69,7 +70,22 @@ def joint(level, change, t, co, year):
 
     rng, one = np.random.default_rng(0), fit(np.ones(len(x)))
     draws = np.array([fit(hy.weights(c, y, rng)[1]) for _ in range(hy.DRAWS)])
-    return {n: {"value": one[i].tolist(), "both": np.percentile(draws[:, i], [2.5, 97.5], 0).T.tolist()} for i, n in enumerate(P)}
+    return {n: {"value": one[i].tolist(), "both": np.percentile(draws[:, i], [2.5, 97.5], 0).T.tolist()} for i, n in enumerate(use)}
+
+
+def usual(s, d, least=12):
+    """After the review of r17, every quarter without season: the whole forecast on the level, the last-year change and the mean level of the economy in the years before the origin, which holds no later data."""
+    idx, z, t = reading(s, "quarters", d)
+    co, year, level, change = d["country"][idx], d["end"][idx] // 4, z[0][:, 0], z[1][:, 0]
+    every, own = qr.moves(d, np.arange(len(d["end"])))[0][:, 0], np.full(len(idx), np.nan)
+    for i, (c, y) in enumerate(zip(co, year)):
+        before = every[(d["country"] == c) & (d["end"] < 4 * y)]
+        if len(before) >= least:
+            own[i] = np.nanmean(before)
+    unit = {"level": np.nanstd(level), "last year": np.nanstd(change), "past mean": np.nanstd(level)}
+    k = ~np.isnan(own)
+    far = {m: joint((level - own)[k], change[k], t[m]["forecast"][k], co[k], year[k], unit=unit) for m in M}
+    return {"cases": int((k & ~np.isnan(level) & ~np.isnan(change)).sum()), "level, last-year change and past mean together": {m: joint(level, change, t[m]["forecast"], co, year, {"past mean": own}, unit) for m in M}, "distance to the past mean and last-year change together": far}
 
 
 def rise(s, name, d):
@@ -144,5 +160,5 @@ if __name__ == "__main__":
     assert max(gap.values()) < 1e-4
     names = ("stored", *rb.DRAWS, "near", "own", "quarters")
     res = dict(zip(names, Parallel(7)(delayed(table)(s, n, d) for n in names)))
-    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "beside, after scoring": beside(s, d), "recent rise, after the review of r15": dict(zip(names, Parallel(7)(delayed(rise)(s, n, d) for n in names))), "readings": res}, indent=1) + "\n")
+    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "beside, after scoring": beside(s, d), "level beside the past of the economy, after the review of r17": usual(s, d), "recent rise, after the review of r15": dict(zip(names, Parallel(7)(delayed(rise)(s, n, d) for n in names))), "readings": res}, indent=1) + "\n")
     print(json.dumps(verdict(res), indent=1))

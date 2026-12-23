@@ -218,7 +218,7 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **18 of the 24 relations clear in both forecasters are firm**: levels of the total and low education at every horizon, of youth and long-term unemployment from two quarters on; last-year changes of employment from two quarters on and of long-term unemployment at four.
 - **Not firm.** The level of participation turns positive with the near replacement at three quarters.
 - **The whole forecast falls with the level of the total at every horizon once the season is removed**: -0.07, -0.14, -0.24, -0.30, all clear; outcomes -0.09, -0.18, -0.27, -0.36. With third quarters alone it does so only at three and four.
-- **Within economies** the level part is negative, the whole forecast is not clearly so: -0.08 [-0.24, 0.02] at four quarters.
+- **Within economies** the level part is negative, the whole forecast on the level alone is not clearly so; with the last-year change beside it, it is (below, after the review of r16).
 - **The last-year change of the total** is positive in TimeXer in every reading and negative in the trees up to three quarters, except with the near replacement.
 
 ### After the review of r15
@@ -243,3 +243,12 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **13 of the 18 firm relations are clear with the same sign in it, in every reading**: 12 of 14 levels (not the total at three and four quarters) and 1 of 4 last-year changes (the long-term share; employment is not).
 - **It divides the rise as the trees do**: low education +0.26 at four quarters, the total -0.01.
 - **It is the worse forecaster in 2012-2021**, path 0.771 against 0.706, difference -0.064 [-0.116, -0.024]; in 2022-2025 0.442 against 0.418, not established, -0.025 [-0.066, 0.015].
+
+### After the review of r17
+
+- **An error of ours in the statements.** An input without data carries the word `not_stated`, and the count of statements looked for `unknown`: two statements without data counted as wrong. 423 and not 425; own minus others 0.220 [0.133, 0.312] and not 0.219 [0.132, 0.310]. The documented share does not change.
+- **The rule fixed before reading (L70, estimates and tables count) gives H5 too**, `statements, wider rule`: 0.187 [0.128, 0.250] over 898 compared; by December 0.189 [0.130, 0.255]; 2017-2025 0.119 [0.045, 0.203]; Commission 2017-2025 0.109 [0.043, 0.186].
+- **The gain is smaller of late.** 2022-2025: observed 0.092 [-0.069, 0.240], wider 0.111 [-0.020, 0.239]. By year it is about zero in 2020 to 2022, when the economies moved together.
+- **A test on new origins needs years**: about 15 with observed sentences and 8 with the wider rule, at the gain of 2017-2025 (`years of new origins for a test`).
+- **A rival without reports**, the commonest movement in the data of the other economies of the year: the report is right 0.151 [0.028, 0.277] more often; not established for the Commission alone, 0.074 [-0.055, 0.215].
+- **Level beside the past of the economy**, in `robust.json`: with the mean of the years before the origin in the regression, the level stays clear in both from two quarters on and that mean adds nothing clear. The forecasters respond to the level, not to the distance from what is usual.
