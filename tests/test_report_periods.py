@@ -44,3 +44,31 @@ def test_a_kept_and_right_statement_documents_its_weight_and_a_dropped_one_nothi
     r = mods[1].share(c, np.ones((n, 2), bool), "w", slice(None))
     assert r["documented"]["value"] == pytest.approx(.75) and r["own minus others"]["value"] == pytest.approx(0)
     assert mods[1].share(c, np.zeros((n, 2), bool), "w", slice(None))["documented"]["value"] == 0
+
+
+@pytest.fixture()
+def reading(mods):
+    import autumn_reading
+
+    return autumn_reading
+
+
+def test_quarters_covered_by_a_period(reading):
+    end = 2013 * 4 + 2  # third quarter of 2013: the changes of 2012Q4 to 2013Q3
+    assert reading.covered("2012Q4", "2013Q3", end) == 4
+    assert reading.covered("2013Q1", "2013Q4", end) == 3
+    assert reading.covered("2012Q1", "2012Q4", end) == 1
+    assert reading.covered("2013Q4", "2013Q4", end) == reading.covered("", "", end) == reading.covered("2011Q1", "2011Q4", end) == 0
+
+
+def test_a_quote_that_is_not_in_the_text_is_not_a_statement(reading):
+    a = {"direction": "fall", "from_quarter": "2013Q1", "to_quarter": "2013Q3", "kind": "observed", "quote": "Unemployment  fell in 2013."}
+    case = {"end": 2013 * 4 + 2, "text": "Growth was weak.\nUnemployment fell in 2013."}
+    assert reading.checked(case, {"variables": dict.fromkeys(reading.V, a)})["total"] == ("fall", 3, "observed")
+    assert reading.checked(case | {"text": "Growth was weak."}, {"variables": dict.fromkeys(reading.V, a)})["total"][0] == "not_stated"
+
+
+def test_the_majority_needs_two_readers_with_the_same_direction(reading):
+    one = lambda s, n: dict.fromkeys(reading.V, (s, n, "observed"))  # noqa: E731
+    assert reading.majority([one("rise", 4), one("rise", 2), one("fall", 4)])["total"] == ("rise", 3, "observed")
+    assert reading.majority([one("rise", 4), one("fall", 4), one("not_stated", 0)])["total"][0] == "not_stated"

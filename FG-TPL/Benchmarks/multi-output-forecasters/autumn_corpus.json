@@ -1,18 +1,17 @@
 {
  "cases": 480,
- "with a report": 477,
+ "with a report": 478,
  "missing": [
-  "TUR-2022",
   "PER-2024",
   "PER-2025"
  ],
- "issued by December": 418,
+ "issued by December": 419,
  "with a sentence": {
-  "total": 268,
-  "youth": 3,
+  "total": 288,
+  "youth": 4,
   "education": 0,
-  "participation": 65,
-  "employment": 262,
+  "participation": 73,
+  "employment": 272,
   "long_term": 2
  },
  "by year": {
@@ -73,7 +72,7 @@
    27
   ],
   "2022": [
-   27,
+   28,
    28
   ],
   "2023": [
@@ -262,7 +261,7 @@
    "document": "European Economic Forecast autumn 2008",
    "issued": "2008-11",
    "sentences": {
-    "total": 0,
+    "total": 2,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -1270,7 +1269,7 @@
    "document": "ECLAC Preliminary Overview 2012",
    "issued": "2013-01",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -1282,11 +1281,11 @@
    "document": "ECLAC Preliminary Overview 2012",
    "issued": "2013-01",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 0,
-    "employment": 0,
+    "participation": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -1390,11 +1389,11 @@
    "document": "ECLAC Preliminary Overview 2012",
    "issued": "2013-01",
    "sentences": {
-    "total": 0,
+    "total": 2,
     "youth": 0,
     "education": 0,
-    "participation": 0,
-    "employment": 0,
+    "participation": 1,
+    "employment": 1,
     "long_term": 0
    }
   },
@@ -1450,7 +1449,7 @@
    "document": "ECLAC Preliminary Overview 2012",
    "issued": "2013-01",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -1534,11 +1533,11 @@
    "document": "ECLAC Preliminary Overview 2012",
    "issued": "2013-01",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 0,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -2546,7 +2545,7 @@
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -2734,11 +2733,11 @@
    "document": "European Economic Forecast autumn 2016",
    "issued": "2016-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -2881,8 +2880,8 @@
     "total": 0,
     "youth": 0,
     "education": 0,
-    "participation": 0,
-    "employment": 0,
+    "participation": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -3074,7 +3073,7 @@
     "youth": 0,
     "education": 0,
     "participation": 1,
-    "employment": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -3214,7 +3213,7 @@
    "document": "European Economic Forecast autumn 2018",
    "issued": "2018-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -3550,7 +3549,7 @@
    "document": "European Economic Forecast autumn 2019",
    "issued": "2019-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -3742,11 +3741,11 @@
    "document": "European Economic Forecast autumn 2019",
    "issued": "2019-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 0,
+    "employment": 1,
     "long_term": 0
    }
   },
@@ -3886,10 +3885,10 @@
    "document": "European Economic Forecast autumn 2020",
    "issued": "2020-11",
    "sentences": {
-    "total": 0,
+    "total": 3,
     "youth": 0,
     "education": 0,
-    "participation": 0,
+    "participation": 1,
     "employment": 1,
     "long_term": 0
    }
@@ -3958,11 +3957,11 @@
    "document": "European Economic Forecast autumn 2020",
    "issued": "2020-11",
    "sentences": {
-    "total": 3,
+    "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 1,
-    "employment": 3,
+    "participation": 0,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -4066,11 +4065,11 @@
    "document": "European Economic Forecast autumn 2020",
    "issued": "2020-11",
    "sentences": {
-    "total": 0,
+    "total": 3,
     "youth": 0,
     "education": 0,
-    "participation": 0,
-    "employment": 0,
+    "participation": 1,
+    "employment": 1,
     "long_term": 0
    }
   },
@@ -4213,7 +4212,7 @@
     "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 0,
+    "participation": 1,
     "employment": 2,
     "long_term": 0
    }
@@ -4390,11 +4389,11 @@
    "document": "European Economic Forecast autumn 2021",
    "issued": "2021-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 0,
-    "employment": 0,
+    "participation": 1,
+    "employment": 2,
     "long_term": 0
    }
   },
@@ -4534,7 +4533,7 @@
    "document": "European Economic Forecast autumn 2022",
    "issued": "2022-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
@@ -4726,11 +4725,11 @@
    "document": "European Economic Forecast autumn 2022",
    "issued": "2022-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 0,
+    "employment": 1,
     "long_term": 0
    }
   },
@@ -4818,6 +4817,18 @@
     "long_term": 0
    }
   },
+  "TUR-2022": {
+   "document": "National report ec-accession-assessment",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 1,
+    "education": 0,
+    "participation": 0,
+    "employment": 4,
+    "long_term": 0
+   }
+  },
   "URY-2022": {
    "document": "ECLAC Preliminary Overview 2022",
    "issued": "2023-03",
@@ -4858,11 +4869,11 @@
    "document": "European Economic Forecast autumn 2023",
    "issued": "2023-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 1,
+    "employment": 3,
     "long_term": 0
    }
   },
@@ -5050,11 +5061,11 @@
    "document": "European Economic Forecast autumn 2023",
    "issued": "2023-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
     "participation": 0,
-    "employment": 0,
+    "employment": 3,
     "long_term": 0
    }
   },
@@ -5194,10 +5205,10 @@
    "document": "European Economic Forecast autumn 2024",
    "issued": "2024-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 0,
+    "participation": 1,
     "employment": 0,
     "long_term": 0
    }
@@ -5386,10 +5397,10 @@
    "document": "European Economic Forecast autumn 2024",
    "issued": "2024-11",
    "sentences": {
-    "total": 0,
+    "total": 1,
     "youth": 0,
     "education": 0,
-    "participation": 0,
+    "participation": 1,
     "employment": 0,
     "long_term": 0
    }

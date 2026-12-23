@@ -25,8 +25,12 @@ def documents(root):
     out = {}
     for y in range(2008, 2026):
         f = next((p for p in (root / d / f"ec-{y}-autumn.plain" for d in ("complementary/ec", "old", "recent")) if p.exists()), None)
-        for c, t in (ec.ec_chapters(f.read_text(errors="ignore").replace("İ", "I")) if f else {}).items():
-            out[c, y] = (f"European Economic Forecast autumn {y}", f"{y}-11", t)
+        text = f.read_text(errors="ignore").replace("İ", "I")[20000:] if f else ""  # the table of contents also names the economies
+        name = f"European Economic Forecast autumn {y}", f"{y}-11"
+        for c, t in ec.ec_chapters(text).items():
+            out[c, y] = (*name, t)
+        if m := re.search(r"\f\s*\d{1,2}\.\s+EFTA\n(.{2000,20000}?)(?=\f\s*\d{1,2}\.\s+[A-Z])", text, re.S):  # one chapter for both economies, without fixed subtitles
+            out["CHE", y] = out["NOR", y] = (*name, m[1])
         for c in LATIN:
             f = root / "complementary/eclac" / f"eclac-{y}-{c}.plain"
             if f.exists():
