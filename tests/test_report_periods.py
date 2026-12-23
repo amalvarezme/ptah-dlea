@@ -72,3 +72,9 @@ def test_the_majority_needs_two_readers_with_the_same_direction(reading):
     one = lambda s, n: dict.fromkeys(reading.V, (s, n, "observed"))  # noqa: E731
     assert reading.majority([one("rise", 4), one("rise", 2), one("fall", 4)])["total"] == ("rise", 3, "observed")
     assert reading.majority([one("rise", 4), one("fall", 4), one("not_stated", 0)])["total"][0] == "not_stated"
+
+
+def test_a_row_of_a_table_is_marked_and_a_sentence_with_figures_is_not(reading):
+    text = "Employment\n\n0.7\n\n1.4\n\n1.6 The unemployment rate rose from 5.6% in 2012 to 5.9% in 2013."
+    kind = lambda q: reading.checked({"end": 2013 * 4 + 2, "text": text}, {"variables": dict.fromkeys(reading.V, {"direction": "rise", "from_quarter": "2013Q1", "to_quarter": "2013Q4", "kind": "estimate", "quote": q})})["total"][2]  # noqa: E731
+    assert kind("Employment\n\n0.7\n\n1.4\n\n1.6") == "table" and kind("The unemployment rate rose from 5.6% in 2012 to 5.9% in 2013.") == "estimate"

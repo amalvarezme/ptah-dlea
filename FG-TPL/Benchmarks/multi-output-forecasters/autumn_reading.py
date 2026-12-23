@@ -92,12 +92,12 @@ def flat(t):
 
 
 def checked(case, answer):
-    """Direction, quarters covered and kind by input; a quote that is not in the text counts as not stated."""
+    """Direction, quarters covered and kind by input; a quote that is not in the text counts as not stated, one that is a row of a table is marked."""
     out = {}
     for v in V:
         a = answer["variables"][v]
         ok = a["direction"] != "not_stated" and len(flat(a["quote"])) > 10 and flat(a["quote"]) in flat(case["text"])
-        out[v] = (a["direction"], covered(a["from_quarter"], a["to_quarter"], case["end"]), a["kind"]) if ok else ("not_stated", 0, "none")
+        out[v] = (a["direction"], covered(a["from_quarter"], a["to_quarter"], case["end"]), "table" if ec.tabular(a["quote"]) and len(re.findall(r"[^\W\d]{2,}", a["quote"])) < 6 else a["kind"]) if ok else ("not_stated", 0, "none")
     return out
 
 
@@ -108,7 +108,7 @@ def majority(reads, least=2):
         said = [r[v] for r in reads if r[v][0] != "not_stated"]
         top = max({s[0] for s in said}, key=lambda x: sum(s[0] == x for s in said), default=None)
         same = [s for s in said if s[0] == top]
-        out[v] = (top, int(np.median([s[1] for s in same])), "observed" if sum(s[2] == "observed" for s in same) * 2 > len(same) else "estimate") if len(same) >= least else ("not_stated", 0, "none")
+        out[v] = (top, int(np.median([s[1] for s in same])), max(("table", "estimate", "observed"), key=lambda x: sum(s[2] == x for s in same))) if len(same) >= least else ("not_stated", 0, "none")
     return out
 
 
@@ -158,9 +158,9 @@ def score(work):
     december = np.array([c["issued"] <= f"{c['id'][-4:]}-12" for c in real])
     for name, reads in got.items():
         c = base | {"said": np.array([[x[v][0] for v in V] for x in reads])}
-        n, seen = np.array([[x[v][1] for v in V] for x in reads]), np.array([[x[v][2] == "observed" for v in V] for x in reads])
+        n, seen = np.array([[x[v][1] for v in V] for x in reads]), np.array([[x[v][2] for v in V] for x in reads])
         says = c["said"] != "not_stated"
-        rules = {"period of the reason": n >= 2, "any period": says, "observed only": (n >= 2) & seen, "three or four quarters": n >= 3, "background": says & (n < 2)}
+        rules = {"period of the reason": n >= 2, "any period": says, "observed only": (n >= 2) & (seen == "observed"), "sentences only": (n >= 2) & (seen != "table"), "three or four quarters": n >= 3, "background": says & (n < 2)}
         for rule, keep in (rules if name == "majority" else {"period of the reason": n >= 2}).items():
             keep = keep & says
             right = keep & (c["said"] == c["word"])
