@@ -252,3 +252,7 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **A test on new origins needs years**: about 15 with observed sentences and 8 with the wider rule, at the gain of 2017-2025 (`years of new origins for a test`).
 - **A rival without reports**, the commonest movement in the data of the other economies of the year: the report is right 0.151 [0.028, 0.277] more often; not established for the Commission alone, 0.074 [-0.055, 0.215].
 - **Level beside the past of the economy**, in `robust.json`: with the mean of the years before the origin in the regression, the level stays clear in both from two quarters on and that mean adds nothing clear. The forecasters respond to the level, not to the distance from what is usual.
+
+## A person checks the quotes (X6)
+
+`quote_check.py draw PACKETS SHEET.xlsx KEY.json`, `quote_check.py score SHEET.xlsx KEY.json [OUT.json]`; needs openpyxl. Rule in L111, fixed before drawing: 100 of the 423 statements with an observed sentence, seed 20261223, and 12 rows that are wrong on purpose (another economy or another input). The person sees the sentence with its context and answers five questions; the answers of the readers, the data and the forecast are not in the sheet. A quote is right when input and economy are right, the direction is that of the readers, it is observed and it covers two quarters or more. The check is used only if every row is answered and 10 of the 12 wrong rows are refused. The sheet and the key stay outside the repositories, because they hold passages of the reports.

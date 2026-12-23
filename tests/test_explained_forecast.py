@@ -382,3 +382,36 @@ def test_rival_without_reports_guesses_the_commonest_movement_and_skips_inputs_w
     got = ob.against(reads, word, np.full(4, 2010), np.arange(4), {"all": np.ones(4, bool)})["all"]
     assert got["right, rival"]["value"] == .5 and got["report minus rival"]["value"] == 0  # the rival is right for the first, the report for the last
     assert ob.years({"value": 1, "both": [0, 3.92]}, 5) == pytest.approx(5 * 2.8**2)
+
+
+def test_quote_check_draws_blind_rows_and_scores_them(mods):
+    import json
+
+    import quote_check as qc
+
+    rows = json.loads((Path(qc.__file__).parent / "observed.json").read_text())["rows"]
+    said = {(r["case"], r["input"]): r["stated"] for r in rows if r["class"] in qc.STATED and r["quarters"] >= 2}
+    gain = qc.against_others(rows, said)  # the readers themselves give the H5 of observed.json
+    whole = json.loads((Path(qc.__file__).parent / "observed.json").read_text())["gains"]["statements"]["all"]
+    assert len(gain) == whole["compared"] and abs(sum(gain.values()) / len(gain) - whole["own minus others"]["value"]) < 1e-9
+
+    packets = {r["case"]: {"text": ""} for r in rows}
+    named = {c: w.split("|")[0].replace("[eé]", "e").replace("[uú]", "u") for c, w in qc.ROOT.items()}
+    for r in rows:
+        if r["class"] in qc.STATED:
+            packets[r["case"]]["text"] += f" {named[r['case'][:3]]} {r['quote']}"
+    chosen = qc.sample(rows, packets)
+    assert chosen == qc.sample(rows, packets) and len({k["id"] for k in chosen}) == 112
+    real, decoys = [k for k in chosen if not k["decoy"]], [k for k in chosen if k["decoy"]]
+    assert len({(k["case"], k["input"]) for k in real}) == 100 and all((k["case"], k["input"]) == (k["shown_case"], k["shown_input"]) for k in real)
+    assert sorted(k["decoy"] for k in decoys) == ["economy"] * 6 + ["input"] * 6 and all((k["case"], k["input"]) != (k["shown_case"], k["shown_input"]) for k in decoys)
+
+    way = {v: k for k, v in qc.WAY.items()}
+    good = {k["id"]: {"input": "No" if k["decoy"] == "input" else "Sí", "economy": "No" if k["decoy"] == "economy" else "Sí", "way": way[k["stated"]], "seen": "Observado", "quarters": "3", "comment": None} for k in chosen}
+    out = qc.score(good, chosen, rows)
+    assert out["usable"] and out["sound"] and out["right"]["value"] == 1 and out["decoys refused"] == 12
+    first = real[0]["id"]
+    for change in ({"input": "Dudoso"}, {"economy": "No"}, {"way": "No dice un cambio"}, {"seen": "Estimado o proyectado"}, {"quarters": "1"}):
+        assert qc.score(good | {first: good[first] | change}, chosen, rows)["wrong rows"] == [first]
+    assert not qc.score({k: v | {"input": "Sí", "economy": "Sí"} for k, v in good.items()}, chosen, rows)["usable"]
+    assert qc.score(good | {first: good[first] | {"way": None}}, chosen, rows)["missing"] == [first]
