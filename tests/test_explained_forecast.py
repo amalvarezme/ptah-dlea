@@ -94,3 +94,55 @@ def test_a_dropped_group_leaves_no_trace(mods):
     _, parts, _ = ad.explain(ad.fit(d, (tr, d["y"][tr]), (0,)), d, np.arange(300, 330), np.arange(16))
     assert np.abs(parts[:, 0]).max() < 1e-12
     assert np.abs(ad.fit_explain(d, (tr, d["y"][tr]), np.arange(300, 330), np.arange(16))[1][:, 0]).max() > .1
+
+
+def test_joint_share_is_zero_for_a_sum_and_not_for_a_product(mods, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import joined
+
+    cm, rng = mods[1].cm, np.random.default_rng(0)
+    n, first = 30, [cm.CHANNELS.index(c[0]) for c in cm.GROUPS.values()]
+    d = {"x": rng.normal(size=(n, cm.L, len(cm.CHANNELS))), "brk": np.zeros((n, cm.L)), "y": np.zeros((n, cm.H)), "future": np.zeros(n), "country": np.arange(n), "region": np.zeros(n, int), "end": np.zeros(n, int), "names": [], "regions": []}
+    z = joined.rows(d, np.arange(5), np.arange(10, 14))["x"][:, -1][:, first]
+    left, move, gap = joined.shares((z @ np.arange(1., 7))[:, None], 5)
+    np.testing.assert_allclose(left, 0, atol=1e-9)
+    np.testing.assert_allclose(gap, 0, atol=1e-9)
+    left, _, gap = joined.shares((z[:, 0] * z[:, 1])[:, None], 5)
+    assert np.abs(left).max() > .1 and np.abs(gap[:, :2]).max() > .1
+    np.testing.assert_allclose(gap[:, 2:], 0, atol=1e-9)
+    for name in ("joined", "shapley", "nets"):
+        sys.modules.pop(name, None)
+
+
+def test_agreed_parts_carry_the_signal_when_only_they_are_true(mods, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import agreed
+
+    rng, n = np.random.default_rng(0), 3000
+    real, noise = rng.normal(size=(n, 3, 1)), [rng.normal(size=(n, 3, 1)) for _ in range(3)]
+    phi = [np.concatenate([real, q], 1) for q in noise]  # total and two inputs that all sums find; three that each invents
+    total, same, other, mask = agreed.split(phi)
+    assert mask[:, :2].all() and .2 < mask[:, 2:].mean() < .3
+    np.testing.assert_allclose(total + same + other, phi[0].sum(1))
+    unit, year = np.arange(n) % 20, np.arange(n) // 20 % 10
+    r = agreed.study((total[:, 0], same[:, 0], other[:, 0]), real.sum(1)[:, 0], unit, year, 200)
+    assert r["slope_agreed"]["value"] > .6 and abs(r["slope_others"]["value"]) < .1
+    assert r["saved_agreed"]["economies"][0] > 0 > r["saved_others"]["economies"][1]
+    sys.modules.pop("agreed", None)
+
+
+def test_exchanged_labels_see_through_size(mods, monkeypatch):
+    monkeypatch.syspath_prepend(str(HERE))
+    import agreed_checks as ac
+
+    rng, n = np.random.default_rng(1), 4000
+    phi = rng.normal(size=(n, 6))
+    unit = np.arange(n) % 20
+    big = np.abs(phi[:, 1:]) > .8
+    label = big & (rng.random(big.shape) < .9)  # large parts are shared more often, nothing else
+    assert ac.exchanged(phi, label, phi.sum(1), unit, 300)["p"] > .02
+    real = rng.random(big.shape) < .5  # here only the shared parts are true
+    target = phi[:, 0] + (phi[:, 1:] * real).sum(1)
+    assert ac.exchanged(phi, real, target, unit, 300)["p"] < .01
+    for name in ("agreed_checks", "agreed", "exact_checks", "sums", "shapley", "exact"):
+        sys.modules.pop(name, None)

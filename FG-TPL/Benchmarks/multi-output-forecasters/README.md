@@ -119,3 +119,14 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Against Shapley values computed afterwards** (`exact_checks.py posthoc`, same third-quarter origins): at four quarters the shortfall of the five inputs goes from -0.29 to -0.07, difference 0.23 [0.05, 0.45] with years resampled. Part of it is mechanical, since those inputs enter one member of three and weigh 0.27 instead of 0.64. The saving does not differ at any horizon.
 - **Training again without a group** (`exact_checks.py retrain`, additive trees): only the five together (0.017 [0.005, 0.031]) and youth (0.011 [0.002, 0.020]) are missed, one quarter ahead in 2012-2021, not with years resampled nor in 2022-2025. Without the total nothing is lost, since the other rates carry it. A part describes this forecaster; it does not say that the input is irreplaceable.
 - **Known parts** (`exact_checks.py known`, real windows and an invented target): both explanations recover the parts equally well (difference -0.001 [-0.003, 0.002] of the signal), and each gives a tenth of the weight to inputs that do nothing. With a product of two groups the additive form forecasts worse, 0.025 [0.006, 0.045].
+
+### Which reasons hold
+
+`sums.py`, `sums_parts.py`, `agreed.py`, `agreed_checks.py`, `joined.py`; rules in the task log (L29 to L33).
+
+- **Other exact sums are as accurate** (`sums.py`): with a ridge in place of the trees the path error is 0.704 and 0.412 in the two periods, with every lag alone 0.702 and 0.410, against 0.697 and 0.411. Without the third member 0.705 and 0.429.
+- **They do not give the same reasons** (`sums_parts.py`): the parts of the total correlate 0.97 to 1.00, youth 0.48 to 0.80, education 0.44 to 0.88, participation and employment 0.01 to 0.67.
+- **Shared reasons** (`agreed.py`; the three sums give the part the same sign): 0.78, 0.97, 0.91 and 0.90 of the saving of the five inputs by horizon, with 0.68, 0.73, 0.75 and 0.79 of their size. Their joint slope is not established as higher, against what was expected.
+- **Beyond size** (`agreed_checks.py`): against labels exchanged among parts of the same input and size, p 0.14, 0.0005, 0.016 and 0.69 by horizon in 2012-2025; cases are taken as exchangeable, so these are optimistic. On known targets, inputs that act are 0.56 of the large shared parts and 0.05 of the large ones that are not shared.
+- **Profiles within regions** (`agreed.py`): 0.47 (p 0.0002) at one quarter, -0.01 and 0.05 at two and three, 0.41 (p 0.03) at four.
+- **How far unrestricted models join their inputs** (`joined.py`): 0.33 to 0.46 of the movement of the trees and 0.33 to 0.41 of that of TimeXer is not a sum of single effects.
