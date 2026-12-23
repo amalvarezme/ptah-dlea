@@ -141,3 +141,14 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Which inputs** (`own_inputs.py`, description): youth in Finland and Sweden, education in Greece and North Macedonia, participation in Turkey and Italy, employment in Uruguay and Peru.
 - **Those profiles say nothing about what was learned** (`untrained.py`, L38). Random linear responses to the same series, equal for all economies, repeat as much: medians 0.57, 0.56, 0.54 and 0.48, and 0.64, 0.59, 0.55 and 0.65 of 200 draws reach the trained value. Untrained pairs also agree (0.71 to 0.73). After removing the untrained profile the three sums still share 0.24 to 0.76 (p 0.02 or less).
 - **The economy as an input changes little** (`by_economy.py`): path error 0.001 [-0.002, 0.005], profiles 0.79 to 0.88 the same.
+
+## Other ways to attribute, and how to draw them
+
+`methods.py`, `methods_read.py`, `methods_figure.py`, `methods.json`; rule in L42; third-quarter origins of 2012-2025. Exploratory.
+
+- **Between inputs an exact sum has one answer.** The path attribution (integrated gradients, in finite steps) of the additive trees equals the exact part to 3e-15. The equality is known for additive models (Result 1 of arXiv 2208.06096).
+- **Unrestricted models have several.** Against Shapley values, the first of the five inputs is the same in 0.90 of the cases with the path in the trees, 0.78 in TimeXer, 0.58 with layer-wise relevance in TimeXer, and 0.67 to 0.72 when an input enters alone or is left out in TabICLv2.
+- **Averaging methods does not help.** On a target with known parts the mean of the methods misses them as much as Shapley values: 0.0006 [0.0002, 0.0010] more in the trees and -0.0004 [-0.0015, 0.0007] in TimeXer, over a mean part of 0.146.
+- **They are useful inside the own history.** Level, changes of the last year and older changes, by exact Shapley values of the three members: mean sizes at four quarters 0.36, 0.17 and 0.10 points, against 0.13 for the five inputs together. In TimeXer the path agrees with them by 0.96 to 0.97 for the level, 0.87 to 0.96 for the last year and 0.52 to 0.78 for the older changes. Relevance agrees as well, but its sum misses the forecast by 14%.
+- **The older changes are the weak part**: the three members agree on them by 0.25 to 0.60 only.
+- **Two linked planes read better than one** (`fig_methods_biplot.pdf`). Variance kept one quarter ahead: youth 0.97 against 0.43, education 0.83 against 0.36. Participation stays low (0.14 to 0.28), so the contrast by part goes beside the planes.

@@ -163,3 +163,37 @@ def test_excess_of_sharing_is_zero_when_labels_follow_size_only(mods, monkeypatc
     assert x.mean() > 10 * x.std() / np.sqrt(n)
     for name in ("judged", "agreed", "exact_read", "exact_checks", "exact", "choose"):
         sys.modules.pop(name, None)
+
+
+def test_attribution_methods_are_complete_and_agree_on_a_sum(mods):
+    pytest.importorskip("torch")
+    import methods
+    import nets
+    import torch
+
+    torch.manual_seed(0)
+    net = nets.Net("timexer", 8, 3, 2, 1).eval()
+    torch.nn.init.normal_(net.head.weight, std=.1)  # the head starts at zero, which would leave the attention unused
+    x = lambda n: (torch.randn(n, 8, 8), torch.ones(n, 8, 8), torch.randn(n, 8), torch.zeros(n, 8), torch.zeros(n, dtype=torch.long), torch.ones(n, dtype=torch.long), torch.zeros(n, dtype=torch.long))
+    a, b = x(3), x(2)
+    path, _, gap = methods.net_parts(net, a, b, steps=200)
+    assert gap < 1e-5  # holding attention and scales fixed changes the gradient, not the forecast
+    with torch.no_grad():
+        far = [torch.cat([v[i:i + 1].expand(2, *v.shape[1:]) for i in range(3)]) for v in a]
+        base = net(*[v.repeat(3, *[1] * (v.dim() - 1)) for v in b[:3]], *far[3:])[:, 0].reshape(3, 2, -1).mean(1)
+        assert np.allclose(path.sum((2, 3)), (net(*a)[:, 0] - base).numpy(), atol=2e-2)
+
+    class Sum:  # one step function per group: no path or order can change its parts
+        def __init__(self, h):
+            self.h = h
+
+        def predict(self, z):
+            return ((z > .1 * self.h) * [1., 2, 3, 4, 5, 6]).sum(1)
+
+    rng = np.random.default_rng(0)
+    u, v = rng.normal(size=(4, 6)), rng.normal(size=(5, 6))
+    model = [Sum(h) for h in range(4)], [np.array([j]) for j in range(6)], lambda i: u if len(i) == 4 else v, np.ones(1)
+    parts = methods.tree_path(model, {"country": np.zeros(9, int)}, np.arange(4), np.arange(5))
+    for h in range(4):
+        one = lambda z: (z > .1 * h) * np.array([1., 2, 3, 4, 5, 6])
+        assert np.allclose(parts[..., h], one(u) - one(v).mean(0))
