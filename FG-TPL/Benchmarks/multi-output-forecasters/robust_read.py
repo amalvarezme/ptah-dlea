@@ -1,0 +1,99 @@
+"""Reads the store of robust.py by the rule of L81 and writes robust.json.  PYTHONPATH=../../../src python robust_read.py"""
+import json
+from pathlib import Path
+
+import by_forecaster as bf
+import common as cm
+import hybrid as hy
+import numpy as np
+import quarters as qu
+import quarters_read as qr
+import robust as rb
+
+HERE, V, P, M = Path(__file__).resolve().parent, qr.V, qr.P[:2], ("trees", "timexer")
+
+
+def seasonless(x, unit, quarter):
+    """Each value less the mean of its economy in that quarter, plus the mean of its economy."""
+    out = np.array(x, float)
+    for c in np.unique(unit):
+        m = unit == c
+        for q in np.unique(quarter[m]):
+            out[m & (quarter == q)] += np.nanmean(x[m], 0) - np.nanmean(x[m & (quarter == q)], 0)
+    return out
+
+
+def load():
+    f = [np.load(rb.STORE / f"{y}.npz") for y in qu.YEARS]
+    return {k: np.concatenate([a[k] for a in f]) for k in f[0].files}
+
+
+def reading(s, name, d):
+    """Origins, moves [pieces, cases, inputs] and targets of a reading; `quarters` joins the four and takes the season away."""
+    names = ("stored", *rb.QUARTERS) if name == "quarters" else (name,)
+    join = lambda k: np.concatenate([s[f"{n}_{k}"] for n in names])
+    idx, t = join("idx"), {m: {k: join(f"{m}_{k}") for k in ("owen", "base", "forecast")} for m in M}
+    z = list(qr.moves(d, idx))
+    if name == "quarters":
+        a, q = d["country"][idx], d["end"][idx] % 4
+        z = [seasonless(u, a, q) for u in z]
+        t = {m: {k: seasonless(v, a, q) for k, v in r.items()} for m, r in t.items()}
+    if name == "own":
+        for i, (e, c) in enumerate(zip(d["end"][idx], d["country"][idx])):
+            known = rb.past(d, e // 4, 2)
+            for p, u in enumerate(qr.moves(d, known[d["country"][known] == c])):
+                z[p][i] -= np.nanmean(u, 0)
+    return idx, z, t
+
+
+def slopes(u, t, co, year):
+    """Slope of the four columns of t on u, in standard deviations, with intervals over economies and years."""
+    ok = ~np.isnan(u)
+    u, t, c, y = (u[ok] - u[ok].mean()) / u[ok].std(), t[ok], co[ok], year[ok]
+    rng = np.random.default_rng(0)
+    s = lambda w: np.divide(*bf.slope(w, u, t))
+    draws = np.array([s(hy.weights(c, y, rng)[1]) for _ in range(hy.DRAWS)])
+    return {"value": s(np.ones(len(u))).tolist(), "both": np.percentile(draws, [2.5, 97.5], 0).T.tolist()}
+
+
+def table(s, name, d):
+    idx, z, t = reading(s, name, d)
+    co, year = d["country"][idx], d["end"][idx] // 4
+    out = {"cases": len(idx), "relations": {p: {v: {m: slopes(z[k][:, j], t[m]["owen"][:, j, k], co, year) for m in M} for j, v in enumerate(V)} for k, p in enumerate(P)}}
+    mean = {k: (t["trees"][k] + t["timexer"][k]) / 2 for k in ("base", "forecast")}
+    out["on the level of the total"] = {who: {k: slopes(z[0][:, 0], r[k], co, year) for k in ("base", "forecast")} for who, r in (*t.items(), ("mean", mean))}
+    return out
+
+
+def marks(t):
+    """Sign of each relation in both forecasters: value [pieces, inputs, horizons, forecasters] and the same where the interval leaves zero out."""
+    sign = np.array([[[np.sign(t["relations"][p][v][m]["value"]) for m in M] for v in V] for p in P])
+    clear = np.array([[[[np.sign(lo) if lo * hi > 0 else 0 for lo, hi in t["relations"][p][v][m]["both"]] for m in M] for v in V] for p in P])
+    return np.moveaxis(sign, 2, 3), np.moveaxis(clear, 2, 3)
+
+
+def verdict(res):
+    sign, clear = {k: marks(t)[0] for k, t in res.items()}, {k: marks(t)[1] for k, t in res.items()}
+    one = lambda a: np.where((a[..., 0] == a[..., 1]), a[..., 0], 0)
+    ref = one(clear["stored"])
+    keep = {k: (one(clear[k]) == ref) & (ref != 0) for k in res}
+    x2 = np.all([keep[k] for k in (*rb.DRAWS, "near")], 0)
+    out = {k: {p: {"one sign in both": int((one(sign[k])[i] != 0).sum()), "clear in both with one sign": int((one(clear[k])[i] != 0).sum()), "clear with opposite signs": int((clear[k][i].prod(-1) < 0).sum()),
+                   "of those clear in r14, clear with its sign": int(keep[k][i].sum()), "of those clear in r14, with its sign": int(((one(sign[k]) == ref) & (ref != 0))[i].sum())} for i, p in enumerate(P)} for k in res}
+    names = lambda m: {p: {v: [h + 1 for h in range(4) if m[i, j, h]] for j, v in enumerate(V) if m[i, j].any()} for i, p in enumerate(P)}
+    return {"by reading": out, "clear in r14": names(ref != 0), "survive X2": names(x2), "survive X3": names(keep["quarters"]), "survive both": names(x2 & keep["quarters"]),
+            "clear in both with every quarter": names(one(clear["quarters"]) != 0), "counts": {k: m.sum((1, 2)).tolist() for k, m in (("r14", ref != 0), ("X2", x2), ("X3", keep["quarters"]), ("both", x2 & keep["quarters"]))}}
+
+
+if __name__ == "__main__":
+    from joblib import Parallel, delayed
+
+    d, s, q = cm.load(), load(), qr.load()
+    assert np.array_equal(s["stored_idx"], q["idx"])
+    gap = {m: float(np.abs(s[f"stored_{m}_owen"] - q[f"{m}_owen"]).max()) for m in M}
+    print("largest gap with the stored parts", gap)
+    assert max(gap.values()) < 1e-4
+    names = ("stored", *rb.DRAWS, "near", "own", "quarters")
+    res = dict(zip(names, Parallel(7)(delayed(table)(s, n, d) for n in names)))
+    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "readings": res}, indent=1) + "\n")
+    print(json.dumps(verdict(res), indent=1))

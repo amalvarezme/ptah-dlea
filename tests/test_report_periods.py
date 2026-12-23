@@ -116,3 +116,28 @@ def test_status_of_a_reason_asks_for_the_period_before_the_direction(reading):
 
 def test_a_quote_with_a_number_alone_in_a_line_is_a_table(reading):
     assert reading.block("Unemployment rate (a)\nGDP deflator\n\n9.6\n\n9.5") and not reading.block("The rate fell to 6.1%\nin 2024.")
+
+
+def test_an_observed_sentence_is_a_document_and_an_estimate_or_a_table_is_not(mods):
+    import autumn_reading as ar
+    import observed as ob
+
+    text = "Unemployment fell to 6 percent in the first half. Employment will rise next year. Unemployment rate (a)\n7.1\n6.0"
+    case = {"text": text, "end": 4 * 2015 + 2}
+    none = {"direction": "not_stated", "quote": "", "from_quarter": "", "to_quarter": "", "kind": "observed"}
+    give = lambda quote, kind: {"direction": "fall", "quote": quote, "from_quarter": "2015Q1", "to_quarter": "2015Q3", "kind": kind}  # noqa: E731
+    for quote, what, kept in (("Unemployment fell to 6 percent in the first half.", "observed", True), ("Employment will rise next year.", "estimate", False), ("Unemployment rate (a)\n7.1\n6.0", "observed", False)):
+        got = ob.observed(case, {"variables": {v: none for v in ar.V} | {"total": give(quote, what)}})["total"]
+        assert (got[0] == "fall") == kept, quote
+
+
+def test_class_of_a_reason(mods):
+    import observed as ob
+
+    row = lambda status, kind="observed", moved="fall": {"status": status, "kind": kind, "moved": moved}  # noqa: E731
+    assert ob.kind(row("documented"), "fall", 3) == "documented"
+    assert ob.kind(row("documented"), "rise", 2) == "states another movement"
+    assert ob.kind(row("documented", "estimate"), "not_stated", 0) == "only an estimate for the year"
+    assert ob.kind(row("documented", "table"), "not_stated", 0) == "only a row of a table"
+    assert ob.kind(row("not stated"), "fall", 1) == "another period"
+    assert ob.kind(row("documented", moved="unknown"), "fall", 3) == "no data"
