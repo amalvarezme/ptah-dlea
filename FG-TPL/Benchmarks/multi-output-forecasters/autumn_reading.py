@@ -97,7 +97,7 @@ def checked(case, answer):
     for v in V:
         a = answer["variables"][v]
         ok = a["direction"] != "not_stated" and len(flat(a["quote"])) > 10 and flat(a["quote"]) in flat(case["text"])
-        out[v] = (a["direction"], covered(a["from_quarter"], a["to_quarter"], case["end"]), "table" if ec.tabular(a["quote"]) and len(re.findall(r"[^\W\d]{2,}", a["quote"])) < 6 else a["kind"]) if ok else ("not_stated", 0, "none")
+        out[v] = (a["direction"], covered(a["from_quarter"], a["to_quarter"], case["end"]), "table" if len(re.findall(r"\d+(?:[.,]\d+)?", a["quote"])) >= 3 and len(re.findall(r"[^\W\d]{2,}", a["quote"])) < 6 else a["kind"]) if ok else ("not_stated", 0, "none")
     return out
 
 
