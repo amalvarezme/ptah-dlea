@@ -85,6 +85,18 @@ def verdict(res):
             "clear in both with every quarter": names(one(clear["quarters"]) != 0), "counts": {k: m.sum((1, 2)).tolist() for k, m in (("r14", ref != 0), ("X2", x2), ("X3", keep["quarters"]), ("both", x2 & keep["quarters"]))}}
 
 
+def beside(s, d):
+    """Added after scoring, every quarter without season: the slopes of the observed changes on level and last-year change, and those within economies."""
+    idx, z, t = reading(s, "quarters", d)
+    co, year, quarter, y = d["country"][idx], d["end"][idx] // 4, d["end"][idx] % 4, d["y"][idx]
+    ok = ~np.isnan(y).any(1)
+    seen, level = seasonless(y[ok], co[ok], quarter[ok]), z[0][:, 0]
+    mean = (t["trees"]["forecast"] + t["timexer"]["forecast"]) / 2
+    inside = lambda x, m=slice(None): slopes(bf.within(level[m], co[m]), bf.within(x, co[m]), co[m], year[m])  # noqa: E731
+    return {"cases with the four outcomes": int(ok.sum()), "observed changes": {p: {v: slopes(z[k][ok, j], seen, co[ok], year[ok]) for j, v in enumerate(V)} for k, p in enumerate(P)},
+            "within economies, on the level of the total": {**{f"level part, {m}": inside(t[m]["owen"][:, 0, 0]) for m in M}, "forecast": inside(mean), "observed changes": inside(seen, ok)}}
+
+
 if __name__ == "__main__":
     from joblib import Parallel, delayed
 
@@ -95,5 +107,5 @@ if __name__ == "__main__":
     assert max(gap.values()) < 1e-4
     names = ("stored", *rb.DRAWS, "near", "own", "quarters")
     res = dict(zip(names, Parallel(7)(delayed(table)(s, n, d) for n in names)))
-    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "readings": res}, indent=1) + "\n")
+    (HERE / "robust.json").write_text(json.dumps({"gap with the stored parts": gap, "verdict": verdict(res), "beside, after scoring": beside(s, d), "readings": res}, indent=1) + "\n")
     print(json.dumps(verdict(res), indent=1))

@@ -203,3 +203,20 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Tables.** The mark `table` missed blocks of tables with many words: 0.12 to 0.23 of the quotes. Without them, a contrast added after scoring, 0.067 [0.025, 0.110].
 - **Readers.** Kappa 0.92 to 0.95; quotes found in the text 0.91 to 0.99; no statement in the decoys.
 - **Record.** Of 2,880 reasons 601 documented, 309 stated otherwise (73 opposite), 140 about another period, 1,768 not stated, 62 without data; 371 cases have one documented. Youth, long-term and low education, 0.47 of the weight, are almost never stated.
+
+### Observed movements only, after the review of r14
+
+`observed.py WORK`, `observed.json`, `documented_figure.py`; rule in L82, set after the review, so it describes and does not test. A document is a sentence about a movement that had already happened, given by two readers.
+
+- **Record.** 293 reasons in 194 cases documented, 130 with a sentence that saw another movement, 182 with only an estimate for the year, 126 with only a table row.
+- **H5 is a property of the reports.** Documented share 0.135; own minus others 0.048 [0.009, 0.091], economies of the same region 0.036 [0.002, 0.071], no forecaster 0.051 [0.016, 0.092], difference -0.003 [-0.020, 0.015]. Not established in 2017-2025 nor with reports issued by December.
+
+## Do the relations depend on how the forecast is explained?
+
+`robust.py run` (twelve processes), `robust_read.py`, `robust.json`; rule in L81, fixed before computing. Exact parts again with three other samples of past origins, a near replacement, the past of the same economy, and the origins of every quarter without season. The sample of `quarters.py` is reproduced to 4e-16.
+
+- **18 of the 24 relations clear in both forecasters are firm**: levels of the total and low education at every horizon, of youth and long-term unemployment from two quarters on; last-year changes of employment from two quarters on and of long-term unemployment at four.
+- **Not firm.** The level of participation turns positive with the near replacement at three quarters.
+- **The whole forecast falls with the level of the total at every horizon once the season is removed**: -0.07, -0.14, -0.24, -0.30, all clear; outcomes -0.09, -0.18, -0.27, -0.36. With third quarters alone it does so only at three and four.
+- **Within economies** the level part is negative, the whole forecast is not clearly so: -0.08 [-0.24, 0.02] at four quarters.
+- **The last-year change of the total** is positive in TimeXer in every reading and negative in the trees up to three quarters, except with the near replacement.
