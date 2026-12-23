@@ -1,0 +1,46 @@
+"""Reports of the same autumn for every economy, and the share of a forecast that they document."""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parents[1] / "FG-TPL/Benchmarks/multi-output-forecasters"
+
+
+@pytest.fixture()
+def mods(monkeypatch):
+    before = set(sys.modules)
+    monkeypatch.syspath_prepend(str(HERE))
+    import autumn_corpus
+    import documents_by_period
+
+    yield autumn_corpus, documents_by_period
+    for name in set(sys.modules) - before:
+        if str(HERE) in str(getattr(sys.modules[name], "__file__", "")):
+            sys.modules.pop(name)
+
+
+def test_only_sentences_about_the_year_count(mods):
+    text = "The unemployment rate fell in the second quarter. Employment rose in 2013. The unemployment rate is high. In 2014 the participation rate was stable."
+    n = mods[0].about(text, 2014)
+    assert (n["total"], n["employment"], n["participation"], n["youth"]) == (1, 0, 1, 0)
+
+
+def test_a_national_report_fills_a_gap_but_never_replaces_the_series(mods, tmp_path):
+    for d in ("complementary/eclac", "complementary/national"):
+        (tmp_path / d).mkdir(parents=True)
+    (tmp_path / "complementary/eclac/eclac-2021-COL.plain").write_text("series")
+    for y in (2021, 2022):
+        (tmp_path / f"complementary/national/COL_{y}-10_dane.plain").write_text("national")
+    docs = mods[0].documents(tmp_path)
+    assert docs["COL", 2021][2] == "series" and docs["COL", 2021][1] == "2022-01"
+    assert docs["COL", 2022] == ("National report dane", "2022-10", "national")
+
+
+def test_a_kept_and_right_statement_documents_its_weight_and_a_dropped_one_nothing(mods):
+    n = 12
+    c = {"said": np.array([["rise", "fall"]] * n), "word": np.array([["rise", "rise"]] * n), "year": np.repeat([2010, 2011], 6), "co": np.tile(np.arange(6), 2), "w": np.tile([3., 1.], (n, 1))}
+    r = mods[1].share(c, np.ones((n, 2), bool), "w", slice(None))
+    assert r["documented"]["value"] == pytest.approx(.75) and r["own minus others"]["value"] == pytest.approx(0)
+    assert mods[1].share(c, np.zeros((n, 2), bool), "w", slice(None))["documented"]["value"] == 0

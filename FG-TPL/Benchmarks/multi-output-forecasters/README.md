@@ -184,3 +184,12 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **Relations at four quarters.** Level negative in seven readings for five of six inputs; 21 of 24 firm over the horizons. Last-year change: total +0.184 [0.144, 0.231], long-term -0.058 [-0.092, -0.033], employment -0.049 [-0.095, -0.030] are firm; low education +0.084 is not given by three readings of TimeXer.
 - **Documents.** Of 1,470 last-year reasons, 336 have a report that states the movement, 263 one that states another, 871 none. Share of the weight documented 0.301, 0.092 [0.048, 0.144] above reports of other economies; dated up to September 0.163 and 0.042 [0.008, 0.080]. Weights without a forecaster give 0.085: reports document the inputs, not the attribution.
 - **Accuracy**, stored under `accuracy`: path error minus SARIMA holds over economies and not with years resampled.
+
+## Reports of the period of the reason
+
+`documents_by_period.py`, `quote_periods.json`, `documents_by_period.json`; rule in L67, fixed before labelling. One annotator gave each of the 599 statements the quarters it describes, from the quote and its date only. A quote documents a last-year reason if it covers at least two of its four quarters.
+
+- **Most quotes describe another period.** 201 statements cover the period; they agree with the data in 0.65, the rest in 0.52.
+- **The gain is halved.** Documented share 0.12, 0.043 [0.006, 0.087] above reports of other economies (any period: 0.30 and 0.092). Without the total 0.021 [-0.003, 0.054]; 66 recent cases 0.063 [-0.012, 0.157]; dated up to September 0.017 [-0.006, 0.054]; no forecaster 0.043.
+
+`autumn_corpus.py EVENT_TEXT_FOLDER` lists a corpus with one report per economy and year, all published after the third quarter: European Economic Forecast of autumn, ECLAC Preliminary Overview, and national reports in three gaps. It covers 477 of the 480 cases (245 have a reading today); 418 were issued by December of the origin year. Not read yet. A search by words finds a dated sentence on total unemployment in 268 cases, employment in 262, participation in 65, and almost none on youth, education or long-term unemployment.

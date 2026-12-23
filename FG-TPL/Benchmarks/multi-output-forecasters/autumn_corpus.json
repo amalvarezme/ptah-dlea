@@ -1,0 +1,5818 @@
+{
+ "cases": 480,
+ "with a report": 477,
+ "missing": [
+  "TUR-2022",
+  "PER-2024",
+  "PER-2025"
+ ],
+ "issued by December": 418,
+ "with a sentence": {
+  "total": 268,
+  "youth": 3,
+  "education": 0,
+  "participation": 65,
+  "employment": 262,
+  "long_term": 2
+ },
+ "by year": {
+  "2008": [
+   23,
+   23
+  ],
+  "2009": [
+   23,
+   23
+  ],
+  "2010": [
+   23,
+   23
+  ],
+  "2011": [
+   26,
+   26
+  ],
+  "2012": [
+   26,
+   26
+  ],
+  "2013": [
+   26,
+   26
+  ],
+  "2014": [
+   27,
+   27
+  ],
+  "2015": [
+   28,
+   28
+  ],
+  "2016": [
+   28,
+   28
+  ],
+  "2017": [
+   28,
+   28
+  ],
+  "2018": [
+   28,
+   28
+  ],
+  "2019": [
+   28,
+   28
+  ],
+  "2020": [
+   27,
+   27
+  ],
+  "2021": [
+   27,
+   27
+  ],
+  "2022": [
+   27,
+   28
+  ],
+  "2023": [
+   28,
+   28
+  ],
+  "2024": [
+   27,
+   28
+  ],
+  "2025": [
+   27,
+   28
+  ]
+ },
+ "rows": {
+  "AUT-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2008": {
+   "document": "ECLAC Preliminary Overview 2008",
+   "issued": "2008-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "CYP-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "FIN-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ITA-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "LTU-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2008": {
+   "document": "ECLAC Preliminary Overview 2008",
+   "issued": "2008-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "NOR-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2008": {
+   "document": "ECLAC Preliminary Overview 2008",
+   "issued": "2008-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 4,
+    "long_term": 0
+   }
+  },
+  "PRT-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "SWE-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "TUR-2008": {
+   "document": "European Economic Forecast autumn 2008",
+   "issued": "2008-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2008": {
+   "document": "ECLAC Preliminary Overview 2008",
+   "issued": "2008-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2009": {
+   "document": "ECLAC Preliminary Overview 2009",
+   "issued": "2009-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CYP-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "LTU-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 1,
+    "youth": 1,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2009": {
+   "document": "ECLAC Preliminary Overview 2009",
+   "issued": "2009-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NOR-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PER-2009": {
+   "document": "ECLAC Preliminary Overview 2009",
+   "issued": "2009-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 1
+   }
+  },
+  "ROU-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2009": {
+   "document": "European Economic Forecast autumn 2009",
+   "issued": "2009-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2009": {
+   "document": "ECLAC Preliminary Overview 2009",
+   "issued": "2009-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2010": {
+   "document": "ECLAC Preliminary Overview 2010",
+   "issued": "2011-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CYP-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 2,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "GRC-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "LTU-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 2,
+    "youth": 1,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2010": {
+   "document": "ECLAC Preliminary Overview 2010",
+   "issued": "2011-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2010": {
+   "document": "ECLAC Preliminary Overview 2010",
+   "issued": "2011-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "PRT-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ROU-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "SVN-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 4,
+    "long_term": 0
+   }
+  },
+  "SWE-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2010": {
+   "document": "European Economic Forecast autumn 2010",
+   "issued": "2010-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2010": {
+   "document": "ECLAC Preliminary Overview 2010",
+   "issued": "2011-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "CHE-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2011": {
+   "document": "ECLAC Preliminary Overview 2011",
+   "issued": "2012-02",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2011": {
+   "document": "ECLAC Preliminary Overview 2011",
+   "issued": "2012-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DEU-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 1
+   }
+  },
+  "FIN-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 4,
+    "long_term": 0
+   }
+  },
+  "LTU-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2011": {
+   "document": "ECLAC Preliminary Overview 2011",
+   "issued": "2012-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MNE-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "NOR-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2011": {
+   "document": "ECLAC Preliminary Overview 2011",
+   "issued": "2012-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ROU-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 1,
+    "youth": 1,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "SWE-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "TUR-2011": {
+   "document": "European Economic Forecast autumn 2011",
+   "issued": "2011-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2011": {
+   "document": "ECLAC Preliminary Overview 2011",
+   "issued": "2012-02",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2012": {
+   "document": "ECLAC Preliminary Overview 2012",
+   "issued": "2013-01",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2012": {
+   "document": "ECLAC Preliminary Overview 2012",
+   "issued": "2013-01",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "FIN-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ITA-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "LTU-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2012": {
+   "document": "ECLAC Preliminary Overview 2012",
+   "issued": "2013-01",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2012": {
+   "document": "ECLAC Preliminary Overview 2012",
+   "issued": "2013-01",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ROU-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2012": {
+   "document": "European Economic Forecast autumn 2012",
+   "issued": "2012-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "URY-2012": {
+   "document": "ECLAC Preliminary Overview 2012",
+   "issued": "2013-01",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 2,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2013": {
+   "document": "ECLAC Preliminary Overview 2013",
+   "issued": "2014-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2013": {
+   "document": "ECLAC Preliminary Overview 2013",
+   "issued": "2014-01",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CYP-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ITA-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2013": {
+   "document": "ECLAC Preliminary Overview 2013",
+   "issued": "2014-01",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "MNE-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2013": {
+   "document": "ECLAC Preliminary Overview 2013",
+   "issued": "2014-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "ROU-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SWE-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2013": {
+   "document": "European Economic Forecast autumn 2013",
+   "issued": "2013-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2013": {
+   "document": "ECLAC Preliminary Overview 2013",
+   "issued": "2014-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2014": {
+   "document": "ECLAC Preliminary Overview 2014",
+   "issued": "2014-12",
+   "sentences": {
+    "total": 5,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 4,
+    "long_term": 0
+   }
+  },
+  "COL-2014": {
+   "document": "ECLAC Preliminary Overview 2014",
+   "issued": "2014-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CYP-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "FIN-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "LTU-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2014": {
+   "document": "ECLAC Preliminary Overview 2014",
+   "issued": "2014-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MNE-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NOR-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2014": {
+   "document": "ECLAC Preliminary Overview 2014",
+   "issued": "2014-12",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 2,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SWE-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2014": {
+   "document": "European Economic Forecast autumn 2014",
+   "issued": "2014-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2014": {
+   "document": "ECLAC Preliminary Overview 2014",
+   "issued": "2014-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "CYP-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DEU-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DOM-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "FIN-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ROU-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2015": {
+   "document": "European Economic Forecast autumn 2015",
+   "issued": "2015-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2015": {
+   "document": "ECLAC Preliminary Overview 2015",
+   "issued": "2016-01",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHL-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "GRC-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "LTU-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "MEX-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PER-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "ROU-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SRB-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "SWE-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2016": {
+   "document": "European Economic Forecast autumn 2016",
+   "issued": "2016-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2016": {
+   "document": "ECLAC Preliminary Overview 2016",
+   "issued": "2016-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHE-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "DEU-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 5,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PER-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "ROU-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SWE-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2017": {
+   "document": "European Economic Forecast autumn 2017",
+   "issued": "2017-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2017": {
+   "document": "ECLAC Preliminary Overview 2017",
+   "issued": "2018-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 5,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MKD-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MNE-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2018": {
+   "document": "European Economic Forecast autumn 2018",
+   "issued": "2018-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2018": {
+   "document": "ECLAC Preliminary Overview 2018",
+   "issued": "2019-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "BEL-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHE-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHL-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DOM-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "LTU-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "MKD-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NLD-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "NOR-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SVN-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "TUR-2019": {
+   "document": "European Economic Forecast autumn 2019",
+   "issued": "2019-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "URY-2019": {
+   "document": "ECLAC Preliminary Overview 2019",
+   "issued": "2019-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHL-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CYP-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CZE-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DOM-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "GRC-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ITA-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "MNE-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NOR-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "POL-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "ROU-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SRB-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2020": {
+   "document": "European Economic Forecast autumn 2020",
+   "issued": "2020-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2020": {
+   "document": "ECLAC Preliminary Overview 2020",
+   "issued": "2021-02",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "CHL-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "COL-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 6,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "FIN-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "GRC-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "LTU-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "TUR-2021": {
+   "document": "European Economic Forecast autumn 2021",
+   "issued": "2021-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2021": {
+   "document": "ECLAC Preliminary Overview 2021",
+   "issued": "2022-01",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "CHE-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHL-2022": {
+   "document": "ECLAC Preliminary Overview 2022",
+   "issued": "2023-03",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "COL-2022": {
+   "document": "National report dane-geih-sep",
+   "issued": "2022-10",
+   "sentences": {
+    "total": 7,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 5,
+    "long_term": 0
+   }
+  },
+  "CYP-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2022": {
+   "document": "ECLAC Preliminary Overview 2022",
+   "issued": "2023-03",
+   "sentences": {
+    "total": 6,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "LTU-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2022": {
+   "document": "ECLAC Preliminary Overview 2022",
+   "issued": "2023-03",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NOR-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2022": {
+   "document": "ECLAC Preliminary Overview 2022",
+   "issued": "2023-03",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "SVN-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2022": {
+   "document": "European Economic Forecast autumn 2022",
+   "issued": "2022-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "URY-2022": {
+   "document": "ECLAC Preliminary Overview 2022",
+   "issued": "2023-03",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "BEL-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHL-2023": {
+   "document": "ECLAC Preliminary Overview 2023",
+   "issued": "2023-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "COL-2023": {
+   "document": "National report dane-geih-sep",
+   "issued": "2023-10",
+   "sentences": {
+    "total": 5,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 7,
+    "long_term": 0
+   }
+  },
+  "CYP-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2023": {
+   "document": "ECLAC Preliminary Overview 2023",
+   "issued": "2023-12",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "GRC-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "MEX-2023": {
+   "document": "ECLAC Preliminary Overview 2023",
+   "issued": "2023-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MNE-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "NLD-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "NOR-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PER-2023": {
+   "document": "ECLAC Preliminary Overview 2023",
+   "issued": "2023-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "POL-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 3,
+    "long_term": 0
+   }
+  },
+  "ROU-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2023": {
+   "document": "European Economic Forecast autumn 2023",
+   "issued": "2023-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2023": {
+   "document": "ECLAC Preliminary Overview 2023",
+   "issued": "2023-12",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "AUT-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2024": {
+   "document": "ECLAC Preliminary Overview 2024",
+   "issued": "2025-05",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "COL-2024": {
+   "document": "ECLAC Preliminary Overview 2024",
+   "issued": "2025-05",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "DOM-2024": {
+   "document": "ECLAC Preliminary Overview 2024",
+   "issued": "2025-05",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "FIN-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "HUN-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "LTU-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MEX-2024": {
+   "document": "ECLAC Preliminary Overview 2024",
+   "issued": "2025-05",
+   "sentences": {
+    "total": 3,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 2,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "MNE-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "NLD-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "PRT-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ROU-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "SRB-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2024": {
+   "document": "European Economic Forecast autumn 2024",
+   "issued": "2024-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "URY-2024": {
+   "document": "ECLAC Preliminary Overview 2024",
+   "issued": "2025-05",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "AUT-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "BEL-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CHE-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CHL-2025": {
+   "document": "ECLAC Preliminary Overview 2025",
+   "issued": "2025-12",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "COL-2025": {
+   "document": "ECLAC Preliminary Overview 2025",
+   "issued": "2025-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "CYP-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "CZE-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DEU-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "DOM-2025": {
+   "document": "ECLAC Preliminary Overview 2025",
+   "issued": "2025-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "FIN-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "GRC-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "HUN-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "ITA-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "LTU-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MEX-2025": {
+   "document": "ECLAC Preliminary Overview 2025",
+   "issued": "2025-12",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 1,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MKD-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "MNE-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NLD-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "NOR-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "POL-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "PRT-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 2,
+    "long_term": 0
+   }
+  },
+  "ROU-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 2,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SRB-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SVN-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 1,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "SWE-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 0,
+    "long_term": 0
+   }
+  },
+  "TUR-2025": {
+   "document": "European Economic Forecast autumn 2025",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 0,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 1,
+    "long_term": 0
+   }
+  },
+  "URY-2025": {
+   "document": "National report cuesta-duarte-empleo-q3",
+   "issued": "2025-11",
+   "sentences": {
+    "total": 4,
+    "youth": 0,
+    "education": 0,
+    "participation": 0,
+    "employment": 4,
+    "long_term": 0
+   }
+  }
+ }
+}
