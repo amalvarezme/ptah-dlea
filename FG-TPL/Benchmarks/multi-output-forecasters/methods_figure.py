@@ -88,29 +88,36 @@ if __name__ == "__main__":
     names = [d["names"][c] for c in d["country"][idx[m]]]
     free = {k: ((tr[k] + tx[k])[..., H] / 2)[m] for k in READ}
     i, j = parts[m].sum(1).argmax(), parts[m].sum(1).argmin()
-    X, Y, kept, T = SIDE + 1, SIDE + 3, [], [r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]"]
-    shown = (("(a) Unrestricted forecaster: three methods, three readings", free, SIX, "Forecast change, sum of the parts (points)", 0, 0),
-             ("(b) Exact sum: what its own history says", {"shapley": parts[m, :3]}, EIGHT[:3], "Part of the own history (points)", 0, -Y),
-             ("(c) Exact sum: what the five inputs add", {"shapley": parts[m, 3:]}, EIGHT[3:], "Part of the five inputs together (points)", X, -Y))
-    for (title, clouds, axes, unit, x, y), corner in zip(shown, ((2.7, 9.2), (7.4, 9.2), (1.6, 9.2))):
-        P, b, _, short = panel(0, title, clouds, "shapley", axes, names, width(clouds, "shapley"), corner, unit)
-        kept.append(eb.fidelity(b, clouds["shapley"])["contributions"])
-        T += [rf"\begin{{scope}}[shift={{({x},{y})}}]", *P, rf"\node[anchor=west] at (0,-1.4) {{Parts kept by the plane: {100*kept[-1]:.0f}\%.{' Too short to read: ' + ', '.join(short) + '.' if short else ''}}};"]
+    X = SIDE + 1
+    shown = (("Unrestricted forecaster: three methods, three readings", free, SIX, "Forecast change, sum of the parts (points)", (2.7, 9.2)),
+             ("Exact sum: what its own history says", {"shapley": parts[m, :3]}, EIGHT[:3], "Part of the own history (points)", (7.4, 9.2)),
+             ("Exact sum: what the five inputs add", {"shapley": parts[m, 3:]}, EIGHT[3:], "Part of the five inputs together (points)", (1.6, 9.2)))
+
+    def draw(letter, title, clouds, axes, unit, corner, x, y):
+        P, b, _, short = panel(0, f"({letter}) {title}", clouds, "shapley", axes, names, width(clouds, "shapley"), corner, unit)
+        kept = eb.fidelity(b, clouds["shapley"])["contributions"]
+        T = [rf"\begin{{scope}}[shift={{({x},{y})}}]", *P, rf"\node[anchor=west] at (0,-1.4) {{Parts kept by the plane: {100*kept:.0f}\%.{' Too short to read: ' + ', '.join(short) + '.' if short else ''}}};"]
         if len(clouds) > 1:
             T += [rf"\fill[{c}] ({.15 + q:.2f},-1.0) circle (.085);\node[anchor=west] at ({.25 + q:.2f},-1.0) {{{t}}};" for (c, t), q in zip(READ.values(), (0, 1.6, 5.9))]
-        T.append(r"\end{scope}")
-    diff = parts[m][i] - parts[m][j]
-    rows = [("Forecast", diff.sum()), *zip(EIGHT, diff)]
-    lo, hi = min(0, *(v for _, v in rows)), max(0, *(v for _, v in rows))
-    px = lambda v: X + 3.2 + (v - lo) / (hi - lo) * 4.2  # noqa: E731
-    T.append(rf"\node[anchor=south west,font=\footnotesize\bfseries,inner sep=0pt] at ({X},{SIDE+.14}) {{(d) Exact sum: {names[i]} minus {names[j]}, part by part}};")
-    T.append(rf"\draw[cGray!70,line width=0.4pt] ({px(0):.2f},{SIDE-.1}) -- ({px(0):.2f},{SIDE-.1-.8*len(rows):.2f});")
-    for n, (t, v) in enumerate(rows):
-        y = SIDE - .45 - .8 * n
-        T.append(rf"\node[anchor=east{',font=' + chr(92) + 'scriptsize' + chr(92) + 'bfseries' if not n else ''}] at ({X+2.3:.2f},{y:.2f}) {{{t}}};\fill[{'cDark' if not n else 'cBlue'}] ({min(px(0),px(v)):.2f},{y-.13:.2f}) rectangle ({max(px(0),px(v)):.2f},{y+.13:.2f});\node[anchor={'west' if v >= 0 else 'east'}] at ({px(v):.2f},{y:.2f}) {{{v:+.2f}}};")
-    T.append(rf"\node[anchor=west] at ({X},{SIDE-.45-.8*len(rows):.2f}) {{Difference between economies, four quarters ahead, origin {YEAR}Q3 (points)}};")
-    T.append(r"\end{tikzpicture}")
+        return [*T, r"\end{scope}"]
+
+    def bars(letter, X, D):
+        diff = parts[m][i] - parts[m][j]
+        rows = [("Forecast", diff.sum()), *zip(EIGHT, diff)]
+        lo, hi = min(0, *(v for _, v in rows)), max(0, *(v for _, v in rows))
+        px = lambda v: X + 3.2 + (v - lo) / (hi - lo) * 4.2  # noqa: E731
+        T = [rf"\begin{{scope}}[shift={{(0,{D})}}]", rf"\node[anchor=south west,font=\footnotesize\bfseries,inner sep=0pt] at ({X},{SIDE+.14}) {{({letter}) Exact sum: {names[i]} minus {names[j]}, part by part}};"]
+        T.append(rf"\draw[cGray!70,line width=0.4pt] ({px(0):.2f},{SIDE-.1}) -- ({px(0):.2f},{SIDE-.1-.8*len(rows):.2f});")
+        for n, (t, v) in enumerate(rows):
+            y, bold = SIDE - .45 - .8 * n, "" if n else r",font=\scriptsize\bfseries"
+            T.append(rf"\node[anchor=east{bold}] at ({X+2.3:.2f},{y:.2f}) {{{t}}};\fill[{'cBlue' if n else 'cDark'}] ({min(px(0),px(v)):.2f},{y-.13:.2f}) rectangle ({max(px(0),px(v)):.2f},{y+.13:.2f});\node[anchor={'west' if v >= 0 else 'east'}] at ({px(v):.2f},{y:.2f}) {{{v:+.2f}}};")
+        return [*T, rf"\node[anchor=west] at ({X},{SIDE-.45-.8*len(rows):.2f}) {{Difference between economies, four quarters ahead, origin {YEAR}Q3 (points)}};", r"\end{scope}"]
+
     gf.OUT = gf.ROOT = HERE
-    gf.compile_tikz("fig_methods_biplot", "\n".join(T))
-    (HERE / "fig_methods_biplot.tex").unlink(missing_ok=True)
-    print(names[i], names[j], dict(zip(EIGHT, diff.round(2).tolist())), len(m), "kept", np.round(kept, 2))
+    A, B, C = shown
+    down = -SIDE - 3
+    for stem, T in (("fig_methods_biplot", [*draw("a", *A, 0, 0), *bars("d", X, 0), *draw("b", *B, 0, down), *draw("c", *C, X, down)]),
+                    ("fig_linked_biplots", [*draw("a", *B, 0, 0), *draw("b", *C, X, 0), *bars("c", 2 * X, 0)])):
+        gf.compile_tikz(stem, "\n".join([r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *T, r"\end{tikzpicture}"]))
+        (HERE / f"{stem}.tex").unlink(missing_ok=True)
+    print(names[i], names[j], len(m))

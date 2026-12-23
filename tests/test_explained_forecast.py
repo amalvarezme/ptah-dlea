@@ -197,3 +197,14 @@ def test_attribution_methods_are_complete_and_agree_on_a_sum(mods):
     for h in range(4):
         one = lambda z: (z > .1 * h) * np.array([1., 2, 3, 4, 5, 6])
         assert np.allclose(parts[..., h], one(u) - one(v).mean(0))
+
+
+def test_saving_of_the_parts_adds_up_to_the_error_saved(mods):
+    pytest.importorskip("torch")
+    import opened
+
+    rng = np.random.default_rng(0)
+    parts, b, y = rng.normal(size=(30, 4, 4)), rng.normal(size=(30, 4)), rng.normal(size=(30, 4))
+    f = b + parts.sum(1)
+    total = sum(opened.saved(parts[:, j], f, y, b) for j in range(4))
+    np.testing.assert_allclose(total, (y - b) ** 2 - (y - f) ** 2)
