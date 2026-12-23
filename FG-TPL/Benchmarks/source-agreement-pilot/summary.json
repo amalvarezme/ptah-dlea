@@ -1,0 +1,399 @@
+{
+ "n_windows": 60,
+ "n_both": 37,
+ "joint_coverage": 0.6166666666666667,
+ "coverage": {
+  "international": 0.85,
+  "national": 0.7333333333333333
+ },
+ "kappa": 0.38034376377258705,
+ "kappa_ci95": [
+  0.1826255181261205,
+  0.5522939884310684
+ ],
+ "same_label": 0.4864864864864865,
+ "own_minus_same_date": {
+  "estimate": 0.23647186147186147,
+  "ci95": [
+   0.09427380952380952,
+   0.37233766233766236
+  ],
+  "p": 0.0012,
+  "n": 33
+ },
+ "criteria": {
+  "kappa_at_least_0.6": false,
+  "joint_coverage_at_least_0.5": true,
+  "own_above_same_date": true
+ },
+ "decision": "discard",
+ "secondary": {
+  "own_minus_date_within_4": {
+   "estimate": 0.25430486278332,
+   "ci95": [
+    0.09300595832560528,
+    0.4013057190093762
+   ],
+   "p": 0.0016,
+   "n": 36
+  },
+  "kappa_with_no_evidence_as_a_label": 0.2290395117250241,
+  "kappa_of_models_by_source": {
+   "international": 0.7152717860224334,
+   "national": 0.7829740591888931
+  },
+  "kappa_of_sources_by_model": {
+   "claude-opus-5-6": 0.4248366013071895,
+   "gpt-6.3-astra": 0.1985157699443414,
+   "gemini-helium-medium": 0.37961595273264404
+  },
+  "same_label_by_period": {
+   "historical": [
+    7,
+    17
+   ],
+   "recent": [
+    11,
+    20
+   ]
+  },
+  "decoys_rejected": {
+   "claude-opus-5-6": [
+    20,
+    20
+   ],
+   "gpt-6.3-astra": [
+    20,
+    20
+   ],
+   "gemini-helium-medium": [
+    20,
+    20
+   ]
+  },
+  "labels_by_source": {
+   "international": {
+    "external_demand_trade": 13,
+    "energy_inflation_monetary": 12,
+    "no_evidence": 7,
+    "household_consumption": 6,
+    "financial_debt_crisis": 5,
+    "fiscal_policy": 5,
+    "commodity_prices": 3,
+    "investment_construction": 3,
+    "sectoral_shock": 3,
+    "disagreement": 2,
+    "pandemic": 1
+   },
+   "national": {
+    "no_evidence": 15,
+    "energy_inflation_monetary": 11,
+    "external_demand_trade": 10,
+    "financial_debt_crisis": 8,
+    "pandemic": 4,
+    "investment_construction": 4,
+    "fiscal_policy": 3,
+    "sectoral_shock": 2,
+    "household_consumption": 1,
+    "commodity_prices": 1,
+    "disagreement": 1
+   }
+  },
+  "disagreements": {
+   "external_demand_trade / financial_debt_crisis": 4,
+   "commodity_prices / investment_construction": 2,
+   "energy_inflation_monetary / external_demand_trade": 2,
+   "household_consumption / external_demand_trade": 1,
+   "financial_debt_crisis / pandemic": 1,
+   "fiscal_policy / investment_construction": 1,
+   "external_demand_trade / fiscal_policy": 1,
+   "external_demand_trade / energy_inflation_monetary": 1,
+   "investment_construction / pandemic": 1,
+   "sectoral_shock / financial_debt_crisis": 1,
+   "fiscal_policy / pandemic": 1,
+   "investment_construction / financial_debt_crisis": 1,
+   "fiscal_policy / energy_inflation_monetary": 1,
+   "household_consumption / fiscal_policy": 1
+  },
+  "COL": {
+   "COL-8023": [
+    "commodity_prices",
+    "investment_construction"
+   ],
+   "COL-8062": [
+    "fiscal_policy",
+    "investment_construction"
+   ],
+   "COL-8098": [
+    "pandemic",
+    "no_evidence"
+   ]
+  }
+ },
+ "labels": {
+  "AUT-8034": {
+   "international": "no_evidence",
+   "national": "external_demand_trade"
+  },
+  "AUT-8100": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "BEL-8049": {
+   "international": "external_demand_trade",
+   "national": "no_evidence"
+  },
+  "BEL-8062": {
+   "international": "no_evidence",
+   "national": "no_evidence"
+  },
+  "BEL-8099": {
+   "international": "household_consumption",
+   "national": "external_demand_trade"
+  },
+  "CHE-8061": {
+   "international": "external_demand_trade",
+   "national": "external_demand_trade"
+  },
+  "CHE-8095": {
+   "international": "financial_debt_crisis",
+   "national": "pandemic"
+  },
+  "CHL-8061": {
+   "international": "commodity_prices",
+   "national": "no_evidence"
+  },
+  "CHL-8099": {
+   "international": "energy_inflation_monetary",
+   "national": "no_evidence"
+  },
+  "COL-8023": {
+   "international": "commodity_prices",
+   "national": "investment_construction"
+  },
+  "COL-8062": {
+   "international": "fiscal_policy",
+   "national": "investment_construction"
+  },
+  "COL-8098": {
+   "international": "pandemic",
+   "national": "no_evidence"
+  },
+  "CYP-8042": {
+   "international": "financial_debt_crisis",
+   "national": "financial_debt_crisis"
+  },
+  "CYP-8098": {
+   "international": "household_consumption",
+   "national": "household_consumption"
+  },
+  "CZE-8040": {
+   "international": "financial_debt_crisis",
+   "national": "no_evidence"
+  },
+  "CZE-8063": {
+   "international": "external_demand_trade",
+   "national": "fiscal_policy"
+  },
+  "CZE-8100": {
+   "international": "energy_inflation_monetary",
+   "national": "external_demand_trade"
+  },
+  "DEU-8045": {
+   "international": "external_demand_trade",
+   "national": "no_evidence"
+  },
+  "DEU-8100": {
+   "international": "external_demand_trade",
+   "national": "energy_inflation_monetary"
+  },
+  "DOM-8067": {
+   "international": "commodity_prices",
+   "national": "investment_construction"
+  },
+  "DOM-8098": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "FIN-8066": {
+   "international": "external_demand_trade",
+   "national": "external_demand_trade"
+  },
+  "FIN-8094": {
+   "international": "no_evidence",
+   "national": "pandemic"
+  },
+  "FIN-8103": {
+   "international": "energy_inflation_monetary",
+   "national": "external_demand_trade"
+  },
+  "GRC-8064": {
+   "international": "external_demand_trade",
+   "national": "financial_debt_crisis"
+  },
+  "GRC-8102": {
+   "international": "household_consumption",
+   "national": "no_evidence"
+  },
+  "HUN-8023": {
+   "international": "no_evidence",
+   "national": "external_demand_trade"
+  },
+  "HUN-8099": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "ITA-8036": {
+   "international": "household_consumption",
+   "national": "no_evidence"
+  },
+  "ITA-8099": {
+   "international": "no_evidence",
+   "national": "no_evidence"
+  },
+  "MEX-8047": {
+   "international": "external_demand_trade",
+   "national": "no_evidence"
+  },
+  "MEX-8098": {
+   "international": "investment_construction",
+   "national": "pandemic"
+  },
+  "MKD-8049": {
+   "international": "fiscal_policy",
+   "national": "fiscal_policy"
+  },
+  "MKD-8100": {
+   "international": "external_demand_trade",
+   "national": "external_demand_trade"
+  },
+  "MNE-8057": {
+   "international": "sectoral_shock",
+   "national": "financial_debt_crisis"
+  },
+  "MNE-8066": {
+   "international": "investment_construction",
+   "national": "no_evidence"
+  },
+  "MNE-8096": {
+   "international": "fiscal_policy",
+   "national": "pandemic"
+  },
+  "NLD-8046": {
+   "international": "external_demand_trade",
+   "national": "external_demand_trade"
+  },
+  "NLD-8097": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "NOR-8051": {
+   "international": "no_evidence",
+   "national": "commodity_prices"
+  },
+  "NOR-8100": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "PER-8038": {
+   "international": "investment_construction",
+   "national": "financial_debt_crisis"
+  },
+  "PER-8098": {
+   "international": "sectoral_shock",
+   "national": "sectoral_shock"
+  },
+  "POL-8058": {
+   "international": "financial_debt_crisis",
+   "national": "no_evidence"
+  },
+  "POL-8097": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "PRT-8062": {
+   "international": "household_consumption",
+   "national": "no_evidence"
+  },
+  "PRT-8095": {
+   "international": "energy_inflation_monetary",
+   "national": "no_evidence"
+  },
+  "PRT-8103": {
+   "international": "fiscal_policy",
+   "national": "energy_inflation_monetary"
+  },
+  "ROU-8025": {
+   "international": "fiscal_policy",
+   "national": "disagreement"
+  },
+  "ROU-8102": {
+   "international": "disagreement",
+   "national": "external_demand_trade"
+  },
+  "SRB-8064": {
+   "international": "sectoral_shock",
+   "national": "sectoral_shock"
+  },
+  "SRB-8101": {
+   "international": "household_consumption",
+   "national": "fiscal_policy"
+  },
+  "SVN-8055": {
+   "international": "financial_debt_crisis",
+   "national": "financial_debt_crisis"
+  },
+  "SVN-8102": {
+   "international": "disagreement",
+   "national": "investment_construction"
+  },
+  "SWE-8056": {
+   "international": "external_demand_trade",
+   "national": "financial_debt_crisis"
+  },
+  "SWE-8096": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "TUR-8042": {
+   "international": "external_demand_trade",
+   "national": "financial_debt_crisis"
+  },
+  "TUR-8053": {
+   "international": "no_evidence",
+   "national": "energy_inflation_monetary"
+  },
+  "TUR-8100": {
+   "international": "energy_inflation_monetary",
+   "national": "energy_inflation_monetary"
+  },
+  "URY-8043": {
+   "international": "external_demand_trade",
+   "national": "financial_debt_crisis"
+  }
+ },
+ "without_changed_windows": {
+  "n_windows": 56,
+  "n_both": 35,
+  "joint_coverage": 0.625,
+  "kappa": 0.40410615923885823,
+  "kappa_ci95": [
+   0.19917164761122935,
+   0.5797665369649805
+  ],
+  "own_minus_same_date": {
+   "estimate": 0.24646577380952378,
+   "ci95": [
+    0.10066666666666664,
+    0.38863906926406927
+   ],
+   "p": 0.0008,
+   "n": 32
+  },
+  "criteria": {
+   "kappa_at_least_0.6": false,
+   "joint_coverage_at_least_0.5": true,
+   "own_above_same_date": true
+  }
+ }
+}

@@ -1,0 +1,1084 @@
+{
+ "cases": 126,
+ "economies": 16,
+ "with_a_model_reading": 22,
+ "same_change_within_0.1": 16,
+ "differences": [
+  [
+   "AUT-2009",
+   0.8,
+   0.5,
+   "National report AUT 2009-04 oenb-annual-report-2008"
+  ],
+  [
+   "SWE-2009",
+   1.1,
+   1.7,
+   "National report SWE 2009-02 monetary-policy-report"
+  ],
+  [
+   "CYP-2012",
+   0.7,
+   1.0,
+   "National report CYP 2012-12 economic-bulletin-june-2012"
+  ],
+  [
+   "POL-2013",
+   -0.2,
+   0.1,
+   "European Economic Forecast autumn 2012"
+  ],
+  [
+   "PRT-2014",
+   -0.4,
+   -0.9,
+   "European Economic Forecast autumn 2013"
+  ],
+  [
+   "GRC-2015",
+   0.3,
+   -2.4,
+   "National report GRC 2015-10 pbo-quarterly-report-2015-q3"
+  ]
+ ],
+ "mae": {
+  "own": 1.0496668789403567,
+  "official": 1.0603511904761904,
+  "average": 0.9816000346995455,
+  "no_change": 1.3435138888888885
+ },
+ "average_minus_own": [
+  -0.06806684424081137,
+  -0.1356227188482314,
+  0.004855398728549058
+ ],
+ "official_minus_own": [
+  0.010684311535833317,
+  -0.10320272407688796,
+  0.13103977646644183
+ ],
+ "gap_error_corr": 0.18824746906636672,
+ "same_sign": 0.6984126984126984,
+ "mae_small_gap": 0.8856161283346178,
+ "mae_large_gap": 1.2137176295460963,
+ "by_year": {
+  "2008": 16,
+  "2009": 16,
+  "2010": 16,
+  "2011": 16,
+  "2012": 16,
+  "2013": 16,
+  "2014": 15,
+  "2015": 15
+ },
+ "rows": [
+  {
+   "id": "AUT-2008",
+   "country": "AUT",
+   "edition": 8033,
+   "change": 0.1,
+   "target": 1.1509999999999998,
+   "forecast": -0.2475942316528535
+  },
+  {
+   "id": "BEL-2008",
+   "country": "BEL",
+   "edition": 8033,
+   "change": 0.2,
+   "target": 0.8747499999999997,
+   "forecast": -0.224912745532394
+  },
+  {
+   "id": "CYP-2008",
+   "country": "CYP",
+   "edition": 8033,
+   "change": -0.2,
+   "target": 1.8079999999999994,
+   "forecast": 0.1214544719445923
+  },
+  {
+   "id": "CZE-2008",
+   "country": "CZE",
+   "edition": 8033,
+   "change": -0.1,
+   "target": 2.15125,
+   "forecast": -0.9010016282563453
+  },
+  {
+   "id": "DEU-2008",
+   "country": "DEU",
+   "edition": 8033,
+   "change": -0.2,
+   "target": -0.021750000000000824,
+   "forecast": -1.1343804516604843
+  },
+  {
+   "id": "FIN-2008",
+   "country": "FIN",
+   "edition": 8033,
+   "change": -0.2,
+   "target": 1.8450000000000006,
+   "forecast": -0.2680925648838507
+  },
+  {
+   "id": "GRC-2008",
+   "country": "GRC",
+   "edition": 8033,
+   "change": -0.3,
+   "target": 1.8505000000000011,
+   "forecast": -0.8027428272738497
+  },
+  {
+   "id": "HUN-2008",
+   "country": "HUN",
+   "edition": 8033,
+   "change": -0.5,
+   "target": 2.2765000000000004,
+   "forecast": 0.03912321561181453
+  },
+  {
+   "id": "ITA-2008",
+   "country": "ITA",
+   "edition": 8033,
+   "change": -0.1,
+   "target": 1.1359999999999992,
+   "forecast": 0.12739207702971705
+  },
+  {
+   "id": "LTU-2008",
+   "country": "LTU",
+   "edition": 8033,
+   "change": 0.3,
+   "target": 8.934750000000001,
+   "forecast": 1.3099366132105967
+  },
+  {
+   "id": "NLD-2008",
+   "country": "NLD",
+   "edition": 8033,
+   "change": -0.1,
+   "target": 0.6162500000000004,
+   "forecast": -0.24363028788894275
+  },
+  {
+   "id": "POL-2008",
+   "country": "POL",
+   "edition": 8033,
+   "change": -1.0,
+   "target": 0.60975,
+   "forecast": -2.4171821006284464
+  },
+  {
+   "id": "PRT-2008",
+   "country": "PRT",
+   "edition": 8033,
+   "change": 0.0,
+   "target": 1.8719999999999999,
+   "forecast": -0.07005055930034304
+  },
+  {
+   "id": "ROU-2008",
+   "country": "ROU",
+   "edition": 8033,
+   "change": -0.2,
+   "target": 0.9852500000000006,
+   "forecast": -0.3657811902918867
+  },
+  {
+   "id": "SVN-2008",
+   "country": "SVN",
+   "edition": 8033,
+   "change": 0.0,
+   "target": 1.3609999999999998,
+   "forecast": -0.3105989251393796
+  },
+  {
+   "id": "SWE-2008",
+   "country": "SWE",
+   "edition": 8033,
+   "change": 0.3,
+   "target": 2.278999999999999,
+   "forecast": -0.07489497849919474
+  },
+  {
+   "id": "AUT-2009",
+   "country": "AUT",
+   "edition": 8039,
+   "change": 0.5,
+   "target": -0.23824999999999985,
+   "forecast": 1.5888255678771688
+  },
+  {
+   "id": "BEL-2009",
+   "country": "BEL",
+   "edition": 8039,
+   "change": 1.7,
+   "target": 0.6987500000000004,
+   "forecast": 0.7113755852582424
+  },
+  {
+   "id": "CYP-2009",
+   "country": "CYP",
+   "edition": 8039,
+   "change": 1.0,
+   "target": 1.4700000000000006,
+   "forecast": 2.20094027127303
+  },
+  {
+   "id": "CZE-2009",
+   "country": "CZE",
+   "edition": 8039,
+   "change": 1.0,
+   "target": 1.3392499999999998,
+   "forecast": 3.080370883630905
+  },
+  {
+   "id": "DEU-2009",
+   "country": "DEU",
+   "edition": 8039,
+   "change": 1.5,
+   "target": -0.7977499999999997,
+   "forecast": 0.7314264991533044
+  },
+  {
+   "id": "FIN-2009",
+   "country": "FIN",
+   "edition": 8039,
+   "change": 1.7,
+   "target": 0.7067499999999987,
+   "forecast": 1.572946377735913
+  },
+  {
+   "id": "GRC-2009",
+   "country": "GRC",
+   "edition": 8039,
+   "change": 1.2,
+   "target": 3.789749999999998,
+   "forecast": 1.7768055171936665
+  },
+  {
+   "id": "HUN-2009",
+   "country": "HUN",
+   "edition": 8039,
+   "change": 0.8,
+   "target": 1.7337500000000023,
+   "forecast": 1.857449939689685
+  },
+  {
+   "id": "ITA-2009",
+   "country": "ITA",
+   "edition": 8039,
+   "change": 0.9,
+   "target": 0.9794999999999998,
+   "forecast": 1.040781803641939
+  },
+  {
+   "id": "LTU-2009",
+   "country": "LTU",
+   "edition": 8039,
+   "change": 3.1,
+   "target": 5.9567499999999995,
+   "forecast": 4.3248583013955475
+  },
+  {
+   "id": "NLD-2009",
+   "country": "NLD",
+   "edition": 8039,
+   "change": 2.0,
+   "target": 0.94475,
+   "forecast": 1.6305562604743182
+  },
+  {
+   "id": "POL-2009",
+   "country": "POL",
+   "edition": 8039,
+   "change": 1.5,
+   "target": 1.8885000000000005,
+   "forecast": 0.9977679750169952
+  },
+  {
+   "id": "PRT-2009",
+   "country": "PRT",
+   "edition": 8039,
+   "change": 0.0,
+   "target": 1.908249999999999,
+   "forecast": 1.6726061401909902
+  },
+  {
+   "id": "ROU-2009",
+   "country": "ROU",
+   "edition": 8039,
+   "change": -0.3,
+   "target": 0.5307500000000003,
+   "forecast": 1.9018290623228684
+  },
+  {
+   "id": "SVN-2009",
+   "country": "SVN",
+   "edition": 8039,
+   "change": 1.6,
+   "target": 1.92,
+   "forecast": 2.6886885517049515
+  },
+  {
+   "id": "SWE-2009",
+   "country": "SWE",
+   "edition": 8039,
+   "change": 1.7,
+   "target": 0.7947500000000005,
+   "forecast": 1.5351063964160427
+  },
+  {
+   "id": "AUT-2010",
+   "country": "AUT",
+   "edition": 8043,
+   "change": -0.2,
+   "target": -0.47775000000000034,
+   "forecast": -0.673893110029221
+  },
+  {
+   "id": "BEL-2010",
+   "country": "BEL",
+   "edition": 8043,
+   "change": 0.2,
+   "target": -1.2047499999999989,
+   "forecast": -0.9073204972494299
+  },
+  {
+   "id": "CYP-2010",
+   "country": "CYP",
+   "edition": 8043,
+   "change": -0.2,
+   "target": 1.4074999999999998,
+   "forecast": -1.6022100808713553
+  },
+  {
+   "id": "CZE-2010",
+   "country": "CZE",
+   "edition": 8043,
+   "change": -0.3,
+   "target": -0.6634999999999991,
+   "forecast": -1.3937172801261357
+  },
+  {
+   "id": "DEU-2010",
+   "country": "DEU",
+   "edition": 8043,
+   "change": -0.6,
+   "target": -1.3462500000000004,
+   "forecast": -0.7894640245184931
+  },
+  {
+   "id": "FIN-2010",
+   "country": "FIN",
+   "edition": 8043,
+   "change": -0.5,
+   "target": -0.8027499999999987,
+   "forecast": -1.3194420052546751
+  },
+  {
+   "id": "GRC-2010",
+   "country": "GRC",
+   "edition": 8043,
+   "change": 2.5,
+   "target": 6.2567499999999985,
+   "forecast": 2.0532867504414365
+  },
+  {
+   "id": "HUN-2010",
+   "country": "HUN",
+   "edition": 8043,
+   "change": -0.1,
+   "target": -0.041999999999999815,
+   "forecast": -0.684784449284723
+  },
+  {
+   "id": "ITA-2010",
+   "country": "ITA",
+   "edition": 8043,
+   "change": -0.1,
+   "target": 0.021999999999998465,
+   "forecast": -0.44972339899419694
+  },
+  {
+   "id": "LTU-2010",
+   "country": "LTU",
+   "edition": 8043,
+   "change": -0.9,
+   "target": -2.011000000000003,
+   "forecast": 2.1639474558246627
+  },
+  {
+   "id": "NLD-2010",
+   "country": "NLD",
+   "edition": 8043,
+   "change": -0.1,
+   "target": 0.006999999999999673,
+   "forecast": 0.4671307747660261
+  },
+  {
+   "id": "POL-2010",
+   "country": "POL",
+   "edition": 8043,
+   "change": -0.3,
+   "target": 0.1982500000000016,
+   "forecast": 0.7794467138270028
+  },
+  {
+   "id": "PRT-2010",
+   "country": "PRT",
+   "edition": 8043,
+   "change": 0.6,
+   "target": 2.2007499999999993,
+   "forecast": 0.2357004301380226
+  },
+  {
+   "id": "ROU-2010",
+   "country": "ROU",
+   "edition": 8043,
+   "change": -0.1,
+   "target": 0.0835000000000008,
+   "forecast": 0.9008150804036994
+  },
+  {
+   "id": "SVN-2010",
+   "country": "SVN",
+   "edition": 8043,
+   "change": 0.0,
+   "target": 1.2627500000000005,
+   "forecast": -0.4147543206564905
+  },
+  {
+   "id": "SWE-2010",
+   "country": "SWE",
+   "edition": 8043,
+   "change": -0.3,
+   "target": -0.9837499999999997,
+   "forecast": -1.1170606934027876
+  },
+  {
+   "id": "AUT-2011",
+   "country": "AUT",
+   "edition": 8047,
+   "change": 0.3,
+   "target": 0.3650000000000002,
+   "forecast": -0.7959707115663883
+  },
+  {
+   "id": "BEL-2011",
+   "country": "BEL",
+   "edition": 8047,
+   "change": 0.1,
+   "target": 0.20124999999999993,
+   "forecast": 0.27493601289626474
+  },
+  {
+   "id": "CYP-2011",
+   "country": "CYP",
+   "edition": 8047,
+   "change": 0.3,
+   "target": 5.019750000000001,
+   "forecast": 2.4632503273093076
+  },
+  {
+   "id": "CZE-2011",
+   "country": "CZE",
+   "edition": 8047,
+   "change": 0.2,
+   "target": 0.15425000000000022,
+   "forecast": 0.6375712679327604
+  },
+  {
+   "id": "DEU-2011",
+   "country": "DEU",
+   "edition": 8047,
+   "change": -0.2,
+   "target": -0.7047499999999998,
+   "forecast": -0.6714078546032447
+  },
+  {
+   "id": "FIN-2011",
+   "country": "FIN",
+   "edition": 8047,
+   "change": -0.1,
+   "target": -0.2345000000000006,
+   "forecast": -0.08336054680888627
+  },
+  {
+   "id": "GRC-2011",
+   "country": "GRC",
+   "edition": 8047,
+   "change": 1.8,
+   "target": 8.432999999999996,
+   "forecast": 2.680574178393498
+  },
+  {
+   "id": "HUN-2011",
+   "country": "HUN",
+   "edition": 8047,
+   "change": -0.2,
+   "target": -0.04625000000000057,
+   "forecast": -0.33908257346229187
+  },
+  {
+   "id": "ITA-2011",
+   "country": "ITA",
+   "edition": 8047,
+   "change": 0.1,
+   "target": 2.522499999999999,
+   "forecast": 0.3282651136217159
+  },
+  {
+   "id": "LTU-2011",
+   "country": "LTU",
+   "edition": 8047,
+   "change": -1.8,
+   "target": -2.849499999999999,
+   "forecast": -4.031676649052103
+  },
+  {
+   "id": "NLD-2011",
+   "country": "NLD",
+   "edition": 8047,
+   "change": 0.2,
+   "target": 0.9442500000000003,
+   "forecast": -0.1746197277197314
+  },
+  {
+   "id": "POL-2011",
+   "country": "POL",
+   "edition": 8047,
+   "change": -0.1,
+   "target": 0.5599999999999987,
+   "forecast": -0.44652325484227756
+  },
+  {
+   "id": "PRT-2011",
+   "country": "PRT",
+   "edition": 8047,
+   "change": 1.0,
+   "target": 3.4987499999999994,
+   "forecast": 0.6636911197237086
+  },
+  {
+   "id": "ROU-2011",
+   "country": "ROU",
+   "edition": 8047,
+   "change": -0.4,
+   "target": -0.26900000000000013,
+   "forecast": -0.13288230044060118
+  },
+  {
+   "id": "SVN-2011",
+   "country": "SVN",
+   "edition": 8047,
+   "change": 0.2,
+   "target": 0.9152500000000012,
+   "forecast": -0.2677042666433524
+  },
+  {
+   "id": "SWE-2011",
+   "country": "SWE",
+   "edition": 8047,
+   "change": 0.0,
+   "target": 0.08175000000000043,
+   "forecast": -0.7185725356993508
+  },
+  {
+   "id": "AUT-2012",
+   "country": "AUT",
+   "edition": 8051,
+   "change": 0.2,
+   "target": 0.48375000000000057,
+   "forecast": 0.9942237989773599
+  },
+  {
+   "id": "BEL-2012",
+   "country": "BEL",
+   "edition": 8051,
+   "change": 0.2,
+   "target": 1.1889999999999992,
+   "forecast": 0.25073023181464504
+  },
+  {
+   "id": "CYP-2012",
+   "country": "CYP",
+   "edition": 8051,
+   "change": 1.0,
+   "target": 5.098999999999998,
+   "forecast": 2.070212481469414
+  },
+  {
+   "id": "CZE-2012",
+   "country": "CZE",
+   "edition": 8051,
+   "change": 0.3,
+   "target": 0.16074999999999928,
+   "forecast": -0.3246787304024805
+  },
+  {
+   "id": "DEU-2012",
+   "country": "DEU",
+   "edition": 8051,
+   "change": 0.1,
+   "target": -0.08724999999999916,
+   "forecast": 0.17375112515314572
+  },
+  {
+   "id": "FIN-2012",
+   "country": "FIN",
+   "edition": 8051,
+   "change": 0.2,
+   "target": 0.5452499999999993,
+   "forecast": 0.37969073680693277
+  },
+  {
+   "id": "GRC-2012",
+   "country": "GRC",
+   "edition": 8051,
+   "change": 0.4,
+   "target": 4.285749999999997,
+   "forecast": 3.6503244176140344
+  },
+  {
+   "id": "HUN-2012",
+   "country": "HUN",
+   "edition": 8051,
+   "change": 0.0,
+   "target": -0.8454999999999977,
+   "forecast": 0.0997111256252906
+  },
+  {
+   "id": "ITA-2012",
+   "country": "ITA",
+   "edition": 8051,
+   "change": 0.9,
+   "target": 2.005750000000001,
+   "forecast": 0.9407409910402537
+  },
+  {
+   "id": "LTU-2012",
+   "country": "LTU",
+   "edition": 8051,
+   "change": -1.1,
+   "target": -1.772499999999999,
+   "forecast": -2.1319602202592995
+  },
+  {
+   "id": "NLD-2012",
+   "country": "NLD",
+   "edition": 8051,
+   "change": 0.7,
+   "target": 1.6519999999999992,
+   "forecast": 0.6225126338225272
+  },
+  {
+   "id": "POL-2012",
+   "country": "POL",
+   "edition": 8051,
+   "change": 0.4,
+   "target": 0.3592499999999994,
+   "forecast": 0.21343171756168625
+  },
+  {
+   "id": "PRT-2012",
+   "country": "PRT",
+   "edition": 8051,
+   "change": 0.9,
+   "target": 1.4442500000000003,
+   "forecast": 2.5485365825242545
+  },
+  {
+   "id": "ROU-2012",
+   "country": "ROU",
+   "edition": 8051,
+   "change": -0.1,
+   "target": 0.10300000000000065,
+   "forecast": -0.7044729864895631
+  },
+  {
+   "id": "SVN-2012",
+   "country": "SVN",
+   "edition": 8051,
+   "change": 0.8,
+   "target": 1.4699999999999989,
+   "forecast": 1.427068891509848
+  },
+  {
+   "id": "SWE-2012",
+   "country": "SWE",
+   "edition": 8051,
+   "change": -0.1,
+   "target": 0.17900000000000027,
+   "forecast": 0.25532057553610443
+  },
+  {
+   "id": "AUT-2013",
+   "country": "AUT",
+   "edition": 8055,
+   "change": -0.1,
+   "target": 0.4244999999999992,
+   "forecast": 0.28859392567448966
+  },
+  {
+   "id": "BEL-2013",
+   "country": "BEL",
+   "edition": 8055,
+   "change": 0.1,
+   "target": 0.15700000000000003,
+   "forecast": 0.1359145590364271
+  },
+  {
+   "id": "CYP-2013",
+   "country": "CYP",
+   "edition": 8055,
+   "change": 2.5,
+   "target": 0.8625000000000007,
+   "forecast": 2.987613724640471
+  },
+  {
+   "id": "CZE-2013",
+   "country": "CZE",
+   "edition": 8055,
+   "change": -0.1,
+   "target": -0.9642499999999989,
+   "forecast": -0.024668026862236764
+  },
+  {
+   "id": "DEU-2013",
+   "country": "DEU",
+   "edition": 8055,
+   "change": -0.1,
+   "target": -0.35524999999999984,
+   "forecast": -0.015962419641871894
+  },
+  {
+   "id": "FIN-2013",
+   "country": "FIN",
+   "edition": 8055,
+   "change": 0.1,
+   "target": 0.6462500000000002,
+   "forecast": -0.045476492060010004
+  },
+  {
+   "id": "GRC-2013",
+   "country": "GRC",
+   "edition": 8055,
+   "change": -1.0,
+   "target": -0.6052500000000016,
+   "forecast": 0.5464308330747991
+  },
+  {
+   "id": "HUN-2013",
+   "country": "HUN",
+   "edition": 8055,
+   "change": -0.6,
+   "target": -2.831999999999998,
+   "forecast": -0.8302834485210053
+  },
+  {
+   "id": "ITA-2013",
+   "country": "ITA",
+   "edition": 8055,
+   "change": 0.2,
+   "target": 0.8010000000000002,
+   "forecast": 1.1406392270991763
+  },
+  {
+   "id": "LTU-2013",
+   "country": "LTU",
+   "edition": 8055,
+   "change": -1.3,
+   "target": -1.5139999999999976,
+   "forecast": -1.7946262757586025
+  },
+  {
+   "id": "NLD-2013",
+   "country": "NLD",
+   "edition": 8055,
+   "change": 1.0,
+   "target": 0.5152499999999991,
+   "forecast": 1.4246510337657825
+  },
+  {
+   "id": "POL-2013",
+   "country": "POL",
+   "edition": 8055,
+   "change": 0.1,
+   "target": -1.4032499999999999,
+   "forecast": -0.1973379782032647
+  },
+  {
+   "id": "PRT-2013",
+   "country": "PRT",
+   "edition": 8055,
+   "change": 0.3,
+   "target": -2.72875,
+   "forecast": -1.5636113458037428
+  },
+  {
+   "id": "ROU-2013",
+   "country": "ROU",
+   "edition": 8055,
+   "change": -0.2,
+   "target": -0.18175000000000008,
+   "forecast": 0.26134204169184294
+  },
+  {
+   "id": "SVN-2013",
+   "country": "SVN",
+   "edition": 8055,
+   "change": 0.5,
+   "target": -0.40549999999999997,
+   "forecast": -1.0328619958257677
+  },
+  {
+   "id": "SWE-2013",
+   "country": "SWE",
+   "edition": 8055,
+   "change": -0.2,
+   "target": -0.14250000000000007,
+   "forecast": -0.20401118227729886
+  },
+  {
+   "id": "AUT-2014",
+   "country": "AUT",
+   "edition": 8059,
+   "change": 0.1,
+   "target": 0.18050000000000122,
+   "forecast": 0.23157152740474327
+  },
+  {
+   "id": "BEL-2014",
+   "country": "BEL",
+   "edition": 8059,
+   "change": -0.1,
+   "target": -0.03599999999999959,
+   "forecast": -0.2645931169614404
+  },
+  {
+   "id": "CYP-2014",
+   "country": "CYP",
+   "edition": 8059,
+   "change": -0.4,
+   "target": -1.290000000000001,
+   "forecast": -1.204750032867986
+  },
+  {
+   "id": "CZE-2014",
+   "country": "CZE",
+   "edition": 8059,
+   "change": -0.1,
+   "target": -1.298750000000001,
+   "forecast": -0.19060394091108399
+  },
+  {
+   "id": "DEU-2014",
+   "country": "DEU",
+   "edition": 8059,
+   "change": 0.0,
+   "target": -0.45150000000000023,
+   "forecast": 0.08531436316309243
+  },
+  {
+   "id": "FIN-2014",
+   "country": "FIN",
+   "edition": 8059,
+   "change": -0.1,
+   "target": 0.8842500000000015,
+   "forecast": 0.34308759758304375
+  },
+  {
+   "id": "GRC-2014",
+   "country": "GRC",
+   "edition": 8059,
+   "change": -1.8,
+   "target": -2.1469999999999985,
+   "forecast": -2.670038155172885
+  },
+  {
+   "id": "HUN-2014",
+   "country": "HUN",
+   "edition": 8059,
+   "change": -0.2,
+   "target": -1.40625,
+   "forecast": -0.5432208014320073
+  },
+  {
+   "id": "ITA-2014",
+   "country": "ITA",
+   "edition": 8059,
+   "change": 0.0,
+   "target": -0.629249999999999,
+   "forecast": 0.0785471673842356
+  },
+  {
+   "id": "LTU-2014",
+   "country": "LTU",
+   "edition": 8059,
+   "change": -0.6,
+   "target": -1.9157499999999992,
+   "forecast": -2.0033907118893866
+  },
+  {
+   "id": "NLD-2014",
+   "country": "NLD",
+   "edition": 8059,
+   "change": -0.1,
+   "target": -0.6580000000000004,
+   "forecast": -0.47555406460257277
+  },
+  {
+   "id": "PRT-2014",
+   "country": "PRT",
+   "edition": 8059,
+   "change": -0.9,
+   "target": -1.931000000000001,
+   "forecast": -1.7279067332940097
+  },
+  {
+   "id": "ROU-2014",
+   "country": "ROU",
+   "edition": 8059,
+   "change": -0.1,
+   "target": -0.07525000000000048,
+   "forecast": 0.245458907044411
+  },
+  {
+   "id": "SVN-2014",
+   "country": "SVN",
+   "edition": 8059,
+   "change": -0.6,
+   "target": -0.7359999999999989,
+   "forecast": -0.009628663952557737
+  },
+  {
+   "id": "SWE-2014",
+   "country": "SWE",
+   "edition": 8059,
+   "change": -0.1,
+   "target": -0.5597499999999984,
+   "forecast": -0.14871413494350585
+  },
+  {
+   "id": "AUT-2015",
+   "country": "AUT",
+   "edition": 8061,
+   "change": -0.1,
+   "target": 0.30574999999999974,
+   "forecast": 0.3161682259709596
+  },
+  {
+   "id": "BEL-2015",
+   "country": "BEL",
+   "edition": 8061,
+   "change": -0.3,
+   "target": -0.6092499999999994,
+   "forecast": -0.11708106862539402
+  },
+  {
+   "id": "CYP-2015",
+   "country": "CYP",
+   "edition": 8061,
+   "change": -1.0,
+   "target": -2.8054999999999986,
+   "forecast": -1.4278954788975728
+  },
+  {
+   "id": "CZE-2015",
+   "country": "CZE",
+   "edition": 8061,
+   "change": -0.1,
+   "target": -1.41425,
+   "forecast": -0.9270427976040647
+  },
+  {
+   "id": "DEU-2015",
+   "country": "DEU",
+   "edition": 8061,
+   "change": -0.2,
+   "target": -0.5887500000000001,
+   "forecast": -0.08988338382346855
+  },
+  {
+   "id": "FIN-2015",
+   "country": "FIN",
+   "edition": 8061,
+   "change": -0.1,
+   "target": -0.48474999999999824,
+   "forecast": 0.8604002215210499
+  },
+  {
+   "id": "GRC-2015",
+   "country": "GRC",
+   "edition": 8061,
+   "change": -2.4,
+   "target": -1.9224999999999959,
+   "forecast": -1.7892602940215878
+  },
+  {
+   "id": "HUN-2015",
+   "country": "HUN",
+   "edition": 8061,
+   "change": -0.8,
+   "target": -1.93825,
+   "forecast": -1.3329357077541448
+  },
+  {
+   "id": "ITA-2015",
+   "country": "ITA",
+   "edition": 8061,
+   "change": 0.0,
+   "target": -0.5399999999999991,
+   "forecast": -0.878263906605999
+  },
+  {
+   "id": "LTU-2015",
+   "country": "LTU",
+   "edition": 8061,
+   "change": -0.8,
+   "target": -1.566749999999998,
+   "forecast": 0.40879171518684976
+  },
+  {
+   "id": "NLD-2015",
+   "country": "NLD",
+   "edition": 8061,
+   "change": -0.2,
+   "target": -0.9740000000000002,
+   "forecast": -0.2716301693456692
+  },
+  {
+   "id": "PRT-2015",
+   "country": "PRT",
+   "edition": 8061,
+   "change": -0.8,
+   "target": -1.6782500000000002,
+   "forecast": -1.0732784819911918
+  },
+  {
+   "id": "ROU-2015",
+   "country": "ROU",
+   "edition": 8061,
+   "change": -0.2,
+   "target": -0.9414999999999996,
+   "forecast": -0.5332949061500422
+  },
+  {
+   "id": "SVN-2015",
+   "country": "SVN",
+   "edition": 8061,
+   "change": -0.2,
+   "target": -1.2339999999999982,
+   "forecast": -0.4233081032685847
+  },
+  {
+   "id": "SWE-2015",
+   "country": "SWE",
+   "edition": 8061,
+   "change": -0.1,
+   "target": -0.6187500000000004,
+   "forecast": -0.6544963448699975
+  }
+ ]
+}

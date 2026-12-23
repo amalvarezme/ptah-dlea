@@ -1,0 +1,506 @@
+{
+ "seed": 2851,
+ "funnel": {
+  "candidates": {
+   "windows": 1185,
+   "economies": 28
+  },
+  "usable_international": {
+   "windows": 1111,
+   "economies": 28
+  },
+  "usable_national": {
+   "windows": 770,
+   "economies": 27
+  },
+  "usable_both": {
+   "windows": 714,
+   "economies": 27
+  },
+  "economies_left_out": [
+   "LTU"
+  ]
+ },
+ "windows": [
+  {
+   "country": "AUT",
+   "period": "historical",
+   "start": 8027,
+   "end": 8034,
+   "eligible": true,
+   "window": "2006Q4-2008Q3"
+  },
+  {
+   "country": "AUT",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "BEL",
+   "period": "historical",
+   "start": 8042,
+   "end": 8049,
+   "eligible": true,
+   "window": "2010Q3-2012Q2"
+  },
+  {
+   "country": "BEL",
+   "period": "historical",
+   "start": 8055,
+   "end": 8062,
+   "eligible": true,
+   "window": "2013Q4-2015Q3"
+  },
+  {
+   "country": "BEL",
+   "period": "recent",
+   "start": 8092,
+   "end": 8099,
+   "eligible": true,
+   "window": "2023Q1-2024Q4"
+  },
+  {
+   "country": "CHE",
+   "period": "historical",
+   "start": 8054,
+   "end": 8061,
+   "eligible": true,
+   "window": "2013Q3-2015Q2"
+  },
+  {
+   "country": "CHE",
+   "period": "recent",
+   "start": 8088,
+   "end": 8095,
+   "eligible": true,
+   "window": "2022Q1-2023Q4"
+  },
+  {
+   "country": "CHL",
+   "period": "historical",
+   "start": 8054,
+   "end": 8061,
+   "eligible": true,
+   "window": "2013Q3-2015Q2"
+  },
+  {
+   "country": "CHL",
+   "period": "recent",
+   "start": 8092,
+   "end": 8099,
+   "eligible": true,
+   "window": "2023Q1-2024Q4"
+  },
+  {
+   "country": "COL",
+   "period": "historical",
+   "start": 8016,
+   "end": 8023,
+   "eligible": true,
+   "window": "2004Q1-2005Q4"
+  },
+  {
+   "country": "COL",
+   "period": "historical",
+   "start": 8055,
+   "end": 8062,
+   "eligible": true,
+   "window": "2013Q4-2015Q3"
+  },
+  {
+   "country": "COL",
+   "period": "recent",
+   "start": 8091,
+   "end": 8098,
+   "eligible": false,
+   "window": "2022Q4-2024Q3"
+  },
+  {
+   "country": "CYP",
+   "period": "historical",
+   "start": 8035,
+   "end": 8042,
+   "eligible": true,
+   "window": "2008Q4-2010Q3"
+  },
+  {
+   "country": "CYP",
+   "period": "recent",
+   "start": 8091,
+   "end": 8098,
+   "eligible": true,
+   "window": "2022Q4-2024Q3"
+  },
+  {
+   "country": "CZE",
+   "period": "historical",
+   "start": 8033,
+   "end": 8040,
+   "eligible": true,
+   "window": "2008Q2-2010Q1"
+  },
+  {
+   "country": "CZE",
+   "period": "historical",
+   "start": 8056,
+   "end": 8063,
+   "eligible": true,
+   "window": "2014Q1-2015Q4"
+  },
+  {
+   "country": "CZE",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "DEU",
+   "period": "historical",
+   "start": 8038,
+   "end": 8045,
+   "eligible": true,
+   "window": "2009Q3-2011Q2"
+  },
+  {
+   "country": "DEU",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "DOM",
+   "period": "historical",
+   "start": 8060,
+   "end": 8067,
+   "eligible": false,
+   "window": "2015Q1-2016Q4"
+  },
+  {
+   "country": "DOM",
+   "period": "recent",
+   "start": 8091,
+   "end": 8098,
+   "eligible": true,
+   "window": "2022Q4-2024Q3"
+  },
+  {
+   "country": "FIN",
+   "period": "historical",
+   "start": 8059,
+   "end": 8066,
+   "eligible": true,
+   "window": "2014Q4-2016Q3"
+  },
+  {
+   "country": "FIN",
+   "period": "recent",
+   "start": 8087,
+   "end": 8094,
+   "eligible": true,
+   "window": "2021Q4-2023Q3"
+  },
+  {
+   "country": "FIN",
+   "period": "recent",
+   "start": 8096,
+   "end": 8103,
+   "eligible": true,
+   "window": "2024Q1-2025Q4"
+  },
+  {
+   "country": "GRC",
+   "period": "historical",
+   "start": 8057,
+   "end": 8064,
+   "eligible": true,
+   "window": "2014Q2-2016Q1"
+  },
+  {
+   "country": "GRC",
+   "period": "recent",
+   "start": 8095,
+   "end": 8102,
+   "eligible": true,
+   "window": "2023Q4-2025Q3"
+  },
+  {
+   "country": "HUN",
+   "period": "historical",
+   "start": 8016,
+   "end": 8023,
+   "eligible": true,
+   "window": "2004Q1-2005Q4"
+  },
+  {
+   "country": "HUN",
+   "period": "recent",
+   "start": 8092,
+   "end": 8099,
+   "eligible": true,
+   "window": "2023Q1-2024Q4"
+  },
+  {
+   "country": "ITA",
+   "period": "historical",
+   "start": 8029,
+   "end": 8036,
+   "eligible": true,
+   "window": "2007Q2-2009Q1"
+  },
+  {
+   "country": "ITA",
+   "period": "recent",
+   "start": 8092,
+   "end": 8099,
+   "eligible": true,
+   "window": "2023Q1-2024Q4"
+  },
+  {
+   "country": "MEX",
+   "period": "historical",
+   "start": 8040,
+   "end": 8047,
+   "eligible": true,
+   "window": "2010Q1-2011Q4"
+  },
+  {
+   "country": "MEX",
+   "period": "recent",
+   "start": 8091,
+   "end": 8098,
+   "eligible": true,
+   "window": "2022Q4-2024Q3"
+  },
+  {
+   "country": "MKD",
+   "period": "historical",
+   "start": 8042,
+   "end": 8049,
+   "eligible": true,
+   "window": "2010Q3-2012Q2"
+  },
+  {
+   "country": "MKD",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "MNE",
+   "period": "historical",
+   "start": 8050,
+   "end": 8057,
+   "eligible": true,
+   "window": "2012Q3-2014Q2"
+  },
+  {
+   "country": "MNE",
+   "period": "historical",
+   "start": 8059,
+   "end": 8066,
+   "eligible": true,
+   "window": "2014Q4-2016Q3"
+  },
+  {
+   "country": "MNE",
+   "period": "recent",
+   "start": 8089,
+   "end": 8096,
+   "eligible": true,
+   "window": "2022Q2-2024Q1"
+  },
+  {
+   "country": "NLD",
+   "period": "historical",
+   "start": 8039,
+   "end": 8046,
+   "eligible": true,
+   "window": "2009Q4-2011Q3"
+  },
+  {
+   "country": "NLD",
+   "period": "recent",
+   "start": 8090,
+   "end": 8097,
+   "eligible": true,
+   "window": "2022Q3-2024Q2"
+  },
+  {
+   "country": "NOR",
+   "period": "historical",
+   "start": 8044,
+   "end": 8051,
+   "eligible": true,
+   "window": "2011Q1-2012Q4"
+  },
+  {
+   "country": "NOR",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "PER",
+   "period": "historical",
+   "start": 8031,
+   "end": 8038,
+   "eligible": true,
+   "window": "2007Q4-2009Q3"
+  },
+  {
+   "country": "PER",
+   "period": "recent",
+   "start": 8091,
+   "end": 8098,
+   "eligible": false,
+   "window": "2022Q4-2024Q3"
+  },
+  {
+   "country": "POL",
+   "period": "historical",
+   "start": 8051,
+   "end": 8058,
+   "eligible": true,
+   "window": "2012Q4-2014Q3"
+  },
+  {
+   "country": "POL",
+   "period": "recent",
+   "start": 8090,
+   "end": 8097,
+   "eligible": true,
+   "window": "2022Q3-2024Q2"
+  },
+  {
+   "country": "PRT",
+   "period": "historical",
+   "start": 8055,
+   "end": 8062,
+   "eligible": true,
+   "window": "2013Q4-2015Q3"
+  },
+  {
+   "country": "PRT",
+   "period": "recent",
+   "start": 8088,
+   "end": 8095,
+   "eligible": true,
+   "window": "2022Q1-2023Q4"
+  },
+  {
+   "country": "PRT",
+   "period": "recent",
+   "start": 8096,
+   "end": 8103,
+   "eligible": true,
+   "window": "2024Q1-2025Q4"
+  },
+  {
+   "country": "ROU",
+   "period": "historical",
+   "start": 8018,
+   "end": 8025,
+   "eligible": true,
+   "window": "2004Q3-2006Q2"
+  },
+  {
+   "country": "ROU",
+   "period": "recent",
+   "start": 8095,
+   "end": 8102,
+   "eligible": true,
+   "window": "2023Q4-2025Q3"
+  },
+  {
+   "country": "SRB",
+   "period": "historical",
+   "start": 8057,
+   "end": 8064,
+   "eligible": false,
+   "window": "2014Q2-2016Q1"
+  },
+  {
+   "country": "SRB",
+   "period": "recent",
+   "start": 8094,
+   "end": 8101,
+   "eligible": true,
+   "window": "2023Q3-2025Q2"
+  },
+  {
+   "country": "SVN",
+   "period": "historical",
+   "start": 8048,
+   "end": 8055,
+   "eligible": true,
+   "window": "2012Q1-2013Q4"
+  },
+  {
+   "country": "SVN",
+   "period": "recent",
+   "start": 8095,
+   "end": 8102,
+   "eligible": true,
+   "window": "2023Q4-2025Q3"
+  },
+  {
+   "country": "SWE",
+   "period": "historical",
+   "start": 8049,
+   "end": 8056,
+   "eligible": true,
+   "window": "2012Q2-2014Q1"
+  },
+  {
+   "country": "SWE",
+   "period": "recent",
+   "start": 8089,
+   "end": 8096,
+   "eligible": true,
+   "window": "2022Q2-2024Q1"
+  },
+  {
+   "country": "TUR",
+   "period": "historical",
+   "start": 8035,
+   "end": 8042,
+   "eligible": true,
+   "window": "2008Q4-2010Q3"
+  },
+  {
+   "country": "TUR",
+   "period": "historical",
+   "start": 8046,
+   "end": 8053,
+   "eligible": true,
+   "window": "2011Q3-2013Q2"
+  },
+  {
+   "country": "TUR",
+   "period": "recent",
+   "start": 8093,
+   "end": 8100,
+   "eligible": true,
+   "window": "2023Q2-2025Q1"
+  },
+  {
+   "country": "URY",
+   "period": "historical",
+   "start": 8036,
+   "end": 8043,
+   "eligible": true,
+   "window": "2009Q1-2010Q4"
+  }
+ ]
+}

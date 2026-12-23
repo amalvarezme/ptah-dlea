@@ -1,0 +1,12 @@
+{
+ "note": "Committed before the run. Results are reported whatever their sign.",
+ "status": "Pre-declared; follows the known result of forecast-gate-link-margin-stability.",
+ "primary": "For each of nine forecasters, coefficient of the margin + stability flag in a least-squares regression of the origin's path MAE on the flag, economy effects and origin-quarter effects; 4999 bootstrap resamples of economies; two-sided p; Holm over nine.",
+ "decision_rule": "The flag carries information beyond economy and calendar for a forecaster iff the coefficient is negative and Holm p < 0.05.",
+ "secondary": [
+  "Same coefficient after adding recent volatility (log standard deviation of the seven quarterly changes in the history).",
+  "Baseline: flag the same number of origins with the lowest volatility; same regression, reported-minus-refused difference and mean error of the reported origins."
+ ],
+ "limits": "155 origins in eight quarters, so power is low; absence of an effect is not evidence of equivalence.",
+ "seen_before_declaring": "Uncontrolled differences, their per-economy signs, and that decisions exist for 155 origins in eight quarters. No volatility value was computed."
+}

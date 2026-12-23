@@ -1,0 +1,454 @@
+{
+ "n_episodes": 56,
+ "n_decoys": 10,
+ "coverage": 0.7142857142857143,
+ "kappa": 0.744592129267657,
+ "kappa_ci95": [
+  0.6320242921638445,
+  0.8354766147561655
+ ],
+ "largest_cause_share": 0.325,
+ "criteria": {
+  "coverage_at_least_0.8": false,
+  "kappa_at_least_0.6": true,
+  "largest_cause_at_most_0.5": true
+ },
+ "go": false,
+ "pairwise_kappa": {
+  "claude-opus-5-6-a / gpt-6.3-astra-a": 0.6707173657389258,
+  "claude-opus-5-6-a / gemini-helium-medium-a": 0.8020035356511492,
+  "gpt-6.3-astra-a / gemini-helium-medium-a": 0.7601713062098502
+ },
+ "annotators": {
+  "claude-opus-5-6-a": {
+   "n_quotes": 77,
+   "quotes_verified": 1.0,
+   "labelled": 0.7857142857142857,
+   "decoys_rejected": 1.0,
+   "direction_stated": 54,
+   "direction_correct": 0.6481481481481481,
+   "n_moved": 35,
+   "direction_correct_when_moved": 0.8285714285714286
+  },
+  "gpt-6.3-astra-a": {
+   "n_quotes": 80,
+   "quotes_verified": 0.9625,
+   "labelled": 0.7321428571428571,
+   "decoys_rejected": 1.0,
+   "direction_stated": 45,
+   "direction_correct": 0.7111111111111111,
+   "n_moved": 31,
+   "direction_correct_when_moved": 0.967741935483871
+  },
+  "gemini-helium-medium-a": {
+   "n_quotes": 80,
+   "quotes_verified": 0.9875,
+   "labelled": 0.7321428571428571,
+   "decoys_rejected": 1.0,
+   "direction_stated": 46,
+   "direction_correct": 0.6956521739130435,
+   "n_moved": 29,
+   "direction_correct_when_moved": 0.9655172413793104
+  }
+ },
+ "coverage_by_period": {
+  "historical": 0.7142857142857143,
+  "recent": 0.7142857142857143
+ },
+ "without_text": [],
+ "causes": {
+  "no_evidence": 15,
+  "domestic_demand": 13,
+  "labour_supply": 11,
+  "financial_debt_crisis": 6,
+  "external_demand_trade": 3,
+  "labour_reform": 3,
+  "sectoral_shock": 2,
+  "disagreement": 1,
+  "fiscal_policy": 1,
+  "pandemic": 1
+ },
+ "labels": {
+  "AUT-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "AUT-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "BEL-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "BEL-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "CHE-historical": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "external_demand_trade",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "CHE-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "CHL-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "CHL-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "COL-historical": {
+   "majority": "disagreement",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "labour_reform"
+  },
+  "COL-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "CYP-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "CYP-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "CZE-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "CZE-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "DEU-historical": {
+   "majority": "labour_reform",
+   "claude-opus-5-6-a": "labour_reform",
+   "gpt-6.3-astra-a": "labour_reform",
+   "gemini-helium-medium-a": "labour_reform"
+  },
+  "DEU-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "DOM-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "DOM-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "FIN-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "FIN-recent": {
+   "majority": "sectoral_shock",
+   "claude-opus-5-6-a": "sectoral_shock",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "sectoral_shock"
+  },
+  "GRC-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "GRC-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "HUN-historical": {
+   "majority": "labour_reform",
+   "claude-opus-5-6-a": "labour_reform",
+   "gpt-6.3-astra-a": "labour_reform",
+   "gemini-helium-medium-a": "labour_reform"
+  },
+  "HUN-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "ITA-historical": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "ITA-recent": {
+   "majority": "fiscal_policy",
+   "claude-opus-5-6-a": "fiscal_policy",
+   "gpt-6.3-astra-a": "fiscal_policy",
+   "gemini-helium-medium-a": "fiscal_policy"
+  },
+  "LTU-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "LTU-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "MEX-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "MEX-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "MKD-historical": {
+   "majority": "labour_reform",
+   "claude-opus-5-6-a": "labour_reform",
+   "gpt-6.3-astra-a": "labour_reform",
+   "gemini-helium-medium-a": "labour_reform"
+  },
+  "MKD-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "MNE-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "labour_reform",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "MNE-recent": {
+   "majority": "external_demand_trade",
+   "claude-opus-5-6-a": "external_demand_trade",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "external_demand_trade"
+  },
+  "NLD-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "NLD-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "NOR-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "NOR-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "PER-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "PER-recent": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "POL-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "POL-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "PRT-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "PRT-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "ROU-historical": {
+   "majority": "financial_debt_crisis",
+   "claude-opus-5-6-a": "financial_debt_crisis",
+   "gpt-6.3-astra-a": "financial_debt_crisis",
+   "gemini-helium-medium-a": "financial_debt_crisis"
+  },
+  "ROU-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "SRB-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "SRB-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "SVN-historical": {
+   "majority": "sectoral_shock",
+   "claude-opus-5-6-a": "sectoral_shock",
+   "gpt-6.3-astra-a": "sectoral_shock",
+   "gemini-helium-medium-a": "sectoral_shock"
+  },
+  "SVN-recent": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "labour_supply"
+  },
+  "SWE-historical": {
+   "majority": "labour_supply",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "labour_supply",
+   "gemini-helium-medium-a": "measurement"
+  },
+  "SWE-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "labour_supply",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "TUR-historical": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "TUR-recent": {
+   "majority": "no_evidence",
+   "claude-opus-5-6-a": "no_evidence",
+   "gpt-6.3-astra-a": "no_evidence",
+   "gemini-helium-medium-a": "no_evidence"
+  },
+  "URY-historical": {
+   "majority": "domestic_demand",
+   "claude-opus-5-6-a": "domestic_demand",
+   "gpt-6.3-astra-a": "domestic_demand",
+   "gemini-helium-medium-a": "domestic_demand"
+  },
+  "URY-recent": {
+   "majority": "pandemic",
+   "claude-opus-5-6-a": "pandemic",
+   "gpt-6.3-astra-a": "pandemic",
+   "gemini-helium-medium-a": "pandemic"
+  }
+ },
+ "pairs": {
+  "claude-opus-5-6-a / gpt-6.3-astra-a": {
+   "kappa": 0.6707173657389258,
+   "ci95": [
+    0.5158351765575144,
+    0.8005579597992922
+   ],
+   "n_labelled_by_both": 39,
+   "same_cause": 31,
+   "kappa_labelled_by_both": 0.7382550335570469,
+   "ci95_labelled_by_both": [
+    0.5572415792369473,
+    0.8977527192085283
+   ]
+  },
+  "claude-opus-5-6-a / gemini-helium-medium-a": {
+   "kappa": 0.8020035356511492,
+   "ci95": [
+    0.6679545572134779,
+    0.911326191015924
+   ],
+   "n_labelled_by_both": 41,
+   "same_cause": 35,
+   "kappa_labelled_by_both": 0.8126428027418127,
+   "ci95_labelled_by_both": [
+    0.665243562845699,
+    0.9388533113369076
+   ]
+  },
+  "gpt-6.3-astra-a / gemini-helium-medium-a": {
+   "kappa": 0.7601713062098502,
+   "ci95": [
+    0.6213036285504105,
+    0.8712217978852936
+   ],
+   "n_labelled_by_both": 39,
+   "same_cause": 32,
+   "kappa_labelled_by_both": 0.7728785357737105,
+   "ci95_labelled_by_both": [
+    0.6121073226764311,
+    0.9034274967982947
+   ]
+  }
+ },
+ "unanimous_cause": 29
+}

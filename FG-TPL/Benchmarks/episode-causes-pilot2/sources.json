@@ -1,0 +1,1953 @@
+{
+ "base_corpus": "See episode-causes-pilot/sources.json",
+ "national": [
+  {
+   "file": "CZE_2013-05_inflation-report-2013-2.pdf",
+   "economy": "CZE",
+   "episode": "CZE-historical",
+   "title": "Inflation Report II/2013",
+   "publisher": "Czech National Bank",
+   "published": "2013-05",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/inflation_reports/2013/2013_II/download/ir_II_2013.pdf",
+   "sha256": "047def4682769fc205f7230143dbc738fab744cda7dd03d21bc0681873f491f2"
+  },
+  {
+   "file": "CZE_2014-02_inflation-report-2014-1.pdf",
+   "economy": "CZE",
+   "episode": "CZE-historical",
+   "title": "Inflation Report I/2014",
+   "publisher": "Czech National Bank",
+   "published": "2014-02",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/inflation_reports/2014/2014_I/download/ir_I_2014.pdf",
+   "sha256": "5ab917edb91d83b3e8863cb260062601fdc1076ab0e0a7a4c45938dd51069ad8"
+  },
+  {
+   "file": "CZE_2015-02_inflation-report-2015-1.pdf",
+   "economy": "CZE",
+   "episode": "CZE-historical",
+   "title": "Inflation Report I/2015",
+   "publisher": "Czech National Bank",
+   "published": "2015-02",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/inflation_reports/2015/2015_I/download/ir_I_2015.pdf",
+   "sha256": "b08a01404a10f58b3711c510979259bcdd67111f164b3edee7caef5667c691af"
+  },
+  {
+   "file": "CZE_2016-02_inflation-report-2016-1.pdf",
+   "economy": "CZE",
+   "episode": "CZE-historical",
+   "title": "Inflation Report I/2016",
+   "publisher": "Czech National Bank",
+   "published": "2016-02",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/inflation_reports/2016/2016_I/download/ir_I_2016.pdf",
+   "sha256": "f87735041e0e85dea7ab0ba3e09d481b7e25a52ae9a1ad125b9a95f12dd69e97"
+  },
+  {
+   "file": "CZE_2021-11_monetary-policy-report-autumn-2021.pdf",
+   "economy": "CZE",
+   "episode": "CZE-recent",
+   "title": "Monetary Policy Report Autumn 2021",
+   "publisher": "Czech National Bank",
+   "published": "2021-11",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/monetary_policy_reports/2021/2021_autumn/download/mpr_2021_autumn.pdf",
+   "sha256": "395b2e636cb1c82681720ca3d1ee12e59e0ea42b7a34a126640ee7746fc02a83"
+  },
+  {
+   "file": "CZE_2022-08_monetary-policy-report-summer-2022.pdf",
+   "economy": "CZE",
+   "episode": "CZE-recent",
+   "title": "Monetary Policy Report Summer 2022",
+   "publisher": "Czech National Bank",
+   "published": "2022-08",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/monetary_policy_reports/2022/summer_2022/download/mpr_2022_summer.pdf",
+   "sha256": "f871482cd3a664c3791458e16271d38ed8c1ebad09191021233bac9fc7b82555"
+  },
+  {
+   "file": "CZE_2023-05_monetary-policy-report-spring-2023.pdf",
+   "economy": "CZE",
+   "episode": "CZE-recent",
+   "title": "Monetary Policy Report Spring 2023",
+   "publisher": "Czech National Bank",
+   "published": "2023-05",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/monetary_policy_reports/2023/spring_2023/download/mpr_2023_spring.pdf",
+   "sha256": "fb53cebeb0e8e96ad769eadded47c193baffe8136c29a3b7aa6149ed3c0fa2b4"
+  },
+  {
+   "file": "CZE_2024-05_monetary-policy-report-spring-2024.pdf",
+   "economy": "CZE",
+   "episode": "CZE-recent",
+   "title": "Monetary Policy Report Spring 2024",
+   "publisher": "Czech National Bank",
+   "published": "2024-05",
+   "url": "https://www.cnb.cz/export/sites/cnb/en/monetary-policy/.galleries/monetary_policy_reports/2024/spring_2024/download/mpr_2024_spring.pdf",
+   "sha256": "6852e711b57efe27aa8a7a572807aeab5165a9757441e1a3c89c84a2f21d2505"
+  },
+  {
+   "file": "NOR_2011-10_monetary-policy-report-3-11.pdf",
+   "economy": "NOR",
+   "episode": "NOR-historical",
+   "title": "Monetary Policy Report 3/11",
+   "publisher": "Norges Bank",
+   "published": "2011-10",
+   "url": "https://www.norges-bank.no/contentassets/ab4535e098764e27aa24c56a3f961e06/mpr_3_11.pdf",
+   "sha256": "715160009f49e8500b5cac9874de7b79f4d5a8a33252b77f12878209edd7f0e5"
+  },
+  {
+   "file": "NOR_2012-06_monetary-policy-report-2-12.pdf",
+   "economy": "NOR",
+   "episode": "NOR-historical",
+   "title": "Monetary Policy Report 2/12",
+   "publisher": "Norges Bank",
+   "published": "2012-06",
+   "url": "https://www.norges-bank.no/contentassets/8fb3917f0c4941b59fe4caeaf244507b/mpr_2_12.pdf",
+   "sha256": "1f9b011f212786f04d9efd261a73374e2152326957a80bbb3b44241e802444ba"
+  },
+  {
+   "file": "NOR_2013-03_monetary-policy-report-1-13.pdf",
+   "economy": "NOR",
+   "episode": "NOR-historical",
+   "title": "Monetary Policy Report 1/13",
+   "publisher": "Norges Bank",
+   "published": "2013-03",
+   "url": "https://www.norges-bank.no/contentassets/3140bbe2c3534a16a0e3341ac9c03d85/mpr_1_13.pdf",
+   "sha256": "a2eb4d2d6332bad582f38e7abd0bf8f04c42d23dd7756d1056b47f8738e1ac52"
+  },
+  {
+   "file": "NOR_2014-03_monetary-policy-report-1-14.pdf",
+   "economy": "NOR",
+   "episode": "NOR-historical",
+   "title": "Monetary Policy Report 1/14",
+   "publisher": "Norges Bank",
+   "published": "2014-03",
+   "url": "https://www.norges-bank.no/contentassets/a311c26a217a43f9b5eb42dcc13c17fd/mpr_1_14.pdf",
+   "sha256": "29e09df5ebc9628193b21268c58aafe870adfd433cefa5305620640b7b18eb88"
+  },
+  {
+   "file": "NOR_2024-03_monetary-policy-report-1-2024.pdf",
+   "economy": "NOR",
+   "episode": "NOR-recent",
+   "title": "Monetary Policy Report 1/2024",
+   "publisher": "Norges Bank",
+   "published": "2024-03",
+   "url": "https://www.norges-bank.no/contentassets/1c8d6c55dbc84a749396db8f82b7be44/mpr_1-24.pdf",
+   "sha256": "8ad73c4bb960974c17414de53e979b4aa76db8b16bd3ef3cc03050d9f4b0d25e"
+  },
+  {
+   "file": "NOR_2024-12_monetary-policy-report-4-2024.pdf",
+   "economy": "NOR",
+   "episode": "NOR-recent",
+   "title": "Monetary Policy Report 4/2024",
+   "publisher": "Norges Bank",
+   "published": "2024-12",
+   "url": "https://www.norges-bank.no/contentassets/d5ec881d66e04f6bb66d98c0359061d7/mpr_424_1330.pdf",
+   "sha256": "5f50a708c10451b097da37dbc69cd2420572307cdd0eb1fa8642b2b8c64724c4"
+  },
+  {
+   "file": "NOR_2025-09_monetary-policy-report-3-2025.pdf",
+   "economy": "NOR",
+   "episode": "NOR-recent",
+   "title": "Monetary Policy Report 3/2025",
+   "publisher": "Norges Bank",
+   "published": "2025-09",
+   "url": "https://www.norges-bank.no/contentassets/3de67289a1d8409b91ca33d723b7970c/mpr-3-25.pdf",
+   "sha256": "30d0cbb86e9a63307b3e7646bfb69851a4770b97843de6846d3603557ebedea5"
+  },
+  {
+   "file": "NOR_2026-12_monetary-policy-report-4-2026.pdf",
+   "economy": "NOR",
+   "episode": "NOR-recent",
+   "title": "Monetary Policy Report 4/2026",
+   "publisher": "Norges Bank",
+   "published": "2026-12",
+   "url": "https://www.norges-bank.no/contentassets/b0d4859994a04bf68d266e9757880c4f/mpr-4-26.pdf",
+   "sha256": "7d6be9a4419681ff1e0cd56c4daaf819b419b5a77098634f5bb45759940c3f5a"
+  },
+  {
+   "file": "SWE_2011-02_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-historical",
+   "title": "Monetary Policy Report 2011-02",
+   "publisher": "Sveriges Riksbank",
+   "published": "2011-02",
+   "url": "http://archive.riksbank.se/Upload/Rapporter/2011/PPR_feb/MPR_Feb_2011_revised_110324.pdf",
+   "sha256": "f9dc7a02b7ee83f034860aa73729043f14e05de6b1bce6ebf6457eaaef6780b4"
+  },
+  {
+   "file": "SWE_2011-07_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-historical",
+   "title": "Monetary Policy Report 2011-07",
+   "publisher": "Sveriges Riksbank",
+   "published": "2011-07",
+   "url": "http://archive.riksbank.se/Upload/Rapporter/2011/PPR_juli/MPR_July2011.pdf",
+   "sha256": "a2f1e0f4d47b533fc0f30f186fcced36b28672841e9012f414218e256a7be10f"
+  },
+  {
+   "file": "SWE_2012-07_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-historical",
+   "title": "Monetary Policy Report 2012-07",
+   "publisher": "Sveriges Riksbank",
+   "published": "2012-07",
+   "url": "http://archive.riksbank.se/Documents/Rapporter/PPR/2012/120704/rap_ppr_120704_eng.pdf",
+   "sha256": "2e8f7b50eedeeaffcc2677ea864e90e4d160806d44b16caa24392ef50a768743"
+  },
+  {
+   "file": "SWE_2013-02_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-historical",
+   "title": "Monetary Policy Report 2013-02",
+   "publisher": "Sveriges Riksbank",
+   "published": "2013-02",
+   "url": "http://archive.riksbank.se/Documents/Rapporter/PPR/2013/130213/rap_ppr_130213_eng.pdf",
+   "sha256": "405821252e65c574ba8996158ddcd0a3711fff3d48a81086ac842546beb9a780"
+  },
+  {
+   "file": "SWE_2023-11_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-recent",
+   "title": "Monetary Policy Report November 2023",
+   "publisher": "Sveriges Riksbank",
+   "published": "2023-11",
+   "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2023/monetary-policy-report-november-2023.pdf",
+   "sha256": "753bff241c99fc379470730ddc582a404ca9b483410262293d88b74152d10aed"
+  },
+  {
+   "file": "SWE_2024-09_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-recent",
+   "title": "Monetary Policy Report September 2024",
+   "publisher": "Sveriges Riksbank",
+   "published": "2024-09",
+   "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2024/monetary-policy-report-september-2024.pdf",
+   "sha256": "7f3a05375bfc382eb1b0786484d28fcfe23dec9965fde1c17ef8b531dfe49d65"
+  },
+  {
+   "file": "SWE_2025-09_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-recent",
+   "title": "Monetary Policy Report September 2025",
+   "publisher": "Sveriges Riksbank",
+   "published": "2025-09",
+   "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2025/monetary-policy-report-september-2025.pdf",
+   "sha256": "cdb1250f59024e506ebb8862589a87d7c5c2ada1fe8e4df00167f228b4ae02c2"
+  },
+  {
+   "file": "SWE_2026-09_monetary-policy-report.pdf",
+   "economy": "SWE",
+   "episode": "SWE-recent",
+   "title": "Monetary Policy Report September 2026",
+   "publisher": "Sveriges Riksbank",
+   "published": "2026-09",
+   "url": "https://www.riksbank.se/globalassets/media/rapporter/ppr/penningpolitiska-rapporter-och-uppdateringar/engelska/2026/monetary-policy-report-september-2026.pdf",
+   "sha256": "b5c54b1aa8ac597abfa3d6eda042abbee40780069ba0f5fa3e4f0cae5909093b"
+  },
+  {
+   "file": "HUN_2010-12_quarterly-report-on-inflation.pdf",
+   "economy": "HUN",
+   "episode": "HUN-historical",
+   "title": "Quarterly Report on Inflation, November 2010",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2010-12",
+   "url": "https://www.mnb.hu/letoltes/infl-jelentes-201012-en.pdf",
+   "sha256": "53bd8c464c8b2a599f5bb177057f34f98572ec0980b2986926f65c89313af1bf"
+  },
+  {
+   "file": "HUN_2011-12_quarterly-report-on-inflation.pdf",
+   "economy": "HUN",
+   "episode": "HUN-historical",
+   "title": "Quarterly Report on Inflation, December 2011",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2011-12",
+   "url": "https://www.mnb.hu/letoltes/ir-2011-december-eng.pdf",
+   "sha256": "6b29702953c72af02136bb36c0d689d37629c44823d8ad129b7d8e08c69df70c"
+  },
+  {
+   "file": "HUN_2012-06_quarterly-report-on-inflation.pdf",
+   "economy": "HUN",
+   "episode": "HUN-historical",
+   "title": "Quarterly Report on Inflation, June 2012",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2012-06",
+   "url": "https://www.mnb.hu/letoltes/infl-jelentes-201206-en.pdf",
+   "sha256": "e9b48a1a010428c281ce8b18b36182f2bf4aa6047fee16306f349f4eb3db445a"
+  },
+  {
+   "file": "HUN_2013-06_quarterly-report-on-inflation.pdf",
+   "economy": "HUN",
+   "episode": "HUN-historical",
+   "title": "Inflation Report, June 2013",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2013-06",
+   "url": "https://www.mnb.hu/letoltes/ir-en-20130627.pdf",
+   "sha256": "f036a049eb6be8abbe2f431f32a5d66636356ac90725ed68c3822c2da89e5d11"
+  },
+  {
+   "file": "HUN_2021-09_inflation-report.pdf",
+   "economy": "HUN",
+   "episode": "HUN-recent",
+   "title": "Inflation Report, September 2021",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2021-09",
+   "url": "https://www.mnb.hu/letoltes/eng-ir-digitalis-9.pdf",
+   "sha256": "4bbe9e1311de5d1d1787ea5c72f536b5e7cffe04478210d819e72be44fa0165a"
+  },
+  {
+   "file": "HUN_2022-03_inflation-report.pdf",
+   "economy": "HUN",
+   "episode": "HUN-recent",
+   "title": "Inflation Report, March 2022",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2022-03",
+   "url": "https://www.mnb.hu/letoltes/eng-ir-digitalis-13.pdf",
+   "sha256": "f85d125086e951d637d7ae31ec383a2c80c7eb21704632c61dd9866ddaea35fc"
+  },
+  {
+   "file": "HUN_2022-12_inflation-report.pdf",
+   "economy": "HUN",
+   "episode": "HUN-recent",
+   "title": "Inflation Report, December 2022",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2022-12",
+   "url": "https://www.mnb.hu/letoltes/eng-ir-digitalis-17.pdf",
+   "sha256": "e26e57b054420156addf8a91bdd6ed315ac831671b21865b0d13e105a8fd3218"
+  },
+  {
+   "file": "HUN_2023-12_inflation-report.pdf",
+   "economy": "HUN",
+   "episode": "HUN-recent",
+   "title": "Inflation Report, December 2023",
+   "publisher": "Magyar Nemzeti Bank",
+   "published": "2023-12",
+   "url": "https://www.mnb.hu/letoltes/eng-ir-digitalis-23.pdf",
+   "sha256": "072c448352f2c8af6d9aac3a641161ff45415b86aa5d8073c5f843dbd11c133d"
+  },
+  {
+   "file": "POL_2024-03_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-recent",
+   "title": "Registered unemployment 1-4 quarter 2023",
+   "publisher": "Statistics Poland",
+   "published": "2024-03",
+   "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/en/defaultaktualnosci/3291/2/56/1/registered_unemployment_14_quarter_2023.pdf",
+   "sha256": "2fa13f27f97709a54bb54189a0e9acecbb226f6de210f4242af756130a74d0b8"
+  },
+  {
+   "file": "POL_2025-03_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-recent",
+   "title": "Registered unemployment 1-4 quarter 2024",
+   "publisher": "Statistics Poland",
+   "published": "2025-03",
+   "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/en/defaultaktualnosci/3291/2/60/1/registered_unemployment_1-4_quarter_2024.pdf",
+   "sha256": "a8997fae7b4f4d6d273d92d143f542b75ed90e5d95f6e6f3d54515d3dc2b9857"
+  },
+  {
+   "file": "POL_2026-03_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-recent",
+   "title": "Registered unemployment 1-4 quarter 2025",
+   "publisher": "Statistics Poland",
+   "published": "2026-03",
+   "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/en/defaultaktualnosci/3291/2/64/1/registered_unemployment_q1_q4_2025.pdf",
+   "sha256": "664afaf8c20e5890c24524b0253b1208e00b5576b615d1616f66a0ed162dfd91"
+  },
+  {
+   "file": "POL_2026-12_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-recent",
+   "title": "Registered unemployment 1-3 quarter 2026",
+   "publisher": "Statistics Poland",
+   "published": "2026-12",
+   "url": "https://stat.gov.pl/download/gfx/portalinformacyjny/en/defaultaktualnosci/3291/2/67/1/registered_unemployment_-_the_1st_quarter_to_the_3rd_quarter_2026.pdf",
+   "sha256": "d50266be07617abeaebca7a774dce7943c788735a3c780807786856de2ae21c0"
+  },
+  {
+   "file": "FIN_2007-07_labour-force-survey.pdf",
+   "economy": "FIN",
+   "episode": "FIN-historical",
+   "title": "Labour Force Statistics, June and 2nd quarter 2007",
+   "publisher": "Statistics Finland",
+   "published": "2007-07",
+   "url": "https://stat.fi/til/tyti/2007/06/tyti_2007_06_2007-07-24_en.pdf",
+   "sha256": "1810dea12e8d7cfd6489e162f4a88a6922079a7a2f377bd1fecd42893a850a00"
+  },
+  {
+   "file": "FIN_2007-10_labour-force-survey.pdf",
+   "economy": "FIN",
+   "episode": "FIN-historical",
+   "title": "Labour Force Statistics, September and 3rd quarter 2007",
+   "publisher": "Statistics Finland",
+   "published": "2007-10",
+   "url": "https://stat.fi/til/tyti/2007/09/tyti_2007_09_2007-10-23_en.pdf",
+   "sha256": "576dfb47a81a26e9f57463d42c1f4afd8c90a791faf56c9a3ebcc8aec6817403"
+  },
+  {
+   "file": "FIN_2008-01_labour-force-survey.pdf",
+   "economy": "FIN",
+   "episode": "FIN-historical",
+   "title": "Labour Force Statistics, December and 4th quarter 2007",
+   "publisher": "Statistics Finland",
+   "published": "2008-01",
+   "url": "https://stat.fi/til/tyti/2007/12/tyti_2007_12_2008-01-22_en.pdf",
+   "sha256": "09f483b6aa0de098787fa7a70557ddeb2529d3d1d266e144624a5037e1bba3a1"
+  },
+  {
+   "file": "FIN_2021-06_bof-bulletin-forecast.html",
+   "economy": "FIN",
+   "episode": "FIN-recent",
+   "title": "Forecast: Finnish economy takes off as pandemic eases",
+   "publisher": "Bank of Finland",
+   "published": "2021-06",
+   "url": "https://www.bofbulletin.fi/article/forecast/2021/forecast-finnish-economy-takes-off-as-pandemic-eases/",
+   "sha256": "932d618d7d29c3bfa4924a0643ae40b585a176b77bb9dbcfb1c53064ef358032"
+  },
+  {
+   "file": "FIN_2022-07_bof-bulletin-forecast.html",
+   "economy": "FIN",
+   "episode": "FIN-recent",
+   "title": "Forecast: Russia's war in Ukraine is stifling Finland's economic recovery",
+   "publisher": "Bank of Finland",
+   "published": "2022-07",
+   "url": "https://www.bofbulletin.fi/article/forecast/2022/forecast-russia-s-war-in-ukraine-is-stifling-finland-s-economic-recovery/",
+   "sha256": "48a1ea2c95313653fe002225599a9b46770b2d57ce0e7d8980d09adc94875705"
+  },
+  {
+   "file": "FIN_2023-01_bof-bulletin-forecast.html",
+   "economy": "FIN",
+   "episode": "FIN-recent",
+   "title": "Finnish economy set to slide into recession",
+   "publisher": "Bank of Finland",
+   "published": "2023-01",
+   "url": "https://www.bofbulletin.fi/article/forecast/2022/finnish-economy-set-to-slide-into-recession/",
+   "sha256": "7ca12141a2c053189f00ca69fe684e535fd5d738a257e27d47900e8936be9a73"
+  },
+  {
+   "file": "FIN_2024-01_bof-bulletin-forecast.html",
+   "economy": "FIN",
+   "episode": "FIN-recent",
+   "title": "Finland's economy is in recession and the recovery will be slow",
+   "publisher": "Bank of Finland",
+   "published": "2024-01",
+   "url": "https://www.bofbulletin.fi/article/forecast/2023/finland-s-economy-is-in-recession-and-the-recovery-will-be-slow/",
+   "sha256": "2e50a5cd128b050ffa5ec19312ab74a881fa60f5cd7b94699a2701f65aa03fe2"
+  },
+  {
+   "economy": "LTU",
+   "episode": "LTU-historical",
+   "missing": "no accessible source: Bank of Lithuania (lb.lt), Statistics Lithuania (osp.stat.gov.lt), Employment Service (uzt.lt) and Ministry (socmin.lrv.lt) answered 403 bot check to automated access"
+  },
+  {
+   "economy": "LTU",
+   "episode": "LTU-recent",
+   "missing": "no accessible source: Bank of Lithuania (lb.lt), Statistics Lithuania (osp.stat.gov.lt), Employment Service (uzt.lt) and Ministry (socmin.lrv.lt) answered 403 bot check to automated access"
+  },
+  {
+   "file": "POL_2006-04_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-historical",
+   "title": "Registered unemployment, IV quarter 2005",
+   "publisher": "Statistics Poland",
+   "published": "2006-04",
+   "url": "https://stat.gov.pl/cps/rde/xbcr/gus/registered_unemployment_1-4q_2005.zip",
+   "sha256": "b6b74dfbf74baf070d35e1203220e1cd90b49a1d547210c3195891424d4f7f8d"
+  },
+  {
+   "file": "POL_2007-03_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-historical",
+   "title": "Registered unemployment, I-IV quarter 2006",
+   "publisher": "Statistics Poland",
+   "published": "2007-03",
+   "url": "https://stat.gov.pl/cps/rde/xbcr/gus/registered_unemployment_1-4q_2006.zip",
+   "sha256": "0ea072f6823044cf18518e98bbcb618f07224ac310d5ea741e4c7cda5d7c8c7b"
+  },
+  {
+   "file": "POL_2007-09_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-historical",
+   "title": "Registered unemployment, I-II quarter 2007",
+   "publisher": "Statistics Poland",
+   "published": "2007-09",
+   "url": "https://stat.gov.pl/cps/rde/xbcr/gus/ls_registered_unemployment_1-4q_2007.zip",
+   "sha256": "26ccecc47ce1d8a9e5d64eb7c21907dd9173c3013348ab652174126be6a8a4c3"
+  },
+  {
+   "file": "POL_2008-04_registered-unemployment.pdf",
+   "economy": "POL",
+   "episode": "POL-historical",
+   "title": "Registered unemployment, I-IV quarter 2007",
+   "publisher": "Statistics Poland",
+   "published": "2008-04",
+   "url": "https://stat.gov.pl/cps/rde/xbcr/gus/ls_registered_unemployment_1-4q_2007.zip",
+   "sha256": "8d8775f6d5931f4d9b11e01b2faa2445b46eae3834e4cb415ec5c9c269a28e44"
+  },
+  {
+   "file": "AUT_2014-04_oenb-annual-report-2013.pdf",
+   "economy": "AUT",
+   "episode": "AUT-historical",
+   "title": "OeNB Annual Report 2013",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2014-04",
+   "url": "https://www.oenb.at/dam/jcr:fb211d6f-0da9-4351-89d0-bf0cb897c9c3/ar_2013.pdf",
+   "sha256": "0d6636210b63cf7bc71153edc20285f1580d55c8f6fdbb73f192c62770e03866"
+  },
+  {
+   "file": "AUT_2015-05_oenb-annual-report-2014.pdf",
+   "economy": "AUT",
+   "episode": "AUT-historical",
+   "title": "OeNB Annual Report 2014",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2015-05",
+   "url": "https://www.oenb.at/dam/jcr:1083cea4-7781-4627-9426-1d91d49f36d1/ar_2014.pdf",
+   "sha256": "282a30cc54a393a845074c8a80e002296207773f6762eae290809405ea16cd68"
+  },
+  {
+   "file": "AUT_2016-04_oenb-annual-report-2015.pdf",
+   "economy": "AUT",
+   "episode": "AUT-historical",
+   "title": "OeNB Annual Report 2015",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2016-04",
+   "url": "https://www.oenb.at/dam/jcr:04634f09-0040-46e5-8293-9c69367a08fb/ar_2015.pdf",
+   "sha256": "21849ac57b1eae3cd5bcd25507c1231a0369214edfc670da17c4c51a86631ba0"
+  },
+  {
+   "file": "AUT_2024-04_oenb-annual-report-2023.pdf",
+   "economy": "AUT",
+   "episode": "AUT-recent",
+   "title": "OeNB Annual Report 2023",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2024-04",
+   "url": "https://www.oenb.at/dam/jcr:b4ac2982-e2f0-4ba4-9aea-d3af7eb13948/AR_2023.pdf",
+   "sha256": "36122773636ba89d2bd9ab7646e908879aaba6c3045ee0d2b2d88042c4a4b6fb"
+  },
+  {
+   "file": "AUT_2025-04_oenb-annual-report-2024.pdf",
+   "economy": "AUT",
+   "episode": "AUT-recent",
+   "title": "OeNB Annual Report 2024",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2025-04",
+   "url": "https://www.oenb.at/dam/jcr:3b5b87ec-50e4-4bf1-8dfa-b6bf04efa9df/AR_2024.pdf",
+   "sha256": "08b1ccd71c22a3ed2e09cad6698dc2d025a694bebd65685d830cfe1fe9255946"
+  },
+  {
+   "file": "AUT_2026-04_oenb-annual-report-2025.pdf",
+   "economy": "AUT",
+   "episode": "AUT-recent",
+   "title": "OeNB Annual Report 2025",
+   "publisher": "Oesterreichische Nationalbank",
+   "published": "2026-04",
+   "url": "https://www.oenb.at/dam/jcr:f9d61151-6e0c-46d0-a576-02aaf73c3889/ar-2025.pdf",
+   "sha256": "511309e2db2f35e352bc35eb18a6fb2bd7f7f0474e92c8a56105b3b84867c9d9"
+  },
+  {
+   "file": "BEL_2015-02_nbb-report-2014.pdf",
+   "economy": "BEL",
+   "episode": "BEL-historical",
+   "title": "National Bank of Belgium Report 2014, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2015-02",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2014/en/t1/report2014_tii.pdf",
+   "sha256": "28b5df61913e91713996ba58f8bc30e183feee7c04773ecee95e52ec90011fa8"
+  },
+  {
+   "file": "BEL_2016-02_nbb-report-2015.pdf",
+   "economy": "BEL",
+   "episode": "BEL-historical",
+   "title": "National Bank of Belgium Report 2015, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2016-02",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2015/en/t1/report2015_tii.pdf",
+   "sha256": "91c759e70e15b6ddd2907c9ea4c0770f1bd818fca43cf4b1bd0165c62b4855fc"
+  },
+  {
+   "file": "BEL_2017-02_nbb-report-2016.pdf",
+   "economy": "BEL",
+   "episode": "BEL-historical",
+   "title": "National Bank of Belgium Report 2016, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2017-02",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2016/en/t1/report2016_tii.pdf",
+   "sha256": "a69e4441cf01cadc9ce1c6110e7de99655cf540d246401e316754a3bfd9dd075"
+  },
+  {
+   "file": "BEL_2024-02_nbb-report-2023.pdf",
+   "economy": "BEL",
+   "episode": "BEL-recent",
+   "title": "National Bank of Belgium Report 2023, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2024-02",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2023/en/t1/report_2023_t1_complet.pdf",
+   "sha256": "087c5b2fe86c4f1c721cbdce09ed0f644f6a886554882ab82cc46656d8370a7c"
+  },
+  {
+   "file": "BEL_2025-02_nbb-report-2024.pdf",
+   "economy": "BEL",
+   "episode": "BEL-recent",
+   "title": "National Bank of Belgium Report 2024, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2025-02",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2024/en/t1/report_2024_t1_complet.pdf",
+   "sha256": "6ae8dac3e5d4f530f380df4fc66093952242eba2d86af18b3dd22689195f0b4d"
+  },
+  {
+   "file": "BEL_2026-03_nbb-report-2025.pdf",
+   "economy": "BEL",
+   "episode": "BEL-recent",
+   "title": "National Bank of Belgium Report 2025, Economic and financial developments",
+   "publisher": "National Bank of Belgium",
+   "published": "2026-03",
+   "url": "https://www.nbb.be/doc/ts/publications/nbbreport/2025/en/t1/report2025_tii.pdf",
+   "sha256": "ca6fd77f949b368cde5bc440206bc630b8d89c3df5c4fabe08add1a129e8697d"
+  },
+  {
+   "file": "CHE_2012-09_snb-quarterly-bulletin-2012-3.pdf",
+   "economy": "CHE",
+   "episode": "CHE-historical",
+   "title": "SNB Quarterly Bulletin 3/2012",
+   "publisher": "Swiss National Bank",
+   "published": "2012-09",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2012/09/quartbul_2012_3_komplett/publications0_en/quartbul_2012_3_komplett.en.pdf",
+   "sha256": "5894e6f2551ba32b5748bbd4f222a4aa29aec33ca58ed3a67e8b1500b3322ff2"
+  },
+  {
+   "file": "CHE_2013-06_snb-quarterly-bulletin-2013-2.pdf",
+   "economy": "CHE",
+   "episode": "CHE-historical",
+   "title": "SNB Quarterly Bulletin 2/2013",
+   "publisher": "Swiss National Bank",
+   "published": "2013-06",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2013/06/quartbul_2013_2_komplett/publications0_en/quartbul_2013_2_komplett.en.pdf",
+   "sha256": "3a818b6d5d1e6d35e7bbba0767f26c784308f02dad66e9794598e053b1119f25"
+  },
+  {
+   "file": "CHE_2014-06_snb-quarterly-bulletin-2014-2.pdf",
+   "economy": "CHE",
+   "episode": "CHE-historical",
+   "title": "SNB Quarterly Bulletin 2/2014",
+   "publisher": "Swiss National Bank",
+   "published": "2014-06",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2014/06/quartbul_2014_2_komplett/publications0_en/quartbul_2014_2_komplett.en.pdf",
+   "sha256": "374231c8766ef5577119b4bc87214538cbd3723889e5278374cbda5441b3271a"
+  },
+  {
+   "file": "CHE_2015-03_snb-quarterly-bulletin-2015-1.pdf",
+   "economy": "CHE",
+   "episode": "CHE-historical",
+   "title": "SNB Quarterly Bulletin 1/2015",
+   "publisher": "Swiss National Bank",
+   "published": "2015-03",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2015/03/quartbul_2015_1_komplett/publications0_en/quartbul_2015_1_komplett.en.pdf",
+   "sha256": "871f3ec66e054382f1ce40067af6d1971ffbdd39a13eeee297ae5e85da04da53"
+  },
+  {
+   "file": "CHE_2021-09_snb-quarterly-bulletin-2021-3.pdf",
+   "economy": "CHE",
+   "episode": "CHE-recent",
+   "title": "SNB Quarterly Bulletin 3/2021",
+   "publisher": "Swiss National Bank",
+   "published": "2021-09",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2021/09/quartbul_2021_3_komplett/publications0_en/quartbul_2021_3_komplett.en.pdf",
+   "sha256": "2f70e6720098225e4b3de5f9756da1933e9086cb105149f2ce4e7d6bc7b6dc15"
+  },
+  {
+   "file": "CHE_2022-09_snb-quarterly-bulletin-2022-3.pdf",
+   "economy": "CHE",
+   "episode": "CHE-recent",
+   "title": "SNB Quarterly Bulletin 3/2022",
+   "publisher": "Swiss National Bank",
+   "published": "2022-09",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2022/09/quartbul_2022_3_komplett/publications0_en/quartbul_2022_3_komplett.en.pdf",
+   "sha256": "a3f83cdc217ec74edc6156220122ec00ab9e7a5e18e65c1b74e1f6d72f8cd735"
+  },
+  {
+   "file": "CHE_2023-06_snb-quarterly-bulletin-2023-2.pdf",
+   "economy": "CHE",
+   "episode": "CHE-recent",
+   "title": "SNB Quarterly Bulletin 2/2023",
+   "publisher": "Swiss National Bank",
+   "published": "2023-06",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2023/quartbul_2023_2_komplett/publications0_en/quartbul_2023_2_komplett.en.pdf",
+   "sha256": "adc26f74166dc6bd67c06e193a76887e769a48aa24b20c402f9f79dd7b286161"
+  },
+  {
+   "file": "CHE_2024-03_snb-quarterly-bulletin-2024-1.pdf",
+   "economy": "CHE",
+   "episode": "CHE-recent",
+   "title": "SNB Quarterly Bulletin 1/2024",
+   "publisher": "Swiss National Bank",
+   "published": "2024-03",
+   "url": "https://www.snb.ch/public/asset/en/www-snb-ch/publications/quarterly-bulletin/2024/quartbul_2024_1_komplett/publications0_en/quartbul_2024_1_komplett.en.pdf",
+   "sha256": "5212a0bb353ffb7dd9c83a89bd7c4b3d4f842d4856010aaed7719a674f21322c"
+  },
+  {
+   "file": "DEU_2013-08_bundesbank-monthly-report-august-2013.pdf",
+   "economy": "DEU",
+   "episode": "DEU-historical",
+   "title": "Monthly Report August 2013",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2013-08",
+   "url": "https://www.bundesbank.de/resource/blob/666304/0bb909a54176c6053b697f17c316e97c/472B63F073F071307366337C94F8C870/2013-08-monatsbericht-data.pdf",
+   "sha256": "ccc698a9365c5deb672e727efe707017f8d65cde0283e77c59ce0899af5cb37f"
+  },
+  {
+   "file": "DEU_2014-05_bundesbank-monthly-report-may-2014.pdf",
+   "economy": "DEU",
+   "episode": "DEU-historical",
+   "title": "Monthly Report May 2014",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2014-05",
+   "url": "https://www.bundesbank.de/resource/blob/666484/70cec050e9ef3f63c8675c10cf801578/472B63F073F071307366337C94F8C870/2014-05-monatsbericht-data.pdf",
+   "sha256": "0e60ea5ec6b21615539d475d2e65198171beac02ff7f603fef244091b64a7d70"
+  },
+  {
+   "file": "DEU_2015-05_bundesbank-monthly-report-may-2015.pdf",
+   "economy": "DEU",
+   "episode": "DEU-historical",
+   "title": "Monthly Report May 2015",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2015-05",
+   "url": "https://www.bundesbank.de/resource/blob/666802/1272731c75e933187b2b66ff793fb5b6/472B63F073F071307366337C94F8C870/2015-05-monatsbericht-data.pdf",
+   "sha256": "b82f91a456cb7915aba4085e555bbd18ce73d18941cc11c65d8203c4f09abaea"
+  },
+  {
+   "file": "DEU_2016-05_bundesbank-monthly-report-may-2016.pdf",
+   "economy": "DEU",
+   "episode": "DEU-historical",
+   "title": "Monthly Report May 2016",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2016-05",
+   "url": "https://www.bundesbank.de/resource/blob/667116/5dfae64f2de20408c9276d477594d1d6/mL/2016-05-monatsbericht-data.pdf",
+   "sha256": "82c358ebb618f8e09216afe253e71d3e8d5bcdf93897bf532b3c543a2bcf4273"
+  },
+  {
+   "file": "DEU_2023-02_bundesbank-monthly-report-february-2023.pdf",
+   "economy": "DEU",
+   "episode": "DEU-recent",
+   "title": "Monthly Report February 2023",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2023-02",
+   "url": "https://www.bundesbank.de/resource/blob/904656/8c3cce2cf815a6f8921a1d3d40821d48/mL/2023-02-monatsbericht-data.pdf",
+   "sha256": "6d4bb1fd8cf61f88f75eee30edbb3755b66e9392348d12e7f3fb129abbad76d0"
+  },
+  {
+   "file": "DEU_2023-05_bundesbank-monthly-report-may-2023.pdf",
+   "economy": "DEU",
+   "episode": "DEU-recent",
+   "title": "Monthly Report May 2023",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2023-05",
+   "url": "https://www.bundesbank.de/resource/blob/910290/d4f3cfd76d45e9ca1581946d6988212a/472B63F073F071307366337C94F8C870/2023-05-monatsbericht-data.pdf",
+   "sha256": "aaae57c766bedf81660c2867bc7cc1832e1f95ff141149faa44ffb9af46f1485"
+  },
+  {
+   "file": "DEU_2023-11_bundesbank-monthly-report-november-2023.pdf",
+   "economy": "DEU",
+   "episode": "DEU-recent",
+   "title": "Monthly Report November 2023",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2023-11",
+   "url": "https://www.bundesbank.de/resource/blob/918676/d3ac41af992c1c7685dbbd07fbc1ebb2/472B63F073F071307366337C94F8C870/2023-11-monatsbericht-data.pdf",
+   "sha256": "673ac8892848ce7725790a4fcbc9180b8489961441439e53e467890eac915ffe"
+  },
+  {
+   "file": "DEU_2024-02_bundesbank-monthly-report-february-2024.pdf",
+   "economy": "DEU",
+   "episode": "DEU-recent",
+   "title": "Monthly Report February 2024",
+   "publisher": "Deutsche Bundesbank",
+   "published": "2024-02",
+   "url": "https://www.bundesbank.de/resource/blob/924910/4e8ac2a1f9dc18604fc35ceb1eb87486/mL/2024-02-monatsbericht-data.pdf",
+   "sha256": "fc7c3052d30d06c4e5e4f75f8c5d8ebcead9e662e2dabad722b1724aabdf3f04"
+  },
+  {
+   "file": "ITA_2005-03_bankitalia-economic-bulletin-40.pdf",
+   "economy": "ITA",
+   "episode": "ITA-historical",
+   "title": "Economic Bulletin No. 40",
+   "publisher": "Banca d'Italia",
+   "published": "2005-03",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2005-0001/en_bull_40_tot.pdf?language_id=1",
+   "sha256": "d492659edb65371a6bd8535ca665556cb0dbd8d0c298ebc5fea2bc30dab10c0e"
+  },
+  {
+   "file": "ITA_2005-11_bankitalia-economic-bulletin-41.pdf",
+   "economy": "ITA",
+   "episode": "ITA-historical",
+   "title": "Economic Bulletin No. 41",
+   "publisher": "Banca d'Italia",
+   "published": "2005-11",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2005-0002/en_bull_41_tot.pdf?language_id=1",
+   "sha256": "3df248870f9c091c4fef57a898f5d7648c9e3f92b5471524089281887b14d757"
+  },
+  {
+   "file": "ITA_2006-11_bankitalia-economic-bulletin-43.pdf",
+   "economy": "ITA",
+   "episode": "ITA-historical",
+   "title": "Economic Bulletin No. 43",
+   "publisher": "Banca d'Italia",
+   "published": "2006-11",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2006-0002/en_bull_43.pdf?language_id=1",
+   "sha256": "a7941664beb8a8c62925cd12bbfc9bb17ff04ce8d7804b4b2ce5ae697adfd4c0"
+  },
+  {
+   "file": "ITA_2007-04_bankitalia-economic-bulletin-44.pdf",
+   "economy": "ITA",
+   "episode": "ITA-historical",
+   "title": "Economic Bulletin No. 44",
+   "publisher": "Banca d'Italia",
+   "published": "2007-04",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2007-0001/ecbull_44.pdf?language_id=1",
+   "sha256": "26c7cc4b74e0bf8bdb9bc6195000c6b6e5eb654b9c1c06a6ef23d2e36100526a"
+  },
+  {
+   "file": "ITA_2021-07_bankitalia-economic-bulletin-3-2021.pdf",
+   "economy": "ITA",
+   "episode": "ITA-recent",
+   "title": "Economic Bulletin No. 3-2021",
+   "publisher": "Banca d'Italia",
+   "published": "2021-07",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2021-3/en-boleco-3-2021.pdf?language_id=1",
+   "sha256": "5c60c2f39f6041c1af5c1e5d2ed7b78425672cf91ec5bda5adb6c86355fde8b3"
+  },
+  {
+   "file": "ITA_2022-04_bankitalia-economic-bulletin-2-2022.pdf",
+   "economy": "ITA",
+   "episode": "ITA-recent",
+   "title": "Economic Bulletin No. 2-2022",
+   "publisher": "Banca d'Italia",
+   "published": "2022-04",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2022-2/en-boleco-2-2022.pdf?language_id=1",
+   "sha256": "16a889df131829f5857c5f2ecfc771204974b7b110f474dab03ff7050ec1fa1f"
+  },
+  {
+   "file": "ITA_2023-01_bankitalia-economic-bulletin-1-2023.pdf",
+   "economy": "ITA",
+   "episode": "ITA-recent",
+   "title": "Economic Bulletin No. 1-2023",
+   "publisher": "Banca d'Italia",
+   "published": "2023-01",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2023-1/en-boleco-1-2023.pdf?language_id=1",
+   "sha256": "6f22739a1e5fc8fe3d3ca7c5c4a726b09892eccd49801c2b6e8d5cf0b81d7774"
+  },
+  {
+   "file": "ITA_2024-01_bankitalia-economic-bulletin-1-2024.pdf",
+   "economy": "ITA",
+   "episode": "ITA-recent",
+   "title": "Economic Bulletin No. 1-2024",
+   "publisher": "Banca d'Italia",
+   "published": "2024-01",
+   "url": "https://www.bancaditalia.it/pubblicazioni/bollettino-economico/2024-1/en-boleco-1-2024.pdf?language_id=1",
+   "sha256": "b6db9ed0df2e44f67edb98c2d3022627c1b73691c072e1687493c6a8c6eb66c2"
+  },
+  {
+   "file": "PRT_2007-08_ine-employment-statistics-2007-q2.pdf",
+   "economy": "PRT",
+   "episode": "PRT-historical",
+   "title": "Employment Statistics, quarter 2 of 2007",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2007-08-17",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=6649245&att_display=n&att_download=y",
+   "sha256": "114aae2f63704046c3b20c92b1a94c78028ff5c272f907cb12bbbf7f0e1021d9"
+  },
+  {
+   "file": "PRT_2007-11_ine-employment-statistics-2007-q3.pdf",
+   "economy": "PRT",
+   "episode": "PRT-historical",
+   "title": "Employment Statistics, quarter 3 of 2007",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2007-11-16",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=9273853&att_display=n&att_download=y",
+   "sha256": "31efd50b0cfac368fcdab163dda12c0b74a9854f1d11771316839d5e20a7ad65"
+  },
+  {
+   "file": "PRT_2008-02_ine-employment-statistics-2007-q4.pdf",
+   "economy": "PRT",
+   "episode": "PRT-historical",
+   "title": "Employment Statistics, quarter 4 of 2007",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2008-02-15",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=12640174&att_display=n&att_download=y",
+   "sha256": "2d5f4cc2deb4b4b6540a9a22177555a478bd705cebc433f44b1be73e4a7e42a8"
+  },
+  {
+   "file": "PRT_2008-05_ine-employment-statistics-2008-q1.pdf",
+   "economy": "PRT",
+   "episode": "PRT-historical",
+   "title": "Employment Statistics, quarter 1 of 2008",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2008-05-16",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=16667940&att_display=n&att_download=y",
+   "sha256": "b748e2054b334788e7a06018aeb0f825c4a170cf1b64c8968046d9f17190a29b"
+  },
+  {
+   "file": "PRT_2021-08_ine-employment-statistics-2021-q2.pdf",
+   "economy": "PRT",
+   "episode": "PRT-recent",
+   "title": "Employment Statistics, quarter 2 of 2021",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2021-08-11",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=516812172&att_display=n&att_download=y",
+   "sha256": "b70e36337468f258f14d9f14599ea47a26d1a716e524d6a1952c645a109476db"
+  },
+  {
+   "file": "PRT_2022-02_ine-employment-statistics-2021-q4.pdf",
+   "economy": "PRT",
+   "episode": "PRT-recent",
+   "title": "Employment Statistics, quarter 4 of 2021",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2022-02-09",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=545745332&att_display=n&att_download=y",
+   "sha256": "528268282e59c46aece2d16c06922766696968c392ef936fe02c7b710da4eaaf"
+  },
+  {
+   "file": "PRT_2023-02_ine-employment-statistics-2022-q4.pdf",
+   "economy": "PRT",
+   "episode": "PRT-recent",
+   "title": "Employment Statistics, quarter 4 of 2022",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2023-02-08",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=597850502&att_display=n&att_download=y",
+   "sha256": "acdf2e1f2726f0e60368113483cf4d8044fc05ff29251ea88bc8fb073851dedb"
+  },
+  {
+   "file": "PRT_2024-02_ine-employment-statistics-2023-q4.pdf",
+   "economy": "PRT",
+   "episode": "PRT-recent",
+   "title": "Employment Statistics, quarter 4 of 2023",
+   "publisher": "Statistics Portugal (INE)",
+   "published": "2024-02-07",
+   "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=650881704&att_display=n&att_download=y",
+   "sha256": "a5832c748669056358e70f9a2c09b5387c0413753fcbdd6a043a00aa22ec66b6"
+  },
+  {
+   "economy": "NLD",
+   "episode": "NLD-historical",
+   "missing": "De Nederlandsche Bank (dnb.nl) answers 403 Access Denied to automated requests (site left); no English edition of a regular CBS, UWV or ministry labour-market report was found (CBS and UWV reports located are Dutch only; CBS English items are short news releases)"
+  },
+  {
+   "economy": "NLD",
+   "episode": "NLD-recent",
+   "missing": "De Nederlandsche Bank (dnb.nl) answers 403 Access Denied to automated requests (site left); no English edition of a regular CBS, UWV or ministry labour-market report was found (CBS and UWV reports located are Dutch only; CBS English items are short news releases)"
+  },
+  {
+   "file": "SVN_2006-07_annual-report-2005.pdf",
+   "economy": "SVN",
+   "episode": "SVN-historical",
+   "title": "Annual Report 2005",
+   "publisher": "Banka Slovenije",
+   "published": "2006-07",
+   "url": "https://www.bsi.si/storage/uploads/6d447fe2-33ca-4a98-84cd-089cca083d6d/ar_ang_2005.pdf",
+   "sha256": "b9071cd590e0a660282c9e9862b24c4860654b6251907629486dcb970a7893d4"
+  },
+  {
+   "file": "SVN_2007-07_annual-report-2006.pdf",
+   "economy": "SVN",
+   "episode": "SVN-historical",
+   "title": "Annual Report 2006",
+   "publisher": "Banka Slovenije",
+   "published": "2007-07",
+   "url": "https://www.bsi.si/storage/uploads/f055e7a6-7d78-4cf4-a516-0ea23456b97e/lp_ang_2006.pdf",
+   "sha256": "d44d5db565b32c305c4ae003c23063b7faf6400ddc730805c6d694a7f79377bd"
+  },
+  {
+   "file": "SVN_2008-07_annual-report-2007.pdf",
+   "economy": "SVN",
+   "episode": "SVN-historical",
+   "title": "Annual Report 2007",
+   "publisher": "Banka Slovenije",
+   "published": "2008-07",
+   "url": "https://www.bsi.si/storage/uploads/b17ce871-90da-4685-94e2-1deade862bca/letno_porocilo_2007_ang_z_bookmarki.pdf",
+   "sha256": "8b9f5638db8c2d60144b1170b105dee5c9f7ca2e7d70dd9ec6486521e90393ce"
+  },
+  {
+   "file": "SVN_2022-08_annual-report-2021.pdf",
+   "economy": "SVN",
+   "episode": "SVN-recent",
+   "title": "Annual Report 2021",
+   "publisher": "Banka Slovenije",
+   "published": "2022-08",
+   "url": "https://www.bsi.si/storage/uploads/3795774c-5aec-44e5-97c4-0244ed4711b4/annual_report_2021.pdf",
+   "sha256": "0789f06f769af56f8647db8668a93a0e83f72d1fc4441201f5a1b974cd7ee789"
+  },
+  {
+   "file": "SVN_2023-07_annual-report-2022.pdf",
+   "economy": "SVN",
+   "episode": "SVN-recent",
+   "title": "Annual Report 2022",
+   "publisher": "Banka Slovenije",
+   "published": "2023-07",
+   "url": "https://www.bsi.si/storage/uploads/0f379a4f-576e-4ac4-958d-fb550ceaabd0/annual_report_2022.pdf",
+   "sha256": "ca94bff975645c59e2f5ba7559cab43f2ab1a350815a1a457935cebce07c66fc"
+  },
+  {
+   "file": "SVN_2024-08_annual-report-2023.pdf",
+   "economy": "SVN",
+   "episode": "SVN-recent",
+   "title": "Annual Report 2023",
+   "publisher": "Banka Slovenije",
+   "published": "2024-08",
+   "url": "https://www.bsi.si/storage/uploads/10bf88de-0612-4cf4-b742-80efd0c152bb/letno-porocilo-2023_en.pdf",
+   "sha256": "1777df00e5b139e6270dfc1b5d6c16d9f5f9bec5a38de974d5d68c543e602b85"
+  },
+  {
+   "file": "CYP_2008-06_annual-report-2007.pdf",
+   "economy": "CYP",
+   "episode": "CYP-historical",
+   "title": "Annual Report 2007",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2008-06",
+   "url": "https://www.centralbank.cy/images/media/pdf/_ANNUAL_REPORT_2007_EN.pdf",
+   "sha256": "543e9b0a9de7780e9c94ea7d55773c68e38992dfa9e7eba29878df54dc96ec79"
+  },
+  {
+   "file": "CYP_2009-05_annual-report-2008.pdf",
+   "economy": "CYP",
+   "episode": "CYP-historical",
+   "title": "Annual Report 2008",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2009-05",
+   "url": "https://www.centralbank.cy/images/media/pdf/_ANNUAL_REPORT_2008_EN_.pdf",
+   "sha256": "a3911963dadc8d2ac80f490c6aab0a1834f1b60519d65cb8d3678fb9eedad4fd"
+  },
+  {
+   "file": "CYP_2010-05_annual-report-2009.pdf",
+   "economy": "CYP",
+   "episode": "CYP-historical",
+   "title": "Annual Report 2009",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2010-05",
+   "url": "https://www.centralbank.cy/images/media/pdf/ANNUAL_REPORT_2009_EN.pdf",
+   "sha256": "0bb8ff3fa1f4edf942599384223502c21a9b0334056c70483e1c40d42913e936"
+  },
+  {
+   "file": "CYP_2021-05_annual-report-2020.pdf",
+   "economy": "CYP",
+   "episode": "CYP-recent",
+   "title": "Annual Report 2020",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2021-05",
+   "url": "https://www.centralbank.cy/images/media/redirectfile/Annual%20Report/CBC-Annual-Report-2020-ENG.pdf",
+   "sha256": "803169fd223d424367edfb5d02149b6d798f7a013807c4e99dcc0679d871776d"
+  },
+  {
+   "file": "CYP_2022-05_annual-report-2021.pdf",
+   "economy": "CYP",
+   "episode": "CYP-recent",
+   "title": "Annual Report 2021",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2022-05",
+   "url": "https://www.centralbank.cy/images/media/redirectfile/Annual%20Report/CBC-Annual-Report-2021-ENG.pdf",
+   "sha256": "8663450f24e32d1dd9774d1e6f817e3b4a2f46253148734c2b0ceed54857586e"
+  },
+  {
+   "file": "CYP_2023-06_annual-report-2022.pdf",
+   "economy": "CYP",
+   "episode": "CYP-recent",
+   "title": "Annual Report 2022",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2023-06",
+   "url": "https://www.centralbank.cy/images/media/redirectfile/Annual%20Report/Annual-Report-2022-English.pdf",
+   "sha256": "4e90022163887419d61c0b57e9fad5535375d4cbd696063cd7553212be74f878"
+  },
+  {
+   "file": "CYP_2023-10_economic-bulletin-june-2023.pdf",
+   "economy": "CYP",
+   "episode": "CYP-recent",
+   "title": "Economic Bulletin June 2023",
+   "publisher": "Central Bank of Cyprus",
+   "published": "2023-10",
+   "url": "https://www.centralbank.cy/images/media/pdf/CBC%20June%202023%20Economic%20Bulletin_181020232024.pdf",
+   "sha256": "7238d1a483ed3dc193c1f0be7c4fd96ef977878d55e4e2e45c854e9c560dfe7e"
+  },
+  {
+   "file": "SRB_2014-02_inflation-report-february-2014.pdf",
+   "economy": "SRB",
+   "episode": "SRB-historical",
+   "title": "Inflation Report February 2014",
+   "publisher": "National Bank of Serbia",
+   "published": "2014-02",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_02_2014.pdf",
+   "sha256": "889511409a5c810c6afffd1a467a935d58d94083880242df75ee733e9c0a6afe"
+  },
+  {
+   "file": "SRB_2014-11_inflation-report-november-2014.pdf",
+   "economy": "SRB",
+   "episode": "SRB-historical",
+   "title": "Inflation Report November 2014",
+   "publisher": "National Bank of Serbia",
+   "published": "2014-11",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_11_2014.pdf",
+   "sha256": "1fcf9fadf20ff28b10e97716e7a6d2374b5e2b4a456c568288811dd6480f3586"
+  },
+  {
+   "file": "SRB_2015-11_inflation-report-november-2015.pdf",
+   "economy": "SRB",
+   "episode": "SRB-historical",
+   "title": "Inflation Report November 2015",
+   "publisher": "National Bank of Serbia",
+   "published": "2015-11",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_11_2015.pdf",
+   "sha256": "f502d41fb7379cde3b4eb385ce116c99e9b692f133581fc148c2a6f1b33e5b3f"
+  },
+  {
+   "file": "SRB_2016-11_inflation-report-november-2016.pdf",
+   "economy": "SRB",
+   "episode": "SRB-historical",
+   "title": "Inflation Report November 2016",
+   "publisher": "National Bank of Serbia",
+   "published": "2016-11",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_11_2016.pdf",
+   "sha256": "885e8b54f9e9fd403bd7a833682957696d8d593d70ee8ec0e48d5d43b4773d14"
+  },
+  {
+   "file": "SRB_2024-02_inflation-report-february-2024.pdf",
+   "economy": "SRB",
+   "episode": "SRB-recent",
+   "title": "Inflation Report February 2024",
+   "publisher": "National Bank of Serbia",
+   "published": "2024-02",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_02_2024.pdf",
+   "sha256": "022ec97746649ac8311fb075b500675833c310eac869374056edec40afd67571"
+  },
+  {
+   "file": "SRB_2025-02_inflation-report-february-2025.pdf",
+   "economy": "SRB",
+   "episode": "SRB-recent",
+   "title": "Inflation Report February 2025",
+   "publisher": "National Bank of Serbia",
+   "published": "2025-02",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_02_2025.pdf",
+   "sha256": "09150a404d87798a5a624a3cabb11980503768a22776b01ac10646008df65aae"
+  },
+  {
+   "file": "SRB_2026-02_inflation-report-february-2026.pdf",
+   "economy": "SRB",
+   "episode": "SRB-recent",
+   "title": "Inflation Report February 2026",
+   "publisher": "National Bank of Serbia",
+   "published": "2026-02",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_02_2026.pdf",
+   "sha256": "6115a38f724712dbc76e1ce9437307ff267518de0e8e6ed69acec030d0f4590c"
+  },
+  {
+   "file": "SRB_2026-11_inflation-report-november-2026.pdf",
+   "economy": "SRB",
+   "episode": "SRB-recent",
+   "title": "Inflation Report November 2026",
+   "publisher": "National Bank of Serbia",
+   "published": "2026-11",
+   "url": "https://nbs.rs/documents-eng/publikacije/ioi/izvestaji/inflation_report_11_2026.pdf",
+   "sha256": "3db7296c813f73756765c91099a7fe48c0e41f667fa316e5e2b35084095140b2"
+  },
+  {
+   "file": "ROU_2012-08_annual-report-2011.pdf",
+   "economy": "ROU",
+   "episode": "ROU-historical",
+   "title": "Annual Report 2011",
+   "publisher": "National Bank of Romania",
+   "published": "2012-08",
+   "url": "https://www.bnr.ro/uploads/2011-6-annualreport_documentpdf_545_1733482882.pdf",
+   "sha256": "7ff5585734ce58756737e2d3480ae26d28947ebc65a1f939fb6627eccfcd4ba8"
+  },
+  {
+   "file": "ROU_2013-09_annual-report-2012.pdf",
+   "economy": "ROU",
+   "episode": "ROU-historical",
+   "title": "Annual Report 2012",
+   "publisher": "National Bank of Romania",
+   "published": "2013-09",
+   "url": "https://www.bnr.ro/uploads/publicatii/AR2012.pdf",
+   "sha256": "b9eb9e0b7ebbf9e311aae437f348eb545c129474c83e2a6dd5cd1938fff2a4d5"
+  },
+  {
+   "file": "ROU_2014-09_annual-report-2013.pdf",
+   "economy": "ROU",
+   "episode": "ROU-historical",
+   "title": "Annual Report 2013",
+   "publisher": "National Bank of Romania",
+   "published": "2014-09",
+   "url": "https://www.bnr.ro/uploads/publicatii/AR2013.pdf",
+   "sha256": "460f227a8451fbf46cfc0084df313baa5b74c730a89aff5d36343cf4b9653efe"
+  },
+  {
+   "file": "ROU_2021-09_annual-report-2020.pdf",
+   "economy": "ROU",
+   "episode": "ROU-recent",
+   "title": "Annual Report 2020",
+   "publisher": "National Bank of Romania",
+   "published": "2021-09",
+   "url": "https://www.bnr.ro/uploads/2020-8-annualreport_documentpdf_545_1733481586.pdf",
+   "sha256": "8d15f806a3d846d8bbe8b55a00957e6c70c0335949608015fb05c6b94927a5da"
+  },
+  {
+   "file": "ROU_2022-09_annual-report-2021.pdf",
+   "economy": "ROU",
+   "episode": "ROU-recent",
+   "title": "Annual Report 2021",
+   "publisher": "National Bank of Romania",
+   "published": "2022-09",
+   "url": "https://www.bnr.ro/uploads/2021-7-annualreport_documentpdf_545_1733481473.pdf",
+   "sha256": "37bdd52e6cb5ada387bc86ba831a459b3992eaddb18f5edb34dbe32dffde3221"
+  },
+  {
+   "file": "ROU_2023-10_annual-report-2022.pdf",
+   "economy": "ROU",
+   "episode": "ROU-recent",
+   "title": "Annual Report 2022",
+   "publisher": "National Bank of Romania",
+   "published": "2023-10",
+   "url": "https://www.bnr.ro/uploads/publicatii/AR2022.pdf",
+   "sha256": "aa0989fda8f56024243b7e0f7b1f9f4ed351ac4d9d7a76a7d60a06ba6fb09021"
+  },
+  {
+   "file": "MNE_2013-03_labour-force-survey-2012.pdf",
+   "economy": "MNE",
+   "episode": "MNE-historical",
+   "title": "Labour Force Survey 2012",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2013-03",
+   "url": "https://www.monstat.org/userfiles/file/ars/2012/ARS%20-%20Godisnje%20saopstenje,%202012.pdf",
+   "sha256": "26a7087a9bfe5da7cc2e7a60cad6be90ba1d504922def17448a1755db5c49836"
+  },
+  {
+   "file": "MNE_2014-04_labour-force-survey-2013.pdf",
+   "economy": "MNE",
+   "episode": "MNE-historical",
+   "title": "Labour Force Survey 2013",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2014-04",
+   "url": "https://www.monstat.org/userfiles/file/ars/2013/godisnje/ARS%20-%20Godisnje%20saopstenje,%202013.pdf",
+   "sha256": "2e2a463b75fdadcb274ec79e542a9f5bcea5a3a836fcbdd833c461fd0bb835dc"
+  },
+  {
+   "file": "MNE_2015-04_labour-force-survey-2014.pdf",
+   "economy": "MNE",
+   "episode": "MNE-historical",
+   "title": "Labour Force Survey 2014",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2015-04",
+   "url": "https://www.monstat.org/userfiles/file/ars/2014/ARS%20-%20Godisnje%20saopstenje,%202014.pdf",
+   "sha256": "e6a8ba7b9f042b5ff22703477e84219f14c52373215f53a5e30cb89281f7d183"
+  },
+  {
+   "file": "MNE_2024-03_labour-force-survey-2023.pdf",
+   "economy": "MNE",
+   "episode": "MNE-recent",
+   "title": "Labour Force Survey 2023",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2024-03",
+   "url": "https://monstat.org/uploads/files/ARS/2023/LFS%20release_2023.pdf",
+   "sha256": "7d740214a7d777b031c3a7b1c4cb139ffe79cf299f33c3ce7b64af3d1d9bf77b"
+  },
+  {
+   "file": "MNE_2025-03_labour-force-survey-2024.pdf",
+   "economy": "MNE",
+   "episode": "MNE-recent",
+   "title": "Labour Force Survey 2024",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2025-03",
+   "url": "https://monstat.org/uploads/files/ARS/2024/LFS%20release_2024.pdf",
+   "sha256": "47ee9eb1ec154e066438f39bac957771d030f1930539a65356ffea336276c2e4"
+  },
+  {
+   "file": "MNE_2026-03_labour-force-survey-2025.pdf",
+   "economy": "MNE",
+   "episode": "MNE-recent",
+   "title": "Labour Force Survey 2025",
+   "publisher": "Statistical Office of Montenegro (MONSTAT)",
+   "published": "2026-03",
+   "url": "https://monstat.org/uploads/files/ARS/2025/LFS%20release_2025.pdf",
+   "sha256": "f3cb31a7ec2c00c2b735dbcfbfbc528d92a2b676580d60e077ea1cb0bbd2d5af"
+  },
+  {
+   "file": "MKD_2014-07_labour-force-survey-2013.pdf",
+   "economy": "MKD",
+   "episode": "MKD-historical",
+   "title": "Labour Force Survey 2013",
+   "publisher": "State Statistical Office of North Macedonia",
+   "published": "2014-07",
+   "url": "https://www.stat.gov.mk/PrikaziPublikacija_en.aspx?id=3&rbr=494",
+   "sha256": "6985c1713ab41fb3d5996c1d7fdaddb3957c9ae7ea729064d13301b45bdda1d9"
+  },
+  {
+   "file": "MKD_2015-06_labour-force-survey-2014.pdf",
+   "economy": "MKD",
+   "episode": "MKD-historical",
+   "title": "Labour Force Survey 2014",
+   "publisher": "State Statistical Office of North Macedonia",
+   "published": "2015-06",
+   "url": "https://www.stat.gov.mk/PrikaziPublikacija_en.aspx?id=3&rbr=564",
+   "sha256": "ca58cb21b40a8381a9392703d2ab98d0cad5f3559493ba6530758b2a6e5eac08"
+  },
+  {
+   "file": "MKD_2016-05_labour-force-survey-2015.pdf",
+   "economy": "MKD",
+   "episode": "MKD-historical",
+   "title": "Labour Force Survey 2015",
+   "publisher": "State Statistical Office of North Macedonia",
+   "published": "2016-05",
+   "url": "https://www.stat.gov.mk/PrikaziPublikacija_en.aspx?id=3&rbr=620",
+   "sha256": "45138518c79985d97c71e48616156ebf173935bd87a8d4a17b74074b206ba911"
+  },
+  {
+   "file": "MKD_2024-03_active-population-2023.pdf",
+   "economy": "MKD",
+   "episode": "MKD-recent",
+   "title": "Active population in the Republic of North Macedonia, 2023 (news release)",
+   "publisher": "State Statistical Office of North Macedonia",
+   "published": "2024-03",
+   "url": "https://www.stat.gov.mk/PrikaziSoopstenie_en.aspx?id=98&rbr=14599",
+   "sha256": "ac638ff043d9becb45ab57500413b70c609f480effcf6374640e5eabc302843a"
+  },
+  {
+   "file": "MKD_2025-03_active-population-2024.pdf",
+   "economy": "MKD",
+   "episode": "MKD-recent",
+   "title": "Active population in the Republic of North Macedonia, 2024 (news release)",
+   "publisher": "State Statistical Office of North Macedonia",
+   "published": "2025-03",
+   "url": "https://www.stat.gov.mk/prikazisoopstenie_en.aspx?rbrtxt=98",
+   "sha256": "c13dbe6772ec59c021b3dfc2c2f72132141c63c7ef3f72a572dfeb788ee93146"
+  },
+  {
+   "file": "GRC_2010-03_labour-force-survey-2009-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-historical",
+   "title": "Labour Force Survey, 4th quarter 2009",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2010-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=107956&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "edea8d9dad0f989185d05d978a528ae5c046b6ade1e07e1d22b73d08f7bc628d"
+  },
+  {
+   "file": "GRC_2011-03_labour-force-survey-2010-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-historical",
+   "title": "Labour Force Survey, 4th quarter 2010",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2011-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=108050&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "0d264a35a4b0e5485d81fd66ae0b74f956b0f71e3ef58fb50a1d7a46d937e8e4"
+  },
+  {
+   "file": "GRC_2012-03_labour-force-survey-2011-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-historical",
+   "title": "Labour Force Survey, 4th quarter 2011",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2012-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=108170&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "a977e159ca07a979ea93c1e48f777a9062f77cfc488723f232b31c6d5456e7c4"
+  },
+  {
+   "file": "GRC_2012-09_labour-force-survey-2012-q2.pdf",
+   "economy": "GRC",
+   "episode": "GRC-historical",
+   "title": "Labour Force Survey, 2nd quarter 2012",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2012-09",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=108221&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "f0a92dff7ab2cf665dc7cb2228c8a21107e9939f8574da1696166bccd18698ab"
+  },
+  {
+   "file": "GRC_2023-09_labour-force-survey-2023-q2.pdf",
+   "economy": "GRC",
+   "episode": "GRC-recent",
+   "title": "Labour Force Survey, 2nd quarter 2023",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2023-09",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=540244&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "99dcc182c369af635a212d0c86c26c8e3249b533c3cad57e3b2ccd1e2f6d250c"
+  },
+  {
+   "file": "GRC_2024-03_labour-force-survey-2023-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-recent",
+   "title": "Labour Force Survey, 4th quarter 2023",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2024-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=550823&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "4e216fd7a56558405ed5dc1bd02d15de820975f91026d6dcd622bb7bb773abbd"
+  },
+  {
+   "file": "GRC_2025-03_labour-force-survey-2024-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-recent",
+   "title": "Labour Force Survey, 4th quarter 2024",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2025-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=565731&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "f1ef494688719cd16ce9de81b38bab041bd13fa1746a369cbf7ba2a939044612"
+  },
+  {
+   "file": "GRC_2026-03_labour-force-survey-2025-q4.pdf",
+   "economy": "GRC",
+   "episode": "GRC-recent",
+   "title": "Labour Force Survey, 4th quarter 2025",
+   "publisher": "Hellenic Statistical Authority (ELSTAT)",
+   "published": "2026-03",
+   "url": "https://www.statistics.gr:443/en/statistics?p_p_id=documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN&p_p_lifecycle=2&p_p_state=normal&p_p_mode=view&p_p_cacheability=cacheLevelPage&p_p_col_id=column-2&p_p_col_count=4&p_p_col_pos=1&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_javax.faces.resource=document&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_ln=downloadResources&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_documentID=601145&_documents_WAR_publicationsportlet_INSTANCE_qDQ8fBKKo4lN_locale=en",
+   "sha256": "4ffbe0e6af01a1d414ee2b428b7e8613ca49a1f3681bafd55511db8d7bb7638f"
+  },
+  {
+   "file": "CHL_2015-05_ine-empleo-trimestral-199.pdf",
+   "economy": "CHL",
+   "episode": "CHL-historical",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 199",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2015-05",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2015/nacional/ene-nacional-199.pdf",
+   "sha256": "19afd0fd828a8eaa863098d46f9bdc7f9be092a5ec9a72b691d0c1893162171d"
+  },
+  {
+   "file": "CHL_2015-10_ine-empleo-trimestral-204.pdf",
+   "economy": "CHL",
+   "episode": "CHL-historical",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 204",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2015-10",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2015/nacional/ene-nacional-204.pdf",
+   "sha256": "e3966b5c680758c409115e344d0e862a440c8b419e2d37a065b6f44324c31ad3"
+  },
+  {
+   "file": "CHL_2016-07_ine-empleo-trimestral-213.pdf",
+   "economy": "CHL",
+   "episode": "CHL-historical",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 213",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2016-07",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2016/nacional/ene-nacional-213.pdf",
+   "sha256": "fa952b68cfe45b9e36d0fc1d35c27b5498637ea263d6b404e028aa4503809ea5"
+  },
+  {
+   "file": "CHL_2017-10_ine-empleo-trimestral-228.pdf",
+   "economy": "CHL",
+   "episode": "CHL-historical",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 228",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2017-10",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2017/nacional/ene-nacional-228.pdf",
+   "sha256": "df99174f71bf6df18bd457e16338c6c4b1ac57679e35e939560d399c7d73bd0d"
+  },
+  {
+   "file": "CHL_2022-07_ine-empleo-trimestral-285.pdf",
+   "economy": "CHL",
+   "episode": "CHL-recent",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 285",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2022-07",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2022/nacional/ene-nacional-285.pdf",
+   "sha256": "c295605caecd0425cd7e43a088e9ad07d143a72e70ca28b8daad633ec93f5ac0"
+  },
+  {
+   "file": "CHL_2023-09_ine-empleo-trimestral-299.pdf",
+   "economy": "CHL",
+   "episode": "CHL-recent",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 299",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2023-09",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2023/nacional/ene-nacional-299.pdf",
+   "sha256": "0d486f175fa6d5fab48f3306d6f891fad1bec5906cfdaba3f1069c0049a8d69f"
+  },
+  {
+   "file": "CHL_2024-01_ine-empleo-trimestral-303.pdf",
+   "economy": "CHL",
+   "episode": "CHL-recent",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 303",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2024-01",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2023/nacional/ene-nacional-303.pdf",
+   "sha256": "956813aa9a5726e34cf328716c2a5d2bc1345cdf733c6f6e4cf62a6aee80ce20"
+  },
+  {
+   "file": "CHL_2025-01_ine-empleo-trimestral-315.pdf",
+   "economy": "CHL",
+   "episode": "CHL-recent",
+   "title": "Boletin estadistico: Empleo trimestral, edicion 315",
+   "publisher": "Instituto Nacional de Estadisticas (INE), Chile",
+   "published": "2025-01",
+   "url": "https://www.ine.gob.cl/docs/default-source/ocupacion-y-desocupacion/boletines/2024/nacional/ene-nacional-315.pdf",
+   "sha256": "a0c62d53711f33edc0db13b6d34c732a519e41843eadeaff740b5be805dff5ff"
+  },
+  {
+   "file": "COL_2004-09_dane-mercado-laboral-2004-t2.pdf",
+   "economy": "COL",
+   "episode": "COL-historical",
+   "title": "Documentos tecnicos sobre mercado laboral, II trimestre 2004",
+   "publisher": "DANE, Colombia",
+   "published": "2004-09",
+   "url": "https://www.dane.gov.co/files/investigaciones/empleo/mercado_lab_colombiano/2004-IItrim_Empleo.pdf",
+   "sha256": "65de673078c76977d156d1d2d09602db0a4d37724c48bb869f2e7f298a5fc948"
+  },
+  {
+   "file": "COL_2005-06_dane-mercado-laboral-2004-t4.pdf",
+   "economy": "COL",
+   "episode": "COL-historical",
+   "title": "Documentos tecnicos sobre mercado laboral, IV trimestre 2004",
+   "publisher": "DANE, Colombia",
+   "published": "2005-06",
+   "url": "https://www.dane.gov.co/files/investigaciones/empleo/mercado_lab_colombiano/2004-IVtrim_Empleo.pdf",
+   "sha256": "0825fd906bf31ba4ca643fd0162f2303f5e930df0ed66c472e054141b4065987"
+  },
+  {
+   "file": "COL_2006-12_dane-mercado-laboral-2006-t2.pdf",
+   "economy": "COL",
+   "episode": "COL-historical",
+   "title": "Documentos tecnicos sobre mercado laboral, II trimestre 2006",
+   "publisher": "DANE, Colombia",
+   "published": "2006-12",
+   "url": "https://www.dane.gov.co/files/investigaciones/empleo/mercado_lab_colombiano/2006-IItrim06-empleo.pdf",
+   "sha256": "6c706b0ac405eda7a83990544f331f5ea819baad9db920558a9dd110f2ba0079"
+  },
+  {
+   "file": "COL_2007-03_dane-mercado-laboral-2006-t4.pdf",
+   "economy": "COL",
+   "episode": "COL-historical",
+   "title": "Documentos tecnicos sobre mercado laboral, IV trimestre 2006",
+   "publisher": "DANE, Colombia",
+   "published": "2007-03",
+   "url": "https://www.dane.gov.co/files/investigaciones/empleo/mercado_lab_colombiano/2006-IVtrim06-empleo.pdf",
+   "sha256": "9c0097acb81e9a6113c7dc097babd1eb0e8d4e896a3d10c71bcbff7b8d862506"
+  },
+  {
+   "file": "COL_2022-07_dane-geih-2022-06.pdf",
+   "economy": "COL",
+   "episode": "COL-recent",
+   "title": "Boletin tecnico GEIH mercado laboral, junio 2022",
+   "publisher": "DANE, Colombia",
+   "published": "2022-07",
+   "url": "https://www.dane.gov.co/files/investigaciones/boletines/ech/ech/bol_empleo_jun_22.pdf",
+   "sha256": "def2fc123d49f86fd264a798173e7ac9517e1c7d51f6fa2e22c5b9ead20e57a4"
+  },
+  {
+   "file": "COL_2023-01_dane-geih-2022-12.pdf",
+   "economy": "COL",
+   "episode": "COL-recent",
+   "title": "Boletin tecnico GEIH mercado laboral, diciembre 2022",
+   "publisher": "DANE, Colombia",
+   "published": "2023-01",
+   "url": "https://www.dane.gov.co/files/investigaciones/boletines/ech/ech/bol_empleo_dic_22.pdf",
+   "sha256": "f18a5cd2e7aa648497d209da99aff7043b1f982ad9ce6dc58db3ee704964fe56"
+  },
+  {
+   "file": "COL_2023-10_dane-geih-2023-09.pdf",
+   "economy": "COL",
+   "episode": "COL-recent",
+   "title": "Boletin tecnico GEIH mercado laboral, septiembre 2023",
+   "publisher": "DANE, Colombia",
+   "published": "2023-10",
+   "url": "https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-sep2023.pdf",
+   "sha256": "2da45780d3be9562f2f001b3978f81a1266e2b7ec353f75ecd2598ea916567ce"
+  },
+  {
+   "file": "COL_2024-07_dane-geih-2024-06.pdf",
+   "economy": "COL",
+   "episode": "COL-recent",
+   "title": "Boletin tecnico GEIH mercado laboral, junio 2024",
+   "publisher": "DANE, Colombia",
+   "published": "2024-07",
+   "url": "https://www.dane.gov.co/files/operaciones/GEIH/bol-GEIH-jun2024.pdf",
+   "sha256": "5632a94453c1b90857f3c90aa941cb70e3460b633ffb138e24ad14c03ec5b303"
+  },
+  {
+   "file": "DOM_2015-04_bcrd-memoria-2014.pdf",
+   "economy": "DOM",
+   "episode": "DOM-historical",
+   "title": "Memoria 2014",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2015-04",
+   "url": "https://repositoriocultural.bancentral.gov.do/bitstreams/ad6a8f1f-44f2-4b70-8a51-4cdfc948e9ee/download",
+   "sha256": "0e9801fa0bf9736ae3c679d74b02f204643cefa2b9a9a26e394773d694f9aec8"
+  },
+  {
+   "file": "DOM_2016-04_bcrd-memoria-2015.pdf",
+   "economy": "DOM",
+   "episode": "DOM-historical",
+   "title": "Memoria 2015",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2016-04",
+   "url": "https://repositoriocultural.bancentral.gov.do/bitstreams/20eb6320-b07e-4ff4-a79a-6e59ef160411/download",
+   "sha256": "43e3247a0f0832539174345b1a03dba3d96c26ec172f55e62f7b6a598cf045f2"
+  },
+  {
+   "file": "DOM_2017-04_bcrd-memoria-2016.pdf",
+   "economy": "DOM",
+   "episode": "DOM-historical",
+   "title": "Memoria 2016",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2017-04",
+   "url": "https://repositoriocultural.bancentral.gov.do/bitstreams/d8d3ed70-2b59-4595-8335-328e0580b99a/download",
+   "sha256": "2070f02ea34158efb2e98ce5ef76b7c1261215cb597f045a91fac011aac00884"
+  },
+  {
+   "file": "DOM_2024-06_bcrd-informe-politica-monetaria.pdf",
+   "economy": "DOM",
+   "episode": "DOM-recent",
+   "title": "Informe de Politica Monetaria, junio 2024",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2024-06",
+   "url": "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/informepm2024-06.pdf",
+   "sha256": "cf22be7bde51bc6f4a22355966be8ceb9b6c2dfce86480ba9f17cf37e505f5e6"
+  },
+  {
+   "file": "DOM_2024-12_bcrd-informe-politica-monetaria.pdf",
+   "economy": "DOM",
+   "episode": "DOM-recent",
+   "title": "Informe de Politica Monetaria, diciembre 2024",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2024-12",
+   "url": "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/informepm2024-12.pdf",
+   "sha256": "fb0a37b07286328497204d5f5221ab0dd77fe5f1c33992a1ef7be7eff38147dd"
+  },
+  {
+   "file": "DOM_2025-06_bcrd-informe-politica-monetaria.pdf",
+   "economy": "DOM",
+   "episode": "DOM-recent",
+   "title": "Informe de Politica Monetaria, junio 2025",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2025-06",
+   "url": "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/informepm2025-06.pdf",
+   "sha256": "58b1c70e54cb9670f5cd21f5b68be732cf518353f7c4c12fd3b554a6241660d0"
+  },
+  {
+   "file": "DOM_2025-12_bcrd-informe-politica-monetaria.pdf",
+   "economy": "DOM",
+   "episode": "DOM-recent",
+   "title": "Informe de Politica Monetaria, diciembre 2025",
+   "publisher": "Banco Central de la Republica Dominicana",
+   "published": "2025-12",
+   "url": "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-politica-monetaria/documents/informepm2025-12.pdf",
+   "sha256": "a579b29fb2cf481a03c405ea9a533ed63d36a06b701d6b5df734c54d1ccd3c6e"
+  },
+  {
+   "file": "MEX_2011-08_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-historical",
+   "title": "Informe sobre la inflación, abril-junio 2011",
+   "publisher": "Banco de Mexico",
+   "published": "2011-08",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7BD0B5DCBF-7829-9466-7100-B9E5AAEAB078%7D.pdf",
+   "sha256": "a56a95cf5ca2314e27e4c1cae987aea5ae45e0a272ae92a3b51edd011e7a0b15"
+  },
+  {
+   "file": "MEX_2012-08_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-historical",
+   "title": "Informe sobre la inflación, abril-junio 2012",
+   "publisher": "Banco de Mexico",
+   "published": "2012-08",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7B0F9D014F-559C-D9E7-6980-595E54626406%7D.pdf",
+   "sha256": "622be437decad7b047c5e830e1762ce07954544eaceea2be8262605a9d5db6a6"
+  },
+  {
+   "file": "MEX_2013-05_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-historical",
+   "title": "Informe sobre la inflación, enero-marzo 2013",
+   "publisher": "Banco de Mexico",
+   "published": "2013-05",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7BBE6CB523-359B-A7B8-F56E-68C598AB9CB4%7D.pdf",
+   "sha256": "08a661675dc58b03691b6ade9e1697713f271df1fe7d2ff926bc5533bf3b5bd0"
+  },
+  {
+   "file": "MEX_2014-05_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-historical",
+   "title": "Informe trimestral, enero-marzo 2014",
+   "publisher": "Banco de Mexico",
+   "published": "2014-05",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7B99405FB7-DEA2-F17D-DD6C-914145C340A2%7D.pdf",
+   "sha256": "22a15dbc8ebe47c49fa71e85f0da2612c7b1c62f772f19b8778706ee715360ee"
+  },
+  {
+   "file": "MEX_2024-02_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-recent",
+   "title": "Informe trimestral, octubre-diciembre 2023",
+   "publisher": "Banco de Mexico",
+   "published": "2024-02",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7B5F48B898-BB10-1B95-1835-5B08793BD489%7D.pdf",
+   "sha256": "1084e4c960705e2b953ac9db9700234c11b7d8da4e912ae2ec7865f180081434"
+  },
+  {
+   "file": "MEX_2025-02_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-recent",
+   "title": "Informe trimestral, octubre-diciembre 2024",
+   "publisher": "Banco de Mexico",
+   "published": "2025-02",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7BA033BDD3-A34F-3C44-F881-E508F3028D74%7D.pdf",
+   "sha256": "4e81991d9dc53de4f6932db0e02a312881183a54250b7549f077b35603fe0b74"
+  },
+  {
+   "file": "MEX_2025-11_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-recent",
+   "title": "Informe trimestral, julio-septiembre 2025",
+   "publisher": "Banco de Mexico",
+   "published": "2025-11",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7B4E193594-78B1-E4E0-DA60-CB83CCDCE84E%7D.pdf",
+   "sha256": "d5293d8893466d7aa78ef872b4c3e9016964fc0c4bf391b0bfee2c21a2120fa9"
+  },
+  {
+   "file": "MEX_2026-11_banxico-informe-trimestral.pdf",
+   "economy": "MEX",
+   "episode": "MEX-recent",
+   "title": "Informe trimestral, julio-septiembre 2026",
+   "publisher": "Banco de Mexico",
+   "published": "2026-11",
+   "url": "https://www.banxico.org.mx/publicaciones-y-prensa/informes-trimestrales/%7B86A3ED7D-A51D-F541-E160-2FF96DFF2373%7D.pdf",
+   "sha256": "562049c3975b52a2a942abff385eebc098f8e7cd259c3c80d54257f0ca61ebb4"
+  },
+  {
+   "file": "PER_2015-01_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-historical",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, oct-nov-dic 2014",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2015-01",
+   "url": "https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico-n01_mercado-laboral_oct-nov-dic2014.pdf",
+   "sha256": "a0461f317a64db2e61fa66676ac3575a3650b3b3947124843f7de39ca3f10e33"
+  },
+  {
+   "file": "PER_2016-01_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-historical",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, oct-nov-dic 2015",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2016-01",
+   "url": "https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico-n01_mercado-laboral_oct-nov-dic2015.pdf",
+   "sha256": "a6e609d05fb6717eb0342c312cff3aed17af488b9cde7dfd6e5fe79ded75de20"
+  },
+  {
+   "file": "PER_2016-12_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-historical",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, set-oct-nov 2016",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2016-12",
+   "url": "https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico-n12_mercado-laboral-set-oct-nov2016.pdf",
+   "sha256": "71facfcd87b936123d368541067fba65491bfc57e7eaf57f0ff04037c550accf"
+  },
+  {
+   "file": "PER_2024-04_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-recent",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, ene-feb-mar 2024",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2024-04",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/6194530/5462858-informe-de-empleo-n-4-trimestre-ene-feb-mar-2024.pdf",
+   "sha256": "2a9ccd2017f00f0e7c7615bd3be95bfbb1d084ca77a4bef86308d25984d81448"
+  },
+  {
+   "file": "PER_2025-02_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-recent",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, nov-dic 2024-ene 2025",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2025-02",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/7637091/6474257-informe-de-empleo-n-2-trimestre-nov-dic-2024-ene-2025.pdf",
+   "sha256": "3500166d79d3dacaae361cdbbfa285fb6b033bfc64b27ca257e54ed5f471e0e6"
+  },
+  {
+   "file": "PER_2025-06_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-recent",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, mar-abr-may 2025",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2025-06",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/8215699/6865166-informe-de-empleo-n-6-trimestre-mar-abr-may-2025.pdf",
+   "sha256": "a163ca4923489fda3fc3a8ddc11c4cdf039e96ed1278ebfd82df7a2e16f935dc"
+  },
+  {
+   "file": "PER_2026-03_inei-mercado-laboral-lima.pdf",
+   "economy": "PER",
+   "episode": "PER-recent",
+   "title": "Situacion del mercado laboral en Lima Metropolitana, dic 2025-ene-feb 2026",
+   "publisher": "Instituto Nacional de Estadistica e Informatica (INEI), Peru",
+   "published": "2026-03",
+   "url": "https://cdn.www.gob.pe/uploads/document/file/9609125/7863784-informe-de-empleo-n-3-trimestre-dic-2025-ene-feb-2026.pdf",
+   "sha256": "868d238313a093793ffa3bd9dafc7c6a43ccafca9898c3fa7a01be8a7067ef7d"
+  },
+  {
+   "file": "TUR_2011-10_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-historical",
+   "title": "Inflation Report 2011-IV",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2011-10",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/1d943b11-39eb-4a3c-8ebc-6bcf40c9752d/inflation2011IV_full.pdf?MOD=AJPERES",
+   "sha256": "01d24c5fdb4f435f90e7d6b72783df8e01a75193ddd7acd16d101b687c7ca217"
+  },
+  {
+   "file": "TUR_2012-10_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-historical",
+   "title": "Inflation Report 2012-IV",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2012-10",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/61e282d3-70e2-4d68-b12c-18e2a525caf6/inflation2012IV_full.pdf?MOD=AJPERES",
+   "sha256": "9e3f20ff1bd6e38ecbf78e673682bb92add30c4dd63ef8a902121337717f8520"
+  },
+  {
+   "file": "TUR_2013-07_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-historical",
+   "title": "Inflation Report 2013-III",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2013-07",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/3d59867e-42e8-4206-8a21-05ee5ed7ed1e/inflation2013III_full.pdf?MOD=AJPERES",
+   "sha256": "7c384b6e03b938f52b1fe76781bb001d27bacfb89e6c12bd6337197abc0bad4b"
+  },
+  {
+   "file": "TUR_2014-04_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-historical",
+   "title": "Inflation Report 2014-II",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2014-04",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/4377e2c5-5125-42ea-acf7-91246d17c5ea/inflation2014II_full.pdf?MOD=AJPERES",
+   "sha256": "cf21ae95e967df4d28d533fa8ea64c3b9afbbbab587842b68d74cbb6ca1c2469"
+  },
+  {
+   "file": "TUR_2023-05_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-recent",
+   "title": "Inflation Report 2023-II",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2023-05",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/374f3d71-72a3-4c58-b962-d3d329c38d10/Inflation+Report+2023ii.pdf?MOD=AJPERES",
+   "sha256": "c8b4cd8d296a4f0c6ce706d80746cda8e12bab50cc23024884e105743317a1ac"
+  },
+  {
+   "file": "TUR_2024-02_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-recent",
+   "title": "Inflation Report 2024-I",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2024-02",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/f14670e6-031d-4dcc-8d12-d1811f316bf3/Inflation+Report+2024i.pdf?MOD=AJPERES",
+   "sha256": "7116906eae55281787664faecf244d55f9285019122b264adfb9c889c74c6cc7"
+  },
+  {
+   "file": "TUR_2025-02_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-recent",
+   "title": "Inflation Report 2025-I",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2025-02",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/0ba4b279-b1c6-4e21-ae96-d8e7b067054e/Inflation+Report+2025i.pdf?MOD=AJPERES",
+   "sha256": "f5866a17165010da7d5d147c1789786ba0358bd45f2206c5b0bb625b14e40692"
+  },
+  {
+   "file": "TUR_2026-02_cbrt-inflation-report.pdf",
+   "economy": "TUR",
+   "episode": "TUR-recent",
+   "title": "Inflation Report 2026-I",
+   "publisher": "Central Bank of the Republic of Turkiye",
+   "published": "2026-02",
+   "url": "https://www.tcmb.gov.tr/wps/wcm/connect/71808e2d-4f8b-491f-b05a-74c5571cd388/Inflation+Report26i.pdf?MOD=AJPERES",
+   "sha256": "093ec9f94c47bc04a3b1b1ca8176b54d2e90d4a88b694a81289a81620facd240"
+  },
+  {
+   "file": "URY_2010-04_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-historical",
+   "title": "Informe de Politica Monetaria, marzo 2010",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2010-04",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/pepmam04i0310.pdf",
+   "sha256": "6e073b10fa65daf8d5362068421ddb062ab060bfc63e84b29e077eab7ef26eca"
+  },
+  {
+   "file": "URY_2011-01_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-historical",
+   "title": "Informe de Politica Monetaria, diciembre 2010",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2011-01",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/pepmam04i1210.pdf",
+   "sha256": "406456023adea14afd6201d2b0c19a22e6e6d0fd2f2c9159e75095a806525922"
+  },
+  {
+   "file": "URY_2012-01_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-historical",
+   "title": "Informe de Politica Monetaria, diciembre 2011",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2012-01",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/pepmam04i1211.pdf",
+   "sha256": "f83b34e17979e786cd926d9cd63361d857d219911d48e702efce7ff4bd219991"
+  },
+  {
+   "file": "URY_2012-10_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-historical",
+   "title": "Informe de Politica Monetaria, setiembre 2012",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2012-10",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/pepmam04i0912.pdf",
+   "sha256": "81c2b14d07c0e532652c4f0962c8ce6dcf3006b9d69de2087dad74806fc54204"
+  },
+  {
+   "file": "URY_2024-10_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-recent",
+   "title": "Informe de Politica Monetaria, III trimestre 2024",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2024-10",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/IPOM%202024.III%20final.pdf",
+   "sha256": "99f5f21ac9a8a96d2926caf3be473353331a25be6b13d9e0fd19a930a27c6e97"
+  },
+  {
+   "file": "URY_2025-01_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-recent",
+   "title": "Informe de Politica Monetaria, IV trimestre 2024",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2025-01",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/IPOM%202024.IV%20final.pdf",
+   "sha256": "99b558672819bd60010dfe9b629c4d32940f8be3b98bb075be828ac775221c46"
+  },
+  {
+   "file": "URY_2026-01_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-recent",
+   "title": "Informe de Politica Monetaria, IV trimestre 2025",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2026-01",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/IPOM_2025.IV.pdf",
+   "sha256": "612691f91293c71376de6074591cb74f7c818e1e4cf776cf0caa1fcc21c721d9"
+  },
+  {
+   "file": "URY_2026-10_bcu-informe-politica-monetaria.pdf",
+   "economy": "URY",
+   "episode": "URY-recent",
+   "title": "Informe de Politica Monetaria, III trimestre 2026",
+   "publisher": "Banco Central del Uruguay",
+   "published": "2026-10",
+   "url": "https://www.bcu.gub.uy/Politica-Economica-y-Mercados/Reportes%20de%20Poltica%20Monetaria/IPOM_2026.III.pdf",
+   "sha256": "94cf5d7c7fa9de9903fb7ea3cb58f8ec3dba6a97675b3c079fe416c5b4546c50"
+  }
+ ],
+ "refused_automated_access": [
+  "lb.lt",
+  "osp.stat.gov.lt",
+  "uzt.lt",
+  "socmin.lrv.lt",
+  "dnb.nl",
+  "bportugal.pt",
+  "nbp.pl",
+  "publications.bof.fi",
+  "doria.fi",
+  "bankofgreece.gr",
+  "nbrm.mk",
+  "cbcg.me",
+  "minfin.gr",
+  "bcentral.cl",
+  "bcrp.gob.pe",
+  "banrep.gov.co"
+ ]
+}

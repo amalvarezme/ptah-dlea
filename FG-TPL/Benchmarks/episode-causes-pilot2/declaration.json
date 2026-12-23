@@ -1,0 +1,38 @@
+{
+ "status": "Declared after the packets were built and before any annotation of them.",
+ "question": "With national reports and a finer list of causes, can language models of three providers label the documented causes of unemployment episodes well enough to scale up?",
+ "sample": "sample.json and source_rule.json, committed before national reports were sought. 56 episodes and 10 decoys.",
+ "packets_sha256": "d56ca75c70d8a6e149c37b04e5cf626b74ba73c4667a12e1e0423050ca349f19",
+ "annotators": [
+  "claude-opus-5-6",
+  "gpt-6.3-astra through Codex",
+  "gemini-helium-medium through Antigravity"
+ ],
+ "prompt": "variant a, taxonomy v2, quotes of one continuous passage, no tools",
+ "label": "Primary cause of each annotator, kept only if a quote for it is verbatim in the cited document; the episode's label is the majority of the three.",
+ "go_criteria": {
+  "coverage": "majority cause in at least 0.80 of the 56 episodes",
+  "agreement": "Fleiss kappa of the three annotators at least 0.60",
+  "variety": "largest cause at most 0.50 of the labelled episodes"
+ },
+ "decision_rule": "Scale up only if the three criteria hold. Thresholds are those of the first pilot.",
+ "reported": [
+  "pairwise kappa",
+  "decoys rejected",
+  "quotes verified",
+  "direction against ILOSTAT",
+  "share of general_activity, the residual cause",
+  "coverage without the four episodes that have no national report",
+  "kappa and coverage with the three demand causes merged, to compare with the first pilot"
+ ],
+ "changes_made_while_building_packets_before_any_annotation": [
+  "Passages are taken in turns between documents, because descriptive statistical releases filled some packets.",
+  "Tables are filtered at each mention and not after merging: prose next to a table was being dropped. The first pilot has this defect and is left as declared."
+ ],
+ "limits": [
+  "Agreement is not accuracy: the three read the same passages.",
+  "Some recent windows overlap the first pilot's, and DOM-historical repeats it.",
+  "LTU and NLD have no national report; PER reports cover Lima only.",
+  "Causes are those stated in reports, not identified causal effects."
+ ]
+}

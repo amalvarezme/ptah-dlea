@@ -1,0 +1,208 @@
+{
+ "real": {
+  "2012-2025": {
+   "h1": {
+    "shared_minus_others": 0.017114802727412736,
+    "expected_from_size": 0.013853380604403177,
+    "interval_from_size": [
+     0.007659812201782824,
+     0.019698134777876363
+    ],
+    "p": 0.13943028485757122
+   },
+   "h2": {
+    "shared_minus_others": 0.03677489708485606,
+    "expected_from_size": 0.021087360619622218,
+    "interval_from_size": [
+     0.013372606569541715,
+     0.029261460095834264
+    ],
+    "p": 0.0004997501249375312
+   },
+   "h3": {
+    "shared_minus_others": 0.044170597749953085,
+    "expected_from_size": 0.030742477412904454,
+    "interval_from_size": [
+     0.018191621814859362,
+     0.043004081405218
+    ],
+    "p": 0.015992003998001
+   },
+   "h4": {
+    "shared_minus_others": 0.0656920658175167,
+    "expected_from_size": 0.06865697572912492,
+    "interval_from_size": [
+     0.05672206254360412,
+     0.08040471268451443
+    ],
+    "p": 0.6906546726636682
+   }
+  },
+  "2012-2021": {
+   "h1": {
+    "shared_minus_others": 0.018882932853420898,
+    "expected_from_size": 0.016425501373591663,
+    "interval_from_size": [
+     0.0075128615108337096,
+     0.024803206850241687
+    ],
+    "p": 0.3078460769615192
+   },
+   "h2": {
+    "shared_minus_others": 0.041023815900389664,
+    "expected_from_size": 0.0229751587891413,
+    "interval_from_size": [
+     0.011523711565292567,
+     0.0344818212549382
+    ],
+    "p": 0.0009995002498750624
+   },
+   "h3": {
+    "shared_minus_others": 0.05050460171234982,
+    "expected_from_size": 0.03554052604812942,
+    "interval_from_size": [
+     0.019493417283453683,
+     0.052346126496715294
+    ],
+    "p": 0.038980509745127435
+   },
+   "h4": {
+    "shared_minus_others": 0.07165319919055636,
+    "expected_from_size": 0.07792096097925223,
+    "interval_from_size": [
+     0.06249936531378611,
+     0.09344628534431454
+    ],
+    "p": 0.7856071964017991
+   }
+  },
+  "2022-2025": {
+   "h1": {
+    "shared_minus_others": 0.012755639553100398,
+    "expected_from_size": 0.006911842878601349,
+    "interval_from_size": [
+     0.0013993879020188546,
+     0.012186363240728838
+    ],
+    "p": 0.015492253873063468
+   },
+   "h2": {
+    "shared_minus_others": 0.026750930782273637,
+    "expected_from_size": 0.02189595065783967,
+    "interval_from_size": [
+     0.013830027769335718,
+     0.02935167487365422
+    ],
+    "p": 0.11294352823588207
+   },
+   "h3": {
+    "shared_minus_others": 0.03050076035178833,
+    "expected_from_size": 0.019705345252650382,
+    "interval_from_size": [
+     0.008654563903250517,
+     0.02986316142448602
+    ],
+    "p": 0.021989005497251374
+   },
+   "h4": {
+    "shared_minus_others": 0.05598050054148285,
+    "expected_from_size": 0.04034430770461413,
+    "interval_from_size": [
+     0.022423286201523975,
+     0.054605087879897096
+    ],
+    "p": 0.014992503748125937
+   }
+  }
+ },
+ "known": {
+  "sum of parts": {
+   "shared_of_inputs_that_act": 0.7902597402597402,
+   "shared_of_inputs_that_do_nothing": 0.40714285714285714,
+   "by_size": {
+    "small": {
+     "right_sign_shared": 0.8690909090909091,
+     "right_sign_others": 0.5756302521008403,
+     "act_among_shared": 0.5273250239693192,
+     "act_among_others": 0.31274638633377133
+    },
+    "medium": {
+     "right_sign_shared": 0.9742441209406495,
+     "right_sign_others": 0.8120300751879699,
+     "act_among_shared": 0.5997313633310947,
+     "act_among_others": 0.12360594795539033
+    },
+    "large": {
+     "right_sign_shared": 0.9989909182643795,
+     "right_sign_others": 0.972972972972973,
+     "act_among_shared": 0.5558048233314639,
+     "act_among_others": 0.04701397712833545
+    }
+   },
+   "same_cuts_for_all": {
+    "small": {
+     "act_among_shared": 0.06575963718820861,
+     "act_among_others": 0.06350148367952523,
+     "shared": 882,
+     "others": 1685
+    },
+    "medium": {
+     "act_among_shared": 0.2605177993527508,
+     "act_among_others": 0.19774436090225564,
+     "shared": 1236,
+     "others": 1330
+    },
+    "large": {
+     "act_among_shared": 0.9349112426035503,
+     "act_among_others": 0.745945945945946,
+     "shared": 2197,
+     "others": 370
+    }
+   }
+  },
+  "product of youth and education": {
+   "shared_of_inputs_that_act": 0.750974025974026,
+   "shared_of_inputs_that_do_nothing": 0.3867965367965368,
+   "by_size": {
+    "small": {
+     "right_sign_shared": 0.8310679611650486,
+     "right_sign_others": 0.4735812133072407,
+     "act_among_shared": 0.5443974630021141,
+     "act_among_others": 0.31562693020382954
+    },
+    "medium": {
+     "right_sign_shared": 0.9160671462829736,
+     "right_sign_others": 0.6302083333333334,
+     "act_among_shared": 0.5864978902953587,
+     "act_among_others": 0.1679790026246719
+    },
+    "large": {
+     "right_sign_shared": 0.9678423236514523,
+     "right_sign_others": 0.6875,
+     "act_among_shared": 0.5565819861431871,
+     "act_among_others": 0.07637231503579953
+    }
+   },
+   "same_cuts_for_all": {
+    "small": {
+     "act_among_shared": 0.1442663378545006,
+     "act_among_others": 0.10478359908883828,
+     "shared": 811,
+     "others": 1756
+    },
+    "medium": {
+     "act_among_shared": 0.3355263157894737,
+     "act_among_others": 0.24,
+     "shared": 1216,
+     "others": 1350
+    },
+    "large": {
+     "act_among_shared": 0.8625180897250362,
+     "act_among_others": 0.5242914979757085,
+     "shared": 2073,
+     "others": 494
+    }
+   }
+  }
+ }
+}

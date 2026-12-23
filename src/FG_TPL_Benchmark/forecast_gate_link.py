@@ -14,6 +14,9 @@ Pre-declared before running, nothing tuned on these results:
     `real_ilostat_forecast_detail.paired`.
 (C) Three illustrative accepted episodes, one per prototype, are the ones with the largest margin drop; ties are broken by
     the earlier end quarter, then by economy code. The nearest analog is the medoid episode of the assigned prototype.
+
+`--rule margin_stability` repeats (A) and (B) with the margin + stability rule (B4) in place of the conjunctive rule. Episodes,
+thresholds of the two shared conditions, forecasts and bootstrap are the same; it also orders episodes by the B4 score.
 """
 
 from __future__ import annotations
@@ -44,6 +47,7 @@ SEED = 1701
 FORECASTERS = ("sarima_local", "ridge_pooled", "elastic_net", "gaussian_process", "mlp", "nhits", "tft", "seasonal_naive",
                "itransformer")
 LAM = 0.25
+RULES = {"conjunctive": ("key_acc_margin", "B7_margin_dev+B5_M"), "margin_stability": ("key_acc_b4", "B4")}
 K_DONORS = 5
 
 
@@ -113,12 +117,18 @@ def pick_illustrations(g: pd.DataFrame, n: int = 3) -> list[tuple[str, int]]:
     return picks[:n]
 
 
+def decisions(gate_res: dict[str, Any], rule: str) -> dict[str, bool]:
+    return gate_res[RULES[rule][0]]
+
+
 def analyse(rows: pd.DataFrame, y: np.ndarray, preds: dict[str, np.ndarray], *, n_boot: int = N_BOOT,
             seed: int = SEED) -> dict[str, Any]:
     """Accepted-minus-refused path MAE and risk-coverage curves of every forecaster. `rows` has one row per origin."""
     acc, c = rows["accepted"].to_numpy(bool), rows["country"].to_numpy()
     out: dict[str, Any] = {"counts": {"accepted": int(acc.sum()), "refused": int((~acc).sum())},
-                           "accepted_minus_refused": {}, "risk_coverage": {"margin": {}, "margin_drop": {}}}
+                           "accepted_minus_refused": {}, "risk_coverage": {}}
+    scores = [s for s in ("margin", "margin_drop", "gate_score") if s in rows]
+    out["risk_coverage"] = {s: {} for s in scores}
     if "group" in rows:
         grp = rows.assign(accepted=acc).groupby("group")["accepted"].agg(["sum", "count"])
         out["counts_by_group"] = {str(g): {"accepted": int(r["sum"]), "refused": int(r["count"] - r["sum"]),
@@ -130,8 +140,11 @@ def analyse(rows: pd.DataFrame, y: np.ndarray, preds: dict[str, np.ndarray], *, 
         err = np.abs(p - y).mean(1)
         ok = np.isfinite(err)
         out["accepted_minus_refused"][name] = accepted_minus_refused(err[ok], acc[ok], c[ok], n_boot=n_boot, seed=seed)
-        for score in ("margin", "margin_drop"):
+        for score in scores:
             out["risk_coverage"][score][name] = risk_coverage(rows[score].to_numpy(float)[ok], err[ok], c[ok])
+    p = {k: v["p"] for k, v in out["accepted_minus_refused"].items() if v["p"] is not None}
+    for k, v in det.holm(p).items():
+        out["accepted_minus_refused"][k]["p_holm"] = float(v)
     return out
 
 
@@ -185,6 +198,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--output-dir", type=Path, required=True)
     ap.add_argument("--cache-dir", type=Path, default=None, help="where the SARIMA development forecasts are cached")
     ap.add_argument("--n-refits", type=int, default=30)
+    ap.add_argument("--rule", choices=sorted(RULES), default="conjunctive")
     a = ap.parse_args(argv)
     _set_single_thread()
     t0 = time.perf_counter()
@@ -195,7 +209,7 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError(f"SHA mismatch: {sha}")
     df = pd.read_csv(a.panel)
     gate_res, seen, tr_eps, rep_eps = capture_gate(df, a.n_refits)
-    acc_key = gate_res["key_acc_margin"]
+    acc_key = decisions(gate_res, a.rule)
 
     dev_o, rep_o = _extract_e5_origins(df)
     dev_pp = [o for o in dev_o if o["target_end_q"] <= prepand.Q_CA_END_PP]
@@ -217,6 +231,8 @@ def main(argv: list[str] | None = None) -> int:
                          "margin": [seen[k]["margin"] if k in seen else np.nan for k in keys],
                          "margin_drop": [np.nan if k not in seen or seen[k]["margin_drop"] is None else seen[k]["margin_drop"]
                                          for k in keys]})
+    if a.rule == "margin_stability":
+        rows["gate_score"] = [np.nan if gate_res["key_score_b4"].get(k) is None else gate_res["key_score_b4"][k] for k in keys]
     link = analyse(rows[has].reset_index(drop=True), y[has], {k: v[has] for k, v in preds.items()})
     link["n_origins_total"], link["n_origins_with_gate_decision"] = int(n), int(has.sum())
 
@@ -234,6 +250,9 @@ def main(argv: list[str] | None = None) -> int:
     pr = forecasting.predict_ridge(fit, np.stack([o["feat"] for o in rep_o]))
     ridge_corr = sarima_correction(pr, accepted_all, rep_sh, c_rp, dev_sh, c_dev, y_dev - forecasting.predict_ridge(fit, x_tr))
     stored = json.loads(a.prepand_summary.read_text())["f5_margin_prepand_replay"]
+    ridge = {"n_forecasts_changed": int((np.abs(ridge_corr - pr).max(1) > 0).sum()),
+             "corrected_minus_plain": det.paired(y, ridge_corr, pr, c_rp),
+             "h1_as_in_prepand": prepand._paired_bootstrap_ci(np.abs(y[:, 0] - ridge_corr[:, 0]) - np.abs(y[:, 0] - pr[:, 0]), c_rp, n_boot=N_BOOT)}
     ridge_check = {"n_used_here": int(accepted_all.sum()), "n_used_stored": stored["n_used"],
                    "f5_path_mae_micro_here": float(np.mean(np.abs(y - ridge_corr))), "f5_path_mae_micro_stored": stored["f5_margin_metrics"]["path_mae_micro"]}
 
@@ -271,9 +290,9 @@ def main(argv: list[str] | None = None) -> int:
         })
 
     out = {"context": __doc__.strip().split("\n\n")[0], "panel_sha256": sha, "seed": SEED, "n_boot": N_BOOT, "coverage_grid": list(GRID),
-           "gate": {"rule": "B7_margin_dev+B5_M, identity representation, calibration 2017Q1-2019Q4",
-                    "native_coverage": gate_res["native_coverage"]["B7_margin_dev+B5_M"]},
-           "forecaster_link": link, "sarima_correction": sarima, "illustrations": illustrations,
+           "gate": {"rule": f"{RULES[a.rule][1]}, identity representation, calibration 2017Q1-2019Q4",
+                    "native_coverage": gate_res["native_coverage"][RULES[a.rule][1]], "thresholds_b4": gate_res["thresholds_b4"]},
+           "forecaster_link": link, "sarima_correction": sarima, "ridge_correction": ridge, "illustrations": illustrations,
            "elapsed_seconds": round(time.perf_counter() - t0, 1)}
     a.output_dir.mkdir(parents=True, exist_ok=True)
     (a.output_dir / "summary.json").write_text(json.dumps(out, indent=1, default=float) + "\n", encoding="utf-8")

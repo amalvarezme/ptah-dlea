@@ -1,0 +1,833 @@
+{
+ "recent / claude-opus-5-6": {
+  "n": 66,
+  "economies": 28,
+  "fidelity": {
+   "all_cases": {
+    "n": 66,
+    "free": {
+     "shap": 0.7319976465661904,
+     "reports": 0.8237371515707084,
+     "forecast": 0.9027666299606388,
+     "forecast_from_reports": 0.9594019770829147
+    },
+    "joint": {
+     "shap": 0.7040243856503483,
+     "reports": 0.8610291622450195,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "neighbourhoods": [
+    {
+     "n": 47,
+     "free": {
+      "shap": 0.7375142334439393,
+      "reports": -0.07505491703296108,
+      "forecast": 0.573373409167085,
+      "forecast_from_reports": -1.2973958218556332
+     },
+     "joint": {
+      "shap": 0.4704041064825345,
+      "reports": 0.8872509678630347,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    {
+     "n": 18,
+     "free": {
+      "shap": 0.7250382896906504,
+      "reports": 0.19066626793956454,
+      "forecast": 0.7831210635763388,
+      "forecast_from_reports": 0.6813774649335765
+     },
+     "joint": {
+      "shap": 0.6840734747725445,
+      "reports": 0.5457882369246384,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   ],
+   "groups": {
+    "Balkans": {
+     "n": 7,
+     "free": {
+      "shap": 0.9461913103141054,
+      "reports": -1.9381854337081803,
+      "forecast": 0.7205092543271423,
+      "forecast_from_reports": -7.683310201429299
+     },
+     "joint": {
+      "shap": 0.8669504989007467,
+      "reports": 0.13116377592303852,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Europe": {
+     "n": 49,
+     "free": {
+      "shap": 0.6732365607407775,
+      "reports": 0.8783517683686531,
+      "forecast": 0.9152568688889676,
+      "forecast_from_reports": 0.9441568908276221
+     },
+     "joint": {
+      "shap": 0.6426836235018343,
+      "reports": 0.9027230989165577,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Pacific Alliance": {
+     "n": 7,
+     "free": {
+      "shap": 0.9226321630030208,
+      "reports": 0.7343765197704513,
+      "forecast": 0.22299036075549383,
+      "forecast_from_reports": 0.3782964407626075
+     },
+     "joint": {
+      "shap": 0.8569296878612624,
+      "reports": 0.8804883458564166,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   },
+   "held_out": {
+    "free": {
+     "1": 0.5889780681572083,
+     "2": 0.6044674441333837,
+     "3": 0.6340938531337778
+    },
+    "joint": {
+     "1": 0.5875469559511479,
+     "2": 0.6165004622373266,
+     "3": 0.6276028468780628
+    }
+   }
+  },
+  "own_reports_nearer": {
+   "same_year": [
+    0.1002628193304164,
+    0.05671486807785166,
+    0.14017673574788422
+   ],
+   "same_group_and_year": [
+    0.07043224146505456,
+    0.025578773219460785,
+    0.11010391110868654
+   ],
+   "without_total": [
+    0.012109357125115157,
+    -0.0007498799018568967,
+    0.023598184092599693
+   ]
+  },
+  "contrasts": {
+   "forecast_vs_reports": [
+    0.46205751924743726,
+    0.22785145436470713,
+    0.6381420060846275
+   ],
+   "forecast_vs_reports_same_group": [
+    0.4393661697605786,
+    0.1770319235474976,
+    0.6250920543410368
+   ],
+   "outcome_vs_forecast": [
+    0.5404820737026802,
+    0.3345430495105006,
+    0.6993866141284933
+   ],
+   "outcome_vs_reports": [
+    0.49487722384435145,
+    0.25660340282996424,
+    0.6628436629459422
+   ],
+   "by_input": {
+    "total": {
+     "stated": 0.9696969696969697,
+     "pairs_with_different_direction": 404,
+     "same_order": 0.8514851485148515
+    },
+    "youth": {
+     "stated": 0.13636363636363635,
+     "pairs_with_different_direction": 5,
+     "same_order": 0.8
+    },
+    "education": {
+     "stated": 0.015151515151515152,
+     "pairs_with_different_direction": 0,
+     "same_order": null
+    },
+    "participation": {
+     "stated": 0.5757575757575758,
+     "pairs_with_different_direction": 111,
+     "same_order": 0.5675675675675675
+    },
+    "employment": {
+     "stated": 0.9696969696969697,
+     "pairs_with_different_direction": 163,
+     "same_order": 0.7300613496932515
+    },
+    "long_term": {
+     "stated": 0.12121212121212122,
+     "pairs_with_different_direction": 4,
+     "same_order": 0.75
+    }
+   }
+  },
+  "error": {
+   "forecast": 0.5107613143342872,
+   "reports_only": 0.5524300527041994,
+   "no_change": 0.5796174242424241,
+   "average": 0.4798283382516001,
+   "average_minus_forecast": [
+    -0.030932976082687136,
+    -0.09838737426864257,
+    0.0300246234046197
+   ],
+   "average_minus_shrunk_forecast": [
+    -0.023826963807675627,
+    -0.07700316740048115,
+    0.02962073631981971
+   ],
+   "own_minus_swapped_reports": [
+    -0.053598927609010596,
+    -0.09933953292329294,
+    -0.007644064123063739
+   ]
+  }
+ },
+ "recent / gpt-6.3-astra": {
+  "n": 66,
+  "economies": 28,
+  "fidelity": {
+   "all_cases": {
+    "n": 66,
+    "free": {
+     "shap": 0.7319976465661904,
+     "reports": 0.8331105183288766,
+     "forecast": 0.9027666299606388,
+     "forecast_from_reports": 0.9563509060643123
+    },
+    "joint": {
+     "shap": 0.7059855408785329,
+     "reports": 0.8631935078717314,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "neighbourhoods": [
+    {
+     "n": 47,
+     "free": {
+      "shap": 0.7375142334439393,
+      "reports": -0.13331592568476824,
+      "forecast": 0.573373409167085,
+      "forecast_from_reports": -1.4841664291110384
+     },
+     "joint": {
+      "shap": 0.4729831791764857,
+      "reports": 0.8861074456541804,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    {
+     "n": 18,
+     "free": {
+      "shap": 0.7250382896906504,
+      "reports": 0.17826048100577319,
+      "forecast": 0.7831210635763388,
+      "forecast_from_reports": 0.5968202526378908
+     },
+     "joint": {
+      "shap": 0.6818545426410247,
+      "reports": 0.7043567410990561,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   ],
+   "groups": {
+    "Balkans": {
+     "n": 7,
+     "free": {
+      "shap": 0.9461913103141054,
+      "reports": -1.8386048031831819,
+      "forecast": 0.7205092543271423,
+      "forecast_from_reports": -4.6598430829555735
+     },
+     "joint": {
+      "shap": 0.8643204301367935,
+      "reports": 0.4772533999887342,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Europe": {
+     "n": 49,
+     "free": {
+      "shap": 0.6732365607407775,
+      "reports": 0.8783399554445039,
+      "forecast": 0.9152568688889676,
+      "forecast_from_reports": 0.9499427997288121
+     },
+     "joint": {
+      "shap": 0.6440109729718511,
+      "reports": 0.9007870587588799,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Pacific Alliance": {
+     "n": 7,
+     "free": {
+      "shap": 0.9226321630030208,
+      "reports": 0.7928953575298676,
+      "forecast": 0.22299036075549383,
+      "forecast_from_reports": 0.33322180928734657
+     },
+     "joint": {
+      "shap": 0.8566751315090231,
+      "reports": 0.9356999830954228,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   },
+   "held_out": {
+    "free": {
+     "1": 0.5889780681572083,
+     "2": 0.6044674441333837,
+     "3": 0.6340938531337778
+    },
+    "joint": {
+     "1": 0.5896382708666567,
+     "2": 0.6190980634141092,
+     "3": 0.6312275072020809
+    }
+   }
+  },
+  "own_reports_nearer": {
+   "same_year": [
+    0.08177771916264323,
+    0.03850660918303729,
+    0.12016620818784303
+   ],
+   "same_group_and_year": [
+    0.052767311407653915,
+    0.007768597921010131,
+    0.09402824226121712
+   ],
+   "without_total": [
+    0.009156683750338259,
+    -0.0003934014975821893,
+    0.0186753048741282
+   ]
+  },
+  "contrasts": {
+   "forecast_vs_reports": [
+    0.43116556645136617,
+    0.1951402769621573,
+    0.6177842250581295
+   ],
+   "forecast_vs_reports_same_group": [
+    0.4134815863378066,
+    0.16448652946675138,
+    0.6040458391276178
+   ],
+   "outcome_vs_forecast": [
+    0.5404820737026802,
+    0.3345430495105006,
+    0.6993866141284933
+   ],
+   "outcome_vs_reports": [
+    0.47463147362974156,
+    0.226053519339861,
+    0.6564860395987502
+   ],
+   "by_input": {
+    "total": {
+     "stated": 0.8333333333333334,
+     "pairs_with_different_direction": 312,
+     "same_order": 0.8365384615384616
+    },
+    "youth": {
+     "stated": 0.10606060606060606,
+     "pairs_with_different_direction": 3,
+     "same_order": 0.6666666666666666
+    },
+    "education": {
+     "stated": 0.0,
+     "pairs_with_different_direction": 0,
+     "same_order": null
+    },
+    "participation": {
+     "stated": 0.5,
+     "pairs_with_different_direction": 65,
+     "same_order": 0.7230769230769231
+    },
+    "employment": {
+     "stated": 0.8636363636363636,
+     "pairs_with_different_direction": 142,
+     "same_order": 0.6619718309859155
+    },
+    "long_term": {
+     "stated": 0.12121212121212122,
+     "pairs_with_different_direction": 4,
+     "same_order": 0.75
+    }
+   }
+  },
+  "error": {
+   "forecast": 0.5107613143342872,
+   "reports_only": 0.5492348935768145,
+   "no_change": 0.5796174242424241,
+   "average": 0.48011562434810234,
+   "average_minus_forecast": [
+    -0.030645689986184846,
+    -0.09795623476105261,
+    0.030748209900425805
+   ],
+   "average_minus_shrunk_forecast": [
+    -0.02353967771117334,
+    -0.06906335102979325,
+    0.023164491659166196
+   ],
+   "own_minus_swapped_reports": [
+    -0.04677309636700462,
+    -0.08741332544866966,
+    -0.00432379421562283
+   ]
+  }
+ },
+ "recent / both": {
+  "n": 66,
+  "economies": 28,
+  "fidelity": {
+   "all_cases": {
+    "n": 66,
+    "free": {
+     "shap": 0.7319976465661904,
+     "reports": 0.8309203610781439,
+     "forecast": 0.9027666299606388,
+     "forecast_from_reports": 0.954763520466868
+    },
+    "joint": {
+     "shap": 0.7063764821683164,
+     "reports": 0.8592560211323119,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "neighbourhoods": [
+    {
+     "n": 47,
+     "free": {
+      "shap": 0.7375142334439393,
+      "reports": -0.15850763022111147,
+      "forecast": 0.573373409167085,
+      "forecast_from_reports": -1.5616687971597383
+     },
+     "joint": {
+      "shap": 0.4741835713866168,
+      "reports": 0.8801734114806263,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    {
+     "n": 18,
+     "free": {
+      "shap": 0.7250382896906504,
+      "reports": 0.17826048100577319,
+      "forecast": 0.7831210635763388,
+      "forecast_from_reports": 0.5968202526378908
+     },
+     "joint": {
+      "shap": 0.6818545426410247,
+      "reports": 0.7043567410990561,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   ],
+   "groups": {
+    "Balkans": {
+     "n": 7,
+     "free": {
+      "shap": 0.9461913103141054,
+      "reports": -1.8386048031831819,
+      "forecast": 0.7205092543271423,
+      "forecast_from_reports": -4.6598430829555735
+     },
+     "joint": {
+      "shap": 0.8643204301367935,
+      "reports": 0.4772533999887342,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Europe": {
+     "n": 49,
+     "free": {
+      "shap": 0.6732365607407775,
+      "reports": 0.875321891840847,
+      "forecast": 0.9152568688889676,
+      "forecast_from_reports": 0.9470004833981831
+     },
+     "joint": {
+      "shap": 0.6442656361416482,
+      "reports": 0.8960190673867214,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Pacific Alliance": {
+     "n": 7,
+     "free": {
+      "shap": 0.9226321630030208,
+      "reports": 0.7928953575298676,
+      "forecast": 0.22299036075549383,
+      "forecast_from_reports": 0.33322180928734657
+     },
+     "joint": {
+      "shap": 0.8566751315090231,
+      "reports": 0.9356999830954228,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   },
+   "held_out": {
+    "free": {
+     "1": 0.5889780681572083,
+     "2": 0.6044674441333837,
+     "3": 0.6340938531337778
+    },
+    "joint": {
+     "1": 0.5897895520603484,
+     "2": 0.6189056200587718,
+     "3": 0.630840480057854
+    }
+   }
+  },
+  "own_reports_nearer": {
+   "same_year": [
+    0.07867676377469994,
+    0.03493522508341725,
+    0.11691353092099781
+   ],
+   "same_group_and_year": [
+    0.04958154215140415,
+    0.0031074738740884257,
+    0.09091257617945701
+   ],
+   "without_total": [
+    0.009162097861325094,
+    -0.0003852537226396794,
+    0.018685499840328943
+   ]
+  },
+  "contrasts": {
+   "forecast_vs_reports": [
+    0.42553797609517596,
+    0.17789085084433606,
+    0.6168192190932786
+   ],
+   "forecast_vs_reports_same_group": [
+    0.4087043896841745,
+    0.1388807409867489,
+    0.6046328431302663
+   ],
+   "outcome_vs_forecast": [
+    0.5404820737026802,
+    0.3345430495105006,
+    0.6993866141284933
+   ],
+   "outcome_vs_reports": [
+    0.4870654433305289,
+    0.23239915637318348,
+    0.6697532643484965
+   ],
+   "by_input": {
+    "total": {
+     "stated": 0.7727272727272727,
+     "pairs_with_different_direction": 268,
+     "same_order": 0.8432835820895522
+    },
+    "youth": {
+     "stated": 0.10606060606060606,
+     "pairs_with_different_direction": 3,
+     "same_order": 0.6666666666666666
+    },
+    "education": {
+     "stated": 0.0,
+     "pairs_with_different_direction": 0,
+     "same_order": null
+    },
+    "participation": {
+     "stated": 0.5,
+     "pairs_with_different_direction": 65,
+     "same_order": 0.7230769230769231
+    },
+    "employment": {
+     "stated": 0.8484848484848485,
+     "pairs_with_different_direction": 121,
+     "same_order": 0.6776859504132231
+    },
+    "long_term": {
+     "stated": 0.12121212121212122,
+     "pairs_with_different_direction": 4,
+     "same_order": 0.75
+    }
+   }
+  },
+  "error": {
+   "forecast": 0.5107613143342872,
+   "reports_only": 0.549823859046897,
+   "no_change": 0.5796174242424241,
+   "average": 0.4774645422719069,
+   "average_minus_forecast": [
+    -0.03329677206238034,
+    -0.10041057467987186,
+    0.028345031839784405
+   ],
+   "average_minus_shrunk_forecast": [
+    -0.026190759787368824,
+    -0.07098478083711357,
+    0.019621367490887876
+   ],
+   "own_minus_swapped_reports": [
+    -0.04949761343705761,
+    -0.08953454375501704,
+    -0.00700210295989338
+   ]
+  }
+ },
+ "historical / claude-opus-5-6": {
+  "n": 179,
+  "economies": 26,
+  "fidelity": {
+   "all_cases": {
+    "n": 179,
+    "free": {
+     "shap": 0.757616925036086,
+     "reports": 0.6779966774431738,
+     "forecast": 0.9328901141502867,
+     "forecast_from_reports": 0.8995359318805358
+    },
+    "joint": {
+     "shap": 0.7370557571913907,
+     "reports": 0.7146909853247507,
+     "forecast": 1.0,
+     "forecast_from_reports": 1.0
+    }
+   },
+   "neighbourhoods": [
+    {
+     "n": 38,
+     "free": {
+      "shap": 0.6977406597932794,
+      "reports": -4.988504259553357,
+      "forecast": 0.5795264467420174,
+      "forecast_from_reports": -10.826480988086876
+     },
+     "joint": {
+      "shap": 0.6176082752166323,
+      "reports": 0.23378507647569557,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    {
+     "n": 20,
+     "free": {
+      "shap": 0.8732594701682901,
+      "reports": -3.3949125481502644,
+      "forecast": 0.9017460258651067,
+      "forecast_from_reports": -3.543932284579406
+     },
+     "joint": {
+      "shap": 0.8418434561332897,
+      "reports": 0.5599520766408492,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    {
+     "n": 121,
+     "free": {
+      "shap": 0.7158674018460458,
+      "reports": 0.36915908483092175,
+      "forecast": 0.6505197376593548,
+      "forecast_from_reports": 0.2578646945557108
+     },
+     "joint": {
+      "shap": 0.6784776781838664,
+      "reports": 0.7081312181916748,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   ],
+   "groups": {
+    "Balkans": {
+     "n": 12,
+     "free": {
+      "shap": 0.8732076479249009,
+      "reports": -11.816651650156157,
+      "forecast": 0.9809519084382572,
+      "forecast_from_reports": -1.208021615116413
+     },
+     "joint": {
+      "shap": 0.8082851225075347,
+      "reports": -0.28653422997090505,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Europe": {
+     "n": 143,
+     "free": {
+      "shap": 0.7513886338111353,
+      "reports": 0.5850470348471628,
+      "forecast": 0.9628738885758497,
+      "forecast_from_reports": 0.8816780184004864
+     },
+     "joint": {
+      "shap": 0.7385216984548948,
+      "reports": 0.6498940184651645,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    },
+    "Pacific Alliance": {
+     "n": 19,
+     "free": {
+      "shap": 0.8446592706362979,
+      "reports": 0.5645381242347045,
+      "forecast": 0.9689178071410979,
+      "forecast_from_reports": 0.9209629902103584
+     },
+     "joint": {
+      "shap": 0.8109915104607093,
+      "reports": 0.7618592633736997,
+      "forecast": 1.0,
+      "forecast_from_reports": 1.0
+     }
+    }
+   },
+   "held_out": {
+    "free": {
+     "1": 0.7117859052174141,
+     "2": 0.7559041071287376,
+     "3": 0.7750882838720196
+    },
+    "joint": {
+     "1": 0.6990588570900558,
+     "2": 0.7460647440913124,
+     "3": 0.7432085725209157
+    }
+   }
+  },
+  "own_reports_nearer": {
+   "same_year": [
+    0.05239899295447489,
+    0.03367490448665039,
+    0.07267303569165233
+   ],
+   "same_group_and_year": [
+    0.03653702082403262,
+    0.011175506699605162,
+    0.058653438569052335
+   ],
+   "without_total": [
+    0.009109123351214133,
+    -0.003553580835598238,
+    0.021992841906883148
+   ]
+  },
+  "contrasts": {
+   "forecast_vs_reports": [
+    0.382807771398819,
+    0.23331122051577172,
+    0.5009307065824987
+   ],
+   "forecast_vs_reports_same_group": [
+    0.2844948091859023,
+    0.02576085837233429,
+    0.48492559727531176
+   ],
+   "outcome_vs_forecast": [
+    0.6463016416424289,
+    0.5630133914747923,
+    0.7211355614285582
+   ],
+   "outcome_vs_reports": [
+    0.2797243105302325,
+    0.1752049686122645,
+    0.40628999756054834
+   ],
+   "by_input": {
+    "total": {
+     "stated": 0.888268156424581,
+     "pairs_with_different_direction": 756,
+     "same_order": 0.7182539682539683
+    },
+    "youth": {
+     "stated": 0.15083798882681565,
+     "pairs_with_different_direction": 15,
+     "same_order": 0.6
+    },
+    "education": {
+     "stated": 0.0111731843575419,
+     "pairs_with_different_direction": 0,
+     "same_order": null
+    },
+    "participation": {
+     "stated": 0.45251396648044695,
+     "pairs_with_different_direction": 163,
+     "same_order": 0.656441717791411
+    },
+    "employment": {
+     "stated": 0.8379888268156425,
+     "pairs_with_different_direction": 541,
+     "same_order": 0.789279112754159
+    },
+    "long_term": {
+     "stated": 0.13966480446927373,
+     "pairs_with_different_direction": 23,
+     "same_order": 0.6956521739130435
+    }
+   }
+  },
+  "error": {
+   "forecast": 0.975977943373435,
+   "reports_only": 1.195885850361714,
+   "no_change": 1.1609413407821227,
+   "average": 0.9599823397842361,
+   "average_minus_forecast": [
+    -0.015995603589198968,
+    -0.13341527326753477,
+    0.10283949190128272
+   ],
+   "average_minus_shrunk_forecast": [
+    -0.00455013147114429,
+    -0.028457963088064683,
+    0.019186753765027337
+   ],
+   "own_minus_swapped_reports": [
+    -0.022893979774183275,
+    -0.041786509536037665,
+    -0.00356439751028259
+   ]
+  }
+ }
+}

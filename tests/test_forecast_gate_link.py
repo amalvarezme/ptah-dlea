@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 
 from FG_TPL_Benchmark import forecast_gate_link as fgl
+from FG_TPL_Benchmark import real_ilostat_prepand_b9_b10 as prepand
 
 
 def test_split_averages_within_economy_first():
@@ -78,3 +79,29 @@ def test_analyse_runs_on_a_tiny_table():
     assert set(out["accepted_minus_refused"]) == {"m1", "m2"}
     assert set(out["risk_coverage"]) == {"margin", "margin_drop"}
     assert out["counts"]["accepted"] + out["counts"]["refused"] == n
+
+
+def test_analyse_adds_the_gate_score_and_holm_only_when_present():
+    rng = np.random.default_rng(4)
+    n = 24
+    rows = pd.DataFrame({"country": np.repeat(["A", "B", "C", "D"], 6), "accepted": np.tile([True, False, True], 8),
+                         "margin": rng.uniform(size=n), "margin_drop": rng.uniform(size=n), "gate_score": rng.uniform(size=n)})
+    y = rng.normal(size=(n, 4))
+    preds = {"m1": y + rng.normal(size=(n, 4)), "m2": y + 0.1 * rng.normal(size=(n, 4))}
+    out = fgl.analyse(rows, y, preds, n_boot=50, seed=1701)
+    assert set(out["risk_coverage"]) == {"margin", "margin_drop", "gate_score"}
+    assert all(s["p_holm"] >= s["p"] for s in out["accepted_minus_refused"].values())
+
+
+def test_margin_stability_decision_ignores_the_added_conditions():
+    # an episode that fails only faithfulness is refused by the conjunctive rule and reported by margin + stability
+    accepted, score = prepand.margin_stability_decision(margin=0.4, stability=0.9, tau_m=0.2, tau_b=0.6)
+    assert accepted is True and score == 1.5
+    assert prepand.margin_stability_decision(margin=0.1, stability=0.9, tau_m=0.2, tau_b=0.6) == (False, 0.5)
+    assert prepand.margin_stability_decision(margin=0.4, stability=None, tau_m=0.2, tau_b=0.6) == (False, None)
+
+
+def test_rules_map_to_the_stored_decisions():
+    res = {"key_acc_margin": {"A:1": False}, "key_acc_b4": {"A:1": True}}
+    assert fgl.decisions(res, "conjunctive") == {"A:1": False}
+    assert fgl.decisions(res, "margin_stability") == {"A:1": True}

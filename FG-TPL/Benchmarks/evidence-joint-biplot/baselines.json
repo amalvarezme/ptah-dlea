@@ -1,0 +1,314 @@
+{
+ "recent / all": {
+  "n": 66,
+  "mfa": {
+   "shap": 0.7310479875462368,
+   "reports": 0.9422606741434787,
+   "forecast": 0.9382267894296242,
+   "forecast_from_reports": 0.9274508824994045,
+   "both_forecasts_one_axis": 0.6550560344162997
+  },
+  "best_shap_plane": {
+   "shap": 0.7319976465661905,
+   "reports": 0.9203698283189711,
+   "forecast": 0.9027666299606388,
+   "forecast_from_reports": 0.9675543421300008,
+   "both_forecasts_one_axis": 0.917090042131943
+  },
+  "joint": {
+   "shap": 0.714570241984295,
+   "reports": 0.9184644926464188,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "recent / neighbourhood 0": {
+  "n": 47,
+  "mfa": {
+   "shap": 0.7164247116809247,
+   "reports": 0.9485774945356912,
+   "forecast": 0.38253640145745693,
+   "forecast_from_reports": 0.9256316245430369,
+   "both_forecasts_one_axis": 0.32419498916784906
+  },
+  "best_shap_plane": {
+   "shap": 0.7375142334439394,
+   "reports": 0.9322084872746893,
+   "forecast": 0.5733734091670851,
+   "forecast_from_reports": 0.9689361083117727,
+   "both_forecasts_one_axis": 0.10153464914374022
+  },
+  "joint": {
+   "shap": 0.4953111129087274,
+   "reports": 0.9277094328817466,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "recent / neighbourhood 2": {
+  "n": 18,
+  "mfa": {
+   "shap": 0.6987308452619727,
+   "reports": 0.8844699975594119,
+   "forecast": 0.9783550854099234,
+   "forecast_from_reports": 0.7949831253931735,
+   "both_forecasts_one_axis": 0.43299406386751815
+  },
+  "best_shap_plane": {
+   "shap": 0.7250382896906504,
+   "reports": 0.7567520855790558,
+   "forecast": 0.7831210635763387,
+   "forecast_from_reports": 0.9509851002119849,
+   "both_forecasts_one_axis": 0.8234983642043867
+  },
+  "joint": {
+   "shap": 0.6971006551328576,
+   "reports": 0.7810927550655696,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "recent / Balkans": {
+  "n": 7,
+  "mfa": {
+   "shap": 0.8668273353793212,
+   "reports": 0.7998542445387052,
+   "forecast": 0.8590244557402702,
+   "forecast_from_reports": 0.9167837070771129,
+   "both_forecasts_one_axis": 0.7009403764667073
+  },
+  "best_shap_plane": {
+   "shap": 0.9461913103141054,
+   "reports": 0.7675783489902278,
+   "forecast": 0.7205092543271423,
+   "forecast_from_reports": 0.7081390432187862,
+   "both_forecasts_one_axis": 0.5096420197310672
+  },
+  "joint": {
+   "shap": 0.8693637594353142,
+   "reports": 0.7488292873963364,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "recent / Europe": {
+  "n": 49,
+  "mfa": {
+   "shap": 0.6685680665119033,
+   "reports": 0.9387046986755622,
+   "forecast": 0.9215397294083771,
+   "forecast_from_reports": 0.927197617944492,
+   "both_forecasts_one_axis": 0.8863227378516584
+  },
+  "best_shap_plane": {
+   "shap": 0.6732365607407775,
+   "reports": 0.9352797997902205,
+   "forecast": 0.9152568688889676,
+   "forecast_from_reports": 0.9559300771030182,
+   "both_forecasts_one_axis": 0.9257072775186221
+  },
+  "joint": {
+   "shap": 0.6494717918397412,
+   "reports": 0.9203365523751037,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "recent / Pacific Alliance": {
+  "n": 7,
+  "mfa": {
+   "shap": 0.9019290960362242,
+   "reports": 0.9273070645950867,
+   "forecast": 0.10913902945140808,
+   "forecast_from_reports": 0.9303603280658632,
+   "both_forecasts_one_axis": 0.587430203505465
+  },
+  "best_shap_plane": {
+   "shap": 0.9226321630030208,
+   "reports": 0.9936180918231604,
+   "forecast": 0.2229903607554936,
+   "forecast_from_reports": 0.983346108246053,
+   "both_forecasts_one_axis": 0.4797090158512053
+  },
+  "joint": {
+   "shap": 0.8665116811358367,
+   "reports": 0.9865524322477355,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / all": {
+  "n": 179,
+  "mfa": {
+   "shap": 0.7572408172274414,
+   "reports": 0.8361476981693146,
+   "forecast": 0.9441860695503683,
+   "forecast_from_reports": 0.9400892383384832,
+   "both_forecasts_one_axis": 0.7449436939653653
+  },
+  "best_shap_plane": {
+   "shap": 0.757616925036086,
+   "reports": 0.8120486364799284,
+   "forecast": 0.9328901141502867,
+   "forecast_from_reports": 0.9419623090593957,
+   "both_forecasts_one_axis": 0.9315879039832342
+  },
+  "joint": {
+   "shap": 0.73815576599502,
+   "reports": 0.7973601592129165,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / neighbourhood 0": {
+  "n": 38,
+  "mfa": {
+   "shap": 0.6253974082330029,
+   "reports": 0.8214420868408322,
+   "forecast": 0.13137301997322592,
+   "forecast_from_reports": 0.8728890046418842,
+   "both_forecasts_one_axis": 0.0559467549773327
+  },
+  "best_shap_plane": {
+   "shap": 0.6977406597932794,
+   "reports": 0.6087360658000214,
+   "forecast": 0.5795264467420175,
+   "forecast_from_reports": 0.839141065343704,
+   "both_forecasts_one_axis": 0.6995804842283044
+  },
+  "joint": {
+   "shap": 0.644616971160783,
+   "reports": 0.6507314405643101,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / neighbourhood 1": {
+  "n": 20,
+  "mfa": {
+   "shap": 0.7919786488164312,
+   "reports": 0.8308338955095391,
+   "forecast": 0.6547175099022671,
+   "forecast_from_reports": 0.9064216054229737,
+   "both_forecasts_one_axis": 0.34454744690859196
+  },
+  "best_shap_plane": {
+   "shap": 0.8732594701682901,
+   "reports": 0.8965103336439456,
+   "forecast": 0.9017460258651065,
+   "forecast_from_reports": 0.934587241222083,
+   "both_forecasts_one_axis": 0.9226006098209504
+  },
+  "joint": {
+   "shap": 0.845808556035934,
+   "reports": 0.8870652890923832,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / neighbourhood 2": {
+  "n": 121,
+  "mfa": {
+   "shap": 0.6969379555500501,
+   "reports": 0.8358337061729234,
+   "forecast": 0.9504606213630515,
+   "forecast_from_reports": 0.8791919305143969,
+   "both_forecasts_one_axis": 0.5698138481408395
+  },
+  "best_shap_plane": {
+   "shap": 0.7158674018460458,
+   "reports": 0.7308239212750848,
+   "forecast": 0.6505197376593548,
+   "forecast_from_reports": 0.8319223151260775,
+   "both_forecasts_one_axis": 0.6139704402784697
+  },
+  "joint": {
+   "shap": 0.6815940153403315,
+   "reports": 0.7669968367901321,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / Balkans": {
+  "n": 12,
+  "mfa": {
+   "shap": 0.8423781949761003,
+   "reports": 0.8832092558119103,
+   "forecast": 0.8762029222051694,
+   "forecast_from_reports": 0.9741151920361161,
+   "both_forecasts_one_axis": 0.4632628140367817
+  },
+  "best_shap_plane": {
+   "shap": 0.8732076479249009,
+   "reports": 0.88402052411824,
+   "forecast": 0.9809519084382572,
+   "forecast_from_reports": 0.9694769541612939,
+   "both_forecasts_one_axis": 0.9700327319817226
+  },
+  "joint": {
+   "shap": 0.8579531527719148,
+   "reports": 0.8663368315239883,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / Europe": {
+  "n": 143,
+  "mfa": {
+   "shap": 0.7500566347295691,
+   "reports": 0.8410402155741256,
+   "forecast": 0.9838664822789456,
+   "forecast_from_reports": 0.9079822117820943,
+   "both_forecasts_one_axis": 0.7193028778511379
+  },
+  "best_shap_plane": {
+   "shap": 0.7513886338111353,
+   "reports": 0.7741411512967455,
+   "forecast": 0.9628738885758497,
+   "forecast_from_reports": 0.9504602579165954,
+   "both_forecasts_one_axis": 0.9584232562906814
+  },
+  "joint": {
+   "shap": 0.7404758850987905,
+   "reports": 0.7736401184006103,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ },
+ "historical / Pacific Alliance": {
+  "n": 19,
+  "mfa": {
+   "shap": 0.8445204568822935,
+   "reports": 0.9533599452229731,
+   "forecast": 0.9631901249563826,
+   "forecast_from_reports": 0.9354806061126789,
+   "both_forecasts_one_axis": 0.8109854864824473
+  },
+  "best_shap_plane": {
+   "shap": 0.8446592706362979,
+   "reports": 0.9555056761034576,
+   "forecast": 0.9689178071410979,
+   "forecast_from_reports": 0.9292688409834342,
+   "both_forecasts_one_axis": 0.9611044084268182
+  },
+  "joint": {
+   "shap": 0.8315108357535359,
+   "reports": 0.914126907535556,
+   "forecast": 1.0,
+   "forecast_from_reports": 1.0,
+   "both_forecasts_one_axis": 1.0
+  }
+ }
+}

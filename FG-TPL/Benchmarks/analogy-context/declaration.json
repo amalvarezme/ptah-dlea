@@ -1,0 +1,34 @@
+{
+ "status": "Declared after pairs.json was fixed and the packets were built, before any label of these windows. One test; no further pilot or change of design follows from its result.",
+ "question": "Do the analogies that margin + stability reports share a documented economic context more often than those it refuses?",
+ "pairs": "255 evaluation episodes of the real panel, identity representation, seed 1701, with decisions of forecast_gate_link (98 reported, 157 refused). Each is paired with its prototype and with the three nearest historical windows of other economies in window shape. Colombia, Peru and Uruguay have no evaluation episode.",
+ "context": "Documented origin of the change in economic activity (two-level prompt of episode-causes-pilot3, unchanged): majority of claude-opus-5-6, gpt-6.3-astra and gemini-helium-medium, each kept only with a verified quote. It is the economic context of an episode, not the cause of unemployment.",
+ "packets_sha256": "6750fa912cc3bb4e357dd7b75327312b738d40f3ed542e0d7988878fafd91d5f",
+ "n_packets": "594 windows and 20 decoys, in random order",
+ "corpus": "The corpus of the pilots, with no new download. National reports cover the windows of the pilots, so their number varies between windows.",
+ "quality_gates": {
+  "coverage": ">= 0.80",
+  "fleiss_kappa": ">= 0.60",
+  "largest_label": "<= 0.50",
+  "chance_match": "<= 0.25"
+ },
+ "primary": {
+  "nearest": "Share of the labelled nearest windows with the episode's label, regressed on the reporting flag with economy and quarter effects; 4999 bootstrap resamples of economies, two-sided.",
+  "prototype": "Same regression for a match with the prototype's label. Uninformative if fewer than 10 episodes match.",
+  "correction": "Holm over the informative ones of these two."
+ },
+ "decision_rule": "The claim holds iff the four quality gates hold and at least one primary coefficient is positive with Holm p < 0.05. If a gate fails the contrasts are reported as inconclusive.",
+ "secondary": [
+  "Reported minus refused without controls and with quarter effects only.",
+  "Match with the nearest windows minus the match expected from random historical windows of other economies, over all episodes: does similar shape go with similar context?",
+  "The conjunctive rule (24 reported)."
+ ],
+ "power": "Simulated with the real pairs and flags and label shares of the third pilot: for a rise of 0.15 in the match share, 0.84 with three nearest windows; 0.62 for 0.10. Labels were simulated with an assumed persistence, so this is a rough guide.",
+ "seen_before": "The origin level met the four thresholds in the third pilot after the results were seen. Labels of the pilots' own windows are known and some coincide with windows here; they are labelled again.",
+ "limits": [
+  "Agreement between models is not accuracy.",
+  "The three prototypes are Cyprus 2011-2013 and Greece 2011-2013 and 2013-2015, so a match with them is expected to be rare.",
+  "Overlapping windows share documents; inference resamples economies.",
+  "A null result does not show that contexts are equally shared."
+ ]
+}

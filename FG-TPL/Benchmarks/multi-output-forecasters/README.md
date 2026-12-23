@@ -1,0 +1,231 @@
+# Which multi-output forecaster profits from the labour inputs?
+
+Exploratory. Target: change of the quarterly unemployment rate from the origin to each of the next four quarters. 28 economies, eight quarters of six groups of inputs (total, youth, education, participation, employment, long-term unemployment). For each year, models are trained on targets dated before it. Design choices use origins of 2012-2021 (1074); origins of 2022-2025 (447) were read once, after choosing. Those of 2022-2024 had been seen in earlier comparisons of other models, so they are not a clean test. Data are the latest vintage, not what was published at each date, and all inputs of the origin's quarter are taken as known.
+
+Mean absolute error in points, averaged over the four horizons, each economy with equal weight. "Gain" is the error with all inputs minus the error with total unemployment only, 95% interval over economies.
+
+| Model | 2012-2021, all inputs | rate only | Gain | 2022-2025, all inputs | rate only |
+|---|---|---|---|---|---|
+| **Mean of TabICLv2, trees and TimeXer (chosen)** | **0.700** | 0.703 | -0.003 [-0.017, 0.011] | **0.415** | 0.416 |
+| TabICLv2, pre-trained on synthetic tables | 0.722 | 0.720 | 0.002 [-0.018, 0.022] | 0.448 | 0.429 |
+| Boosted trees | 0.729 | 0.732 | -0.003 [-0.020, 0.015] | 0.431 | 0.430 |
+| TimeXer | 0.734 | 0.724 | 0.010 [-0.010, 0.028] | 0.461 | 0.457 |
+| iTransformer | 0.734 | -- | -- | not read | -- |
+| LSTNet with economy embeddings | 0.754 | 0.740 | 0.014 [-0.004, 0.033] | 0.475 | 0.446 |
+| TSMixer | 0.761 | 0.744 | 0.017 [0.002, 0.034] | not read | not read |
+| Pooled ridge | 0.771 | 0.760 | 0.010 [-0.004, 0.024] | 0.442 | 0.449 |
+| Chronos-2, no training | 0.769 | 0.780 | -0.011 [-0.037, 0.016] | 0.464 | 0.458 |
+| SARIMA for each economy | -- | 0.790 | -- | -- | 0.460 |
+| No change | -- | 0.873 | -- | -- | 0.527 |
+
+- The chosen mean improves on SARIMA in both periods: -0.090 [-0.157, -0.028] and -0.045 [-0.084, -0.007]. Its error by horizon in 2022-2025 is 0.311, 0.395, 0.448 and 0.504, against 0.348, 0.437, 0.497 and 0.557.
+- At four quarters its advantage is not established against SARIMA, ridge or no change in 2022-2025.
+- **No model has a detectable gain from the extra inputs over the path.** Trees gain at one quarter in 2012-2021 (-0.019 [-0.038, -0.003]) and not in 2022-2025. In the chosen mean the inputs cost nothing measurable, unlike in the yearly ridge of `annual-forecast-baselines`.
+- The gain of the chosen forecaster comes from combining models. Attributions to the extra inputs describe what it uses, not a source of accuracy.
+- Learning the paths of all series together ("/m") does not help either. In Chronos-2, giving the other series as targets or as past covariates gives the same forecast.
+- Pre-training data of Chronos-2 may include public labour series; TabICLv2 was pre-trained on synthetic tables only.
+- The nets are compact versions written here (32 units, three seeds averaged) with one setting each, not the published code; tuning was not explored.
+
+Run from this folder, predictions in `.papersmith/cache/oe1-r05/multi-output`: `tables.py` (reference, ridge, trees; seconds), `nets.py` (ten minutes, 20 processes), `series.py sarima`, and `series.py chronos` and `tables.py tabicl` with an environment that has `chronos-forecasting` and `tabicl` (ten minutes). Then `score.py dev`, `choose.py`, `held.py`. `checks.py` reruns two nets and replaces the future with noise: no forecast changes.  `checks.py tabicl/x` does the same for TabICLv2.
+
+## What the chosen forecaster uses, and how it compares with the reports
+
+Exact Shapley values of the six groups of inputs for the mean of the three models (`shapley.py`): third-quarter origins of 2005-2025 (545 cases), 16 past windows per year as background, all 64 sets of groups. Economy, region, quarter, breaks and scale stay those of the case, so the base value differs by economy. The analysis (`explain.py`, results in `explain.json`) was fixed before any value was computed, with the change four quarters ahead as the main quantity; reports and earlier agreements were already known, so it is exploratory. The tests of groups and stability were added afterwards.
+
+Share of the absolute contribution, four quarters ahead, 2012-2025:
+
+| Economies | Total | Youth | Education | Participation | Employment | Long-term |
+|---|---|---|---|---|---|---|
+| All 28, equal weight | 0.34 | 0.09 | 0.24 | 0.09 | 0.11 | 0.13 |
+| Balkans | 0.46 | 0.09 | 0.26 | 0.05 | 0.08 | 0.07 |
+| Europe | 0.32 | 0.09 | 0.23 | 0.10 | 0.12 | 0.14 |
+| Pacific Alliance | 0.36 | 0.08 | 0.25 | 0.10 | 0.11 | 0.11 |
+| Other Latin America | 0.27 | 0.09 | 0.25 | 0.11 | 0.14 | 0.15 |
+
+- The profile belongs to the economy rather than to the region: what is particular to an economy repeats in other years (correlation 0.63 between even and odd years, but 0.30 [0.08, 0.49] between 2012-2018 and 2019-2025, because neighbouring years resemble each other; `persistence.py`), while regions do not differ more than relabelled economies (p 0.17). Total unemployment weighs most in North Macedonia (0.49), Montenegro, Colombia and Germany (0.46), least in Finland (0.19), Sweden (0.20) and Uruguay (0.21).
+- Two halves of the background give the same contributions with correlations of 0.79 to 0.92.
+
+Agreement of contrasts between economies of the same origin year, data (SHAP) against what the reports state; correlation, 95% interval over economies:
+
+| Four quarters ahead | All inputs | Without total unemployment |
+|---|---|---|
+| Recent, Claude (66 cases) | 0.32 [0.04, 0.54] | 0.10 [-0.14, 0.34] |
+| Recent, GPT (66) | 0.21 [-0.09, 0.47] | 0.01 [-0.25, 0.27] |
+| Recent, where both readers agree (66) | 0.22 [-0.10, 0.48] | 0.01 [-0.25, 0.27] |
+| Historical, Claude (179) | 0.28 [0.07, 0.45] | 0.15 [-0.01, 0.27] |
+
+- **Weaker than in the yearly ridge** (0.53, 0.48 and 0.42), and carried by total unemployment and employment. Over the mean of the four horizons the intervals exclude zero for recent Claude (0.29 [0.14, 0.44]) but not for GPT (0.15) or the historical set (0.08).
+- A likely part of the reason: a stated direction says little about this forecaster. Its average effect is 0.21 points at most, so contributions vary with a standard deviation of 0.59 points and the report side with 0.13. In the biplot the report points stay close together.
+- The joint plane keeps the forecast exactly, 0.83 of SHAP and 0.74 of the reports in the recent set (0.85 and 0.60 in the historical one). Inside the neighbourhood of `fig_joint_biplot.pdf` it keeps 0.77 and 0.52; in one other neighbourhood of a single reader the reports are not represented (negative).
+- Contributions describe the forecaster, not causes, and the extra inputs do not make it more accurate (table above).
+
+## Do the inputs that move the forecast also make it more accurate?
+
+`value.py`, results in `value.json`. The squared error saved against the base value splits exactly into Shapley values computed from the same contributions, so each input has a share of the forecast and a share of the error saved. The rule was fixed before computing it (task log, L21). The column of the error it promises, what an input would save if the forecast were right on average, was added after the first results, because absolute values and squares give different shares even then. Four quarters ahead, 2012-2024, 340 cases, 28 economies.
+
+| Input | Share of the forecast | Share of the error it promises to save | Share of the error saved | Squared error saved | Shortfall |
+|---|---|---|---|---|---|
+| Total | 0.36 | 0.44 | 0.71 | 0.21 [0.05, 0.41] | -0.10 [-0.18, -0.03] |
+| Youth | 0.08 | 0.09 | 0.09 | 0.03 [-0.01, 0.07] | -0.03 [-0.06, -0.01] |
+| Education | 0.26 | 0.33 | 0.50 | 0.15 [0.04, 0.28] | -0.08 [-0.18, -0.02] |
+| Participation | 0.08 | 0.01 | -0.16 | -0.05 [-0.08, -0.02] | -0.06 [-0.09, -0.03] |
+| Employment | 0.10 | 0.07 | -0.09 | -0.03 [-0.06, 0.01] | -0.07 [-0.12, -0.03] |
+| Long-term | 0.12 | 0.06 | -0.05 | -0.01 [-0.05, 0.02] | -0.05 [-0.10, -0.02] |
+| All but total | 0.64 [0.60, 0.67] | 0.56 [0.52, 0.60] | 0.29 [-1.67, 0.45] | 0.09 [-0.08, 0.29] | -0.30 [-0.49, -0.14] |
+
+- The five extra inputs make 0.64 of the forecast and no established saving of error. They promise more than they give in both periods: -0.37 [-0.60, -0.17] in 2012-2021 and -0.10 [-0.19, -0.01] in 2022-2024.
+- Participation adds error in both periods (-0.05 [-0.09, -0.02] and -0.04 [-0.08, -0.01]). Education saves error in 2012-2021 only.
+- Shares of the error saved have wide intervals because the total saved is small against its uncertainty; 3.7% of the draws save nothing and leave no share. Read the squared error, not the ratio.
+- Greece, North Macedonia and Serbia, where unemployment was high and falling, hold the saving of the extra inputs: 1.95, 1.32 and 1.04. In the other 25 economies they add error, 0.077 [0.011, 0.148] (selected after seeing the values). The median economy gains nothing (-0.01).
+- What an economy's forecast uses repeats weakly in later years (0.27 [0.08, 0.44] between 2012-2021 and 2022-2025, p 0.01); how useful the extra inputs are to it is not shown to repeat (rank correlation 0.26 between 2012-2021 and 2022-2024, 28 economies).
+- The three members have similar errors (0.722, 0.729 and 0.734 in 2012-2021) and explain their forecasts differently: the extra inputs make 0.84 of the forecast in the trees, 0.82 in TabICLv2 and 0.36 in TimeXer. Their shortfall is below zero in the trees (-0.47 [-0.83, -0.21]) and TabICLv2 (-0.70 [-1.07, -0.40]), and nearly so in TimeXer (-0.10 [-0.21, 0.00]). A small saving is seen only in TimeXer (0.12 [0.01, 0.26]). Added after the results of the mean.
+- **The shortfall is not only general overshoot** (`overshoot.py`, added after the novelty screen asked for it). The whole forecast overshoots, by 0.58 [0.24, 1.03] of its promise. Beyond their part of that, the extra inputs fall short by a further 0.08 [0.03, 0.13] in 2012-2024, 0.08 [0.03, 0.14] in 2012-2021 and 0.05 [0.01, 0.10] in 2022-2024. In a joint regression of the outcome on the contributions, where one means right on average and zero means noise, total unemployment has a slope of 1.52 [1.12, 1.95] and the sum of the others -0.04 [-0.36, 0.31]. Taken one by one, education keeps a positive slope (1.20 [0.54, 2.29]).
+- By member the excess is established in the trees (-0.06 [-0.11, -0.03]) and not in TabICLv2 (-0.03 [-0.07, 0.00]) or TimeXer (-0.03 [-0.09, 0.04]); in TimeXer the others keep a slope of 0.63 [0.24, 1.01].
+- **What survives direct tests** (`direct.py`, added after a review of the draft). The excess above only says that the slope of the others is below that of the total, so the tests here are the slope of the others against one and their shortfall against zero, at every horizon, resampling economies and also economies and years together.
+
+| 2012-2024 | One quarter | Two | Three | Four |
+|---|---|---|---|---|
+| Use of the other five | 0.63 | 0.70 | 0.67 | 0.64 |
+| Slope of the other five | 0.32 [-0.09, 0.76] | 0.51 [0.15, 1.05] | 0.61 [0.29, 1.11] | -0.04 [-0.36, 0.31] |
+| same, economies and years | [-0.33, 1.00] | [-0.14, 1.44] | [0.09, 1.47] | [-1.00, 0.67] |
+| Shortfall, economies and years | [-0.14, 0.00] | [-0.38, 0.07] | [-0.71, 0.04] | -0.30 [-0.66, -0.05] |
+| Squared error saved by the whole forecast, economies and years | [-0.06, 0.14] | [-0.12, 0.35] | [-0.25, 0.70] | [-0.23, 0.89] |
+
+  Overshoot on the extra inputs is established at four quarters only, and there it needs the origins of 2019-2020 for the shortfall (without them [-0.40, 0.04]) but not for the slope (0.31, [-0.32, 0.87]). With third-quarter origins alone not even the whole forecast has an established saving against its base, so "no established saving" of an input says little. Keeping education with the total makes the slope of the other four negative (-0.80 [-1.47, -0.14]), but not with years resampled ([-2.22, 0.31]) nor in 2022-2024 (0.55).
+- The split of the error is that of Borup et al. (2022, working paper 10.29338/wp2022-16; equation 22 in the first version, A.4 of the appendix in the current one) applied to given group contributions; the regression follows Joseph (2019, 1903.04209).
+- An input can save error here and still be dispensable: education rates carry much of the total rate, and the models trained without the extra inputs are as accurate. This is value inside this forecaster, not value of the data.
+- One quarter ahead no input has a saving clear of zero in 2012-2024; participation has a small one in 2012-2021 (0.01).
+
+`shapley.py OUT trees|timexer|tabicl [YEAR ...]` takes about 90 minutes for TabICLv2 on this CPU, minutes for the others; then `explain.py` and `figure.py`.
+
+## A forecaster that is an exact sum by input
+
+`calibrate.py`, `additive.py`, `exact.py`, `exact_read.py` and `exact_checks.py`; rules in the task log (L25 to L28). Exploratory: every outcome had been used before.
+
+- **Correcting contributions by their past worth does not help** (`calibrate.py`): path error -0.002 [-0.009, 0.005] in 2012-2021, and the joint slopes do not come closer to one at every horizon. Not adopted.
+- **Trees that never join two groups of inputs are as accurate as free ones** (`additive.py`): path 0.000 [-0.010, 0.012] in 2012-2021 and 0.002 [-0.005, 0.009] in 2022-2025.
+- **The exact forecaster** (`exact.py`) is the mean of TabICLv2 and TimeXer on the total rate only and those trees. The first two add to the part of the total alone, so the forecast is base + one part per group; the sum closes to 1e-15. The composition was chosen after the previous result and before reading its error.
+
+| Mean absolute error | One quarter | Two | Three | Four | Path | Path minus it: economies; economies and years |
+|---|---|---|---|---|---|---|
+| Exact, 2012-2021 | 0.458 | 0.639 | 0.780 | 0.914 | 0.697 | |
+| Mean of the full models | 0.464 | 0.637 | 0.788 | 0.911 | 0.700 | -0.003 [-0.015, 0.008]; [-0.022, 0.015] |
+| Exact, 2022-2025 | 0.310 | 0.395 | 0.449 | 0.490 | 0.411 | |
+| Mean of the full models | 0.311 | 0.395 | 0.448 | 0.504 | 0.415 | -0.003 [-0.016, 0.011]; [-0.025, 0.022] |
+
+  Against the same mean on the total rate only it gains 0.009 one quarter ahead in 2012-2021 (economies and years [-0.017, -0.002]) and 0.001 [-0.012, 0.008] in 2022-2025.
+- **What the parts say** (`exact_read.py`, all quarters, 2012-2025). The five inputs other than the total carry 0.35, 0.27, 0.27 and 0.29 of the weight. They save squared error with economies and years resampled at one, two and three quarters: 0.030 [0.011, 0.053], 0.039 [0.008, 0.074] and 0.054 [0.007, 0.107]; at four 0.083 [-0.001, 0.191]. Their joint slope is 1.13 [0.09, 2.58] at one quarter and is not distinguishable from zero or one later. In 2022-2025 the saving at one quarter is 0.013 [0.001, 0.026], with years resampled [-0.004, 0.033].
+- Profiles repeat between 2012-2018 and 2019-2025: 0.47 [0.27, 0.64] at one quarter, 0.41 [0.05, 0.66] at four. Regions are not told apart from relabelled ones (p 0.12 and 0.06).
+- **Against Shapley values computed afterwards** (`exact_checks.py posthoc`, same third-quarter origins): at four quarters the shortfall of the five inputs goes from -0.29 to -0.07, difference 0.23 [0.05, 0.45] with years resampled. Part of it is mechanical, since those inputs enter one member of three and weigh 0.27 instead of 0.64. The saving does not differ at any horizon.
+- **Training again without a group** (`exact_checks.py retrain`, additive trees): only the five together (0.017 [0.005, 0.031]) and youth (0.011 [0.002, 0.020]) are missed, one quarter ahead in 2012-2021, not with years resampled nor in 2022-2025. Without the total nothing is lost, since the other rates carry it. A part describes this forecaster; it does not say that the input is irreplaceable.
+- **Known parts** (`exact_checks.py known`, real windows and an invented target): both explanations recover the parts equally well (difference -0.001 [-0.003, 0.002] of the signal), and each gives a tenth of the weight to inputs that do nothing. With a product of two groups the additive form forecasts worse, 0.025 [0.006, 0.045].
+
+### Which reasons hold
+
+`sums.py`, `sums_parts.py`, `agreed.py`, `agreed_checks.py`, `joined.py`; rules in the task log (L29 to L33).
+
+- **Other exact sums are as accurate** (`sums.py`): with a ridge in place of the trees the path error is 0.704 and 0.412 in the two periods, with every lag alone 0.702 and 0.410, against 0.697 and 0.411. Without the third member 0.705 and 0.429.
+- **They do not give the same reasons** (`sums_parts.py`): the parts of the total correlate 0.97 to 1.00, youth 0.48 to 0.80, education 0.44 to 0.88, participation and employment 0.01 to 0.67.
+- **Shared reasons** (`agreed.py`; the three sums give the part the same sign): 0.78, 0.97, 0.91 and 0.90 of the saving of the five inputs by horizon, with 0.68, 0.73, 0.75 and 0.79 of their size. Their joint slope is not established as higher, against what was expected.
+- **Beyond size** (`judged.py`): with the shocks of economies and years, shared parts save 0.007 more than size explains as a mean of the horizons, [-0.005, 0.019], and 0.004 to 0.006 with four other draws of past origins. Not established. `agreed_checks.py` gives p values that ignore those shocks (0.0005 at two quarters) and should not be cited. On known targets, with the same size cuts for every input, inputs that act are 0.93 of the large shared parts and 0.75 of the other large ones; cuts by input gave a misleading 0.56 against 0.05.
+- **How far unrestricted models join their inputs** (`joined.py`): what a sum of single effects misses, over the size of the movement, is 0.33 to 0.46 in the trees, 0.33 to 0.41 in TimeXer, 1.16 to 1.37 in TabICLv2 and 0.56 to 0.79 in their mean. It passes one when single effects miss by more than the forecast moves.
+
+### After the review
+
+`judged.py`, `profiles.py`, `own_inputs.py`; rules in the task log (L34 to L36).
+
+- **What the inputs add is small.** Path error against the two members on the total only -0.009 [-0.016, -0.001], with years resampled [-0.021, 0.002]. The gain of 0.009 at one quarter in 2012-2021 was against a weaker comparator, the rate-only mean of three members; against the two members it is 0.003 [-0.001, 0.008].
+- **The base is a poor forecast** (at four quarters its error is above no change by 0.108 [0.068, 0.163]), so part of the error saved by any input repairs it. Read the forecast as own history (base plus part of the total) plus five reasons. Against own history the five inputs lower the error at one quarter only, 0.013 [0.004, 0.022], with years resampled [0.001, 0.025], and only in 2012-2021. The savings of single inputs above are against the base.
+- **The agreement of the sums on the total was mechanical**, as they share two members of three: in the third member alone it is 0.22 to 0.73. The weight of the total is likewise largely set by design.
+- **Profiles among the five inputs last** (2012-2018 against 2019-2025, economies relabelled within regions): 0.53, 0.53, 0.52 and 0.42 by horizon. After removing how much the series of each economy change and how far they are from the panel 0.47, 0.50, 0.42 (p 0.0008 or less) and 0.26 (p 0.12). The three sums find the same profiles (0.51 to 0.83), and unrestricted families agree as well (0.30 to 0.85). With the total included the profiles do not repeat at two and three quarters.
+- **Which inputs** (`own_inputs.py`, description): youth in Finland and Sweden, education in Greece and North Macedonia, participation in Turkey and Italy, employment in Uruguay and Peru.
+- **Those profiles say nothing about what was learned** (`untrained.py`, L38). Random linear responses to the same series, equal for all economies, repeat as much: medians 0.57, 0.56, 0.54 and 0.48, and 0.64, 0.59, 0.55 and 0.65 of 200 draws reach the trained value. Untrained pairs also agree (0.71 to 0.73). After removing the untrained profile the three sums still share 0.24 to 0.76 (p 0.02 or less).
+- **The economy as an input changes little** (`by_economy.py`): path error 0.001 [-0.002, 0.005], profiles 0.79 to 0.88 the same.
+
+## Other ways to attribute, and how to draw them
+
+`methods.py`, `methods_read.py`, `methods_figure.py`, `methods.json`; rule in L42; third-quarter origins of 2012-2025. Exploratory.
+
+- **Between inputs an exact sum has one answer.** The path attribution (integrated gradients, in finite steps) of the additive trees equals the exact part to 3e-15. The equality is known for additive models (Result 1 of arXiv 2208.06096).
+- **Unrestricted models have several.** Against Shapley values, the first of the five inputs is the same in 0.90 of the cases with the path in the trees, 0.78 in TimeXer, 0.58 with layer-wise relevance in TimeXer, and 0.67 to 0.72 when an input enters alone or is left out in TabICLv2.
+- **Averaging methods does not help.** On a target with known parts the mean of the methods misses them as much as Shapley values: 0.0006 [0.0002, 0.0010] more in the trees and -0.0004 [-0.0015, 0.0007] in TimeXer, over a mean part of 0.146.
+- **They are useful inside the own history.** Level, changes of the last year and older changes, by exact Shapley values of the three members: mean sizes at four quarters 0.36, 0.17 and 0.10 points, against 0.13 for the five inputs together. In TimeXer the path agrees with them by 0.96 to 0.97 for the level, 0.87 to 0.96 for the last year and 0.52 to 0.78 for the older changes. Relevance agrees as well, but its sum misses the forecast by 14%.
+- **The older changes are the weak part**: the three members agree on them by 0.25 to 0.60 only.
+- **Two linked planes read better than one** (`fig_methods_biplot.pdf`). Variance kept one quarter ahead: youth 0.97 against 0.43, education 0.83 against 0.36. Participation stays low (0.14 to 0.28), so the contrast by part goes beside the planes.
+- **The opened history against outcomes** (`opened.py`, L45; 360 cases). Share of squared error saved, mean of horizons, economies and years resampled: level 0.070 [-0.012, 0.174], last year 0.041 [-0.172, 0.187], older 0.022 [-0.012, 0.058], five inputs 0.023 [-0.028, 0.065]. None is firm. Of 1000 untrained networks of the same size, 0.14, 0.01, 0.02 and 0.01 save as much. The level saves at three quarters, 0.123 [0.024, 0.255], and four, 0.187 [0.036, 0.394].
+- **The level takes over**: its share against the last year goes from 0.38 to 0.66 between one and four quarters, 0.29 more [0.21, 0.36], in each of the three members. `fig_linked_biplots.pdf` is the figure proposed for r11.
+
+## A hybrid explanation of the forecaster with six inputs
+
+`hybrid.py`, `pieces.py`, `pieces_read.py`, `coupled_figure.py`; `hybrid.json`, `pieces.json`; rules in L51 and L52. The forecaster is the mean of the trees and TimeXer; 480 third-quarter origins, 2008-2025. Exploratory. Brackets resample economies and years unless stated.
+
+- **Voting does not help.** Parts on whose sign five readings agree are not right more often than others of the same size: -0.014 [-0.080, 0.052] on a target with known parts.
+- **Coupling by role does.** Shapley values divide the forecast between inputs, and the path (integrated gradients) and relevance divide each part into level, last year and older changes. Error against the exact nested Shapley values, over their mean size: TimeXer 0.37, against 0.43 for the path and 0.62 for relevance; trees 0.18 against 0.23. All differences exclude zero. Relevance adds nothing detectable to Shapley values with the path, -0.016 [-0.076, 0.026].
+- **Relations.** The level lowers the forecast in 21 of 24 pairs of input and horizon in every reading. At four quarters: total -0.30 points for each standard deviation, low education -0.13, participation -0.05, youth -0.04, long-term -0.04. The observed changes show the same signs for the total, low education, youth and long-term, and the opposite ones for participation and employment. Last-year changes of the total, +0.10, and of low education, +0.07, raise it.
+- **Reports.** Between economies of a year, the last-year parts go with what the reports state, 0.33 [0.15, 0.50], and without the total 0.26 [0.02, 0.45]; whole parts 0.30 and 0.09 [-0.15, 0.27]. The gain without the total, 0.175, holds over economies [0.053, 0.317] and not with years resampled [-0.016, 0.381]. It was compared after seeing the results.
+- **Dates of the reports.** 221 of the 552 statements come from documents after September of the origin year, or undated. Without them the correlation is 0.17 [-0.02, 0.36], p 0.01, and without the total 0.14 [-0.08, 0.34], p 0.04 (reports exchanged within the year).
+- **Figure.** `fig_coupled_biplots.pdf`: the last-year parts with the report points, the levels, and the contrast of two economies with the base included.
+
+### After the review of r12
+
+`after_review.py`; the review is in `docs/EXPLAINED-FORECAST-r12-REVIEW.md` of the workspace.
+
+- **The coupling beats a rival with the same totals.** Against an equal correction of the same shape: trees 0.179 against 0.212, -0.033 [-0.042, -0.025]; TimeXer 0.369 against 0.391, -0.021 [-0.033, -0.011]. This is the fair comparison, because the raw shapes do not receive the totals of the reference.
+- **Reports document the inputs, not the attribution.** Standardised last-year changes with no forecaster agree with them by 0.48 [0.32, 0.62], against 0.33 for the coupled parts; without the total 0.37 against 0.26.
+- **The older piece is not free of the last year.** It is the distance of the three oldest quarters from the last value, so it contains the last-year change: correlation 0.65 with it in the total.
+
+## Exact parts by quarterly changes, and their documents
+
+`quarters.py run|known|budget`, `quarters_read.py`, `documented_figure.py`; `quarters.json`; rules in L59 and L60, fixed before computing. Each input is its last value and seven quarterly changes, so the older piece no longer holds the last-year change (correlation 0.29 in the total, 0.65 before). Brackets resample economies and years.
+
+- **Same totals, three pieces.** Error over the mean size of the exact nested Shapley values. Trees: coupling 0.232, equal correction 0.296, -0.064 [-0.082, -0.050]. TimeXer: 0.353 and 0.377, -0.024 [-0.037, -0.013]; with the path only 0.295, so relevance makes it worse, +0.058 [0.028, 0.082].
+- **Same cost, eight atoms, 54 cases.** Sampled nested Shapley values are better than the coupling: 0.146 against 0.442 in the trees (6,224 passes), 0.444 against 0.499 in TimeXer (1,017 passes, interval includes zero), and also better at 1 to 24 steps with exact totals. The coupling is not cheaper. The parts of r13 are the exact values.
+- **Known parts.** Exact values of the trained models miss the parts of the target by 0.86 (trees) and 1.17 (TimeXer) of their size: they explain the model, not the target.
+- **Relations at four quarters.** Level negative in seven readings for five of six inputs; 21 of 24 firm over the horizons. Last-year change: total +0.184 [0.144, 0.231], long-term -0.058 [-0.092, -0.033], employment -0.049 [-0.095, -0.030] are firm; low education +0.084 is not given by three readings of TimeXer.
+- **Documents.** Of 1,470 last-year reasons, 336 have a report that states the movement, 263 one that states another, 871 none. Share of the weight documented 0.301, 0.092 [0.048, 0.144] above reports of other economies; dated up to September 0.163 and 0.042 [0.008, 0.080]. Weights without a forecaster give 0.085: reports document the inputs, not the attribution.
+- **Accuracy**, stored under `accuracy`: path error minus SARIMA holds over economies and not with years resampled.
+
+## Reports of the period of the reason
+
+`documents_by_period.py`, `quote_periods.json`, `documents_by_period.json`; rule in L67, fixed before labelling. One annotator gave each of the 599 statements the quarters it describes, from the quote and its date only. A quote documents a last-year reason if it covers at least two of its four quarters.
+
+- **Most quotes describe another period.** 201 statements cover the period; they agree with the data in 0.65, the rest in 0.52.
+- **The gain is halved.** Documented share 0.12, 0.043 [0.006, 0.087] above reports of other economies (any period: 0.30 and 0.092). Without the total 0.021 [-0.003, 0.054]; 66 recent cases 0.063 [-0.012, 0.157]; dated up to September 0.017 [-0.006, 0.054]; no forecaster 0.043.
+
+`autumn_corpus.py EVENT_TEXT_FOLDER` lists a corpus with one report per economy and year, all published after the third quarter: European Economic Forecast of autumn, ECLAC Preliminary Overview, and national reports in the gaps; for Peru 2024 and 2025 the chapter on economic activity of the central bank's December report. It covers the 480 cases (245 had a reading before); 421 were issued by December of the origin year. A search by words finds a dated sentence on total unemployment in 288 cases, employment in 274, participation in 73, and almost none on youth, education or long-term unemployment.
+
+## One autumn report for each case, read by three models
+
+`autumn_reading.py packets|read|score`, `autumn_record.py`, `documented_figure.py`; `autumn_reading.json`, `autumn_record.json`; rule in L70 and L71, fixed before any answer. Readers: claude-opus-5-6, gpt-6.3-astra, gemini-helium-medium; 480 cases and 20 decoys, no failures. A statement needs two readers and at least two of the four quarters of the reason.
+
+- **H5 holds.** Documented share 0.291 [0.241, 0.339], 0.093 [0.058, 0.131] above reports of other economies; without the total 0.032 [0.009, 0.059]; each reader alone 0.097, 0.095, 0.082; 2008-2016 0.117, 2017-2025 0.071, both above zero. No forecaster: 0.071 [0.041, 0.104], so reports document the inputs and not the attribution.
+- **Stricter statements.** Three or four quarters 0.086, observed only 0.048 [0.009, 0.091], issued by December 0.093, another period 0.015 [-0.002, 0.036].
+- **Tables.** The mark `table` missed blocks of tables with many words: 0.12 to 0.23 of the quotes. Without them, a contrast added after scoring, 0.067 [0.025, 0.110].
+- **Readers.** Kappa 0.92 to 0.95; quotes found in the text 0.91 to 0.99; no statement in the decoys.
+- **Record.** Of 2,880 reasons 601 documented, 309 stated otherwise (73 opposite), 140 about another period, 1,768 not stated, 62 without data; 371 cases have one documented. Youth, long-term and low education, 0.47 of the weight, are almost never stated.
+
+### Observed movements only, after the review of r14
+
+`observed.py WORK`, `observed.json`, `documented_figure.py`; rule in L82, set after the review, so it describes and does not test. A document is a sentence about a movement that had already happened, given by two readers.
+
+- **Record.** 293 reasons in 194 cases documented, 130 with a sentence that saw another movement, 182 with only an estimate for the year, 126 with only a table row.
+- **H5 is a property of the reports.** Documented share 0.135; own minus others 0.048 [0.009, 0.091], economies of the same region 0.036 [0.002, 0.071], no forecaster 0.051 [0.016, 0.092], difference -0.003 [-0.020, 0.015]. Not established in 2017-2025 nor with reports issued by December.
+
+## Do the relations depend on how the forecast is explained?
+
+`robust.py run` (twelve processes), `robust_read.py`, `robust.json`; rule in L81, fixed before computing. Exact parts again with three other samples of past origins, a near replacement, the past of the same economy, and the origins of every quarter without season. The sample of `quarters.py` is reproduced to 4e-16.
+
+- **18 of the 24 relations clear in both forecasters are firm**: levels of the total and low education at every horizon, of youth and long-term unemployment from two quarters on; last-year changes of employment from two quarters on and of long-term unemployment at four.
+- **Not firm.** The level of participation turns positive with the near replacement at three quarters.
+- **The whole forecast falls with the level of the total at every horizon once the season is removed**: -0.07, -0.14, -0.24, -0.30, all clear; outcomes -0.09, -0.18, -0.27, -0.36. With third quarters alone it does so only at three and four.
+- **Within economies** the level part is negative, the whole forecast is not clearly so: -0.08 [-0.24, 0.02] at four quarters.
+- **The last-year change of the total** is positive in TimeXer in every reading and negative in the trees up to three quarters, except with the near replacement.
+
+### After the review of r15
+
+Readings added after seeing results, in `robust.json` (`recent rise, after the review of r15`, `beside, after scoring`) and `observed.json` (`by source`).
+
+- **Both forecasters expect a recent rise to go on.** Whole forecast on the last-year change of the total, every quarter without season: trees +0.06, +0.16, +0.21, +0.30; TimeXer +0.12, +0.20, +0.26, +0.30, all clear; with the level in the same regression, the same. The parts of the three unemployment rates together are clear in both from three quarters on in the seven readings. The trees credit low education and TimeXer the total: always read the whole forecast before saying what a forecaster expects.
+- **Reports by source**, observed sentences, own minus others: ECLAC and national 0.200 [0.127, 0.272], 99 cases; European Commission 0.009 [-0.025, 0.046], 381 cases.
+- **`ltu12` is the share of the unemployed who are long-term**, not a rate.
+- **Within economies** 17 of the 18 firm relations stay clear. Slopes of outcomes within economies are not evidence: random walks with the dates of the panel give -0.50 at four quarters.

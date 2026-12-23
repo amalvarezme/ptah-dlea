@@ -1,0 +1,19 @@
+{
+ "context": "Real-panel confidence layer and forecast correction repeated with the margin + stability rule (B4) in place of the conjunctive rule. Written before any forecast error was split by B4.",
+ "motivation": "Internal review request: the shift experiment showed lower mismatch risk for margin + stability than for the conjunctive rule, while the real-panel analysis still used the conjunctive rule.",
+ "known_before_declaring": [
+  "All results of forecast-gate-link (conjunctive rule).",
+  "Native coverage of B4 on the 255 replay episodes, 0.3843, stored in real-ilostat-prepand-b9-b10/summary.json."
+ ],
+ "unchanged": "Panel, replay origins, forecasts, identity representation, calibration 2017Q1-2019Q4, median thresholds of margin and stability, 30 refits, seed 1701, 4999 bootstrap resamples of economies, correction settings (k=5, factor 0.25).",
+ "changed": "Reporting rule: margin >= tau_M and stability >= tau_S only.",
+ "hypothesis": "Forecasts at origins reported by margin + stability have lower path MAE than at refused origins.",
+ "primary_metric": "Reported minus refused path MAE per forecaster, averaged within economies having both arms, 95% bootstrap interval over economies.",
+ "decision_rule": "The rule works as a confidence layer for a forecaster iff the difference is negative and its two-sided bootstrap p, Holm-adjusted over the nine forecasters, is below 0.05.",
+ "secondary": [
+  "Path MAE at 30% and 90% coverage ordered by the B4 min-ratio score.",
+  "Correction of ridge and of SARIMA at the reported origins: one-quarter and path MAE, corrected minus plain (unadjusted)."
+ ],
+ "reporting": "Reported whatever the sign, next to the conjunctive result.",
+ "command": ".venv/bin/python -B -m FG_TPL_Benchmark.forecast_gate_link --rule margin_stability --output-dir FG-TPL/Benchmarks/forecast-gate-link-margin-stability"
+}

@@ -1,0 +1,3317 @@
+[
+{
+"id": "AUT-8092",
+"country": "AUT",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8030",
+"ITA-8060",
+"CZE-8028"
+]
+},
+{
+"id": "AUT-8093",
+"country": "AUT",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8030",
+"PRT-8020",
+"CYP-8064"
+]
+},
+{
+"id": "AUT-8094",
+"country": "AUT",
+"end": 8094,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"LTU-8026",
+"SVN-8050",
+"POL-8050"
+]
+},
+{
+"id": "AUT-8095",
+"country": "AUT",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8064",
+"NOR-8032",
+"ITA-8020"
+]
+},
+{
+"id": "AUT-8096",
+"country": "AUT",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MKD-8060",
+"ROU-8020",
+"URY-8035"
+]
+},
+{
+"id": "AUT-8097",
+"country": "AUT",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8050",
+"CHL-8059",
+"FIN-8052"
+]
+},
+{
+"id": "AUT-8098",
+"country": "AUT",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8037",
+"DEU-8040",
+"ITA-8040"
+]
+},
+{
+"id": "AUT-8099",
+"country": "AUT",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8052",
+"FIN-8042",
+"CYP-8042"
+]
+},
+{
+"id": "AUT-8100",
+"country": "AUT",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8042",
+"COL-8067",
+"ROU-8042"
+]
+},
+{
+"id": "AUT-8101",
+"country": "AUT",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8056",
+"BEL-8056",
+"ITA-8016"
+]
+},
+{
+"id": "AUT-8102",
+"country": "AUT",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8022",
+"NLD-8018",
+"PRT-8016"
+]
+},
+{
+"id": "AUT-8103",
+"country": "AUT",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8034",
+"NOR-8058",
+"NOR-8060"
+]
+},
+{
+"id": "BEL-8092",
+"country": "BEL",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8046",
+"ITA-8046",
+"ITA-8062"
+]
+},
+{
+"id": "BEL-8093",
+"country": "BEL",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"FIN-8048",
+"CYP-8032",
+"SWE-8032"
+]
+},
+{
+"id": "BEL-8094",
+"country": "BEL",
+"end": 8094,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"MEX-8048",
+"ITA-8064",
+"NOR-8030"
+]
+},
+{
+"id": "BEL-8095",
+"country": "BEL",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"FIN-8050",
+"URY-8047",
+"CYP-8066"
+]
+},
+{
+"id": "BEL-8096",
+"country": "BEL",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"NOR-8052",
+"DEU-8050",
+"POL-8034"
+]
+},
+{
+"id": "BEL-8097",
+"country": "BEL",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8018",
+"COL-8065",
+"CHL-8059"
+]
+},
+{
+"id": "BEL-8098",
+"country": "BEL",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8054",
+"HUN-8066",
+"PER-8034"
+]
+},
+{
+"id": "BEL-8099",
+"country": "BEL",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"FIN-8040",
+"SVN-8044",
+"DEU-8056"
+]
+},
+{
+"id": "BEL-8100",
+"country": "BEL",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8056",
+"FIN-8054",
+"URY-8041"
+]
+},
+{
+"id": "BEL-8101",
+"country": "BEL",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8016",
+"MNE-8067",
+"LTU-8042"
+]
+},
+{
+"id": "BEL-8102",
+"country": "BEL",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8064",
+"CYP-8036",
+"NOR-8062"
+]
+},
+{
+"id": "BEL-8103",
+"country": "BEL",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8052",
+"DEU-8052",
+"LTU-8056"
+]
+},
+{
+"id": "CHE-8092",
+"country": "CHE",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8030",
+"CZE-8024",
+"NLD-8064"
+]
+},
+{
+"id": "CHE-8093",
+"country": "CHE",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"CYP-8064",
+"TUR-8047",
+"SWE-8066"
+]
+},
+{
+"id": "CHE-8094",
+"country": "CHE",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"CZE-8066",
+"CZE-8050",
+"SWE-8050"
+]
+},
+{
+"id": "CHE-8095",
+"country": "CHE",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8064",
+"POL-8034",
+"NLD-8050"
+]
+},
+{
+"id": "CHE-8096",
+"country": "CHE",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8052",
+"NOR-8034",
+"ITA-8050"
+]
+},
+{
+"id": "CHE-8097",
+"country": "CHE",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8040",
+"COL-8065",
+"PRT-8050"
+]
+},
+{
+"id": "CHE-8098",
+"country": "CHE",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8038",
+"DEU-8052",
+"ITA-8052"
+]
+},
+{
+"id": "CHE-8099",
+"country": "CHE",
+"end": 8099,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8042",
+"PRT-8042",
+"DEU-8056"
+]
+},
+{
+"id": "CHE-8100",
+"country": "CHE",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"POL-8042",
+"NOR-8042",
+"AUT-8040"
+]
+},
+{
+"id": "CHE-8101",
+"country": "CHE",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"FIN-8040",
+"GRC-8046",
+"PRT-8044"
+]
+},
+{
+"id": "CHE-8102",
+"country": "CHE",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"FIN-8054",
+"ITA-8040",
+"SVN-8042"
+]
+},
+{
+"id": "CHE-8103",
+"country": "CHE",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8038",
+"SWE-8016",
+"POL-8042"
+]
+},
+{
+"id": "CHL-8096",
+"country": "CHL",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8054",
+"CZE-8018",
+"PRT-8052"
+]
+},
+{
+"id": "CHL-8097",
+"country": "CHL",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8042",
+"AUT-8040",
+"CYP-8054"
+]
+},
+{
+"id": "CHL-8098",
+"country": "CHL",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CZE-8020",
+"POL-8044",
+"ROU-8042"
+]
+},
+{
+"id": "CHL-8099",
+"country": "CHL",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8016",
+"HUN-8026",
+"NLD-8044"
+]
+},
+{
+"id": "CHL-8100",
+"country": "CHL",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"ROU-8044",
+"TUR-8041",
+"POL-8046"
+]
+},
+{
+"id": "CHL-8101",
+"country": "CHL",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8062",
+"NLD-8026",
+"BEL-8046"
+]
+},
+{
+"id": "CHL-8102",
+"country": "CHL",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"BEL-8064",
+"SVN-8030",
+"CZE-8064"
+]
+},
+{
+"id": "CHL-8103",
+"country": "CHL",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8030",
+"BEL-8048",
+"CZE-8028"
+]
+},
+{
+"id": "CYP-8092",
+"country": "CYP",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ITA-8066",
+"SWE-8028",
+"NOR-8050"
+]
+},
+{
+"id": "CYP-8093",
+"country": "CYP",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"BEL-8062",
+"ROU-8066",
+"SWE-8048"
+]
+},
+{
+"id": "CYP-8094",
+"country": "CYP",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"BEL-8034",
+"NOR-8032",
+"LTU-8026"
+]
+},
+{
+"id": "CYP-8095",
+"country": "CYP",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PER-8032",
+"BEL-8052",
+"PRT-8048"
+]
+},
+{
+"id": "CYP-8096",
+"country": "CYP",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8050",
+"GRC-8018",
+"ROU-8038"
+]
+},
+{
+"id": "CYP-8097",
+"country": "CYP",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8058",
+"FIN-8058",
+"BEL-8054"
+]
+},
+{
+"id": "CYP-8098",
+"country": "CYP",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"ITA-8056",
+"SWE-8020",
+"PRT-8026"
+]
+},
+{
+"id": "CYP-8099",
+"country": "CYP",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"LTU-8060",
+"ROU-8034",
+"LTU-8022"
+]
+},
+{
+"id": "CYP-8100",
+"country": "CYP",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"SVN-8018",
+"TUR-8041",
+"MEX-8062"
+]
+},
+{
+"id": "CYP-8101",
+"country": "CYP",
+"end": 8101,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"GRC-8028",
+"HUN-8032",
+"NLD-8032"
+]
+},
+{
+"id": "CYP-8102",
+"country": "CYP",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8034",
+"FIN-8050",
+"MEX-8064"
+]
+},
+{
+"id": "CYP-8103",
+"country": "CYP",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"LTU-8054",
+"NLD-8034",
+"GRC-8030"
+]
+},
+{
+"id": "CZE-8092",
+"country": "CZE",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"AUT-8048",
+"HUN-8058",
+"POL-8050"
+]
+},
+{
+"id": "CZE-8093",
+"country": "CZE",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"TUR-8047",
+"POL-8032",
+"CYP-8032"
+]
+},
+{
+"id": "CZE-8094",
+"country": "CZE",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8036",
+"POL-8052",
+"NLD-8050"
+]
+},
+{
+"id": "CZE-8095",
+"country": "CZE",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"POL-8034",
+"CYP-8034",
+"CYP-8048"
+]
+},
+{
+"id": "CZE-8096",
+"country": "CZE",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8038",
+"ITA-8034",
+"COL-8063"
+]
+},
+{
+"id": "CZE-8097",
+"country": "CZE",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8044",
+"ITA-8054",
+"NOR-8038"
+]
+},
+{
+"id": "CZE-8098",
+"country": "CZE",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8040",
+"SWE-8054",
+"NLD-8016"
+]
+},
+{
+"id": "CZE-8099",
+"country": "CZE",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8042",
+"BEL-8056",
+"POL-8044"
+]
+},
+{
+"id": "CZE-8100",
+"country": "CZE",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"PRT-8046",
+"ROU-8044",
+"CYP-8056"
+]
+},
+{
+"id": "CZE-8101",
+"country": "CZE",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"ROU-8062",
+"SVN-8056",
+"AUT-8044"
+]
+},
+{
+"id": "CZE-8102",
+"country": "CZE",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8018",
+"MKD-8050",
+"MKD-8064"
+]
+},
+{
+"id": "CZE-8103",
+"country": "CZE",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8034",
+"CYP-8032",
+"SVN-8052"
+]
+},
+{
+"id": "DEU-8099",
+"country": "DEU",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8042",
+"AUT-8040",
+"NOR-8042"
+]
+},
+{
+"id": "DEU-8100",
+"country": "DEU",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8054",
+"PRT-8044",
+"URY-8039"
+]
+},
+{
+"id": "DEU-8101",
+"country": "DEU",
+"end": 8101,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8056",
+"SVN-8042",
+"ITA-8052"
+]
+},
+{
+"id": "DEU-8102",
+"country": "DEU",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8041",
+"ITA-8038",
+"GRC-8042"
+]
+},
+{
+"id": "DEU-8103",
+"country": "DEU",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8054",
+"LTU-8058",
+"BEL-8054"
+]
+},
+{
+"id": "DOM-8096",
+"country": "DOM",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"NLD-8034",
+"LTU-8054",
+"GRC-8030"
+]
+},
+{
+"id": "DOM-8097",
+"country": "DOM",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8020",
+"POL-8036",
+"LTU-8036"
+]
+},
+{
+"id": "DOM-8098",
+"country": "DOM",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CYP-8038",
+"NOR-8036",
+"URY-8051"
+]
+},
+{
+"id": "DOM-8099",
+"country": "DOM",
+"end": 8099,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8054",
+"ITA-8038",
+"CZE-8018"
+]
+},
+{
+"id": "DOM-8100",
+"country": "DOM",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8043",
+"TUR-8039",
+"SVN-8044"
+]
+},
+{
+"id": "DOM-8101",
+"country": "DOM",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8056",
+"SWE-8020",
+"CZE-8020"
+]
+},
+{
+"id": "DOM-8102",
+"country": "DOM",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"LTU-8022",
+"HUN-8016",
+"CHE-8056"
+]
+},
+{
+"id": "DOM-8103",
+"country": "DOM",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"GRC-8022",
+"POL-8046",
+"PER-8040"
+]
+},
+{
+"id": "FIN-8092",
+"country": "FIN",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"TUR-8047",
+"CYP-8066",
+"SWE-8048"
+]
+},
+{
+"id": "FIN-8093",
+"country": "FIN",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"GRC-8028",
+"HUN-8060",
+"CZE-8050"
+]
+},
+{
+"id": "FIN-8094",
+"country": "FIN",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8034",
+"NLD-8050",
+"CYP-8034"
+]
+},
+{
+"id": "FIN-8095",
+"country": "FIN",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"COL-8063",
+"SWE-8052",
+"CYP-8048"
+]
+},
+{
+"id": "FIN-8096",
+"country": "FIN",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8038",
+"SVN-8038",
+"HUN-8022"
+]
+},
+{
+"id": "FIN-8097",
+"country": "FIN",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8052",
+"NLD-8036",
+"AUT-8038"
+]
+},
+{
+"id": "FIN-8098",
+"country": "FIN",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8024",
+"CZE-8018",
+"DEU-8054"
+]
+},
+{
+"id": "FIN-8099",
+"country": "FIN",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NLD-8042",
+"CYP-8054",
+"NLD-8056"
+]
+},
+{
+"id": "FIN-8100",
+"country": "FIN",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8016",
+"PRT-8044",
+"GRC-8046"
+]
+},
+{
+"id": "FIN-8101",
+"country": "FIN",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8042",
+"NOR-8066",
+"PER-8036"
+]
+},
+{
+"id": "FIN-8102",
+"country": "FIN",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8038",
+"POL-8042",
+"ITA-8054"
+]
+},
+{
+"id": "FIN-8103",
+"country": "FIN",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"CYP-8036",
+"NOR-8064",
+"CYP-8040"
+]
+},
+{
+"id": "GRC-8100",
+"country": "GRC",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8016",
+"DEU-8042",
+"NOR-8058"
+]
+},
+{
+"id": "GRC-8101",
+"country": "GRC",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ROU-8054",
+"AUT-8066",
+"SWE-8022"
+]
+},
+{
+"id": "GRC-8102",
+"country": "GRC",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"HUN-8018",
+"NOR-8020",
+"ROU-8032"
+]
+},
+{
+"id": "GRC-8103",
+"country": "GRC",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8056",
+"CHL-8065",
+"ITA-8026"
+]
+},
+{
+"id": "HUN-8092",
+"country": "HUN",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"COL-8021",
+"PRT-8022",
+"SVN-8034"
+]
+},
+{
+"id": "HUN-8093",
+"country": "HUN",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"POL-8052",
+"ROU-8020",
+"URY-8035"
+]
+},
+{
+"id": "HUN-8094",
+"country": "HUN",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MNE-8063",
+"POL-8034",
+"CYP-8034"
+]
+},
+{
+"id": "HUN-8095",
+"country": "HUN",
+"end": 8095,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"COL-8063",
+"URY-8037",
+"LTU-8030"
+]
+},
+{
+"id": "HUN-8096",
+"country": "HUN",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8046",
+"GRC-8042",
+"GRC-8048"
+]
+},
+{
+"id": "HUN-8097",
+"country": "HUN",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8042",
+"LTU-8038",
+"LTU-8034"
+]
+},
+{
+"id": "HUN-8098",
+"country": "HUN",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8054",
+"SVN-8040",
+"GRC-8050"
+]
+},
+{
+"id": "HUN-8099",
+"country": "HUN",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"TUR-8039",
+"POL-8044",
+"NLD-8044"
+]
+},
+{
+"id": "HUN-8100",
+"country": "HUN",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"CYP-8056",
+"SVN-8016",
+"SVN-8046"
+]
+},
+{
+"id": "HUN-8101",
+"country": "HUN",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"TUR-8041",
+"SVN-8056",
+"POL-8056"
+]
+},
+{
+"id": "HUN-8102",
+"country": "HUN",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8028",
+"SVN-8048",
+"MEX-8062"
+]
+},
+{
+"id": "HUN-8103",
+"country": "HUN",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8062",
+"FIN-8028",
+"LTU-8024"
+]
+},
+{
+"id": "ITA-8092",
+"country": "ITA",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"BEL-8028",
+"ROU-8046",
+"DEU-8062"
+]
+},
+{
+"id": "ITA-8093",
+"country": "ITA",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8064",
+"CYP-8032",
+"FIN-8048"
+]
+},
+{
+"id": "ITA-8094",
+"country": "ITA",
+"end": 8094,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"GRC-8028",
+"NLD-8032",
+"SWE-8066"
+]
+},
+{
+"id": "ITA-8095",
+"country": "ITA",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8034",
+"FIN-8050",
+"SVN-8020"
+]
+},
+{
+"id": "ITA-8096",
+"country": "ITA",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"NLD-8034",
+"MEX-8052",
+"GRC-8030"
+]
+},
+{
+"id": "ITA-8097",
+"country": "ITA",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CHL-8059",
+"COL-8065",
+"SVN-8044"
+]
+},
+{
+"id": "ITA-8098",
+"country": "ITA",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MKD-8062",
+"SVN-8054",
+"POL-8054"
+]
+},
+{
+"id": "ITA-8099",
+"country": "ITA",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"SVN-8016",
+"SVN-8046",
+"SWE-8020"
+]
+},
+{
+"id": "ITA-8100",
+"country": "ITA",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"MKD-8064",
+"SVN-8056",
+"LTU-8022"
+]
+},
+{
+"id": "ITA-8101",
+"country": "ITA",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8016",
+"PRT-8048",
+"NOR-8052"
+]
+},
+{
+"id": "ITA-8102",
+"country": "ITA",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"LTU-8062",
+"ROU-8020",
+"NOR-8020"
+]
+},
+{
+"id": "ITA-8103",
+"country": "ITA",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ROU-8032",
+"PER-8028",
+"COL-8023"
+]
+},
+{
+"id": "LTU-8092",
+"country": "LTU",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8022",
+"AUT-8034",
+"CZE-8066"
+]
+},
+{
+"id": "LTU-8093",
+"country": "LTU",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"URY-8035",
+"SVN-8034",
+"POL-8052"
+]
+},
+{
+"id": "LTU-8094",
+"country": "LTU",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8024",
+"CHE-8064",
+"MNE-8063"
+]
+},
+{
+"id": "LTU-8095",
+"country": "LTU",
+"end": 8095,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8037",
+"PRT-8066",
+"NOR-8054"
+]
+},
+{
+"id": "LTU-8096",
+"country": "LTU",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"FIN-8054",
+"ITA-8052",
+"URY-8041"
+]
+},
+{
+"id": "LTU-8097",
+"country": "LTU",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8016",
+"ITA-8038",
+"SVN-8042"
+]
+},
+{
+"id": "LTU-8098",
+"country": "LTU",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8064",
+"BEL-8040",
+"ITA-8054"
+]
+},
+{
+"id": "LTU-8099",
+"country": "LTU",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ROU-8022",
+"TUR-8039",
+"MKD-8062"
+]
+},
+{
+"id": "LTU-8100",
+"country": "LTU",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"CYP-8056",
+"CZE-8044",
+"ITA-8056"
+]
+},
+{
+"id": "LTU-8101",
+"country": "LTU",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"MNE-8055",
+"SVN-8056",
+"URY-8033"
+]
+},
+{
+"id": "LTU-8102",
+"country": "LTU",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8028",
+"PER-8026",
+"CHE-8062"
+]
+},
+{
+"id": "LTU-8103",
+"country": "LTU",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"MNE-8057",
+"FIN-8028",
+"FIN-8032"
+]
+},
+{
+"id": "MEX-8098",
+"country": "MEX",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8048",
+"LTU-8056",
+"DEU-8054"
+]
+},
+{
+"id": "MEX-8099",
+"country": "MEX",
+"end": 8099,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"BEL-8040",
+"NOR-8064",
+"POL-8042"
+]
+},
+{
+"id": "MEX-8100",
+"country": "MEX",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8050",
+"SWE-8054",
+"CZE-8040"
+]
+},
+{
+"id": "MEX-8101",
+"country": "MEX",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8056",
+"LTU-8040",
+"PRT-8044"
+]
+},
+{
+"id": "MEX-8102",
+"country": "MEX",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8040",
+"SVN-8042",
+"NLD-8042"
+]
+},
+{
+"id": "MEX-8103",
+"country": "MEX",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8042",
+"URY-8039",
+"COL-8067"
+]
+},
+{
+"id": "MKD-8092",
+"country": "MKD",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"BEL-8062",
+"GRC-8058",
+"NLD-8060"
+]
+},
+{
+"id": "MKD-8093",
+"country": "MKD",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"NOR-8030",
+"SWE-8030",
+"LTU-8048"
+]
+},
+{
+"id": "MKD-8094",
+"country": "MKD",
+"end": 8094,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8060",
+"GRC-8060",
+"ROU-8066"
+]
+},
+{
+"id": "MKD-8095",
+"country": "MKD",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8022",
+"NOR-8032",
+"CZE-8034"
+]
+},
+{
+"id": "MKD-8096",
+"country": "MKD",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"LTU-8062",
+"ITA-8048",
+"NOR-8052"
+]
+},
+{
+"id": "MKD-8097",
+"country": "MKD",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CYP-8034",
+"AUT-8036",
+"FIN-8052"
+]
+},
+{
+"id": "MKD-8098",
+"country": "MKD",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8050",
+"DEU-8052",
+"CZE-8052"
+]
+},
+{
+"id": "MKD-8099",
+"country": "MKD",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"BEL-8042",
+"GRC-8020",
+"ITA-8040"
+]
+},
+{
+"id": "MKD-8100",
+"country": "MKD",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8054",
+"CZE-8054",
+"ITA-8016"
+]
+},
+{
+"id": "MKD-8101",
+"country": "MKD",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"FIN-8056",
+"MNE-8065",
+"MNE-8067"
+]
+},
+{
+"id": "MKD-8102",
+"country": "MKD",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8051",
+"DEU-8038",
+"HUN-8038"
+]
+},
+{
+"id": "MKD-8103",
+"country": "MKD",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8044",
+"CYP-8040",
+"NOR-8038"
+]
+},
+{
+"id": "MNE-8092",
+"country": "MNE",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"POL-8030",
+"SWE-8064",
+"NLD-8030"
+]
+},
+{
+"id": "MNE-8093",
+"country": "MNE",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"AUT-8034",
+"NLD-8048",
+"POL-8020"
+]
+},
+{
+"id": "MNE-8094",
+"country": "MNE",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ITA-8048",
+"CZE-8066",
+"SVN-8034"
+]
+},
+{
+"id": "MNE-8095",
+"country": "MNE",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8034",
+"PRT-8024",
+"DEU-8050"
+]
+},
+{
+"id": "MNE-8096",
+"country": "MNE",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"POL-8054",
+"CZE-8052",
+"SVN-8054"
+]
+},
+{
+"id": "MNE-8097",
+"country": "MNE",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CZE-8054",
+"TUR-8039",
+"GRC-8020"
+]
+},
+{
+"id": "MNE-8098",
+"country": "MNE",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"BEL-8056",
+"CHE-8066",
+"MEX-8018"
+]
+},
+{
+"id": "MNE-8099",
+"country": "MNE",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ROU-8044",
+"ITA-8024",
+"GRC-8022"
+]
+},
+{
+"id": "MNE-8100",
+"country": "MNE",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8034",
+"ROU-8020",
+"NOR-8020"
+]
+},
+{
+"id": "MNE-8101",
+"country": "MNE",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"HUN-8034",
+"CHE-8064",
+"LTU-8054"
+]
+},
+{
+"id": "MNE-8102",
+"country": "MNE",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"ROU-8022",
+"MKD-8062",
+"POL-8054"
+]
+},
+{
+"id": "MNE-8103",
+"country": "MNE",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"POL-8046",
+"TUR-8041",
+"PER-8040"
+]
+},
+{
+"id": "NLD-8092",
+"country": "NLD",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8030",
+"BEL-8062",
+"CYP-8060"
+]
+},
+{
+"id": "NLD-8093",
+"country": "NLD",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8066",
+"NOR-8030",
+"PRT-8062"
+]
+},
+{
+"id": "NLD-8094",
+"country": "NLD",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8050",
+"CZE-8066",
+"FIN-8050"
+]
+},
+{
+"id": "NLD-8095",
+"country": "NLD",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"PRT-8064",
+"NOR-8032",
+"DEU-8050"
+]
+},
+{
+"id": "NLD-8096",
+"country": "NLD",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MKD-8060",
+"NOR-8034",
+"AUT-8036"
+]
+},
+{
+"id": "NLD-8097",
+"country": "NLD",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CHL-8059",
+"CYP-8050",
+"PRT-8050"
+]
+},
+{
+"id": "NLD-8098",
+"country": "NLD",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8018",
+"BEL-8054",
+"ROU-8040"
+]
+},
+{
+"id": "NLD-8099",
+"country": "NLD",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8052",
+"CYP-8054",
+"CZE-8042"
+]
+},
+{
+"id": "NLD-8100",
+"country": "NLD",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8044",
+"COL-8067",
+"ITA-8016"
+]
+},
+{
+"id": "NLD-8101",
+"country": "NLD",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8042",
+"SWE-8056",
+"BEL-8056"
+]
+},
+{
+"id": "NLD-8102",
+"country": "NLD",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8042",
+"ITA-8038",
+"GRC-8022"
+]
+},
+{
+"id": "NLD-8103",
+"country": "NLD",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8050",
+"CYP-8050",
+"FIN-8052"
+]
+},
+{
+"id": "NOR-8092",
+"country": "NOR",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"GRC-8064",
+"HUN-8052",
+"LTU-8050"
+]
+},
+{
+"id": "NOR-8093",
+"country": "NOR",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"POL-8032",
+"HUN-8032",
+"TUR-8047"
+]
+},
+{
+"id": "NOR-8094",
+"country": "NOR",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8034",
+"NLD-8050",
+"POL-8052"
+]
+},
+{
+"id": "NOR-8095",
+"country": "NOR",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8064",
+"POL-8034",
+"SVN-8036"
+]
+},
+{
+"id": "NOR-8096",
+"country": "NOR",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"COL-8063",
+"CZE-8038",
+"PRT-8038"
+]
+},
+{
+"id": "NOR-8097",
+"country": "NOR",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8038",
+"POL-8038",
+"NLD-8054"
+]
+},
+{
+"id": "NOR-8098",
+"country": "NOR",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8040",
+"COL-8065",
+"HUN-8024"
+]
+},
+{
+"id": "NOR-8099",
+"country": "NOR",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NLD-8056",
+"CZE-8054",
+"SWE-8054"
+]
+},
+{
+"id": "NOR-8100",
+"country": "NOR",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NLD-8044",
+"SWE-8042",
+"HUN-8026"
+]
+},
+{
+"id": "NOR-8101",
+"country": "NOR",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CHE-8056",
+"HUN-8016",
+"CHL-8061"
+]
+},
+{
+"id": "NOR-8102",
+"country": "NOR",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8022",
+"FIN-8060",
+"CYP-8038"
+]
+},
+{
+"id": "NOR-8103",
+"country": "NOR",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CHE-8058",
+"NLD-8022",
+"MEX-8054"
+]
+},
+{
+"id": "POL-8092",
+"country": "POL",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ITA-8060",
+"FIN-8024",
+"NLD-8028"
+]
+},
+{
+"id": "POL-8093",
+"country": "POL",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8030",
+"FIN-8022",
+"PRT-8020"
+]
+},
+{
+"id": "POL-8094",
+"country": "POL",
+"end": 8094,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8050",
+"ROU-8018",
+"ITA-8030"
+]
+},
+{
+"id": "POL-8095",
+"country": "POL",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CYP-8048",
+"PRT-8048",
+"ROU-8030"
+]
+},
+{
+"id": "POL-8096",
+"country": "POL",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MEX-8054",
+"SWE-8052",
+"BEL-8052"
+]
+},
+{
+"id": "POL-8097",
+"country": "POL",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PRT-8050",
+"FIN-8052",
+"CHL-8059"
+]
+},
+{
+"id": "POL-8098",
+"country": "POL",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8040",
+"SWE-8054",
+"ITA-8040"
+]
+},
+{
+"id": "POL-8099",
+"country": "POL",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NLD-8044",
+"BEL-8056",
+"CZE-8020"
+]
+},
+{
+"id": "POL-8100",
+"country": "POL",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8016",
+"CHE-8056",
+"CHL-8061"
+]
+},
+{
+"id": "POL-8101",
+"country": "POL",
+"end": 8101,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8022",
+"CYP-8038",
+"MEX-8058"
+]
+},
+{
+"id": "POL-8102",
+"country": "POL",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MEX-8054",
+"MEX-8016",
+"NLD-8022"
+]
+},
+{
+"id": "POL-8103",
+"country": "POL",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8024",
+"FIN-8016",
+"LTU-8058"
+]
+},
+{
+"id": "PRT-8092",
+"country": "PRT",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"MKD-8058",
+"ROU-8018",
+"DEU-8066"
+]
+},
+{
+"id": "PRT-8093",
+"country": "PRT",
+"end": 8093,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"ITA-8020",
+"FIN-8024",
+"SVN-8024"
+]
+},
+{
+"id": "PRT-8094",
+"country": "PRT",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"COL-8061",
+"ROU-8020",
+"POL-8052"
+]
+},
+{
+"id": "PRT-8095",
+"country": "PRT",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PER-8038",
+"CYP-8034",
+"CHL-8059"
+]
+},
+{
+"id": "PRT-8096",
+"country": "PRT",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8030",
+"COL-8063",
+"ROU-8022"
+]
+},
+{
+"id": "PRT-8097",
+"country": "PRT",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8042",
+"NLD-8018",
+"MNE-8067"
+]
+},
+{
+"id": "PRT-8098",
+"country": "PRT",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8043",
+"CYP-8036",
+"CHL-8059"
+]
+},
+{
+"id": "PRT-8099",
+"country": "PRT",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"CHE-8066",
+"ROU-8022",
+"SWE-8020"
+]
+},
+{
+"id": "PRT-8100",
+"country": "PRT",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"CZE-8044",
+"NLD-8058",
+"CYP-8056"
+]
+},
+{
+"id": "PRT-8101",
+"country": "PRT",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"SVN-8028",
+"SVN-8022",
+"ITA-8058"
+]
+},
+{
+"id": "PRT-8102",
+"country": "PRT",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8062",
+"HUN-8058",
+"ROU-8026"
+]
+},
+{
+"id": "PRT-8103",
+"country": "PRT",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"FIN-8024",
+"ITA-8060",
+"CZE-8062"
+]
+},
+{
+"id": "ROU-8092",
+"country": "ROU",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8048",
+"SVN-8018",
+"MEX-8062"
+]
+},
+{
+"id": "ROU-8093",
+"country": "ROU",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SWE-8066",
+"NLD-8032",
+"GRC-8028"
+]
+},
+{
+"id": "ROU-8094",
+"country": "ROU",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"SVN-8020",
+"BEL-8064",
+"MEX-8064"
+]
+},
+{
+"id": "ROU-8095",
+"country": "ROU",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"GRC-8030",
+"BEL-8050",
+"HUN-8062"
+]
+},
+{
+"id": "ROU-8096",
+"country": "ROU",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8054",
+"nearest": [
+"BEL-8030",
+"BEL-8066",
+"ITA-8028"
+]
+},
+{
+"id": "ROU-8097",
+"country": "ROU",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"FIN-8026",
+"FIN-8030",
+"DEU-8046"
+]
+},
+{
+"id": "ROU-8098",
+"country": "ROU",
+"end": 8098,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"MKD-8058",
+"COL-8059",
+"HUN-8062"
+]
+},
+{
+"id": "ROU-8099",
+"country": "ROU",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SVN-8024",
+"HUN-8018",
+"CHE-8062"
+]
+},
+{
+"id": "ROU-8100",
+"country": "ROU",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MKD-8060",
+"AUT-8050",
+"AUT-8036"
+]
+},
+{
+"id": "ROU-8101",
+"country": "ROU",
+"end": 8101,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8037",
+"CHL-8059",
+"PRT-8066"
+]
+},
+{
+"id": "ROU-8102",
+"country": "ROU",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"AUT-8052",
+"PRT-8052",
+"FIN-8054"
+]
+},
+{
+"id": "ROU-8103",
+"country": "ROU",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8042",
+"CYP-8042",
+"NOR-8042"
+]
+},
+{
+"id": "SRB-8100",
+"country": "SRB",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8016",
+"ROU-8058",
+"PER-8040"
+]
+},
+{
+"id": "SRB-8101",
+"country": "SRB",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"PER-8038",
+"URY-8043",
+"HUN-8018"
+]
+},
+{
+"id": "SRB-8102",
+"country": "SRB",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ROU-8022",
+"MKD-8054",
+"MEX-8052"
+]
+},
+{
+"id": "SRB-8103",
+"country": "SRB",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8016",
+"GRC-8022",
+"NLD-8020"
+]
+},
+{
+"id": "SVN-8092",
+"country": "SVN",
+"end": 8092,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"FIN-8066",
+"PRT-8032",
+"AUT-8046"
+]
+},
+{
+"id": "SVN-8093",
+"country": "SVN",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"AUT-8034",
+"SWE-8066",
+"DEU-8048"
+]
+},
+{
+"id": "SVN-8094",
+"country": "SVN",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"NOR-8032",
+"NLD-8050",
+"SWE-8050"
+]
+},
+{
+"id": "SVN-8095",
+"country": "SVN",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"MNE-8057",
+"URY-8035",
+"PRT-8064"
+]
+},
+{
+"id": "SVN-8096",
+"country": "SVN",
+"end": 8096,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NOR-8054",
+"PRT-8050",
+"MKD-8060"
+]
+},
+{
+"id": "SVN-8097",
+"country": "SVN",
+"end": 8097,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MEX-8056",
+"CHL-8065",
+"ITA-8040"
+]
+},
+{
+"id": "SVN-8098",
+"country": "SVN",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8041",
+"GRC-8016",
+"HUN-8036"
+]
+},
+{
+"id": "SVN-8099",
+"country": "SVN",
+"end": 8099,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MEX-8058",
+"CYP-8038",
+"HUN-8022"
+]
+},
+{
+"id": "SVN-8100",
+"country": "SVN",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"MKD-8042",
+"GRC-8018",
+"FIN-8052"
+]
+},
+{
+"id": "SVN-8101",
+"country": "SVN",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8058",
+"BEL-8054",
+"TUR-8039"
+]
+},
+{
+"id": "SVN-8102",
+"country": "SVN",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"MEX-8018",
+"NOR-8056",
+"ROU-8042"
+]
+},
+{
+"id": "SVN-8103",
+"country": "SVN",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"SWE-8016",
+"ITA-8016",
+"LTU-8056"
+]
+},
+{
+"id": "SWE-8092",
+"country": "SWE",
+"end": 8092,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"HUN-8048",
+"NLD-8064",
+"GRC-8060"
+]
+},
+{
+"id": "SWE-8093",
+"country": "SWE",
+"end": 8093,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "GRC-8060",
+"nearest": [
+"TUR-8047",
+"POL-8032",
+"NLD-8032"
+]
+},
+{
+"id": "SWE-8094",
+"country": "SWE",
+"end": 8094,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"CZE-8050",
+"GRC-8066",
+"GRC-8028"
+]
+},
+{
+"id": "SWE-8095",
+"country": "SWE",
+"end": 8095,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "GRC-8060",
+"nearest": [
+"POL-8034",
+"DEU-8050",
+"NLD-8034"
+]
+},
+{
+"id": "SWE-8096",
+"country": "SWE",
+"end": 8096,
+"margin_stability": true,
+"conjunctive": true,
+"prototype": "CYP-8052",
+"nearest": [
+"ROU-8038",
+"COL-8063",
+"NLD-8052"
+]
+},
+{
+"id": "SWE-8097",
+"country": "SWE",
+"end": 8097,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"GRC-8038",
+"LTU-8038",
+"MEX-8058"
+]
+},
+{
+"id": "SWE-8098",
+"country": "SWE",
+"end": 8098,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8052",
+"AUT-8038",
+"PRT-8040"
+]
+},
+{
+"id": "SWE-8099",
+"country": "SWE",
+"end": 8099,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8056",
+"GRC-8044",
+"LTU-8040"
+]
+},
+{
+"id": "SWE-8100",
+"country": "SWE",
+"end": 8100,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"NLD-8042",
+"NOR-8040",
+"CYP-8054"
+]
+},
+{
+"id": "SWE-8101",
+"country": "SWE",
+"end": 8101,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"COL-8067",
+"CYP-8042",
+"LTU-8042"
+]
+},
+{
+"id": "SWE-8102",
+"country": "SWE",
+"end": 8102,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"HUN-8042",
+"NLD-8044",
+"DEU-8042"
+]
+},
+{
+"id": "SWE-8103",
+"country": "SWE",
+"end": 8103,
+"margin_stability": false,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"DEU-8058",
+"PRT-8016",
+"CHE-8056"
+]
+},
+{
+"id": "TUR-8100",
+"country": "TUR",
+"end": 8100,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8058",
+"ITA-8054",
+"BEL-8054"
+]
+},
+{
+"id": "TUR-8101",
+"country": "TUR",
+"end": 8101,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"ITA-8036",
+"HUN-8040",
+"CZE-8054"
+]
+},
+{
+"id": "TUR-8102",
+"country": "TUR",
+"end": 8102,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"LTU-8056",
+"ITA-8052",
+"URY-8041"
+]
+},
+{
+"id": "TUR-8103",
+"country": "TUR",
+"end": 8103,
+"margin_stability": true,
+"conjunctive": false,
+"prototype": "CYP-8052",
+"nearest": [
+"URY-8041",
+"URY-8051",
+"ITA-8038"
+]
+}
+]

@@ -1,0 +1,13 @@
+{
+ "note": "Committed before the run. Results are reported whatever their sign.",
+ "status": "Pre-declared confirmatory test.",
+ "generator": "Real ILOSTAT eight-quarter windows (two-year difference) as background plus one of four new templates (pulse, ramp, rebound, hump); onset at window quarter 2 or 3; amplitude 1 to 3 times the background norm. Training backgrounds end by 2016Q4; test backgrounds end in 2023Q1-2025Q4.",
+ "design": "25 seeds 2701-2725, 160 training and 160 test episodes per seed, K=4, both encoders, one-quarter window-anchored edits, 64 valid draws, 64 coalitions.",
+ "ground_truth_primary": "The two candidate quarters where the template of the true class differs most, after the shape transform, from that of the class of the rival prototype. Same rule as xai-localization-discriminative.",
+ "ground_truth_secondary": "The two candidate quarters with the largest mean difference from the templates of all other classes (no rival rule).",
+ "primary": "Per method and encoder, per-seed mean of hit minus chance > 0; one-sided Wilcoxon over 25 seeds; Holm over 3 methods x 2 encoders.",
+ "decision_rule": "Localization by margin drop is confirmed for an encoder iff the mean is positive and Holm p < 0.05.",
+ "secondary": "Margin drop minus Shapley values and minus integrated gradients, two-sided, Holm over the two within each encoder; all tests again with the secondary ground truth.",
+ "seen_before_declaring": "Assignment accuracy only, on seeds 9001-9004 (0.51 to 0.65 identity, 0.45 to 0.56 Transformer). No localization value was computed and no setting was changed.",
+ "limits": "Seeds share one pool of real windows, so inference is conditional on that pool."
+}

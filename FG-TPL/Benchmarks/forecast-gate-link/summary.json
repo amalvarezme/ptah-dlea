@@ -14,7 +14,11 @@
  ],
  "gate": {
   "rule": "B7_margin_dev+B5_M, identity representation, calibration 2017Q1-2019Q4",
-  "native_coverage": 0.0941
+  "native_coverage": 0.0941,
+  "thresholds_b4": {
+   "margin": 0.4072042656013253,
+   "stability": 0.9333333333333333
+  }
  },
  "forecaster_link": {
   "counts": {
@@ -48,7 +52,8 @@
     ],
     "p": 0.534,
     "mean_accepted": 0.35478720192307694,
-    "mean_refused": 0.38242082060335497
+    "mean_refused": 0.38242082060335497,
+    "p_holm": 1.0
    },
    "ridge_pooled": {
     "n_accepted": 18,
@@ -76,7 +81,8 @@
     ],
     "p": 0.872,
     "mean_accepted": 0.3740679615384615,
-    "mean_refused": 0.3730041218885281
+    "mean_refused": 0.3730041218885281,
+    "p_holm": 1.0
    },
    "elastic_net": {
     "n_accepted": 18,
@@ -104,7 +110,8 @@
     ],
     "p": 0.5036,
     "mean_accepted": 0.38072852564102566,
-    "mean_refused": 0.4000830820481602
+    "mean_refused": 0.4000830820481602,
+    "p_holm": 1.0
    },
    "gaussian_process": {
     "n_accepted": 18,
@@ -132,7 +139,8 @@
     ],
     "p": 0.3676,
     "mean_accepted": 0.41970486217948716,
-    "mean_refused": 0.46180312416125546
+    "mean_refused": 0.46180312416125546,
+    "p_holm": 1.0
    },
    "mlp": {
     "n_accepted": 18,
@@ -160,7 +168,8 @@
     ],
     "p": 0.2428,
     "mean_accepted": 0.3611858493589744,
-    "mean_refused": 0.38927321454274905
+    "mean_refused": 0.38927321454274905,
+    "p_holm": 1.0
    },
    "nhits": {
     "n_accepted": 18,
@@ -188,7 +197,8 @@
     ],
     "p": 0.2728,
     "mean_accepted": 0.35302590384615384,
-    "mean_refused": 0.39008634623917754
+    "mean_refused": 0.39008634623917754,
+    "p_holm": 1.0
    },
    "tft": {
     "n_accepted": 18,
@@ -216,7 +226,8 @@
     ],
     "p": 0.3884,
     "mean_accepted": 0.4242069006410256,
-    "mean_refused": 0.4532175169237014
+    "mean_refused": 0.4532175169237014,
+    "p_holm": 1.0
    },
    "seasonal_naive": {
     "n_accepted": 18,
@@ -244,7 +255,8 @@
     ],
     "p": 0.704,
     "mean_accepted": 0.43389743589743585,
-    "mean_refused": 0.47710842803030307
+    "mean_refused": 0.47710842803030307,
+    "p_holm": 1.0
    },
    "itransformer": {
     "n_accepted": 18,
@@ -272,7 +284,8 @@
     ],
     "p": 0.0212,
     "mean_accepted": 0.30982129166666666,
-    "mean_refused": 0.3825741323363095
+    "mean_refused": 0.3825741323363095,
+    "p_holm": 0.1908
    }
   },
   "risk_coverage": {
@@ -1270,6 +1283,62 @@
    "development": "2017Q1-2019Q4 targets"
   }
  },
+ "ridge_correction": {
+  "n_forecasts_changed": 18,
+  "corrected_minus_plain": {
+   "columns": [
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "path"
+   ],
+   "mean": [
+    -0.002284652654173432,
+    -0.00014596251376300384,
+    -0.00010059828471067702,
+    -0.0014686749248326307,
+    -0.000999972094369936
+   ],
+   "ci95": [
+    [
+     -0.005186138181134647,
+     0.0002748235104005078
+    ],
+    [
+     -0.0032132552634967027,
+     0.0036739446495864226
+    ],
+    [
+     -0.005173073238793482,
+     0.005663393967209591
+    ],
+    [
+     -0.006548019455706558,
+     0.0038800670326912578
+    ],
+    [
+     -0.004324836380814552,
+     0.0021830303908800474
+    ]
+   ],
+   "p": [
+    0.0848,
+    0.8972,
+    0.9288,
+    0.568,
+    0.5568
+   ],
+   "economies_better": 7,
+   "n_economies": 28
+  },
+  "h1_as_in_prepand": {
+   "mean": -0.0023,
+   "upper_95_one_sided": -0.0001,
+   "ci95_lo": -0.0052,
+   "ci95_hi": 0.0003
+  }
+ },
  "illustrations": [
   {
    "rule": "accepted episode with the largest margin drop within its prototype",
@@ -1494,5 +1563,5 @@
    }
   }
  ],
- "elapsed_seconds": 43.3
+ "elapsed_seconds": 51.9
 }

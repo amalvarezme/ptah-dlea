@@ -1,0 +1,147 @@
+{
+  "protocol_context": "S3 learned reliability gate (fgtpl-gate-v2), pre-declared",
+  "hypothesis_decision_rule": "The faithfulness signal 'adds value to a learned gate' for an encoder iff the per-seed mean over coverages 0.3..0.9 of risk(L2) - risk(L2+MD) has mean > 0 and Holm p < 0.05 (one-sided Wilcoxon over 25 seeds, Holm over the two encoders).",
+  "arms": {
+    "L2": [
+      "margin",
+      "stability"
+    ],
+    "L2+MD": [
+      "margin",
+      "stability",
+      "md",
+      "resistance"
+    ],
+    "L2+SH": [
+      "margin",
+      "stability",
+      "sh",
+      "resistance"
+    ],
+    "L2+IG": [
+      "margin",
+      "stability",
+      "ig",
+      "resistance"
+    ],
+    "B4": "existing min-ratio gate on [margin, stability]",
+    "FGTPL_margin_drop": "existing min-ratio gate on [margin, stability, md, resistance]"
+  },
+  "features": {
+    "margin": "incumbent margin",
+    "stability": "full-refit stability (B)",
+    "md": "margin-drop contrast of the margin-drop nominee vs its control (gate phase)",
+    "sh": "Shapley contrast (nominee minus control, gate phase)",
+    "ig": "IG contrast (nominee minus control)",
+    "resistance": "1 - generic margin-drop sensitivity (comparators stream)"
+  },
+  "target": "y = 1 - mismatch (query true class != assigned medoid class)",
+  "model": {
+    "estimator": "sklearn LogisticRegression",
+    "penalty": "l2 (sklearn default)",
+    "C": "1.0 (sklearn default; left unset because 1.10 deprecates C)",
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "random_state": 0,
+    "standardization": "means/SDs of the fitting rows only (SD 0 -> 1)"
+  },
+  "fit_set": "calibration (discrete) rows of the training fold, per encoder",
+  "scored_set": "shift rows of the other fold",
+  "folds": {
+    "A": [
+      1701,
+      1702,
+      1703,
+      1704,
+      1705,
+      1706,
+      1707,
+      1708,
+      1709,
+      1710,
+      1711,
+      1712
+    ],
+    "B": [
+      1713,
+      1714,
+      1715,
+      1716,
+      1717,
+      1718,
+      1719,
+      1720,
+      1721,
+      1722,
+      1723,
+      1724,
+      1725
+    ]
+  },
+  "missing_rows": "rows with any missing feature, existing-arm score or loss are dropped for all arms; counts reported",
+  "seeds": [
+    1701,
+    1702,
+    1703,
+    1704,
+    1705,
+    1706,
+    1707,
+    1708,
+    1709,
+    1710,
+    1711,
+    1712,
+    1713,
+    1714,
+    1715,
+    1716,
+    1717,
+    1718,
+    1719,
+    1720,
+    1721,
+    1722,
+    1723,
+    1724,
+    1725
+  ],
+  "representations": [
+    "identity",
+    "transformer"
+  ],
+  "n_refits": 30,
+  "valid_draws": 64,
+  "max_attempts": 512,
+  "max_episodes_per_set": null,
+  "ig_steps": 64,
+  "coverages": [
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "risk": "matched-coverage mismatch risk via policies.quota_weights on common shift rows; per-seed mean over coverages",
+  "tests": {
+    "primary": "per seed risk(L2) - risk(L2+MD); one-sided Wilcoxon (greater) over seeds; Holm over encoders; bootstrap CI n_boot=4999",
+    "secondary_two_sided": [
+      "risk(L2+SH) - risk(L2+MD)",
+      "risk(L2+IG) - risk(L2+MD)",
+      "risk(B4) - risk(L2+MD)",
+      "risk(FGTPL_margin_drop) - risk(L2+MD)"
+    ],
+    "secondary_correction": "Holm over the four secondary contrasts within encoder",
+    "reported": [
+      "mean",
+      "95% bootstrap CI",
+      "p",
+      "Holm p",
+      "rank-biserial",
+      "standardized coefficients per fold/encoder",
+      "mean risk by coverage per arm"
+    ]
+  }
+}

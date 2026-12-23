@@ -1,0 +1,546 @@
+{
+ "h1": {
+  "all": {
+   "persistence": {
+    "correlation": 0.5344495951650934,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.13087755583278496
+   },
+   "size_of_changes": {
+    "correlation": 0.6507490946762384,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.3812982674629464
+   },
+   "profile_and_size": 0.03006010191513055,
+   "persistence_without_size": {
+    "correlation": 0.4978726176695126,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.12225768550880044
+   },
+   "profile_and_level": 0.2741202341054287,
+   "persistence_without_size_and_level": {
+    "correlation": 0.46780538987771714,
+    "p_within_region": 0.0006,
+    "mean_relabelled": 0.10960745720556687
+   },
+   "trees and ridge": {
+    "correlation": 0.5922066005549927,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.06455519134346938
+   },
+   "trees and gam": {
+    "correlation": 0.645511872357599,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.09753070715705812
+   },
+   "ridge and gam": {
+    "correlation": 0.6955701608862684,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.07347182018502287
+   },
+   "persistence_ridge": {
+    "correlation": 0.5415625672048863,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.13465392592182374
+   },
+   "persistence_gam": {
+    "correlation": 0.5047044952621849,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.05284198641315461
+   }
+  },
+  "complete": {
+   "persistence": {
+    "correlation": 0.45713419463475485,
+    "p_within_region": 0.001,
+    "mean_relabelled": 0.07626729288111894
+   },
+   "size_of_changes": {
+    "correlation": 0.5972182918711736,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.20997735218487257
+   },
+   "profile_and_size": -2.7480189414312364e-05,
+   "persistence_without_size": {
+    "correlation": 0.4000588231866581,
+    "p_within_region": 0.0018,
+    "mean_relabelled": 0.064752858425265
+   },
+   "profile_and_level": 0.2354747003378442,
+   "persistence_without_size_and_level": {
+    "correlation": 0.41527868797545664,
+    "p_within_region": 0.0014,
+    "mean_relabelled": 0.06250928346191537
+   },
+   "trees and ridge": {
+    "correlation": 0.6400490453959591,
+    "p_within_region": 0.0002,
+    "mean_relabelled": -0.0025724478240943052
+   },
+   "trees and gam": {
+    "correlation": 0.7126859207753663,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.04790011643184115
+   },
+   "ridge and gam": {
+    "correlation": 0.7521008334196597,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.023760779843252988
+   },
+   "persistence_ridge": {
+    "correlation": 0.5660470208793796,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.028070516303466183
+   },
+   "persistence_gam": {
+    "correlation": 0.5182817343401539,
+    "p_within_region": 0.0016,
+    "mean_relabelled": 0.048941041358596976
+   }
+  },
+  "third_quarters": {
+   "unrestricted": {
+    "trees and timexer": {
+     "correlation": 0.3028714544905646,
+     "p_within_region": 0.0016,
+     "mean_relabelled": 0.0539519332444979
+    },
+    "trees and tabicl": {
+     "correlation": 0.46954460923230984,
+     "p_within_region": 0.0006,
+     "mean_relabelled": 0.10604926588503426
+    },
+    "timexer and tabicl": {
+     "correlation": 0.4404153185212034,
+     "p_within_region": 0.0006,
+     "mean_relabelled": 0.15417518365255556
+    }
+   },
+   "exact": {
+    "trees and ridge": {
+     "correlation": 0.3181331238171274,
+     "p_within_region": 0.0182,
+     "mean_relabelled": 0.14247426711376668
+    },
+    "trees and gam": {
+     "correlation": 0.6023785158331048,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.11320958148416355
+    },
+    "ridge and gam": {
+     "correlation": 0.3601888669615878,
+     "p_within_region": 0.0022,
+     "mean_relabelled": 0.09152852978799256
+    }
+   }
+  }
+ },
+ "h2": {
+  "all": {
+   "persistence": {
+    "correlation": 0.5308121710806548,
+    "p_within_region": 0.0012,
+    "mean_relabelled": 0.1533187693338195
+   },
+   "size_of_changes": {
+    "correlation": 0.6507490946762384,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.3812982674629464
+   },
+   "profile_and_size": 0.2527652163992108,
+   "persistence_without_size": {
+    "correlation": 0.5301673674699439,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.134676619298268
+   },
+   "profile_and_level": 0.3179394376210604,
+   "persistence_without_size_and_level": {
+    "correlation": 0.49909518432627553,
+    "p_within_region": 0.0008,
+    "mean_relabelled": 0.10268585018956225
+   },
+   "trees and ridge": {
+    "correlation": 0.7877030651413078,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.1349732724538339
+   },
+   "trees and gam": {
+    "correlation": 0.8281070212183046,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.15118580736090376
+   },
+   "ridge and gam": {
+    "correlation": 0.8120581685647283,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.12003241555488062
+   },
+   "persistence_ridge": {
+    "correlation": 0.562737502050526,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.14306208397317066
+   },
+   "persistence_gam": {
+    "correlation": 0.5191494192491293,
+    "p_within_region": 0.004,
+    "mean_relabelled": 0.10139337754143762
+   }
+  },
+  "complete": {
+   "persistence": {
+    "correlation": 0.5199461267070457,
+    "p_within_region": 0.002,
+    "mean_relabelled": 0.07310383489876948
+   },
+   "size_of_changes": {
+    "correlation": 0.5972182918711736,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.20997735218487257
+   },
+   "profile_and_size": 0.25215251005888517,
+   "persistence_without_size": {
+    "correlation": 0.5228804192164875,
+    "p_within_region": 0.0014,
+    "mean_relabelled": 0.07435800521902122
+   },
+   "profile_and_level": 0.295889580573702,
+   "persistence_without_size_and_level": {
+    "correlation": 0.5061353796073409,
+    "p_within_region": 0.003,
+    "mean_relabelled": 0.053587134688042215
+   },
+   "trees and ridge": {
+    "correlation": 0.7903864567013248,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.051775651015015856
+   },
+   "trees and gam": {
+    "correlation": 0.8398559582247319,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.09643919614849487
+   },
+   "ridge and gam": {
+    "correlation": 0.8170692176610302,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.08240605864881265
+   },
+   "persistence_ridge": {
+    "correlation": 0.5671478640261252,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.0641721290718212
+   },
+   "persistence_gam": {
+    "correlation": 0.5931497578988579,
+    "p_within_region": 0.0034,
+    "mean_relabelled": 0.10858087816286342
+   }
+  },
+  "third_quarters": {
+   "unrestricted": {
+    "trees and timexer": {
+     "correlation": 0.44614979696144796,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.07629663243158064
+    },
+    "trees and tabicl": {
+     "correlation": 0.7784588495995854,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.162366973996215
+    },
+    "timexer and tabicl": {
+     "correlation": 0.45205177001315866,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.14404264891447668
+    }
+   },
+   "exact": {
+    "trees and ridge": {
+     "correlation": 0.5753895035538797,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.08549927677324838
+    },
+    "trees and gam": {
+     "correlation": 0.5874140119922711,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.0974722241427273
+    },
+    "ridge and gam": {
+     "correlation": 0.5734572508290687,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.11382710967215229
+    }
+   }
+  }
+ },
+ "h3": {
+  "all": {
+   "persistence": {
+    "correlation": 0.5197348955887939,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.08679015147113203
+   },
+   "size_of_changes": {
+    "correlation": 0.6507490946762384,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.3812982674629464
+   },
+   "profile_and_size": 0.21943079817343422,
+   "persistence_without_size": {
+    "correlation": 0.48045812279408745,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.052002088325079306
+   },
+   "profile_and_level": 0.3647195713192379,
+   "persistence_without_size_and_level": {
+    "correlation": 0.41919682751340187,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.01684404911665376
+   },
+   "trees and ridge": {
+    "correlation": 0.7187221732070094,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.12877017794828807
+   },
+   "trees and gam": {
+    "correlation": 0.8278165029197918,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.19321426874536615
+   },
+   "ridge and gam": {
+    "correlation": 0.726116688327336,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.15273750728991012
+   },
+   "persistence_ridge": {
+    "correlation": 0.5819880307171499,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.18606737206673116
+   },
+   "persistence_gam": {
+    "correlation": 0.40373635520044526,
+    "p_within_region": 0.0064,
+    "mean_relabelled": 0.09755762583621067
+   }
+  },
+  "complete": {
+   "persistence": {
+    "correlation": 0.5014786232536416,
+    "p_within_region": 0.0008,
+    "mean_relabelled": 0.014367346864100067
+   },
+   "size_of_changes": {
+    "correlation": 0.5972182918711736,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.20997735218487257
+   },
+   "profile_and_size": 0.22537902559488074,
+   "persistence_without_size": {
+    "correlation": 0.4828831441477725,
+    "p_within_region": 0.001,
+    "mean_relabelled": 0.006223375422486842
+   },
+   "profile_and_level": 0.3614021350158592,
+   "persistence_without_size_and_level": {
+    "correlation": 0.4232483016944932,
+    "p_within_region": 0.0008,
+    "mean_relabelled": -0.033189857179956546
+   },
+   "trees and ridge": {
+    "correlation": 0.752931639131889,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.06113675530853267
+   },
+   "trees and gam": {
+    "correlation": 0.8401833152039444,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.10065656744722302
+   },
+   "ridge and gam": {
+    "correlation": 0.79145959747594,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.09303685407198545
+   },
+   "persistence_ridge": {
+    "correlation": 0.6156526994208895,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.08008739696606251
+   },
+   "persistence_gam": {
+    "correlation": 0.36080613819459534,
+    "p_within_region": 0.0236,
+    "mean_relabelled": 0.057105439294371785
+   }
+  },
+  "third_quarters": {
+   "unrestricted": {
+    "trees and timexer": {
+     "correlation": 0.43550149526906845,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.08086118458295517
+    },
+    "trees and tabicl": {
+     "correlation": 0.8522428812923384,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.11394441314263139
+    },
+    "timexer and tabicl": {
+     "correlation": 0.5308752881947496,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.1339639007986267
+    }
+   },
+   "exact": {
+    "trees and ridge": {
+     "correlation": 0.6647496656807392,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.13396613606098526
+    },
+    "trees and gam": {
+     "correlation": 0.8517310105344227,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.18139168106144554
+    },
+    "ridge and gam": {
+     "correlation": 0.685244224230741,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.15716577305798632
+    }
+   }
+  }
+ },
+ "h4": {
+  "all": {
+   "persistence": {
+    "correlation": 0.4206726967246962,
+    "p_within_region": 0.005,
+    "mean_relabelled": 0.15486173328367636
+   },
+   "size_of_changes": {
+    "correlation": 0.6507490946762384,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.3812982674629464
+   },
+   "profile_and_size": 0.1688230826540154,
+   "persistence_without_size": {
+    "correlation": 0.32730565243354476,
+    "p_within_region": 0.0274,
+    "mean_relabelled": 0.12705114989700458
+   },
+   "profile_and_level": 0.3332212804777294,
+   "persistence_without_size_and_level": {
+    "correlation": 0.25808051216043,
+    "p_within_region": 0.124,
+    "mean_relabelled": 0.14331722827922191
+   },
+   "trees and ridge": {
+    "correlation": 0.5925428364218396,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.2129367568749797
+   },
+   "trees and gam": {
+    "correlation": 0.8082054984513333,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.2577503979904083
+   },
+   "ridge and gam": {
+    "correlation": 0.5063614287267285,
+    "p_within_region": 0.0008,
+    "mean_relabelled": 0.17458738406703964
+   },
+   "persistence_ridge": {
+    "correlation": 0.4840097761572785,
+    "p_within_region": 0.0016,
+    "mean_relabelled": 0.205415593994687
+   },
+   "persistence_gam": {
+    "correlation": 0.43071085121149966,
+    "p_within_region": 0.0016,
+    "mean_relabelled": 0.1268391080868228
+   }
+  },
+  "complete": {
+   "persistence": {
+    "correlation": 0.3608439012807918,
+    "p_within_region": 0.0118,
+    "mean_relabelled": 0.0638378961445364
+   },
+   "size_of_changes": {
+    "correlation": 0.5972182918711736,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.20997735218487257
+   },
+   "profile_and_size": 0.12916844451878123,
+   "persistence_without_size": {
+    "correlation": 0.29597251532142266,
+    "p_within_region": 0.0314,
+    "mean_relabelled": 0.0614686815987262
+   },
+   "profile_and_level": 0.2986903349597051,
+   "persistence_without_size_and_level": {
+    "correlation": 0.19048570265263035,
+    "p_within_region": 0.13,
+    "mean_relabelled": 0.05057585245047009
+   },
+   "trees and ridge": {
+    "correlation": 0.565499771318324,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.12321131851922815
+   },
+   "trees and gam": {
+    "correlation": 0.783831032517154,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.10720924891583002
+   },
+   "ridge and gam": {
+    "correlation": 0.4607948141895033,
+    "p_within_region": 0.002,
+    "mean_relabelled": 0.06445323023558235
+   },
+   "persistence_ridge": {
+    "correlation": 0.4830415791148686,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.08243622060373938
+   },
+   "persistence_gam": {
+    "correlation": 0.32273351658681676,
+    "p_within_region": 0.0162,
+    "mean_relabelled": 0.016513117758477424
+   }
+  },
+  "third_quarters": {
+   "unrestricted": {
+    "trees and timexer": {
+     "correlation": 0.4322963664082226,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.0800687755919989
+    },
+    "trees and tabicl": {
+     "correlation": 0.6504729193940724,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.13080969056958283
+    },
+    "timexer and tabicl": {
+     "correlation": 0.5270472371963956,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.13203544765291594
+    }
+   },
+   "exact": {
+    "trees and ridge": {
+     "correlation": 0.5705882657813133,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.1735396194189695
+    },
+    "trees and gam": {
+     "correlation": 0.5954197447215954,
+     "p_within_region": 0.0002,
+     "mean_relabelled": 0.19551404381090987
+    },
+    "ridge and gam": {
+     "correlation": 0.3965114875142701,
+     "p_within_region": 0.0166,
+     "mean_relabelled": 0.17222088895217902
+    }
+   }
+  }
+ }
+}

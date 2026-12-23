@@ -1,0 +1,4377 @@
+[
+  {
+    "seed": 1701,
+    "block_length": 1,
+    "elapsed_s": 86.578,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 41,
+          "n_scored": 41,
+          "rival_rule_counts": {
+            "second_nearest": 30,
+            "nearest_other_class": 11,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 41,
+            "chance": 0.34471544715447155,
+            "hit_rate": {
+              "margin_drop": 0.5121951219512195,
+              "shapley": 0.5853658536585366,
+              "integrated_gradients": 0.4634146341463415,
+              "placebo": 0.34146341463414637
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.167479674796748,
+              "shapley": 0.2406504065040651,
+              "integrated_gradients": 0.11869918699186995,
+              "placebo": -0.0032520325203251716
+            }
+          },
+          "event_plus_onset": {
+            "n": 41,
+            "chance": 0.6747967479674797,
+            "hit_rate": {
+              "margin_drop": 0.5853658536585366,
+              "shapley": 0.6585365853658537,
+              "integrated_gradients": 0.4146341463414634,
+              "placebo": 0.5609756097560976
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08943089430894305,
+              "shapley": -0.016260162601625983,
+              "integrated_gradients": -0.2601626016260162,
+              "placebo": -0.1138211382113821
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 79,
+          "n_scored": 79,
+          "rival_rule_counts": {
+            "second_nearest": 61,
+            "nearest_other_class": 18,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 79,
+            "chance": 0.34261603375527416,
+            "hit_rate": {
+              "margin_drop": 0.379746835443038,
+              "shapley": 0.4430379746835443,
+              "integrated_gradients": 0.45569620253164556,
+              "placebo": 0.4177215189873418
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.03713080168776374,
+              "shapley": 0.10042194092827007,
+              "integrated_gradients": 0.1130801687763713,
+              "placebo": 0.07510548523206756
+            }
+          },
+          "event_plus_onset": {
+            "n": 79,
+            "chance": 0.6675105485232066,
+            "hit_rate": {
+              "margin_drop": 0.6329113924050633,
+              "shapley": 0.6582278481012658,
+              "integrated_gradients": 0.5063291139240507,
+              "placebo": 0.6962025316455697
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.03459915611814342,
+              "shapley": -0.009282700421940864,
+              "integrated_gradients": -0.16118143459915604,
+              "placebo": 0.028691983122362912
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 41,
+          "n_scored": 41,
+          "rival_rule_counts": {
+            "second_nearest": 26,
+            "nearest_other_class": 15,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 41,
+            "chance": 0.34471544715447155,
+            "hit_rate": {
+              "margin_drop": 0.2682926829268293,
+              "shapley": 0.36585365853658536,
+              "integrated_gradients": 0.4634146341463415,
+              "placebo": 0.24390243902439024
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.07642276422764226,
+              "shapley": 0.021138211382113862,
+              "integrated_gradients": 0.11869918699186995,
+              "placebo": -0.10081300813008126
+            }
+          },
+          "event_plus_onset": {
+            "n": 41,
+            "chance": 0.6747967479674797,
+            "hit_rate": {
+              "margin_drop": 0.8048780487804879,
+              "shapley": 0.6829268292682927,
+              "integrated_gradients": 0.7804878048780488,
+              "placebo": 0.5853658536585366
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.13008130081300814,
+              "shapley": 0.008130081300813033,
+              "integrated_gradients": 0.10569105691056914,
+              "placebo": -0.08943089430894306
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 79,
+          "n_scored": 79,
+          "rival_rule_counts": {
+            "second_nearest": 56,
+            "nearest_other_class": 23,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 79,
+            "chance": 0.3443037974683544,
+            "hit_rate": {
+              "margin_drop": 0.24050632911392406,
+              "shapley": 0.2911392405063291,
+              "integrated_gradients": 0.2911392405063291,
+              "placebo": 0.43037974683544306
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.10379746835443035,
+              "shapley": -0.05316455696202526,
+              "integrated_gradients": -0.053164556962025294,
+              "placebo": 0.08607594936708865
+            }
+          },
+          "event_plus_onset": {
+            "n": 79,
+            "chance": 0.6632911392405061,
+            "hit_rate": {
+              "margin_drop": 0.7468354430379747,
+              "shapley": 0.7468354430379747,
+              "integrated_gradients": 0.8354430379746836,
+              "placebo": 0.7088607594936709
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.08354430379746838,
+              "shapley": 0.08354430379746838,
+              "integrated_gradients": 0.1721518987341773,
+              "placebo": 0.04556962025316462
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1702,
+    "block_length": 1,
+    "elapsed_s": 90.587,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 51,
+          "n_scored": 51,
+          "rival_rule_counts": {
+            "second_nearest": 47,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 51,
+            "chance": 0.3385620915032679,
+            "hit_rate": {
+              "margin_drop": 0.6078431372549019,
+              "shapley": 0.6274509803921569,
+              "integrated_gradients": 0.5294117647058824,
+              "placebo": 0.29411764705882354
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.269281045751634,
+              "shapley": 0.28888888888888886,
+              "integrated_gradients": 0.1908496732026144,
+              "placebo": -0.044444444444444425
+            }
+          },
+          "event_plus_onset": {
+            "n": 51,
+            "chance": 0.6653594771241828,
+            "hit_rate": {
+              "margin_drop": 0.6862745098039216,
+              "shapley": 0.7058823529411765,
+              "integrated_gradients": 0.7450980392156863,
+              "placebo": 0.7254901960784313
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.02091503267973862,
+              "shapley": 0.04052287581699352,
+              "integrated_gradients": 0.07973856209150332,
+              "placebo": 0.06013071895424842
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 70,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.3341991341991341,
+            "hit_rate": {
+              "margin_drop": 0.7012987012987013,
+              "shapley": 0.6753246753246753,
+              "integrated_gradients": 0.5844155844155844,
+              "placebo": 0.38961038961038963
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3670995670995673,
+              "shapley": 0.3411255411255413,
+              "integrated_gradients": 0.25021645021645034,
+              "placebo": 0.05541125541125547
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.6683982683982682,
+            "hit_rate": {
+              "margin_drop": 0.7012987012987013,
+              "shapley": 0.7272727272727273,
+              "integrated_gradients": 0.7142857142857143,
+              "placebo": 0.6103896103896104
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.03290043290043298,
+              "shapley": 0.05887445887445894,
+              "integrated_gradients": 0.045887445887445956,
+              "placebo": -0.058008658008657954
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 51,
+          "n_scored": 51,
+          "rival_rule_counts": {
+            "second_nearest": 38,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 51,
+            "chance": 0.3385620915032679,
+            "hit_rate": {
+              "margin_drop": 0.39215686274509803,
+              "shapley": 0.27450980392156865,
+              "integrated_gradients": 0.2549019607843137,
+              "placebo": 0.23529411764705882
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.053594771241830104,
+              "shapley": -0.06405228758169931,
+              "integrated_gradients": -0.08366013071895421,
+              "placebo": -0.10326797385620912
+            }
+          },
+          "event_plus_onset": {
+            "n": 51,
+            "chance": 0.6692810457516338,
+            "hit_rate": {
+              "margin_drop": 0.803921568627451,
+              "shapley": 0.7647058823529411,
+              "integrated_gradients": 0.8823529411764706,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.13464052287581704,
+              "shapley": 0.09542483660130721,
+              "integrated_gradients": 0.2130718954248367,
+              "placebo": -0.002614379084967283
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 68,
+            "nearest_other_class": 9,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.3341991341991341,
+            "hit_rate": {
+              "margin_drop": 0.35064935064935066,
+              "shapley": 0.37662337662337664,
+              "integrated_gradients": 0.38961038961038963,
+              "placebo": 0.36363636363636365
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.016450216450216486,
+              "shapley": 0.04242424242424246,
+              "integrated_gradients": 0.055411255411255446,
+              "placebo": 0.029437229437229477
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.6683982683982682,
+            "hit_rate": {
+              "margin_drop": 0.7402597402597403,
+              "shapley": 0.6233766233766234,
+              "integrated_gradients": 0.8961038961038961,
+              "placebo": 0.6753246753246753
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.07186147186147188,
+              "shapley": -0.045021645021644956,
+              "integrated_gradients": 0.22770562770562772,
+              "placebo": 0.006926406926406966
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1703,
+    "block_length": 1,
+    "elapsed_s": 92.864,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 32,
+            "nearest_other_class": 10,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.34285714285714286,
+            "hit_rate": {
+              "margin_drop": 0.7619047619047619,
+              "shapley": 0.5952380952380952,
+              "integrated_gradients": 0.6428571428571429,
+              "placebo": 0.47619047619047616
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.41904761904761917,
+              "shapley": 0.2523809523809523,
+              "integrated_gradients": 0.30000000000000004,
+              "placebo": 0.13333333333333336
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.6714285714285714,
+            "hit_rate": {
+              "margin_drop": 0.7857142857142857,
+              "shapley": 0.7380952380952381,
+              "integrated_gradients": 0.5952380952380952,
+              "placebo": 0.6428571428571429
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1142857142857143,
+              "shapley": 0.0666666666666667,
+              "integrated_gradients": -0.07619047619047614,
+              "placebo": -0.02857142857142854
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 91,
+          "n_scored": 91,
+          "rival_rule_counts": {
+            "second_nearest": 68,
+            "nearest_other_class": 23,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 91,
+            "chance": 0.34029304029304025,
+            "hit_rate": {
+              "margin_drop": 0.6813186813186813,
+              "shapley": 0.5164835164835165,
+              "integrated_gradients": 0.5714285714285714,
+              "placebo": 0.3076923076923077
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.34102564102564115,
+              "shapley": 0.17619047619047626,
+              "integrated_gradients": 0.23113553113553123,
+              "placebo": -0.032600732600732596
+            }
+          },
+          "event_plus_onset": {
+            "n": 91,
+            "chance": 0.673992673992674,
+            "hit_rate": {
+              "margin_drop": 0.7362637362637363,
+              "shapley": 0.6703296703296703,
+              "integrated_gradients": 0.5164835164835165,
+              "placebo": 0.6483516483516484
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.062271062271062314,
+              "shapley": -0.0036630036630036097,
+              "integrated_gradients": -0.15750915750915745,
+              "placebo": -0.025641025641025602
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 35,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.33809523809523806,
+            "hit_rate": {
+              "margin_drop": 0.47619047619047616,
+              "shapley": 0.5714285714285714,
+              "integrated_gradients": 0.5714285714285714,
+              "placebo": 0.2619047619047619
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.13809523809523816,
+              "shapley": 0.23333333333333334,
+              "integrated_gradients": 0.23333333333333334,
+              "placebo": -0.07619047619047617
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.6714285714285714,
+            "hit_rate": {
+              "margin_drop": 0.6190476190476191,
+              "shapley": 0.5,
+              "integrated_gradients": 0.5238095238095238,
+              "placebo": 0.7142857142857143
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.05238095238095234,
+              "shapley": -0.1714285714285714,
+              "integrated_gradients": -0.1476190476190476,
+              "placebo": 0.04285714285714291
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 91,
+          "n_scored": 91,
+          "rival_rule_counts": {
+            "second_nearest": 60,
+            "nearest_other_class": 31,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 91,
+            "chance": 0.3417582417582417,
+            "hit_rate": {
+              "margin_drop": 0.5274725274725275,
+              "shapley": 0.6593406593406593,
+              "integrated_gradients": 0.6373626373626373,
+              "placebo": 0.37362637362637363
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.18571428571428578,
+              "shapley": 0.3175824175824177,
+              "integrated_gradients": 0.29560439560439566,
+              "placebo": 0.0318681318681319
+            }
+          },
+          "event_plus_onset": {
+            "n": 91,
+            "chance": 0.6725274725274725,
+            "hit_rate": {
+              "margin_drop": 0.6373626373626373,
+              "shapley": 0.5934065934065934,
+              "integrated_gradients": 0.6153846153846154,
+              "placebo": 0.6373626373626373
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.03516483516483512,
+              "shapley": -0.07912087912087906,
+              "integrated_gradients": -0.0571428571428571,
+              "placebo": -0.035164835164835116
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1704,
+    "block_length": 1,
+    "elapsed_s": 72.449,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 36,
+          "n_scored": 36,
+          "rival_rule_counts": {
+            "second_nearest": 29,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 36,
+            "chance": 0.33888888888888896,
+            "hit_rate": {
+              "margin_drop": 0.4722222222222222,
+              "shapley": 0.5277777777777778,
+              "integrated_gradients": 0.4166666666666667,
+              "placebo": 0.3888888888888889
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1333333333333334,
+              "shapley": 0.18888888888888897,
+              "integrated_gradients": 0.0777777777777778,
+              "placebo": 0.05000000000000004
+            }
+          },
+          "event_plus_onset": {
+            "n": 36,
+            "chance": 0.6722222222222223,
+            "hit_rate": {
+              "margin_drop": 0.7222222222222222,
+              "shapley": 0.6944444444444444,
+              "integrated_gradients": 0.6388888888888888,
+              "placebo": 0.6111111111111112
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.05000000000000006,
+              "shapley": 0.022222222222222268,
+              "integrated_gradients": -0.0333333333333333,
+              "placebo": -0.06111111111111107
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 70,
+            "nearest_other_class": 11,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.3374485596707819,
+            "hit_rate": {
+              "margin_drop": 0.5802469135802469,
+              "shapley": 0.48148148148148145,
+              "integrated_gradients": 0.48148148148148145,
+              "placebo": 0.43209876543209874
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.24279835390946508,
+              "shapley": 0.14403292181069963,
+              "integrated_gradients": 0.14403292181069963,
+              "placebo": 0.09465020576131691
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.6674897119341563,
+            "hit_rate": {
+              "margin_drop": 0.691358024691358,
+              "shapley": 0.7407407407407407,
+              "integrated_gradients": 0.7160493827160493,
+              "placebo": 0.6419753086419753
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.0238683127572017,
+              "shapley": 0.07325102880658439,
+              "integrated_gradients": 0.04855967078189305,
+              "placebo": -0.025514403292181007
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 36,
+          "n_scored": 36,
+          "rival_rule_counts": {
+            "second_nearest": 28,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 36,
+            "chance": 0.33888888888888896,
+            "hit_rate": {
+              "margin_drop": 0.3333333333333333,
+              "shapley": 0.3611111111111111,
+              "integrated_gradients": 0.4166666666666667,
+              "placebo": 0.3611111111111111
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.005555555555555516,
+              "shapley": 0.02222222222222227,
+              "integrated_gradients": 0.07777777777777782,
+              "placebo": 0.02222222222222226
+            }
+          },
+          "event_plus_onset": {
+            "n": 36,
+            "chance": 0.6722222222222223,
+            "hit_rate": {
+              "margin_drop": 0.3888888888888889,
+              "shapley": 0.5,
+              "integrated_gradients": 0.5,
+              "placebo": 0.8055555555555556
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.28333333333333327,
+              "shapley": -0.1722222222222222,
+              "integrated_gradients": -0.1722222222222222,
+              "placebo": 0.1333333333333334
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 44,
+            "nearest_other_class": 37,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.3374485596707819,
+            "hit_rate": {
+              "margin_drop": 0.345679012345679,
+              "shapley": 0.5555555555555556,
+              "integrated_gradients": 0.41975308641975306,
+              "placebo": 0.345679012345679
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.008230452674897163,
+              "shapley": 0.21810699588477372,
+              "integrated_gradients": 0.08230452674897124,
+              "placebo": 0.008230452674897163
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.6674897119341563,
+            "hit_rate": {
+              "margin_drop": 0.25925925925925924,
+              "shapley": 0.4074074074074074,
+              "integrated_gradients": 0.2962962962962963,
+              "placebo": 0.6049382716049383
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.40823045267489705,
+              "shapley": -0.26008230452674896,
+              "integrated_gradients": -0.37119341563786,
+              "placebo": -0.06255144032921807
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1705,
+    "block_length": 1,
+    "elapsed_s": 86.157,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 38,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.33798449612403103,
+            "hit_rate": {
+              "margin_drop": 0.8372093023255814,
+              "shapley": 0.6744186046511628,
+              "integrated_gradients": 0.6744186046511628,
+              "placebo": 0.3488372093023256
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.4992248062015505,
+              "shapley": 0.3364341085271318,
+              "integrated_gradients": 0.3364341085271318,
+              "placebo": 0.010852713178294606
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6666666666666667,
+            "hit_rate": {
+              "margin_drop": 0.5581395348837209,
+              "shapley": 0.6976744186046512,
+              "integrated_gradients": 0.6511627906976745,
+              "placebo": 0.6511627906976745
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.10852713178294571,
+              "shapley": 0.03100775193798454,
+              "integrated_gradients": -0.015503875968992222,
+              "placebo": -0.015503875968992213
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 71,
+          "n_scored": 71,
+          "rival_rule_counts": {
+            "second_nearest": 57,
+            "nearest_other_class": 14,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 71,
+            "chance": 0.3492957746478872,
+            "hit_rate": {
+              "margin_drop": 0.5915492957746479,
+              "shapley": 0.5070422535211268,
+              "integrated_gradients": 0.5915492957746479,
+              "placebo": 0.352112676056338
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2422535211267607,
+              "shapley": 0.1577464788732394,
+              "integrated_gradients": 0.24225352112676055,
+              "placebo": 0.002816901408450731
+            }
+          },
+          "event_plus_onset": {
+            "n": 71,
+            "chance": 0.6676056338028167,
+            "hit_rate": {
+              "margin_drop": 0.5774647887323944,
+              "shapley": 0.5492957746478874,
+              "integrated_gradients": 0.6619718309859155,
+              "placebo": 0.647887323943662
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.09014084507042251,
+              "shapley": -0.11830985915492956,
+              "integrated_gradients": -0.005633802816901365,
+              "placebo": -0.01971830985915489
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 30,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.3364341085271318,
+            "hit_rate": {
+              "margin_drop": 0.4418604651162791,
+              "shapley": 0.5581395348837209,
+              "integrated_gradients": 0.5581395348837209,
+              "placebo": 0.3488372093023256
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.10542635658914733,
+              "shapley": 0.22170542635658916,
+              "integrated_gradients": 0.22170542635658919,
+              "placebo": 0.012403100775193836
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6682170542635659,
+            "hit_rate": {
+              "margin_drop": 0.5581395348837209,
+              "shapley": 0.6511627906976745,
+              "integrated_gradients": 0.5813953488372093,
+              "placebo": 0.7674418604651163
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.11007751937984495,
+              "shapley": -0.01705426356589142,
+              "integrated_gradients": -0.08682170542635653,
+              "placebo": 0.09922480620155043
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 71,
+          "n_scored": 71,
+          "rival_rule_counts": {
+            "second_nearest": 55,
+            "nearest_other_class": 16,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 71,
+            "chance": 0.348356807511737,
+            "hit_rate": {
+              "margin_drop": 0.43661971830985913,
+              "shapley": 0.5070422535211268,
+              "integrated_gradients": 0.5352112676056338,
+              "placebo": 0.30985915492957744
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.08826291079812211,
+              "shapley": 0.15868544600938966,
+              "integrated_gradients": 0.18685446009389667,
+              "placebo": -0.03849765258215961
+            }
+          },
+          "event_plus_onset": {
+            "n": 71,
+            "chance": 0.6685446009389668,
+            "hit_rate": {
+              "margin_drop": 0.6619718309859155,
+              "shapley": 0.5915492957746479,
+              "integrated_gradients": 0.676056338028169,
+              "placebo": 0.6901408450704225
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.006572769953051612,
+              "shapley": -0.07699530516431922,
+              "integrated_gradients": 0.007511737089201915,
+              "placebo": 0.021596244131455455
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1706,
+    "block_length": 1,
+    "elapsed_s": 87.7,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 34,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3452991452991454,
+            "hit_rate": {
+              "margin_drop": 0.7692307692307693,
+              "shapley": 0.7692307692307693,
+              "integrated_gradients": 0.6666666666666666,
+              "placebo": 0.41025641025641024
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.42393162393162426,
+              "shapley": 0.42393162393162415,
+              "integrated_gradients": 0.3213675213675214,
+              "placebo": 0.06495726495726498
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6752136752136754,
+            "hit_rate": {
+              "margin_drop": 0.8717948717948718,
+              "shapley": 0.8205128205128205,
+              "integrated_gradients": 0.48717948717948717,
+              "placebo": 0.7435897435897436
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1965811965811966,
+              "shapley": 0.14529914529914534,
+              "integrated_gradients": -0.188034188034188,
+              "placebo": 0.06837606837606841
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 67,
+            "nearest_other_class": 10,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.33593073593073586,
+            "hit_rate": {
+              "margin_drop": 0.6753246753246753,
+              "shapley": 0.7272727272727273,
+              "integrated_gradients": 0.7272727272727273,
+              "placebo": 0.4155844155844156
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.33939393939393947,
+              "shapley": 0.3913419913419915,
+              "integrated_gradients": 0.3913419913419915,
+              "placebo": 0.07965367965367971
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.6718614718614717,
+            "hit_rate": {
+              "margin_drop": 0.6233766233766234,
+              "shapley": 0.6233766233766234,
+              "integrated_gradients": 0.6363636363636364,
+              "placebo": 0.7012987012987013
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.04848484848484847,
+              "shapley": -0.04848484848484844,
+              "integrated_gradients": -0.03549783549783544,
+              "placebo": 0.029437229437229484
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 22,
+            "nearest_other_class": 17,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3401709401709403,
+            "hit_rate": {
+              "margin_drop": 0.358974358974359,
+              "shapley": 0.38461538461538464,
+              "integrated_gradients": 0.38461538461538464,
+              "placebo": 0.3333333333333333
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.018803418803418827,
+              "shapley": 0.044444444444444474,
+              "integrated_gradients": 0.044444444444444474,
+              "placebo": -0.006837606837606805
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6700854700854703,
+            "hit_rate": {
+              "margin_drop": 0.8205128205128205,
+              "shapley": 0.8205128205128205,
+              "integrated_gradients": 0.7435897435897436,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.15042735042735045,
+              "shapley": 0.15042735042735045,
+              "integrated_gradients": 0.07350427350427355,
+              "placebo": -0.0034188034188033867
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 61,
+            "nearest_other_class": 16,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.33593073593073586,
+            "hit_rate": {
+              "margin_drop": 0.2987012987012987,
+              "shapley": 0.4025974025974026,
+              "integrated_gradients": 0.2727272727272727,
+              "placebo": 0.4025974025974026
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.0372294372294372,
+              "shapley": 0.06666666666666672,
+              "integrated_gradients": -0.06320346320346315,
+              "placebo": 0.06666666666666674
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.6718614718614717,
+            "hit_rate": {
+              "margin_drop": 0.8571428571428571,
+              "shapley": 0.8181818181818182,
+              "integrated_gradients": 0.8441558441558441,
+              "placebo": 0.6753246753246753
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.18528138528138538,
+              "shapley": 0.14632034632034638,
+              "integrated_gradients": 0.1722943722943724,
+              "placebo": 0.0034632034632035014
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1707,
+    "block_length": 1,
+    "elapsed_s": 85.238,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 38,
+          "n_scored": 38,
+          "rival_rule_counts": {
+            "second_nearest": 34,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 38,
+            "chance": 0.3333333333333334,
+            "hit_rate": {
+              "margin_drop": 0.7105263157894737,
+              "shapley": 0.7105263157894737,
+              "integrated_gradients": 0.631578947368421,
+              "placebo": 0.2894736842105263
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3771929824561403,
+              "shapley": 0.3771929824561403,
+              "integrated_gradients": 0.2982456140350877,
+              "placebo": -0.043859649122806973
+            }
+          },
+          "event_plus_onset": {
+            "n": 38,
+            "chance": 0.6666666666666669,
+            "hit_rate": {
+              "margin_drop": 0.8157894736842105,
+              "shapley": 0.8421052631578947,
+              "integrated_gradients": 0.6578947368421053,
+              "placebo": 0.7105263157894737
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.14912280701754385,
+              "shapley": 0.17543859649122806,
+              "integrated_gradients": -0.008771929824561372,
+              "placebo": 0.043859649122807064
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 71,
+            "nearest_other_class": 10,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.3366255144032922,
+            "hit_rate": {
+              "margin_drop": 0.8024691358024691,
+              "shapley": 0.7654320987654321,
+              "integrated_gradients": 0.7777777777777778,
+              "placebo": 0.2962962962962963
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.46584362139917707,
+              "shapley": 0.42880658436214003,
+              "integrated_gradients": 0.4411522633744857,
+              "placebo": -0.04032921810699584
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.665843621399177,
+            "hit_rate": {
+              "margin_drop": 0.7530864197530864,
+              "shapley": 0.7777777777777778,
+              "integrated_gradients": 0.7530864197530864,
+              "placebo": 0.6419753086419753
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.08724279835390954,
+              "shapley": 0.11193415637860087,
+              "integrated_gradients": 0.08724279835390955,
+              "placebo": -0.023868312757201603
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 38,
+          "n_scored": 38,
+          "rival_rule_counts": {
+            "second_nearest": 29,
+            "nearest_other_class": 9,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 38,
+            "chance": 0.3333333333333334,
+            "hit_rate": {
+              "margin_drop": 0.3157894736842105,
+              "shapley": 0.3684210526315789,
+              "integrated_gradients": 0.2894736842105263,
+              "placebo": 0.3684210526315789
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.017543859649122768,
+              "shapley": 0.035087719298245654,
+              "integrated_gradients": -0.04385964912280698,
+              "placebo": 0.03508771929824566
+            }
+          },
+          "event_plus_onset": {
+            "n": 38,
+            "chance": 0.6666666666666669,
+            "hit_rate": {
+              "margin_drop": 0.8157894736842105,
+              "shapley": 0.8157894736842105,
+              "integrated_gradients": 0.7894736842105263,
+              "placebo": 0.6842105263157895
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.14912280701754385,
+              "shapley": 0.14912280701754385,
+              "integrated_gradients": 0.12280701754385963,
+              "placebo": 0.017543859649122834
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 62,
+            "nearest_other_class": 19,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.33580246913580253,
+            "hit_rate": {
+              "margin_drop": 0.24691358024691357,
+              "shapley": 0.41975308641975306,
+              "integrated_gradients": 0.35802469135802467,
+              "placebo": 0.4074074074074074
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08888888888888886,
+              "shapley": 0.08395061728395065,
+              "integrated_gradients": 0.022222222222222268,
+              "placebo": 0.07160493827160498
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.6666666666666666,
+            "hit_rate": {
+              "margin_drop": 0.7407407407407407,
+              "shapley": 0.7654320987654321,
+              "integrated_gradients": 0.7777777777777778,
+              "placebo": 0.6296296296296297
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.07407407407407414,
+              "shapley": 0.09876543209876548,
+              "integrated_gradients": 0.11111111111111113,
+              "placebo": -0.03703703703703701
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1708,
+    "block_length": 1,
+    "elapsed_s": 76.162,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 34,
+          "n_scored": 34,
+          "rival_rule_counts": {
+            "second_nearest": 26,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 34,
+            "chance": 0.3352941176470589,
+            "hit_rate": {
+              "margin_drop": 0.29411764705882354,
+              "shapley": 0.47058823529411764,
+              "integrated_gradients": 0.38235294117647056,
+              "placebo": 0.2647058823529412
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.04117647058823526,
+              "shapley": 0.13529411764705884,
+              "integrated_gradients": 0.047058823529411806,
+              "placebo": -0.07058823529411762
+            }
+          },
+          "event_plus_onset": {
+            "n": 34,
+            "chance": 0.6647058823529413,
+            "hit_rate": {
+              "margin_drop": 0.6470588235294118,
+              "shapley": 0.7352941176470589,
+              "integrated_gradients": 0.5588235294117647,
+              "placebo": 0.7352941176470589
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.017647058823529377,
+              "shapley": 0.07058823529411769,
+              "integrated_gradients": -0.10588235294117643,
+              "placebo": 0.07058823529411769
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 63,
+          "n_scored": 63,
+          "rival_rule_counts": {
+            "second_nearest": 49,
+            "nearest_other_class": 14,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 63,
+            "chance": 0.3375661375661374,
+            "hit_rate": {
+              "margin_drop": 0.5238095238095238,
+              "shapley": 0.5873015873015873,
+              "integrated_gradients": 0.4126984126984127,
+              "placebo": 0.36507936507936506
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.18624338624338624,
+              "shapley": 0.24973544973544973,
+              "integrated_gradients": 0.0751322751322752,
+              "placebo": 0.027513227513227555
+            }
+          },
+          "event_plus_onset": {
+            "n": 63,
+            "chance": 0.6687830687830686,
+            "hit_rate": {
+              "margin_drop": 0.7301587301587301,
+              "shapley": 0.7301587301587301,
+              "integrated_gradients": 0.5555555555555556,
+              "placebo": 0.6349206349206349
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.061375661375661424,
+              "shapley": 0.06137566137566142,
+              "integrated_gradients": -0.11322751322751322,
+              "placebo": -0.03386243386243384
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 34,
+          "n_scored": 34,
+          "rival_rule_counts": {
+            "second_nearest": 27,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 34,
+            "chance": 0.3372549019607844,
+            "hit_rate": {
+              "margin_drop": 0.5588235294117647,
+              "shapley": 0.6176470588235294,
+              "integrated_gradients": 0.5882352941176471,
+              "placebo": 0.2647058823529412
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.22156862745098047,
+              "shapley": 0.2803921568627451,
+              "integrated_gradients": 0.25098039215686274,
+              "placebo": -0.07254901960784312
+            }
+          },
+          "event_plus_onset": {
+            "n": 34,
+            "chance": 0.6686274509803922,
+            "hit_rate": {
+              "margin_drop": 0.9117647058823529,
+              "shapley": 0.9117647058823529,
+              "integrated_gradients": 0.8529411764705882,
+              "placebo": 0.8529411764705882
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2431372549019608,
+              "shapley": 0.2431372549019608,
+              "integrated_gradients": 0.1843137254901961,
+              "placebo": 0.1843137254901961
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 63,
+          "n_scored": 63,
+          "rival_rule_counts": {
+            "second_nearest": 46,
+            "nearest_other_class": 17,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 63,
+            "chance": 0.3407407407407406,
+            "hit_rate": {
+              "margin_drop": 0.4603174603174603,
+              "shapley": 0.5873015873015873,
+              "integrated_gradients": 0.6031746031746031,
+              "placebo": 0.31746031746031744
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.11957671957671964,
+              "shapley": 0.24656084656084654,
+              "integrated_gradients": 0.2624338624338624,
+              "placebo": -0.02328042328042325
+            }
+          },
+          "event_plus_onset": {
+            "n": 63,
+            "chance": 0.6687830687830685,
+            "hit_rate": {
+              "margin_drop": 0.9523809523809523,
+              "shapley": 0.9206349206349206,
+              "integrated_gradients": 0.8253968253968254,
+              "placebo": 0.6825396825396826
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2835978835978836,
+              "shapley": 0.251851851851852,
+              "integrated_gradients": 0.1566137566137567,
+              "placebo": 0.013756613756613802
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1709,
+    "block_length": 1,
+    "elapsed_s": 84.211,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 32,
+          "n_scored": 32,
+          "rival_rule_counts": {
+            "second_nearest": 25,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 32,
+            "chance": 0.34375,
+            "hit_rate": {
+              "margin_drop": 0.75,
+              "shapley": 0.78125,
+              "integrated_gradients": 0.71875,
+              "placebo": 0.46875
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.40625000000000006,
+              "shapley": 0.4375,
+              "integrated_gradients": 0.375,
+              "placebo": 0.12500000000000006
+            }
+          },
+          "event_plus_onset": {
+            "n": 32,
+            "chance": 0.6624999999999999,
+            "hit_rate": {
+              "margin_drop": 0.5625,
+              "shapley": 0.6875,
+              "integrated_gradients": 0.65625,
+              "placebo": 0.625
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.09999999999999996,
+              "shapley": 0.025000000000000036,
+              "integrated_gradients": -0.006249999999999971,
+              "placebo": -0.03749999999999998
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 82,
+          "n_scored": 82,
+          "rival_rule_counts": {
+            "second_nearest": 69,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 82,
+            "chance": 0.33983739837398375,
+            "hit_rate": {
+              "margin_drop": 0.6585365853658537,
+              "shapley": 0.7195121951219512,
+              "integrated_gradients": 0.6097560975609756,
+              "placebo": 0.3902439024390244
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.31869918699187,
+              "shapley": 0.37967479674796767,
+              "integrated_gradients": 0.26991869918699196,
+              "placebo": 0.0504065040650407
+            }
+          },
+          "event_plus_onset": {
+            "n": 82,
+            "chance": 0.6699186991869919,
+            "hit_rate": {
+              "margin_drop": 0.5121951219512195,
+              "shapley": 0.6829268292682927,
+              "integrated_gradients": 0.6707317073170732,
+              "placebo": 0.7073170731707317
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.15772357723577232,
+              "shapley": 0.01300813008130084,
+              "integrated_gradients": 0.000813008130081344,
+              "placebo": 0.03739837398373988
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 32,
+          "n_scored": 32,
+          "rival_rule_counts": {
+            "second_nearest": 19,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 32,
+            "chance": 0.3416666666666667,
+            "hit_rate": {
+              "margin_drop": 0.59375,
+              "shapley": 0.6875,
+              "integrated_gradients": 0.8125,
+              "placebo": 0.1875
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2520833333333334,
+              "shapley": 0.34583333333333344,
+              "integrated_gradients": 0.47083333333333344,
+              "placebo": -0.15416666666666665
+            }
+          },
+          "event_plus_onset": {
+            "n": 32,
+            "chance": 0.6583333333333332,
+            "hit_rate": {
+              "margin_drop": 0.4375,
+              "shapley": 0.5,
+              "integrated_gradients": 0.46875,
+              "placebo": 0.65625
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.22083333333333327,
+              "shapley": -0.15833333333333333,
+              "integrated_gradients": -0.18958333333333333,
+              "placebo": -0.0020833333333332774
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 82,
+          "n_scored": 82,
+          "rival_rule_counts": {
+            "second_nearest": 62,
+            "nearest_other_class": 20,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 82,
+            "chance": 0.3382113821138211,
+            "hit_rate": {
+              "margin_drop": 0.6097560975609756,
+              "shapley": 0.6951219512195121,
+              "integrated_gradients": 0.6463414634146342,
+              "placebo": 0.36585365853658536
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2715447154471545,
+              "shapley": 0.3569105691056912,
+              "integrated_gradients": 0.30813008130081315,
+              "placebo": 0.027642276422764275
+            }
+          },
+          "event_plus_onset": {
+            "n": 82,
+            "chance": 0.6739837398373983,
+            "hit_rate": {
+              "margin_drop": 0.5,
+              "shapley": 0.5609756097560976,
+              "integrated_gradients": 0.5487804878048781,
+              "placebo": 0.6951219512195121
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.17398373983739832,
+              "shapley": -0.11300813008130076,
+              "integrated_gradients": -0.12520325203252025,
+              "placebo": 0.021138211382113865
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1710,
+    "block_length": 1,
+    "elapsed_s": 89.956,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 33,
+          "n_scored": 33,
+          "rival_rule_counts": {
+            "second_nearest": 23,
+            "nearest_other_class": 10,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 33,
+            "chance": 0.34141414141414145,
+            "hit_rate": {
+              "margin_drop": 0.5151515151515151,
+              "shapley": 0.5757575757575758,
+              "integrated_gradients": 0.5151515151515151,
+              "placebo": 0.3333333333333333
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1737373737373738,
+              "shapley": 0.23434343434343438,
+              "integrated_gradients": 0.1737373737373738,
+              "placebo": -0.008080808080808041
+            }
+          },
+          "event_plus_onset": {
+            "n": 33,
+            "chance": 0.6767676767676767,
+            "hit_rate": {
+              "margin_drop": 0.7878787878787878,
+              "shapley": 0.7878787878787878,
+              "integrated_gradients": 0.6060606060606061,
+              "placebo": 0.8484848484848485
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.11111111111111115,
+              "shapley": 0.11111111111111115,
+              "integrated_gradients": -0.07070707070707066,
+              "placebo": 0.1717171717171717
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 90,
+          "n_scored": 90,
+          "rival_rule_counts": {
+            "second_nearest": 69,
+            "nearest_other_class": 21,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 90,
+            "chance": 0.3422222222222222,
+            "hit_rate": {
+              "margin_drop": 0.5555555555555556,
+              "shapley": 0.5222222222222223,
+              "integrated_gradients": 0.4666666666666667,
+              "placebo": 0.37777777777777777
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.21333333333333337,
+              "shapley": 0.18000000000000002,
+              "integrated_gradients": 0.12444444444444448,
+              "placebo": 0.03555555555555559
+            }
+          },
+          "event_plus_onset": {
+            "n": 90,
+            "chance": 0.6711111111111112,
+            "hit_rate": {
+              "margin_drop": 0.7111111111111111,
+              "shapley": 0.7333333333333333,
+              "integrated_gradients": 0.5444444444444444,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.04000000000000004,
+              "shapley": 0.062222222222222255,
+              "integrated_gradients": -0.12666666666666662,
+              "placebo": -0.004444444444444397
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 33,
+          "n_scored": 33,
+          "rival_rule_counts": {
+            "second_nearest": 13,
+            "nearest_other_class": 20,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 33,
+            "chance": 0.34545454545454546,
+            "hit_rate": {
+              "margin_drop": 0.21212121212121213,
+              "shapley": 0.30303030303030304,
+              "integrated_gradients": 0.30303030303030304,
+              "placebo": 0.36363636363636365
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.1333333333333333,
+              "shapley": -0.042424242424242385,
+              "integrated_gradients": -0.042424242424242385,
+              "placebo": 0.018181818181818205
+            }
+          },
+          "event_plus_onset": {
+            "n": 33,
+            "chance": 0.6787878787878788,
+            "hit_rate": {
+              "margin_drop": 0.8787878787878788,
+              "shapley": 0.8787878787878788,
+              "integrated_gradients": 0.8181818181818182,
+              "placebo": 0.7272727272727273
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2,
+              "shapley": 0.2,
+              "integrated_gradients": 0.1393939393939394,
+              "placebo": 0.0484848484848485
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 90,
+          "n_scored": 90,
+          "rival_rule_counts": {
+            "second_nearest": 48,
+            "nearest_other_class": 42,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 90,
+            "chance": 0.3422222222222222,
+            "hit_rate": {
+              "margin_drop": 0.2222222222222222,
+              "shapley": 0.2111111111111111,
+              "integrated_gradients": 0.25555555555555554,
+              "placebo": 0.36666666666666664
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.11999999999999998,
+              "shapley": -0.13111111111111107,
+              "integrated_gradients": -0.0866666666666666,
+              "placebo": 0.024444444444444487
+            }
+          },
+          "event_plus_onset": {
+            "n": 90,
+            "chance": 0.6711111111111112,
+            "hit_rate": {
+              "margin_drop": 0.8333333333333334,
+              "shapley": 0.8333333333333334,
+              "integrated_gradients": 0.7888888888888889,
+              "placebo": 0.6888888888888889
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1622222222222223,
+              "shapley": 0.16222222222222232,
+              "integrated_gradients": 0.11777777777777783,
+              "placebo": 0.017777777777777823
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1711,
+    "block_length": 1,
+    "elapsed_s": 86.982,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 37,
+            "nearest_other_class": 6,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.34031007751937986,
+            "hit_rate": {
+              "margin_drop": 0.6511627906976745,
+              "shapley": 0.6744186046511628,
+              "integrated_gradients": 0.6511627906976745,
+              "placebo": 0.37209302325581395
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3108527131782946,
+              "shapley": 0.33410852713178296,
+              "integrated_gradients": 0.3108527131782946,
+              "placebo": 0.03178294573643415
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6713178294573644,
+            "hit_rate": {
+              "margin_drop": 0.7209302325581395,
+              "shapley": 0.6511627906976745,
+              "integrated_gradients": 0.4418604651162791,
+              "placebo": 0.7209302325581395
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.049612403100775235,
+              "shapley": -0.020155038759689884,
+              "integrated_gradients": -0.2294573643410852,
+              "placebo": 0.04961240310077524
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 76,
+          "n_scored": 76,
+          "rival_rule_counts": {
+            "second_nearest": 68,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 76,
+            "chance": 0.3447368421052632,
+            "hit_rate": {
+              "margin_drop": 0.5921052631578947,
+              "shapley": 0.7105263157894737,
+              "integrated_gradients": 0.618421052631579,
+              "placebo": 0.2894736842105263
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.24736842105263168,
+              "shapley": 0.3657894736842106,
+              "integrated_gradients": 0.2736842105263159,
+              "placebo": -0.05526315789473681
+            }
+          },
+          "event_plus_onset": {
+            "n": 76,
+            "chance": 0.6657894736842106,
+            "hit_rate": {
+              "margin_drop": 0.6842105263157895,
+              "shapley": 0.7631578947368421,
+              "integrated_gradients": 0.6052631578947368,
+              "placebo": 0.6842105263157895
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.018421052631578994,
+              "shapley": 0.09736842105263162,
+              "integrated_gradients": -0.06052631578947364,
+              "placebo": 0.018421052631578977
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 40,
+            "nearest_other_class": 3,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.34031007751937986,
+            "hit_rate": {
+              "margin_drop": 0.5813953488372093,
+              "shapley": 0.6046511627906976,
+              "integrated_gradients": 0.5348837209302325,
+              "placebo": 0.37209302325581395
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.24108527131782947,
+              "shapley": 0.2643410852713178,
+              "integrated_gradients": 0.19457364341085273,
+              "placebo": 0.031782945736434164
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6713178294573644,
+            "hit_rate": {
+              "margin_drop": 0.6744186046511628,
+              "shapley": 0.7906976744186046,
+              "integrated_gradients": 0.5813953488372093,
+              "placebo": 0.5116279069767442
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.0031007751937984903,
+              "shapley": 0.11937984496124032,
+              "integrated_gradients": -0.089922480620155,
+              "placebo": -0.15968992248062014
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 76,
+          "n_scored": 76,
+          "rival_rule_counts": {
+            "second_nearest": 67,
+            "nearest_other_class": 9,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 76,
+            "chance": 0.3429824561403509,
+            "hit_rate": {
+              "margin_drop": 0.4868421052631579,
+              "shapley": 0.5657894736842105,
+              "integrated_gradients": 0.5394736842105263,
+              "placebo": 0.23684210526315788
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.14385964912280702,
+              "shapley": 0.22280701754385976,
+              "integrated_gradients": 0.19649122807017544,
+              "placebo": -0.10614035087719298
+            }
+          },
+          "event_plus_onset": {
+            "n": 76,
+            "chance": 0.6649122807017543,
+            "hit_rate": {
+              "margin_drop": 0.7236842105263158,
+              "shapley": 0.8421052631578947,
+              "integrated_gradients": 0.8026315789473685,
+              "placebo": 0.7236842105263158
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.058771929824561454,
+              "shapley": 0.17719298245614043,
+              "integrated_gradients": 0.1377192982456141,
+              "placebo": 0.05877192982456143
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1712,
+    "block_length": 1,
+    "elapsed_s": 78.309,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 25,
+            "nearest_other_class": 14,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3367521367521369,
+            "hit_rate": {
+              "margin_drop": 0.6410256410256411,
+              "shapley": 0.5128205128205128,
+              "integrated_gradients": 0.6410256410256411,
+              "placebo": 0.46153846153846156
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.30427350427350425,
+              "shapley": 0.17606837606837614,
+              "integrated_gradients": 0.30427350427350425,
+              "placebo": 0.12478632478632487
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6735042735042738,
+            "hit_rate": {
+              "margin_drop": 0.6923076923076923,
+              "shapley": 0.717948717948718,
+              "integrated_gradients": 0.6923076923076923,
+              "placebo": 0.7435897435897436
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.01880341880341884,
+              "shapley": 0.04444444444444448,
+              "integrated_gradients": 0.018803418803418837,
+              "placebo": 0.07008547008547013
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 85,
+          "n_scored": 85,
+          "rival_rule_counts": {
+            "second_nearest": 72,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 85,
+            "chance": 0.3380392156862745,
+            "hit_rate": {
+              "margin_drop": 0.611764705882353,
+              "shapley": 0.6235294117647059,
+              "integrated_gradients": 0.6235294117647059,
+              "placebo": 0.3058823529411765
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.27372549019607856,
+              "shapley": 0.2854901960784315,
+              "integrated_gradients": 0.2854901960784315,
+              "placebo": -0.032156862745098005
+            }
+          },
+          "event_plus_onset": {
+            "n": 85,
+            "chance": 0.6737254901960783,
+            "hit_rate": {
+              "margin_drop": 0.6352941176470588,
+              "shapley": 0.6941176470588235,
+              "integrated_gradients": 0.611764705882353,
+              "placebo": 0.7411764705882353
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.038431372549019564,
+              "shapley": 0.02039215686274514,
+              "integrated_gradients": -0.06196078431372547,
+              "placebo": 0.06745098039215688
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 27,
+            "nearest_other_class": 12,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3350427350427352,
+            "hit_rate": {
+              "margin_drop": 0.3333333333333333,
+              "shapley": 0.2564102564102564,
+              "integrated_gradients": 0.46153846153846156,
+              "placebo": 0.28205128205128205
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.001709401709401669,
+              "shapley": -0.07863247863247863,
+              "integrated_gradients": 0.1264957264957266,
+              "placebo": -0.05299145299145298
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6700854700854704,
+            "hit_rate": {
+              "margin_drop": 0.3333333333333333,
+              "shapley": 0.5384615384615384,
+              "integrated_gradients": 0.6410256410256411,
+              "placebo": 0.5641025641025641
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.3367521367521366,
+              "shapley": -0.1316239316239316,
+              "integrated_gradients": -0.029059829059829012,
+              "placebo": -0.10598290598290593
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 85,
+          "n_scored": 85,
+          "rival_rule_counts": {
+            "second_nearest": 66,
+            "nearest_other_class": 19,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 85,
+            "chance": 0.3388235294117647,
+            "hit_rate": {
+              "margin_drop": 0.3176470588235294,
+              "shapley": 0.24705882352941178,
+              "integrated_gradients": 0.43529411764705883,
+              "placebo": 0.3764705882352941
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.02117647058823525,
+              "shapley": -0.0917647058823529,
+              "integrated_gradients": 0.09647058823529409,
+              "placebo": 0.03764705882352944
+            }
+          },
+          "event_plus_onset": {
+            "n": 85,
+            "chance": 0.6705882352941176,
+            "hit_rate": {
+              "margin_drop": 0.3764705882352941,
+              "shapley": 0.47058823529411764,
+              "integrated_gradients": 0.5882352941176471,
+              "placebo": 0.6470588235294118
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.2941176470588236,
+              "shapley": -0.19999999999999996,
+              "integrated_gradients": -0.08235294117647056,
+              "placebo": -0.023529411764705827
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1713,
+    "block_length": 1,
+    "elapsed_s": 92.659,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 40,
+            "nearest_other_class": 2,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.33968253968253964,
+            "hit_rate": {
+              "margin_drop": 0.6904761904761905,
+              "shapley": 0.6190476190476191,
+              "integrated_gradients": 0.7380952380952381,
+              "placebo": 0.40476190476190477
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3507936507936509,
+              "shapley": 0.27936507936507937,
+              "integrated_gradients": 0.3984126984126985,
+              "placebo": 0.06507936507936513
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.6698412698412698,
+            "hit_rate": {
+              "margin_drop": 0.6904761904761905,
+              "shapley": 0.6428571428571429,
+              "integrated_gradients": 0.6190476190476191,
+              "placebo": 0.6428571428571429
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.020634920634920683,
+              "shapley": -0.02698412698412695,
+              "integrated_gradients": -0.05079365079365076,
+              "placebo": -0.02698412698412694
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 94,
+          "n_scored": 94,
+          "rival_rule_counts": {
+            "second_nearest": 79,
+            "nearest_other_class": 15,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 94,
+            "chance": 0.3397163120567376,
+            "hit_rate": {
+              "margin_drop": 0.6382978723404256,
+              "shapley": 0.6063829787234043,
+              "integrated_gradients": 0.6808510638297872,
+              "placebo": 0.4148936170212766
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2985815602836881,
+              "shapley": 0.2666666666666668,
+              "integrated_gradients": 0.34113475177304975,
+              "placebo": 0.07517730496453903
+            }
+          },
+          "event_plus_onset": {
+            "n": 94,
+            "chance": 0.6751773049645389,
+            "hit_rate": {
+              "margin_drop": 0.6808510638297872,
+              "shapley": 0.7021276595744681,
+              "integrated_gradients": 0.6170212765957447,
+              "placebo": 0.6382978723404256
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.005673758865248281,
+              "shapley": 0.026950354609929138,
+              "integrated_gradients": -0.05815602836879432,
+              "placebo": -0.03687943262411343
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 30,
+            "nearest_other_class": 12,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.33968253968253964,
+            "hit_rate": {
+              "margin_drop": 0.2619047619047619,
+              "shapley": 0.30952380952380953,
+              "integrated_gradients": 0.5476190476190477,
+              "placebo": 0.38095238095238093
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.07777777777777774,
+              "shapley": -0.030158730158730124,
+              "integrated_gradients": 0.20793650793650795,
+              "placebo": 0.04126984126984131
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.6698412698412698,
+            "hit_rate": {
+              "margin_drop": 0.7380952380952381,
+              "shapley": 0.8571428571428571,
+              "integrated_gradients": 0.6666666666666666,
+              "placebo": 0.7857142857142857
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.0682539682539683,
+              "shapley": 0.18730158730158739,
+              "integrated_gradients": -0.0031746031746031265,
+              "placebo": 0.11587301587301588
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 94,
+          "n_scored": 94,
+          "rival_rule_counts": {
+            "second_nearest": 57,
+            "nearest_other_class": 37,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 94,
+            "chance": 0.3397163120567376,
+            "hit_rate": {
+              "margin_drop": 0.22340425531914893,
+              "shapley": 0.2872340425531915,
+              "integrated_gradients": 0.5,
+              "placebo": 0.425531914893617
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.11631205673758865,
+              "shapley": -0.052482269503546036,
+              "integrated_gradients": 0.16028368794326242,
+              "placebo": 0.08581560283687945
+            }
+          },
+          "event_plus_onset": {
+            "n": 94,
+            "chance": 0.6751773049645389,
+            "hit_rate": {
+              "margin_drop": 0.8723404255319149,
+              "shapley": 0.8936170212765957,
+              "integrated_gradients": 0.6808510638297872,
+              "placebo": 0.5851063829787234
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.19716312056737587,
+              "shapley": 0.21843971631205675,
+              "integrated_gradients": 0.005673758865248291,
+              "placebo": -0.09007092198581552
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1714,
+    "block_length": 1,
+    "elapsed_s": 83.411,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 33,
+          "n_scored": 33,
+          "rival_rule_counts": {
+            "second_nearest": 29,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 33,
+            "chance": 0.34141414141414145,
+            "hit_rate": {
+              "margin_drop": 0.6060606060606061,
+              "shapley": 0.696969696969697,
+              "integrated_gradients": 0.5757575757575758,
+              "placebo": 0.21212121212121213
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2646464646464647,
+              "shapley": 0.3555555555555556,
+              "integrated_gradients": 0.23434343434343438,
+              "placebo": -0.12929292929292927
+            }
+          },
+          "event_plus_onset": {
+            "n": 33,
+            "chance": 0.6767676767676767,
+            "hit_rate": {
+              "margin_drop": 0.6363636363636364,
+              "shapley": 0.7878787878787878,
+              "integrated_gradients": 0.7575757575757576,
+              "placebo": 0.696969696969697
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.04040404040404038,
+              "shapley": 0.11111111111111115,
+              "integrated_gradients": 0.08080808080808084,
+              "placebo": 0.02020202020202023
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 73,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.3444444444444445,
+            "hit_rate": {
+              "margin_drop": 0.5432098765432098,
+              "shapley": 0.5432098765432098,
+              "integrated_gradients": 0.5925925925925926,
+              "placebo": 0.35802469135802467
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1987654320987655,
+              "shapley": 0.1987654320987655,
+              "integrated_gradients": 0.2481481481481482,
+              "placebo": 0.013580246913580282
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.6765432098765432,
+            "hit_rate": {
+              "margin_drop": 0.6049382716049383,
+              "shapley": 0.7654320987654321,
+              "integrated_gradients": 0.7407407407407407,
+              "placebo": 0.7283950617283951
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.0716049382716049,
+              "shapley": 0.08888888888888893,
+              "integrated_gradients": 0.06419753086419758,
+              "placebo": 0.0518518518518519
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 33,
+          "n_scored": 33,
+          "rival_rule_counts": {
+            "second_nearest": 25,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 33,
+            "chance": 0.34141414141414145,
+            "hit_rate": {
+              "margin_drop": 0.36363636363636365,
+              "shapley": 0.3939393939393939,
+              "integrated_gradients": 0.7575757575757576,
+              "placebo": 0.3939393939393939
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.02222222222222225,
+              "shapley": 0.052525252525252565,
+              "integrated_gradients": 0.41616161616161623,
+              "placebo": 0.05252525252525255
+            }
+          },
+          "event_plus_onset": {
+            "n": 33,
+            "chance": 0.6767676767676767,
+            "hit_rate": {
+              "margin_drop": 0.42424242424242425,
+              "shapley": 0.3939393939393939,
+              "integrated_gradients": 0.45454545454545453,
+              "placebo": 0.6363636363636364
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.25252525252525254,
+              "shapley": -0.2828282828282828,
+              "integrated_gradients": -0.22222222222222218,
+              "placebo": -0.04040404040404038
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 81,
+          "n_scored": 81,
+          "rival_rule_counts": {
+            "second_nearest": 64,
+            "nearest_other_class": 17,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 81,
+            "chance": 0.3444444444444445,
+            "hit_rate": {
+              "margin_drop": 0.4567901234567901,
+              "shapley": 0.41975308641975306,
+              "integrated_gradients": 0.6296296296296297,
+              "placebo": 0.345679012345679
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.11234567901234571,
+              "shapley": 0.07530864197530869,
+              "integrated_gradients": 0.28518518518518526,
+              "placebo": 0.001234567901234595
+            }
+          },
+          "event_plus_onset": {
+            "n": 81,
+            "chance": 0.6790123456790123,
+            "hit_rate": {
+              "margin_drop": 0.49382716049382713,
+              "shapley": 0.48148148148148145,
+              "integrated_gradients": 0.5679012345679012,
+              "placebo": 0.5802469135802469
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.18518518518518515,
+              "shapley": -0.1975308641975308,
+              "integrated_gradients": -0.11111111111111105,
+              "placebo": -0.09876543209876537
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1715,
+    "block_length": 1,
+    "elapsed_s": 81.584,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 29,
+          "n_scored": 29,
+          "rival_rule_counts": {
+            "second_nearest": 23,
+            "nearest_other_class": 6,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 29,
+            "chance": 0.3402298850574713,
+            "hit_rate": {
+              "margin_drop": 0.7586206896551724,
+              "shapley": 0.5862068965517241,
+              "integrated_gradients": 0.7241379310344828,
+              "placebo": 0.3793103448275862
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.41839080459770106,
+              "shapley": 0.24597701149425294,
+              "integrated_gradients": 0.3839080459770114,
+              "placebo": 0.03908045977011497
+            }
+          },
+          "event_plus_onset": {
+            "n": 29,
+            "chance": 0.6735632183908048,
+            "hit_rate": {
+              "margin_drop": 0.7586206896551724,
+              "shapley": 0.7586206896551724,
+              "integrated_gradients": 0.8275862068965517,
+              "placebo": 0.6551724137931034
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.08505747126436787,
+              "shapley": 0.08505747126436787,
+              "integrated_gradients": 0.15402298850574717,
+              "placebo": -0.018390804597701118
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 83,
+          "n_scored": 83,
+          "rival_rule_counts": {
+            "second_nearest": 78,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 83,
+            "chance": 0.3389558232931727,
+            "hit_rate": {
+              "margin_drop": 0.6746987951807228,
+              "shapley": 0.5903614457831325,
+              "integrated_gradients": 0.6144578313253012,
+              "placebo": 0.3132530120481928
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3357429718875503,
+              "shapley": 0.25140562248995996,
+              "integrated_gradients": 0.27550200803212854,
+              "placebo": -0.025702811244979903
+            }
+          },
+          "event_plus_onset": {
+            "n": 83,
+            "chance": 0.6682730923694779,
+            "hit_rate": {
+              "margin_drop": 0.7469879518072289,
+              "shapley": 0.6987951807228916,
+              "integrated_gradients": 0.8072289156626506,
+              "placebo": 0.6746987951807228
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.07871485943775103,
+              "shapley": 0.030522088353413707,
+              "integrated_gradients": 0.13895582329317274,
+              "placebo": 0.006425702811245038
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 29,
+          "n_scored": 29,
+          "rival_rule_counts": {
+            "second_nearest": 23,
+            "nearest_other_class": 6,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 29,
+            "chance": 0.3402298850574713,
+            "hit_rate": {
+              "margin_drop": 0.3793103448275862,
+              "shapley": 0.4482758620689655,
+              "integrated_gradients": 0.6896551724137931,
+              "placebo": 0.3448275862068966
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.03908045977011496,
+              "shapley": 0.10804597701149428,
+              "integrated_gradients": 0.34942528735632183,
+              "placebo": 0.004597701149425323
+            }
+          },
+          "event_plus_onset": {
+            "n": 29,
+            "chance": 0.6735632183908048,
+            "hit_rate": {
+              "margin_drop": 0.7241379310344828,
+              "shapley": 0.7241379310344828,
+              "integrated_gradients": 0.5862068965517241,
+              "placebo": 0.6206896551724138
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.05057471264367818,
+              "shapley": 0.05057471264367818,
+              "integrated_gradients": -0.08735632183908043,
+              "placebo": -0.052873563218390755
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 83,
+          "n_scored": 83,
+          "rival_rule_counts": {
+            "second_nearest": 72,
+            "nearest_other_class": 11,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 83,
+            "chance": 0.3357429718875502,
+            "hit_rate": {
+              "margin_drop": 0.4578313253012048,
+              "shapley": 0.4457831325301205,
+              "integrated_gradients": 0.5421686746987951,
+              "placebo": 0.3373493975903614
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.12208835341365465,
+              "shapley": 0.1100401606425703,
+              "integrated_gradients": 0.20642570281124506,
+              "placebo": 0.0016064257028112889
+            }
+          },
+          "event_plus_onset": {
+            "n": 83,
+            "chance": 0.6690763052208835,
+            "hit_rate": {
+              "margin_drop": 0.6626506024096386,
+              "shapley": 0.5662650602409639,
+              "integrated_gradients": 0.6506024096385542,
+              "placebo": 0.6746987951807228
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.006425702811244929,
+              "shapley": -0.10281124497991961,
+              "integrated_gradients": -0.018473895582329248,
+              "placebo": 0.005622489959839413
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1716,
+    "block_length": 1,
+    "elapsed_s": 74.432,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 37,
+            "nearest_other_class": 2,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3384615384615386,
+            "hit_rate": {
+              "margin_drop": 0.5641025641025641,
+              "shapley": 0.6410256410256411,
+              "integrated_gradients": 0.5897435897435898,
+              "placebo": 0.2564102564102564
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.22564102564102562,
+              "shapley": 0.30256410256410254,
+              "integrated_gradients": 0.2512820512820513,
+              "placebo": -0.08205128205128201
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6769230769230772,
+            "hit_rate": {
+              "margin_drop": 0.6666666666666666,
+              "shapley": 0.6666666666666666,
+              "integrated_gradients": 0.5128205128205128,
+              "placebo": 0.7692307692307693
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.010256410256410223,
+              "shapley": -0.01025641025641022,
+              "integrated_gradients": -0.1641025641025641,
+              "placebo": 0.09230769230769235
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 82,
+          "n_scored": 82,
+          "rival_rule_counts": {
+            "second_nearest": 58,
+            "nearest_other_class": 24,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 82,
+            "chance": 0.34146341463414637,
+            "hit_rate": {
+              "margin_drop": 0.524390243902439,
+              "shapley": 0.5609756097560976,
+              "integrated_gradients": 0.47560975609756095,
+              "placebo": 0.36585365853658536
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1829268292682927,
+              "shapley": 0.2195121951219513,
+              "integrated_gradients": 0.13414634146341464,
+              "placebo": 0.024390243902439056
+            }
+          },
+          "event_plus_onset": {
+            "n": 82,
+            "chance": 0.6707317073170732,
+            "hit_rate": {
+              "margin_drop": 0.5853658536585366,
+              "shapley": 0.6341463414634146,
+              "integrated_gradients": 0.45121951219512196,
+              "placebo": 0.6585365853658537
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08536585365853654,
+              "shapley": -0.036585365853658486,
+              "integrated_gradients": -0.21951219512195116,
+              "placebo": -0.012195121951219473
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 39,
+          "n_scored": 39,
+          "rival_rule_counts": {
+            "second_nearest": 35,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 39,
+            "chance": 0.3367521367521369,
+            "hit_rate": {
+              "margin_drop": 0.7435897435897436,
+              "shapley": 0.6923076923076923,
+              "integrated_gradients": 0.7435897435897436,
+              "placebo": 0.38461538461538464
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.4068376068376068,
+              "shapley": 0.3555555555555555,
+              "integrated_gradients": 0.4068376068376068,
+              "placebo": 0.04786324786324788
+            }
+          },
+          "event_plus_onset": {
+            "n": 39,
+            "chance": 0.6735042735042738,
+            "hit_rate": {
+              "margin_drop": 0.7692307692307693,
+              "shapley": 0.8974358974358975,
+              "integrated_gradients": 0.9230769230769231,
+              "placebo": 0.8205128205128205
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.09572649572649579,
+              "shapley": 0.223931623931624,
+              "integrated_gradients": 0.24957264957264969,
+              "placebo": 0.147008547008547
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 82,
+          "n_scored": 82,
+          "rival_rule_counts": {
+            "second_nearest": 77,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 82,
+            "chance": 0.34146341463414637,
+            "hit_rate": {
+              "margin_drop": 0.6585365853658537,
+              "shapley": 0.6951219512195121,
+              "integrated_gradients": 0.6707317073170732,
+              "placebo": 0.23170731707317074
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3170731707317074,
+              "shapley": 0.35365853658536595,
+              "integrated_gradients": 0.3292682926829269,
+              "placebo": -0.10975609756097561
+            }
+          },
+          "event_plus_onset": {
+            "n": 82,
+            "chance": 0.673170731707317,
+            "hit_rate": {
+              "margin_drop": 0.8414634146341463,
+              "shapley": 0.8292682926829268,
+              "integrated_gradients": 0.8292682926829268,
+              "placebo": 0.6829268292682927
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1682926829268293,
+              "shapley": 0.15609756097560984,
+              "integrated_gradients": 0.15609756097560984,
+              "placebo": 0.00975609756097567
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1717,
+    "block_length": 1,
+    "elapsed_s": 80.715,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 46,
+          "n_scored": 46,
+          "rival_rule_counts": {
+            "second_nearest": 40,
+            "nearest_other_class": 6,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 46,
+            "chance": 0.33478260869565224,
+            "hit_rate": {
+              "margin_drop": 0.6086956521739131,
+              "shapley": 0.5652173913043478,
+              "integrated_gradients": 0.5652173913043478,
+              "placebo": 0.2608695652173913
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.27391304347826084,
+              "shapley": 0.2304347826086956,
+              "integrated_gradients": 0.2304347826086956,
+              "placebo": -0.07391304347826085
+            }
+          },
+          "event_plus_onset": {
+            "n": 46,
+            "chance": 0.6695652173913045,
+            "hit_rate": {
+              "margin_drop": 0.5869565217391305,
+              "shapley": 0.6086956521739131,
+              "integrated_gradients": 0.6521739130434783,
+              "placebo": 0.6739130434782609
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08260869565217387,
+              "shapley": -0.06086956521739125,
+              "integrated_gradients": -0.017391304347826028,
+              "placebo": 0.004347826086956569
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 66,
+            "nearest_other_class": 12,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3384615384615384,
+            "hit_rate": {
+              "margin_drop": 0.5769230769230769,
+              "shapley": 0.6153846153846154,
+              "integrated_gradients": 0.5897435897435898,
+              "placebo": 0.44871794871794873
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.23846153846153856,
+              "shapley": 0.2769230769230771,
+              "integrated_gradients": 0.25128205128205144,
+              "placebo": 0.11025641025641032
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.664102564102564,
+            "hit_rate": {
+              "margin_drop": 0.6538461538461539,
+              "shapley": 0.6794871794871795,
+              "integrated_gradients": 0.6923076923076923,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.010256410256410217,
+              "shapley": 0.015384615384615436,
+              "integrated_gradients": 0.028205128205128265,
+              "placebo": 0.0025641025641026036
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 46,
+          "n_scored": 46,
+          "rival_rule_counts": {
+            "second_nearest": 33,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 46,
+            "chance": 0.33478260869565224,
+            "hit_rate": {
+              "margin_drop": 0.32608695652173914,
+              "shapley": 0.3695652173913043,
+              "integrated_gradients": 0.45652173913043476,
+              "placebo": 0.1956521739130435
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.008695652173913014,
+              "shapley": 0.03478260869565221,
+              "integrated_gradients": 0.12173913043478266,
+              "placebo": -0.13913043478260861
+            }
+          },
+          "event_plus_onset": {
+            "n": 46,
+            "chance": 0.6695652173913045,
+            "hit_rate": {
+              "margin_drop": 0.5,
+              "shapley": 0.45652173913043476,
+              "integrated_gradients": 0.5869565217391305,
+              "placebo": 0.6304347826086957
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.1695652173913043,
+              "shapley": -0.21304347826086942,
+              "integrated_gradients": -0.0826086956521739,
+              "placebo": -0.039130434782608664
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 48,
+            "nearest_other_class": 30,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3401709401709401,
+            "hit_rate": {
+              "margin_drop": 0.3717948717948718,
+              "shapley": 0.5,
+              "integrated_gradients": 0.5641025641025641,
+              "placebo": 0.3717948717948718
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.03162393162393165,
+              "shapley": 0.15982905982905984,
+              "integrated_gradients": 0.22393162393162408,
+              "placebo": 0.031623931623931664
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6675213675213674,
+            "hit_rate": {
+              "margin_drop": 0.5128205128205128,
+              "shapley": 0.5256410256410257,
+              "integrated_gradients": 0.6538461538461539,
+              "placebo": 0.7307692307692307
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.1547008547008546,
+              "shapley": -0.1418803418803418,
+              "integrated_gradients": -0.01367521367521364,
+              "placebo": 0.06324786324786326
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1718,
+    "block_length": 1,
+    "elapsed_s": 63.29,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 35,
+          "n_scored": 35,
+          "rival_rule_counts": {
+            "second_nearest": 26,
+            "nearest_other_class": 9,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 35,
+            "chance": 0.3438095238095238,
+            "hit_rate": {
+              "margin_drop": 0.5714285714285714,
+              "shapley": 0.6,
+              "integrated_gradients": 0.6571428571428571,
+              "placebo": 0.42857142857142855
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2276190476190477,
+              "shapley": 0.2561904761904762,
+              "integrated_gradients": 0.31333333333333335,
+              "placebo": 0.08476190476190477
+            }
+          },
+          "event_plus_onset": {
+            "n": 35,
+            "chance": 0.6804761904761905,
+            "hit_rate": {
+              "margin_drop": 0.6,
+              "shapley": 0.7142857142857143,
+              "integrated_gradients": 0.6285714285714286,
+              "placebo": 0.6
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08047619047619044,
+              "shapley": 0.033809523809523845,
+              "integrated_gradients": -0.05190476190476186,
+              "placebo": -0.08047619047619044
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 67,
+          "n_scored": 67,
+          "rival_rule_counts": {
+            "second_nearest": 43,
+            "nearest_other_class": 24,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 67,
+            "chance": 0.3353233830845771,
+            "hit_rate": {
+              "margin_drop": 0.5223880597014925,
+              "shapley": 0.4626865671641791,
+              "integrated_gradients": 0.5223880597014925,
+              "placebo": 0.31343283582089554
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.18706467661691548,
+              "shapley": 0.12736318407960198,
+              "integrated_gradients": 0.18706467661691548,
+              "placebo": -0.02189054726368155
+            }
+          },
+          "event_plus_onset": {
+            "n": 67,
+            "chance": 0.6706467661691542,
+            "hit_rate": {
+              "margin_drop": 0.5373134328358209,
+              "shapley": 0.6119402985074627,
+              "integrated_gradients": 0.5223880597014925,
+              "placebo": 0.7014925373134329
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.13333333333333325,
+              "shapley": -0.0587064676616915,
+              "integrated_gradients": -0.14825870646766162,
+              "placebo": 0.030845771144278663
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 35,
+          "n_scored": 35,
+          "rival_rule_counts": {
+            "second_nearest": 25,
+            "nearest_other_class": 10,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 35,
+            "chance": 0.34190476190476193,
+            "hit_rate": {
+              "margin_drop": 0.2,
+              "shapley": 0.34285714285714286,
+              "integrated_gradients": 0.3142857142857143,
+              "placebo": 0.4
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.1419047619047619,
+              "shapley": 0.000952380952380995,
+              "integrated_gradients": -0.02761904761904759,
+              "placebo": 0.058095238095238144
+            }
+          },
+          "event_plus_onset": {
+            "n": 35,
+            "chance": 0.6766666666666666,
+            "hit_rate": {
+              "margin_drop": 0.5142857142857142,
+              "shapley": 0.6285714285714286,
+              "integrated_gradients": 0.7428571428571429,
+              "placebo": 0.7142857142857143
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.16238095238095238,
+              "shapley": -0.048095238095238066,
+              "integrated_gradients": 0.06619047619047622,
+              "placebo": 0.03761904761904765
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 67,
+          "n_scored": 67,
+          "rival_rule_counts": {
+            "second_nearest": 48,
+            "nearest_other_class": 19,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 67,
+            "chance": 0.33631840796019896,
+            "hit_rate": {
+              "margin_drop": 0.3582089552238806,
+              "shapley": 0.3582089552238806,
+              "integrated_gradients": 0.26865671641791045,
+              "placebo": 0.373134328358209
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.021890547263681646,
+              "shapley": 0.021890547263681632,
+              "integrated_gradients": -0.06766169154228854,
+              "placebo": 0.03681592039800999
+            }
+          },
+          "event_plus_onset": {
+            "n": 67,
+            "chance": 0.6696517412935322,
+            "hit_rate": {
+              "margin_drop": 0.582089552238806,
+              "shapley": 0.5522388059701493,
+              "integrated_gradients": 0.6567164179104478,
+              "placebo": 0.6567164179104478
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.08756218905472633,
+              "shapley": -0.11741293532338305,
+              "integrated_gradients": -0.012935323383084533,
+              "placebo": -0.012935323383084544
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1719,
+    "block_length": 1,
+    "elapsed_s": 78.698,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 51,
+          "n_scored": 51,
+          "rival_rule_counts": {
+            "second_nearest": 45,
+            "nearest_other_class": 6,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 51,
+            "chance": 0.3385620915032679,
+            "hit_rate": {
+              "margin_drop": 0.7254901960784313,
+              "shapley": 0.7843137254901961,
+              "integrated_gradients": 0.7843137254901961,
+              "placebo": 0.39215686274509803
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.38692810457516347,
+              "shapley": 0.4457516339869282,
+              "integrated_gradients": 0.4457516339869282,
+              "placebo": 0.05359477124183009
+            }
+          },
+          "event_plus_onset": {
+            "n": 51,
+            "chance": 0.6614379084967318,
+            "hit_rate": {
+              "margin_drop": 0.5294117647058824,
+              "shapley": 0.6078431372549019,
+              "integrated_gradients": 0.5098039215686274,
+              "placebo": 0.7450980392156863
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.13202614379084965,
+              "shapley": -0.05359477124183002,
+              "integrated_gradients": -0.1516339869281045,
+              "placebo": 0.08366013071895428
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 64,
+            "nearest_other_class": 14,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3393162393162392,
+            "hit_rate": {
+              "margin_drop": 0.8076923076923077,
+              "shapley": 0.6923076923076923,
+              "integrated_gradients": 0.7564102564102564,
+              "placebo": 0.32051282051282054
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.46837606837606827,
+              "shapley": 0.3529914529914531,
+              "integrated_gradients": 0.4170940170940173,
+              "placebo": -0.018803418803418768
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6683760683760682,
+            "hit_rate": {
+              "margin_drop": 0.6282051282051282,
+              "shapley": 0.5769230769230769,
+              "integrated_gradients": 0.5,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.040170940170940125,
+              "shapley": -0.09145299145299142,
+              "integrated_gradients": -0.16837606837606828,
+              "placebo": -0.0017094017094016621
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 51,
+          "n_scored": 51,
+          "rival_rule_counts": {
+            "second_nearest": 37,
+            "nearest_other_class": 14,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 51,
+            "chance": 0.33594771241830057,
+            "hit_rate": {
+              "margin_drop": 0.5294117647058824,
+              "shapley": 0.5882352941176471,
+              "integrated_gradients": 0.49019607843137253,
+              "placebo": 0.43137254901960786
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.19346405228758168,
+              "shapley": 0.2522875816993464,
+              "integrated_gradients": 0.15424836601307196,
+              "placebo": 0.09542483660130724
+            }
+          },
+          "event_plus_onset": {
+            "n": 51,
+            "chance": 0.6640522875816991,
+            "hit_rate": {
+              "margin_drop": 0.6470588235294118,
+              "shapley": 0.7647058823529411,
+              "integrated_gradients": 0.6862745098039216,
+              "placebo": 0.6078431372549019
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.016993464052287518,
+              "shapley": 0.10065359477124186,
+              "integrated_gradients": 0.022222222222222292,
+              "placebo": -0.05620915032679732
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 63,
+            "nearest_other_class": 15,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.33846153846153837,
+            "hit_rate": {
+              "margin_drop": 0.5256410256410257,
+              "shapley": 0.5641025641025641,
+              "integrated_gradients": 0.6025641025641025,
+              "placebo": 0.32051282051282054
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1871794871794872,
+              "shapley": 0.22564102564102576,
+              "integrated_gradients": 0.2641025641025642,
+              "placebo": -0.017948717948717923
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6666666666666665,
+            "hit_rate": {
+              "margin_drop": 0.6794871794871795,
+              "shapley": 0.6666666666666666,
+              "integrated_gradients": 0.6923076923076923,
+              "placebo": 0.5256410256410257
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.01282051282051288,
+              "shapley": 5.408778837917429e-17,
+              "integrated_gradients": 0.0256410256410257,
+              "placebo": -0.14102564102564094
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1720,
+    "block_length": 1,
+    "elapsed_s": 73.642,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 40,
+            "nearest_other_class": 2,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.3412698412698412,
+            "hit_rate": {
+              "margin_drop": 0.7857142857142857,
+              "shapley": 0.7857142857142857,
+              "integrated_gradients": 0.8571428571428571,
+              "placebo": 0.40476190476190477
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.44444444444444453,
+              "shapley": 0.44444444444444453,
+              "integrated_gradients": 0.515873015873016,
+              "placebo": 0.06349206349206353
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.6682539682539682,
+            "hit_rate": {
+              "margin_drop": 0.6904761904761905,
+              "shapley": 0.7142857142857143,
+              "integrated_gradients": 0.6428571428571429,
+              "placebo": 0.5714285714285714
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.022222222222222265,
+              "shapley": 0.046031746031746056,
+              "integrated_gradients": -0.025396825396825348,
+              "placebo": -0.0968253968253968
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 63,
+            "nearest_other_class": 15,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3393162393162393,
+            "hit_rate": {
+              "margin_drop": 0.7051282051282052,
+              "shapley": 0.5897435897435898,
+              "integrated_gradients": 0.6153846153846154,
+              "placebo": 0.2564102564102564
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.36581196581196596,
+              "shapley": 0.25042735042735054,
+              "integrated_gradients": 0.27606837606837625,
+              "placebo": -0.08290598290598285
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6709401709401708,
+            "hit_rate": {
+              "margin_drop": 0.6794871794871795,
+              "shapley": 0.6666666666666666,
+              "integrated_gradients": 0.6025641025641025,
+              "placebo": 0.782051282051282
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.008547008547008595,
+              "shapley": -0.004273504273504205,
+              "integrated_gradients": -0.06837606837606834,
+              "placebo": 0.11111111111111117
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 42,
+          "n_scored": 42,
+          "rival_rule_counts": {
+            "second_nearest": 35,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 42,
+            "chance": 0.33968253968253964,
+            "hit_rate": {
+              "margin_drop": 0.5714285714285714,
+              "shapley": 0.5238095238095238,
+              "integrated_gradients": 0.5238095238095238,
+              "placebo": 0.3333333333333333
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.23174603174603176,
+              "shapley": 0.18412698412698417,
+              "integrated_gradients": 0.18412698412698417,
+              "placebo": -0.006349206349206319
+            }
+          },
+          "event_plus_onset": {
+            "n": 42,
+            "chance": 0.665079365079365,
+            "hit_rate": {
+              "margin_drop": 0.7142857142857143,
+              "shapley": 0.7619047619047619,
+              "integrated_gradients": 0.7857142857142857,
+              "placebo": 0.6666666666666666
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.049206349206349254,
+              "shapley": 0.09682539682539688,
+              "integrated_gradients": 0.12063492063492068,
+              "placebo": 0.0015873015873016292
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 58,
+            "nearest_other_class": 20,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3401709401709401,
+            "hit_rate": {
+              "margin_drop": 0.47435897435897434,
+              "shapley": 0.48717948717948717,
+              "integrated_gradients": 0.41025641025641024,
+              "placebo": 0.3333333333333333
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.13418803418803416,
+              "shapley": 0.147008547008547,
+              "integrated_gradients": 0.07008547008547013,
+              "placebo": -0.006837606837606805
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6700854700854699,
+            "hit_rate": {
+              "margin_drop": 0.6923076923076923,
+              "shapley": 0.7564102564102564,
+              "integrated_gradients": 0.7692307692307693,
+              "placebo": 0.6538461538461539
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.022222222222222268,
+              "shapley": 0.08632478632478634,
+              "integrated_gradients": 0.09914529914529921,
+              "placebo": -0.016239316239316206
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1721,
+    "block_length": 1,
+    "elapsed_s": 82.654,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 35,
+          "n_scored": 35,
+          "rival_rule_counts": {
+            "second_nearest": 33,
+            "nearest_other_class": 2,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 35,
+            "chance": 0.340952380952381,
+            "hit_rate": {
+              "margin_drop": 0.8,
+              "shapley": 0.6571428571428571,
+              "integrated_gradients": 0.6571428571428571,
+              "placebo": 0.3142857142857143
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.45904761904761915,
+              "shapley": 0.31619047619047624,
+              "integrated_gradients": 0.3161904761904762,
+              "placebo": -0.02666666666666664
+            }
+          },
+          "event_plus_onset": {
+            "n": 35,
+            "chance": 0.6704761904761906,
+            "hit_rate": {
+              "margin_drop": 0.6571428571428571,
+              "shapley": 0.7428571428571429,
+              "integrated_gradients": 0.6857142857142857,
+              "placebo": 0.7714285714285715
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.013333333333333286,
+              "shapley": 0.07238095238095242,
+              "integrated_gradients": 0.01523809523809527,
+              "placebo": 0.10095238095238099
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 75,
+          "n_scored": 75,
+          "rival_rule_counts": {
+            "second_nearest": 66,
+            "nearest_other_class": 9,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 75,
+            "chance": 0.33688888888888885,
+            "hit_rate": {
+              "margin_drop": 0.7066666666666667,
+              "shapley": 0.6266666666666667,
+              "integrated_gradients": 0.6133333333333333,
+              "placebo": 0.37333333333333335
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3697777777777778,
+              "shapley": 0.2897777777777779,
+              "integrated_gradients": 0.27644444444444455,
+              "placebo": 0.036444444444444474
+            }
+          },
+          "event_plus_onset": {
+            "n": 75,
+            "chance": 0.6684444444444444,
+            "hit_rate": {
+              "margin_drop": 0.6533333333333333,
+              "shapley": 0.7066666666666667,
+              "integrated_gradients": 0.7333333333333333,
+              "placebo": 0.6
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.01511111111111107,
+              "shapley": 0.03822222222222227,
+              "integrated_gradients": 0.06488888888888891,
+              "placebo": -0.06844444444444442
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 35,
+          "n_scored": 35,
+          "rival_rule_counts": {
+            "second_nearest": 28,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 35,
+            "chance": 0.3390476190476191,
+            "hit_rate": {
+              "margin_drop": 0.3142857142857143,
+              "shapley": 0.3142857142857143,
+              "integrated_gradients": 0.2857142857142857,
+              "placebo": 0.2
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.024761904761904745,
+              "shapley": -0.02476190476190473,
+              "integrated_gradients": -0.0533333333333333,
+              "placebo": -0.139047619047619
+            }
+          },
+          "event_plus_onset": {
+            "n": 35,
+            "chance": 0.6666666666666667,
+            "hit_rate": {
+              "margin_drop": 0.9714285714285714,
+              "shapley": 0.9714285714285714,
+              "integrated_gradients": 0.8857142857142857,
+              "placebo": 0.6285714285714286
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.30476190476190484,
+              "shapley": 0.30476190476190484,
+              "integrated_gradients": 0.21904761904761907,
+              "placebo": -0.038095238095238064
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 75,
+          "n_scored": 75,
+          "rival_rule_counts": {
+            "second_nearest": 62,
+            "nearest_other_class": 13,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 75,
+            "chance": 0.33688888888888885,
+            "hit_rate": {
+              "margin_drop": 0.3333333333333333,
+              "shapley": 0.36,
+              "integrated_gradients": 0.32,
+              "placebo": 0.3466666666666667
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.0035555555555555392,
+              "shapley": 0.023111111111111134,
+              "integrated_gradients": -0.01688888888888887,
+              "placebo": 0.009777777777777823
+            }
+          },
+          "event_plus_onset": {
+            "n": 75,
+            "chance": 0.671111111111111,
+            "hit_rate": {
+              "margin_drop": 0.8666666666666667,
+              "shapley": 0.8933333333333333,
+              "integrated_gradients": 0.84,
+              "placebo": 0.5733333333333334
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.19555555555555565,
+              "shapley": 0.22222222222222224,
+              "integrated_gradients": 0.16888888888888898,
+              "placebo": -0.09777777777777773
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1722,
+    "block_length": 1,
+    "elapsed_s": 82.989,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 38,
+          "n_scored": 38,
+          "rival_rule_counts": {
+            "second_nearest": 30,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 38,
+            "chance": 0.3438596491228071,
+            "hit_rate": {
+              "margin_drop": 0.5789473684210527,
+              "shapley": 0.47368421052631576,
+              "integrated_gradients": 0.47368421052631576,
+              "placebo": 0.15789473684210525
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.23508771929824568,
+              "shapley": 0.12982456140350881,
+              "integrated_gradients": 0.12982456140350881,
+              "placebo": -0.18596491228070172
+            }
+          },
+          "event_plus_onset": {
+            "n": 38,
+            "chance": 0.6824561403508774,
+            "hit_rate": {
+              "margin_drop": 0.5789473684210527,
+              "shapley": 0.5526315789473685,
+              "integrated_gradients": 0.34210526315789475,
+              "placebo": 0.7368421052631579
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.10350877192982451,
+              "shapley": -0.12982456140350876,
+              "integrated_gradients": -0.3403508771929824,
+              "placebo": 0.05438596491228073
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 54,
+            "nearest_other_class": 23,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.34372294372294365,
+            "hit_rate": {
+              "margin_drop": 0.5584415584415584,
+              "shapley": 0.4935064935064935,
+              "integrated_gradients": 0.4935064935064935,
+              "placebo": 0.3246753246753247
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.21471861471861484,
+              "shapley": 0.14978354978354977,
+              "integrated_gradients": 0.14978354978354977,
+              "placebo": -0.019047619047619018
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.677056277056277,
+            "hit_rate": {
+              "margin_drop": 0.5974025974025974,
+              "shapley": 0.5974025974025974,
+              "integrated_gradients": 0.42857142857142855,
+              "placebo": 0.7142857142857143
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.07965367965367962,
+              "shapley": -0.07965367965367963,
+              "integrated_gradients": -0.24848484848484853,
+              "placebo": 0.03722943722943728
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 38,
+          "n_scored": 38,
+          "rival_rule_counts": {
+            "second_nearest": 33,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 38,
+            "chance": 0.34210526315789486,
+            "hit_rate": {
+              "margin_drop": 0.6842105263157895,
+              "shapley": 0.6578947368421053,
+              "integrated_gradients": 0.631578947368421,
+              "placebo": 0.3684210526315789
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3421052631578947,
+              "shapley": 0.31578947368421045,
+              "integrated_gradients": 0.28947368421052627,
+              "placebo": 0.026315789473684233
+            }
+          },
+          "event_plus_onset": {
+            "n": 38,
+            "chance": 0.6789473684210527,
+            "hit_rate": {
+              "margin_drop": 0.47368421052631576,
+              "shapley": 0.631578947368421,
+              "integrated_gradients": 0.5789473684210527,
+              "placebo": 0.6842105263157895
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.2052631578947369,
+              "shapley": -0.04736842105263154,
+              "integrated_gradients": -0.09999999999999994,
+              "placebo": 0.005263157894736882
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 77,
+          "n_scored": 77,
+          "rival_rule_counts": {
+            "second_nearest": 60,
+            "nearest_other_class": 17,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 77,
+            "chance": 0.3428571428571428,
+            "hit_rate": {
+              "margin_drop": 0.6233766233766234,
+              "shapley": 0.5454545454545454,
+              "integrated_gradients": 0.5324675324675324,
+              "placebo": 0.2597402597402597
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.28051948051948067,
+              "shapley": 0.20259740259740258,
+              "integrated_gradients": 0.18961038961038962,
+              "placebo": -0.0831168831168831
+            }
+          },
+          "event_plus_onset": {
+            "n": 77,
+            "chance": 0.6753246753246752,
+            "hit_rate": {
+              "margin_drop": 0.5194805194805194,
+              "shapley": 0.5324675324675324,
+              "integrated_gradients": 0.4935064935064935,
+              "placebo": 0.6493506493506493
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.15584415584415579,
+              "shapley": -0.1428571428571428,
+              "integrated_gradients": -0.18181818181818174,
+              "placebo": -0.025974025974025945
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1723,
+    "block_length": 1,
+    "elapsed_s": 81.065,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 38,
+            "nearest_other_class": 5,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.33488372093023255,
+            "hit_rate": {
+              "margin_drop": 0.7209302325581395,
+              "shapley": 0.627906976744186,
+              "integrated_gradients": 0.6511627906976745,
+              "placebo": 0.3023255813953488
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.38604651162790715,
+              "shapley": 0.2930232558139535,
+              "integrated_gradients": 0.3162790697674419,
+              "placebo": -0.032558139534883686
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6651162790697674,
+            "hit_rate": {
+              "margin_drop": 0.8604651162790697,
+              "shapley": 0.7906976744186046,
+              "integrated_gradients": 0.7441860465116279,
+              "placebo": 0.4883720930232558
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.1953488372093024,
+              "shapley": 0.12558139534883725,
+              "integrated_gradients": 0.07906976744186052,
+              "placebo": -0.1767441860465116
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 66,
+          "n_scored": 66,
+          "rival_rule_counts": {
+            "second_nearest": 58,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 66,
+            "chance": 0.33838383838383834,
+            "hit_rate": {
+              "margin_drop": 0.6212121212121212,
+              "shapley": 0.6666666666666666,
+              "integrated_gradients": 0.6515151515151515,
+              "placebo": 0.3333333333333333
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2828282828282829,
+              "shapley": 0.32828282828282834,
+              "integrated_gradients": 0.3131313131313132,
+              "placebo": -0.005050505050505013
+            }
+          },
+          "event_plus_onset": {
+            "n": 66,
+            "chance": 0.6737373737373736,
+            "hit_rate": {
+              "margin_drop": 0.6515151515151515,
+              "shapley": 0.7121212121212122,
+              "integrated_gradients": 0.7121212121212122,
+              "placebo": 0.6363636363636364
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.022222222222222185,
+              "shapley": 0.03838383838383844,
+              "integrated_gradients": 0.03838383838383844,
+              "placebo": -0.03737373737373734
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 43,
+          "n_scored": 43,
+          "rival_rule_counts": {
+            "second_nearest": 32,
+            "nearest_other_class": 11,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 43,
+            "chance": 0.33488372093023255,
+            "hit_rate": {
+              "margin_drop": 0.6511627906976745,
+              "shapley": 0.5581395348837209,
+              "integrated_gradients": 0.5813953488372093,
+              "placebo": 0.46511627906976744
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.31627906976744186,
+              "shapley": 0.22325581395348837,
+              "integrated_gradients": 0.24651162790697673,
+              "placebo": 0.13023255813953494
+            }
+          },
+          "event_plus_onset": {
+            "n": 43,
+            "chance": 0.6651162790697674,
+            "hit_rate": {
+              "margin_drop": 0.6976744186046512,
+              "shapley": 0.7674418604651163,
+              "integrated_gradients": 0.7441860465116279,
+              "placebo": 0.6046511627906976
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.03255813953488377,
+              "shapley": 0.10232558139534886,
+              "integrated_gradients": 0.07906976744186052,
+              "placebo": -0.060465116279069704
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 66,
+          "n_scored": 66,
+          "rival_rule_counts": {
+            "second_nearest": 58,
+            "nearest_other_class": 8,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 66,
+            "chance": 0.33939393939393936,
+            "hit_rate": {
+              "margin_drop": 0.696969696969697,
+              "shapley": 0.696969696969697,
+              "integrated_gradients": 0.7121212121212122,
+              "placebo": 0.3181818181818182
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3575757575757577,
+              "shapley": 0.35757575757575766,
+              "integrated_gradients": 0.3727272727272728,
+              "placebo": -0.021212121212121172
+            }
+          },
+          "event_plus_onset": {
+            "n": 66,
+            "chance": 0.6757575757575757,
+            "hit_rate": {
+              "margin_drop": 0.5454545454545454,
+              "shapley": 0.5757575757575758,
+              "integrated_gradients": 0.6363636363636364,
+              "placebo": 0.6515151515151515
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.13030303030303028,
+              "shapley": -0.09999999999999996,
+              "integrated_gradients": -0.03939393939393935,
+              "placebo": -0.024242424242424204
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1724,
+    "block_length": 1,
+    "elapsed_s": 67.948,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 32,
+          "n_scored": 32,
+          "rival_rule_counts": {
+            "second_nearest": 25,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 32,
+            "chance": 0.3375,
+            "hit_rate": {
+              "margin_drop": 0.65625,
+              "shapley": 0.6875,
+              "integrated_gradients": 0.59375,
+              "placebo": 0.15625
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.3187500000000001,
+              "shapley": 0.3500000000000001,
+              "integrated_gradients": 0.2562500000000001,
+              "placebo": -0.18124999999999997
+            }
+          },
+          "event_plus_onset": {
+            "n": 32,
+            "chance": 0.66875,
+            "hit_rate": {
+              "margin_drop": 0.625,
+              "shapley": 0.65625,
+              "integrated_gradients": 0.375,
+              "placebo": 0.75
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.043749999999999956,
+              "shapley": -0.012499999999999959,
+              "integrated_gradients": -0.29374999999999996,
+              "placebo": 0.08125000000000004
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 58,
+            "nearest_other_class": 20,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3427350427350427,
+            "hit_rate": {
+              "margin_drop": 0.6410256410256411,
+              "shapley": 0.5769230769230769,
+              "integrated_gradients": 0.5769230769230769,
+              "placebo": 0.24358974358974358
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.2982905982905984,
+              "shapley": 0.23418803418803436,
+              "integrated_gradients": 0.2341880341880343,
+              "placebo": -0.09914529914529911
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6726495726495724,
+            "hit_rate": {
+              "margin_drop": 0.5769230769230769,
+              "shapley": 0.6282051282051282,
+              "integrated_gradients": 0.44871794871794873,
+              "placebo": 0.6025641025641025
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.09572649572649572,
+              "shapley": -0.0444444444444444,
+              "integrated_gradients": -0.223931623931624,
+              "placebo": -0.07008547008547006
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 32,
+          "n_scored": 32,
+          "rival_rule_counts": {
+            "second_nearest": 28,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 32,
+            "chance": 0.3375,
+            "hit_rate": {
+              "margin_drop": 0.21875,
+              "shapley": 0.21875,
+              "integrated_gradients": 0.125,
+              "placebo": 0.25
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.11874999999999997,
+              "shapley": -0.11874999999999997,
+              "integrated_gradients": -0.21249999999999997,
+              "placebo": -0.0875
+            }
+          },
+          "event_plus_onset": {
+            "n": 32,
+            "chance": 0.66875,
+            "hit_rate": {
+              "margin_drop": 0.78125,
+              "shapley": 0.75,
+              "integrated_gradients": 0.75,
+              "placebo": 0.8125
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.11250000000000004,
+              "shapley": 0.08125000000000004,
+              "integrated_gradients": 0.08125000000000004,
+              "placebo": 0.14375000000000004
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 78,
+          "n_scored": 78,
+          "rival_rule_counts": {
+            "second_nearest": 54,
+            "nearest_other_class": 24,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 78,
+            "chance": 0.3418803418803418,
+            "hit_rate": {
+              "margin_drop": 0.2948717948717949,
+              "shapley": 0.23076923076923078,
+              "integrated_gradients": 0.3076923076923077,
+              "placebo": 0.3076923076923077
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.047008547008546966,
+              "shapley": -0.11111111111111108,
+              "integrated_gradients": -0.03418803418803416,
+              "placebo": -0.03418803418803416
+            }
+          },
+          "event_plus_onset": {
+            "n": 78,
+            "chance": 0.6735042735042733,
+            "hit_rate": {
+              "margin_drop": 0.6410256410256411,
+              "shapley": 0.6538461538461539,
+              "integrated_gradients": 0.6666666666666666,
+              "placebo": 0.7307692307692307
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.03247863247863244,
+              "shapley": -0.019658119658119616,
+              "integrated_gradients": -0.006837606837606804,
+              "placebo": 0.05726495726495731
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "seed": 1725,
+    "block_length": 1,
+    "elapsed_s": 48.892,
+    "representations": {
+      "identity": {
+        "calibration": {
+          "n_episodes": 44,
+          "n_scored": 44,
+          "rival_rule_counts": {
+            "second_nearest": 40,
+            "nearest_other_class": 4,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 44,
+            "chance": 0.33636363636363636,
+            "hit_rate": {
+              "margin_drop": 0.6818181818181818,
+              "shapley": 0.7272727272727273,
+              "integrated_gradients": 0.6590909090909091,
+              "placebo": 0.38636363636363635
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.34545454545454546,
+              "shapley": 0.39090909090909104,
+              "integrated_gradients": 0.3227272727272727,
+              "placebo": 0.05
+            }
+          },
+          "event_plus_onset": {
+            "n": 44,
+            "chance": 0.6727272727272727,
+            "hit_rate": {
+              "margin_drop": 0.7045454545454546,
+              "shapley": 0.7272727272727273,
+              "integrated_gradients": 0.7272727272727273,
+              "placebo": 0.5
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.031818181818181863,
+              "shapley": 0.05454545454545461,
+              "integrated_gradients": 0.05454545454545461,
+              "placebo": -0.17272727272727273
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 92,
+          "n_scored": 92,
+          "rival_rule_counts": {
+            "second_nearest": 85,
+            "nearest_other_class": 7,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 92,
+            "chance": 0.3369565217391304,
+            "hit_rate": {
+              "margin_drop": 0.6847826086956522,
+              "shapley": 0.7065217391304348,
+              "integrated_gradients": 0.6195652173913043,
+              "placebo": 0.358695652173913
+            },
+            "hit_minus_chance": {
+              "margin_drop": 0.34782608695652184,
+              "shapley": 0.3695652173913043,
+              "integrated_gradients": 0.282608695652174,
+              "placebo": 0.021739130434782657
+            }
+          },
+          "event_plus_onset": {
+            "n": 92,
+            "chance": 0.6717391304347826,
+            "hit_rate": {
+              "margin_drop": 0.6521739130434783,
+              "shapley": 0.7065217391304348,
+              "integrated_gradients": 0.6630434782608695,
+              "placebo": 0.782608695652174
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.019565217391304297,
+              "shapley": 0.03478260869565224,
+              "integrated_gradients": -0.008695652173913009,
+              "placebo": 0.11086956521739137
+            }
+          }
+        }
+      },
+      "transformer": {
+        "calibration": {
+          "n_episodes": 44,
+          "n_scored": 44,
+          "rival_rule_counts": {
+            "second_nearest": 23,
+            "nearest_other_class": 21,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 44,
+            "chance": 0.3378787878787879,
+            "hit_rate": {
+              "margin_drop": 0.18181818181818182,
+              "shapley": 0.3409090909090909,
+              "integrated_gradients": 0.4318181818181818,
+              "placebo": 0.38636363636363635
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.15606060606060604,
+              "shapley": 0.0030303030303030624,
+              "integrated_gradients": 0.09393939393939399,
+              "placebo": 0.04848484848484853
+            }
+          },
+          "event_plus_onset": {
+            "n": 44,
+            "chance": 0.6757575757575758,
+            "hit_rate": {
+              "margin_drop": 0.3181818181818182,
+              "shapley": 0.3409090909090909,
+              "integrated_gradients": 0.4318181818181818,
+              "placebo": 0.6818181818181818
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.3575757575757575,
+              "shapley": -0.33484848484848473,
+              "integrated_gradients": -0.24393939393939387,
+              "placebo": 0.006060606060606089
+            }
+          }
+        },
+        "shift": {
+          "n_episodes": 92,
+          "n_scored": 92,
+          "rival_rule_counts": {
+            "second_nearest": 55,
+            "nearest_other_class": 37,
+            "none": 0
+          },
+          "discriminative": {
+            "n": 92,
+            "chance": 0.3369565217391304,
+            "hit_rate": {
+              "margin_drop": 0.29347826086956524,
+              "shapley": 0.41304347826086957,
+              "integrated_gradients": 0.5217391304347826,
+              "placebo": 0.29347826086956524
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.04347826086956519,
+              "shapley": 0.07608695652173919,
+              "integrated_gradients": 0.18478260869565222,
+              "placebo": -0.04347826086956518
+            }
+          },
+          "event_plus_onset": {
+            "n": 92,
+            "chance": 0.6717391304347826,
+            "hit_rate": {
+              "margin_drop": 0.42391304347826086,
+              "shapley": 0.3695652173913043,
+              "integrated_gradients": 0.5217391304347826,
+              "placebo": 0.6521739130434783
+            },
+            "hit_minus_chance": {
+              "margin_drop": -0.24782608695652175,
+              "shapley": -0.30217391304347824,
+              "integrated_gradients": -0.1499999999999999,
+              "placebo": -0.0195652173913043
+            }
+          }
+        }
+      }
+    }
+  }
+]

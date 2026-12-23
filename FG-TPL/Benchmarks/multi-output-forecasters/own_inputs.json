@@ -1,0 +1,315 @@
+{
+ "h1": {
+  "panel": {
+   "youth": 0.342,
+   "education": 0.247,
+   "participation": 0.095,
+   "employment": 0.16,
+   "long_term": 0.157
+  },
+  "chosen_forecaster": {
+   "youth": 0.351,
+   "education": 0.207,
+   "participation": 0.11,
+   "employment": 0.13,
+   "long_term": 0.203
+  },
+  "above_in_all": {
+   "AUT": {},
+   "BEL": {},
+   "CHE": {
+    "youth": 0.099
+   },
+   "CHL": {},
+   "COL": {},
+   "CYP": {
+    "education": 0.08
+   },
+   "CZE": {},
+   "DEU": {},
+   "DOM": {},
+   "FIN": {
+    "youth": 0.199
+   },
+   "GRC": {
+    "education": 0.112
+   },
+   "HUN": {},
+   "ITA": {},
+   "LTU": {},
+   "MEX": {},
+   "MKD": {
+    "education": 0.126
+   },
+   "MNE": {},
+   "NLD": {},
+   "NOR": {
+    "long_term": 0.068
+   },
+   "PER": {
+    "participation": 0.043,
+    "employment": 0.071
+   },
+   "POL": {},
+   "PRT": {},
+   "ROU": {},
+   "SRB": {},
+   "SVN": {},
+   "SWE": {
+    "youth": 0.138,
+    "participation": 0.027
+   },
+   "TUR": {
+    "participation": 0.024
+   },
+   "URY": {
+    "employment": 0.056
+   }
+  },
+  "pairs": 12,
+  "pairs_if_late_years_are_relabelled": [
+   5.3685,
+   2.0,
+   9.0
+  ]
+ },
+ "h2": {
+  "panel": {
+   "youth": 0.302,
+   "education": 0.342,
+   "participation": 0.076,
+   "employment": 0.148,
+   "long_term": 0.131
+  },
+  "chosen_forecaster": {
+   "youth": 0.358,
+   "education": 0.278,
+   "participation": 0.084,
+   "employment": 0.126,
+   "long_term": 0.154
+  },
+  "above_in_all": {
+   "AUT": {},
+   "BEL": {},
+   "CHE": {},
+   "CHL": {
+    "education": 0.043
+   },
+   "COL": {},
+   "CYP": {},
+   "CZE": {},
+   "DEU": {
+    "youth": 0.047
+   },
+   "DOM": {},
+   "FIN": {
+    "youth": 0.244
+   },
+   "GRC": {
+    "education": 0.089
+   },
+   "HUN": {},
+   "ITA": {
+    "participation": 0.034
+   },
+   "LTU": {
+    "education": 0.126
+   },
+   "MEX": {
+    "education": 0.045
+   },
+   "MKD": {
+    "education": 0.138
+   },
+   "MNE": {
+    "youth": 0.067
+   },
+   "NLD": {},
+   "NOR": {},
+   "PER": {},
+   "POL": {},
+   "PRT": {},
+   "ROU": {
+    "employment": 0.033
+   },
+   "SRB": {
+    "youth": 0.052
+   },
+   "SVN": {},
+   "SWE": {
+    "youth": 0.185
+   },
+   "TUR": {
+    "participation": 0.031
+   },
+   "URY": {
+    "employment": 0.06
+   }
+  },
+  "pairs": 14,
+  "pairs_if_late_years_are_relabelled": [
+   8.0665,
+   4.0,
+   13.0
+  ]
+ },
+ "h3": {
+  "panel": {
+   "youth": 0.265,
+   "education": 0.38,
+   "participation": 0.082,
+   "employment": 0.124,
+   "long_term": 0.148
+  },
+  "chosen_forecaster": {
+   "youth": 0.287,
+   "education": 0.369,
+   "participation": 0.074,
+   "employment": 0.113,
+   "long_term": 0.158
+  },
+  "above_in_all": {
+   "AUT": {
+    "long_term": 0.037
+   },
+   "BEL": {
+    "participation": 0.017
+   },
+   "CHE": {
+    "youth": 0.06
+   },
+   "CHL": {},
+   "COL": {
+    "employment": 0.081
+   },
+   "CYP": {},
+   "CZE": {},
+   "DEU": {
+    "youth": 0.041
+   },
+   "DOM": {},
+   "FIN": {
+    "youth": 0.182
+   },
+   "GRC": {
+    "education": 0.121
+   },
+   "HUN": {
+    "long_term": 0.039
+   },
+   "ITA": {
+    "participation": 0.05
+   },
+   "LTU": {
+    "education": 0.118
+   },
+   "MEX": {
+    "education": 0.079
+   },
+   "MKD": {
+    "education": 0.148
+   },
+   "MNE": {},
+   "NLD": {},
+   "NOR": {},
+   "PER": {
+    "employment": 0.063
+   },
+   "POL": {
+    "long_term": 0.03
+   },
+   "PRT": {},
+   "ROU": {
+    "long_term": 0.078
+   },
+   "SRB": {},
+   "SVN": {
+    "youth": 0.048
+   },
+   "SWE": {
+    "youth": 0.159
+   },
+   "TUR": {
+    "participation": 0.049
+   },
+   "URY": {}
+  },
+  "pairs": 18,
+  "pairs_if_late_years_are_relabelled": [
+   8.276,
+   4.0,
+   13.0
+  ]
+ },
+ "h4": {
+  "panel": {
+   "youth": 0.153,
+   "education": 0.414,
+   "participation": 0.1,
+   "employment": 0.126,
+   "long_term": 0.207
+  },
+  "chosen_forecaster": {
+   "youth": 0.127,
+   "education": 0.447,
+   "participation": 0.087,
+   "employment": 0.132,
+   "long_term": 0.207
+  },
+  "above_in_all": {
+   "AUT": {
+    "long_term": 0.046
+   },
+   "BEL": {
+    "participation": 0.068
+   },
+   "CHE": {},
+   "CHL": {},
+   "COL": {},
+   "CYP": {},
+   "CZE": {},
+   "DEU": {},
+   "DOM": {},
+   "FIN": {},
+   "GRC": {
+    "education": 0.137
+   },
+   "HUN": {},
+   "ITA": {
+    "participation": 0.059,
+    "employment": 0.017
+   },
+   "LTU": {},
+   "MEX": {},
+   "MKD": {
+    "education": 0.203
+   },
+   "MNE": {},
+   "NLD": {
+    "long_term": 0.042
+   },
+   "NOR": {},
+   "PER": {},
+   "POL": {},
+   "PRT": {
+    "youth": 0.014
+   },
+   "ROU": {},
+   "SRB": {},
+   "SVN": {},
+   "SWE": {
+    "youth": 0.011
+   },
+   "TUR": {
+    "participation": 0.07
+   },
+   "URY": {}
+  },
+  "pairs": 10,
+  "pairs_if_late_years_are_relabelled": [
+   5.449,
+   2.0,
+   9.0
+  ]
+ }
+}

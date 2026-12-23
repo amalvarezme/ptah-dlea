@@ -48,6 +48,13 @@ Q_CA_END_PP = 8079     # 2019Q4 (strictly pre-pandemic!)
 TR_SEEDS = (1701, 1702, 1703, 1704, 1705)
 
 
+def margin_stability_decision(*, margin, stability, tau_m, tau_b) -> tuple[bool, float | None]:
+    """Decision and min-ratio score of the margin + stability rule (B4). A missing quantity is a refusal."""
+    if any(v is None or not np.isfinite(v) for v in (margin, stability)):
+        return False, None
+    return bool(margin >= tau_m and stability >= tau_b), float(min(margin / tau_m, stability / tau_b))
+
+
 def _run_rep(task: dict[str, Any]) -> dict[str, Any]:
     _set_single_thread()
     rk = str(task["rep"])
@@ -150,6 +157,11 @@ def _run_rep(task: dict[str, Any]) -> dict[str, Any]:
         "h1b_delta_xai_b9_mdrop": round(float((ab9[mb9] - apm[mb9]).mean()), 4) if mb9.any() else None,
         "native_coverage": {k: round(float(np.mean(v)), 4) for k, v in acc_map.items()},
         "key_acc_margin": {rp_rows[i]["key"]: bool(acc_map["B7_margin_dev+B5_M"][i]) for i in range(len(rp_rows))},
+        "key_acc_b4": {r["key"]: margin_stability_decision(margin=r["margin"], stability=r["stability"], tau_m=tau_m, tau_b=tau_b)[0]
+                       for r in rp_rows},
+        "key_score_b4": {r["key"]: margin_stability_decision(margin=r["margin"], stability=r["stability"], tau_m=tau_m, tau_b=tau_b)[1]
+                         for r in rp_rows},
+        "thresholds_b4": {"margin": float(tau_m), "stability": float(tau_b)},
     }
 
 
@@ -233,7 +245,7 @@ def main(argv: list[str] | None = None) -> int:
             w /= w.sum()
             f5_pred[i] = pred_f0[i] + lam * (w @ dev_err[np.flatnonzero(elig)[top]])
 
-    id_clean = {k: v for k, v in id_res.items() if k != "key_acc_margin"}
+    id_clean = {k: v for k, v in id_res.items() if k not in {"key_acc_margin", "key_acc_b4", "key_score_b4", "thresholds_b4"}}
     out = {
         "protocol_context": "FG-TPL r09/v10 Q1 UPGRADE: REAL ILOSTAT STRICT PRE-PANDEMIC (tr<=2016Q4, ca=2017Q1-2019Q4) + B9/B10 + 5-seed Transformer",
         "panel_sha256": sha,

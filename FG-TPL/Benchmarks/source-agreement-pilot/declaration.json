@@ -1,0 +1,50 @@
+{
+ "status": "Declared after the sample and the packets were built and before any annotation of them. The annotation needs a separate authorization.",
+ "question": "Do international and national reports, read separately and cut at the end of the window, document the same origin of the change in economic activity?",
+ "why": "The proposed method lets the series and the date propose an analogy and lets documents accept or refuse it. One kind of source would verify and the other would evaluate, which only makes sense if the two agree on the same window.",
+ "new_study": "analogy-context declared that no further pilot or change of design would follow from its result. This pilot departs from that: it opens a different method, prompted by that null result, and does not re-test it. That result stands and will be reported.",
+ "sample": "sample.json, seed 2851: 60 windows without overlap within an economy, 27 economies, 32 historical and 28 recent. Every disjoint window of Colombia with both kinds of source (COL-8023, COL-8062, COL-8098), one per period of each other economy, and one more for economies in random order.",
+ "eligibility": "At least 3000 characters in each source and, except for Colombia, five mentions of economic activity in each. This looks at the amount of text, not at causes. 714 of 1185 candidate windows pass; LTU has no national report. DOM-8067, SRB-8064, COL-8098 and PER-8098 do not meet the 16-quarter rule of the panel's evaluation and only enter this pilot.",
+ "sources": {
+  "international": "IMF reports, European Economic Forecasts and ECLAC notes",
+  "national": "Reports of central banks, finance ministries, fiscal councils, planning bureaus and statistics offices collected for the second and third pilots. No new download."
+ },
+ "date_cut": "Only documents dated from the first to the last quarter of the window. The earlier studies admitted four more quarters. Dates are those of the edition, to the quarter; this is not an archive of first releases.",
+ "packets_sha256": "bb6b0090321ceec11e1f768d01f4420c92f01f9086f9381048914f88cbcff5ca",
+ "packets": "140 in random order: 120 (two per window) and 20 decoys (10 windows, both sources, with the text of another economy). The prompt does not say which kind of source it shows.",
+ "annotators": [
+  "claude-opus-5-6",
+  "gpt-6.3-astra through Codex",
+  "gemini-helium-medium through Antigravity"
+ ],
+ "label": "Origin level of the two-level prompt of episode-causes-pilot3, unchanged; a quote must be verbatim in the cited document. The label of a source is the majority of the three models. It is a documented origin, not the cause of unemployment.",
+ "criteria": {
+  "agreement": "Kappa between the two labels of a window (Fleiss for two ratings) at least 0.60, over windows labelled by both sources",
+  "beyond_the_date": "Share of windows with the same label in both sources, minus the match of the international label with the national labels of other economies whose window ends within two quarters: lower limit of the 95% interval above zero, 4999 resamples of economies",
+  "joint_coverage": "Both sources have a label in at least 0.50 of the 60 windows"
+ },
+ "decision_rule": {
+  "discard": "Agreement or beyond_the_date fails: the document-verified analogies are dropped, and the labels and the null result of analogy-context remain as the contribution.",
+  "go": "The three criteria hold: a full study may be designed, with its own declaration.",
+  "inconclusive": "The first two hold but joint coverage fails, or kappa is undefined: too few windows to decide. The sources would have to be extended before any other step."
+ },
+ "one_run": "One annotation per model and packet. Failed calls are repeated; answers are not. No scoring until all answers are in. No change of prompt, sample or thresholds after the first answer.",
+ "reported": [
+  "95% interval of kappa from resampled economies",
+  "kappa with no_evidence as a label",
+  "kappa of the three models within each source, and of the two sources within each model",
+  "the date contrast with a band of four quarters",
+  "agreement by period, pairs of labels that disagree, coverage by source",
+  "decoys rejected",
+  "the three Colombian windows, one by one, without a claim about Colombia"
+ ],
+ "power": "Simulation with this sample and the label shares of analogy-context by period. If each source has a label in 0.80 of the windows, about 38 enter the kappa, with a standard deviation near 0.09: a true kappa near 0.50 passes 0.60 in 12% of the runs, near 0.68 in 81%, near 0.72 in 92%. If each has a label in 0.70, joint coverage reaches 0.50 in only half of the runs.",
+ "seen_before": "40 of the 60 windows were labelled in analogy-context from both kinds of source together and with the longer period; those labels and their agreement (kappa 0.755) are known. An exploratory probe on 295 historical windows, with leave-economy-out fits, found the origin only weakly readable from the series (AUC 0.60 for pairs of the same quarter). No label from a single kind of source has been computed. The joint coverage threshold was first set at 0.60 and lowered to 0.50 after the power simulation, before any annotation.",
+ "limits": [
+  "Agreement between sources is not accuracy, and no expert checks the labels.",
+  "The sources are not fully independent: 27 of the 60 national packets name the IMF or the European Commission, although shared wording is below 0.1% of the word groups.",
+  "Some national sources are statistical bulletins that seldom state an origin, among them the one of COL-8062. They lower coverage.",
+  "National packets are longer (median 23957 characters against 16933).",
+  "Sampled windows are spent: a confirmatory study must leave them out or report them apart."
+ ]
+}

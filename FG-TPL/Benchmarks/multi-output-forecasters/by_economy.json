@@ -1,0 +1,82 @@
+{
+ "path_error_minus_chosen": {
+  "economies": [
+   0.0014843292206155544,
+   -0.00189186440172734,
+   0.005413684863213331
+  ],
+  "both": [
+   0.0014843292206155544,
+   -0.003405581754064738,
+   0.007553034173317017
+  ]
+ },
+ "h1": {
+  "same_profiles_as_chosen": {
+   "correlation": 0.8770690576391474,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.14454867974665744
+  },
+  "persistence": {
+   "correlation": 0.47438824609293845,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.07544367907336356
+  },
+  "persistence_with_controls": {
+   "correlation": 0.45523669486664514,
+   "p_within_region": 0.001,
+   "mean_relabelled": 0.09460111395243806
+  }
+ },
+ "h2": {
+  "same_profiles_as_chosen": {
+   "correlation": 0.82864154609924,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.13047674622573666
+  },
+  "persistence": {
+   "correlation": 0.49491690913776926,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.07131277255660796
+  },
+  "persistence_with_controls": {
+   "correlation": 0.5179245210567843,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.04505281132989582
+  }
+ },
+ "h3": {
+  "same_profiles_as_chosen": {
+   "correlation": 0.8285342384719895,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.11451882771452444
+  },
+  "persistence": {
+   "correlation": 0.4710695121967786,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.03937053752726239
+  },
+  "persistence_with_controls": {
+   "correlation": 0.39120669701959476,
+   "p_within_region": 0.0018,
+   "mean_relabelled": 0.012723990617273495
+  }
+ },
+ "h4": {
+  "same_profiles_as_chosen": {
+   "correlation": 0.7858850658138392,
+   "p_within_region": 0.0002,
+   "mean_relabelled": 0.2627957879963668
+  },
+  "persistence": {
+   "correlation": 0.5339851403765251,
+   "p_within_region": 0.0018,
+   "mean_relabelled": 0.1758071294955704
+  },
+  "persistence_with_controls": {
+   "correlation": 0.4426642803833631,
+   "p_within_region": 0.0056,
+   "mean_relabelled": 0.15116884164609015
+  }
+ }
+}
