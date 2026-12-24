@@ -262,3 +262,18 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **A rival without reports, by period** (`observed.json`, "report minus the commonest movement in the data of the other economies, by period"). The gain over the guess "the same as the other economies" is 0.261 [0.081, 0.404] in 2008-2016 and is not established since: 0.046 [-0.088, 0.210] in 2017-2025 and -0.036 [-0.224, 0.157] in 2022-2025, with observed sentences; the rule fixed before reading says the same.
 - **H5 without the years of common shocks.** In 2017-2025 without 2020 to 2022 it is 0.214 [0.077, 0.352] with observed sentences and 0.165 [0.080, 0.255] with the first rule. The years left out were chosen after seeing the values by year.
 - **Level or distance** (`robust.json`, "level, last-year change and distance to the past mean together"). With the distance to the past mean beside it, the level keeps its slope at every horizon in both forecasters, -0.31 [-0.56, -0.23] and -0.30 [-0.50, -0.22] at four quarters: they do not answer to the distance alone.
+
+## Is GDP worth a seventh input?
+
+`gdp.py`, rule fixed before running (task log, L117). Quarterly real GDP of Eurostat and the World Bank, 27 of the 28 economies, four-quarter growth, as revised today. Path error of the forecaster minus that without GDP, economies resampled:
+
+| Arm | 2012-2021 | 2022-2025 | 2012-2019 | 2020-2021 |
+|---|---|---|---|---|
+| GDP up to the origin | -0.024 [-0.040, -0.010] | +0.006 [-0.011, 0.025] | -0.010 [-0.023, 0.002] | -0.091 [-0.150, -0.041] |
+| GDP one quarter late | +0.000 [-0.014, 0.013] | +0.006 [-0.009, 0.021] | -0.001 [-0.014, 0.011] | +0.008 [-0.036, 0.056] |
+| GDP of another economy, 1 | -0.006 [-0.020, 0.008] | +0.006 [-0.012, 0.026] | +0.000 [-0.013, 0.014] | -0.037 [-0.079, 0.005] |
+| GDP of another economy, 2 | -0.009 [-0.022, 0.003] | +0.016 [-0.003, 0.036] | -0.009 [-0.023, 0.002] | -0.012 [-0.061, 0.033] |
+
+- **It stays out of the model.** The gain needs the GDP of the origin quarter, comes mostly from the pandemic and is not seen since 2022. With years resampled too, the gain of 2012-2021 is -0.024 [-0.057, 0.004].
+- **It carries a sensible part.** Its exact value falls with growth in both members at the four horizons, -0.20 [-0.32, -0.12] and -0.24 [-0.37, -0.16] points for each standard deviation (4.1 points of growth) at four quarters, and takes 0.18 to 0.24 of the size of the parts. The second condition of the rule, for a sensitivity analysis, asked for no more than 0.005 of loss in both periods and 2022-2025 gives 0.006, so it is missed by a margin smaller than the noise.
+- The arm without GDP reproduces the stored forecasts exactly.
