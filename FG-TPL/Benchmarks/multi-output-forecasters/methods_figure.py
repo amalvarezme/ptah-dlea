@@ -34,7 +34,8 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit):
     mid, u = (every.min(0) + every.max(0)) / 2, (SIDE - 1.2) / span
     pos = lambda p: (np.asarray(p) - mid) * u + [x0 + SIDE / 2, SIDE / 2]  # noqa: E731
     T, k = frame(x0, title), len(names) ** .5
-    step = .5 if span > 1.5 else .2 if span > .7 else .1
+    along = span * k / 6 ** .5  # the axis is a sum, so its length grows with the number of inputs
+    step = .5 if along > 1.5 else .2 if along > .7 else .1
     for t in np.arange(-30, 31) * step:
         x = pos([(t - b["centre"].sum()) / k, 0])[0]
         if x0 + .1 < x < x0 + SIDE - .1:

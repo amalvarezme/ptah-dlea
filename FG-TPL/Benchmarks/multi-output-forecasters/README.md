@@ -359,9 +359,43 @@ Error and reliability hold in both arms; the comparison with another economy hol
 | The same with the masks of PSANH | 0.211 [0.119, 0.304] | 0.281 [0.182, 0.377] |
 | Difference | **0.113 [0.027, 0.198]** | 0.008 [-0.071, 0.075] |
 
-So part of the disagreement between the two papers came from what replaces an absent group: for own history the correlation goes from -0.11 to 0.64. The rest does not: participation with employment stays at -0.02, and PSANH gives those two inputs 0.45 of the weight against 0.09 here.
+So part of the disagreement between the two papers came from what replaces an absent group: for own history the correlation goes from -0.11 to 0.64. The rest does not: participation with employment stays at -0.02. PSANH gives those two inputs 0.45 of the weight against 0.09 here, but this is not reliance on them: see the tied inputs below.
 
 Reasons with one sign in both forecasters are not documented more often (0.087 against 0.119, difference -0.032 [-0.086, 0.015]); the rule asked for more, so agreement between them is not read as support from the reports. Last-year reasons are stable in 0.487 of PSANH and 0.594 here (-0.107 [-0.159, -0.055]). Both methods agree on 0.991 of the weight in PSANH, which says little of a forecaster whose halves are close to linear.
+
+## The forecaster of the text reads all 18 series
+
+`full.py`, `full.json`, `full_psanh.json`; rule in L144. The rule of L140 had left the ten added series out; the author keeps them so that reasons can be compared with PSANH input by input. Eleven inputs in seven groups, 480 origins.
+
+| | Six inputs | Eleven inputs |
+|---|---|---|
+| Error, one quarter / path (PSANH 0.300 / 0.399) | 0.307 / 0.405 | 0.305 / 0.408 |
+| Gain in stability of confirmed last-year reasons, equal size | 0.086 [0.021, 0.161] | 0.077 [0.017, 0.143] |
+| Firm relations | 16 of 48 | 21 of 88; 15 of the 16 remain |
+| Last-year weight documented | 0.13 | 0.11 |
+
+Still not established: more stable confirmed levels, and confirmed reasons that agree more with the reports than the others. Choosing by size still gives more stable reasons (0.075 [0.035, 0.115]).
+
+### The reports, asked about the five new inputs
+
+`asked.py`, `asked.json`, `asked_*.jsonl`; rule in L146. The three models read the 480 reports again: 2 of 2,400 last-year reasons are documented, both job losses of 2020 (Finland and the Netherlands). No statement in the 20 decoys.
+
+## SARIMA, LSTNet and ridge explained with this method
+
+`others.py export|run`, read by `full.py`; rules in L147 and L148. The refits repeat the stored forecasts. These forecasters are not independent of PSANH: SARIMA is one of its halves and LSTNet the core of the other. The module is not called `rivals.py` because `evidence-joint-biplot`, which other modules put first in the path, already has one.
+
+| Four quarters ahead | Text | PSANH | SARIMA | LSTNet | Ridge |
+|---|---|---|---|---|---|
+| Firm relations, level and last year | 16, 5 | 24, 7 | 12, 0 | 27, 18 | 32, 22 |
+| Also firm in the text, same sign | | 8, 1 | 3, 0 | 15, 0 | 12, 4 |
+| Rank correlation by group with trees, transformer | 0.24 | 0.31, 0.17 | 0.39, 0.40 | 0.37, 0.16 | 0.31, 0.18 |
+| Stable last-year reasons | 0.59 | 0.48 | 0.54 | 0.45 | 0.51 |
+| Size of all parts / net change | 1.21 / 0.51 | 6.87 / 0.82 | 11.06 / 1.31 | 2.75 / 0.59 | 2.67 / 0.45 |
+
+- Eight relations, all of levels, are firm in every forecaster that reads the input: total at two to four quarters, education at every horizon, youth at four.
+- One year ahead the whole forecast falls with the level and rises with the recent change in all but SARIMA, whose intervals include zero.
+- Where all agree on the sign of a last-year reason it is documented less (0.051 against 0.113, difference -0.062 [-0.110, -0.021]), and inside each input there is no difference (-0.018 [-0.057, 0.020]): it is a matter of which inputs they agree on.
+- Tied inputs, seen after the results: unemployment = 1 - employment / participation. Replacing one of the three alone breaks the identity, and SARIMA, and PSANH through it, answers with large parts that cancel. Added as one part, the size falls to 1.59 and 2.17.
 
 ## Time order
 
