@@ -382,6 +382,40 @@ Still not established: more stable confirmed levels, and confirmed reasons that 
 
 `readers.py WORK`, `readers.json`: of the 295 documented reasons, the three models support 271 with a quote found in the text and two support 24. They read each report apart; no model reviewed the quotes of another.
 
+## Every series hidden alike, and four draws of past origins
+
+Rule in L159, fixed before running. In training each of the 18 series, the total rate included, is hidden whole with probability 0.15. Parts are the mean of four draws of 16 past origins, 64 in all.
+
+| Command, in this order | Writes to the cache |
+|---|---|
+| `inputs.py run A B C D E1 E2` | `multi-output-inputs-equal`, forecasts |
+| `wide.py last A D` | one-quarter forecasts of the last cuts |
+| `adopted.py paths` | the further draws of PSANH, LSTNet and ridge |
+| `HIDE=0 PARTS=multi-output-unhidden wide.py first` | the transformer trained with no series hidden, first draw |
+| `wide.py run D E1`, `wide.py rest` | `multi-output-equal`, parts |
+| `full.py`, `limits.py` | read only; `full.json`, `full_psanh.json`, `limits.json` |
+
+Finished files are skipped, so a stopped run continues. `JOBS` sets the processes. The earlier training, which never hid the total rate, is repeated exactly with `SPARE_TOTAL=1 PARTS=multi-output-wide FORECASTS=multi-output-inputs`; `wide.json` is its reading and is kept as a record.
+
+This training is the one of the text. The sections below that report 0.305 and 0.408 points, 21 firm relations, or 6.87 / 0.82 describe the earlier one.
+
+| | Earlier | Now |
+|---|---|---|
+| Error, one quarter and path | 0.305, 0.408 | 0.309, 0.413 |
+| Error added by the ten series, 2012-2021, economies resampled | 0.022 [0.005, 0.039] | 0.029 [0.013, 0.046] |
+| Last-year reasons confirmed; stable at equal size | 0.45; 0.077 [0.017, 0.143] | 0.53; 0.095 [0.034, 0.160] |
+| Level reasons confirmed; stable at equal size | 0.60; 0.051 [-0.017, 0.119] | 0.67; 0.095 [0.018, 0.172] |
+| Largest reasons minus confirmed ones, stable, same number | 0.075 [0.035, 0.115] | 0.074 [0.033, 0.119] |
+| Firm relations, level and last year | 16, 5 | 16, 13 |
+| Firm in every forecaster that reads the input | 8, 0 | 8, 5 |
+| Same and other replacement in PSANH, rank correlation | 0.324, 0.211 | 0.345, 0.230 |
+
+- Chance (`limits.json`): both methods agree for 0.42 of the last-year reasons and 0.45 of the levels when the parts of one member are those of another economy; own minus that, 0.107 [0.075, 0.137] and 0.221 [0.190, 0.254].
+- Past origins: two draws of 16 change the sign of 0.13 of the last-year reasons (0.03 of the weight), two halves of 64 that of 0.09 (0.01).
+- With intervals for the 88 relations at once, none is clear in both members.
+- Class of the model, rule of L159: the last year of the total has opposite clear signs in trees and transformer at one, two and three quarters, and the transformer keeps its sign when no series is hidden.
+- The five new inputs weigh 0.27, against 0.24 with those of another economy: 0.033 [-0.009, 0.077].
+
 ## SARIMA, LSTNet and ridge explained with this method
 
 `others.py export|run`, read by `full.py`; rules in L147 and L148. The refits repeat the stored forecasts. These forecasters are not independent of PSANH: SARIMA is one of its halves and LSTNet the core of the other. The module is not called `rivals.py` because `evidence-joint-biplot`, which other modules put first in the path, already has one.
