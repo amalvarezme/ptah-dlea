@@ -284,24 +284,54 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 
 | View | Trees and transformer | PSANH | Difference | Corrected p |
 |---|---|---|---|---|
-| One quarter, 336 forecasts | 0.308 | 0.300 | 0.008 [-0.010, 0.027] | 0.68 |
-| Path, 252 | 0.410 | 0.399 | 0.011 [-0.023, 0.048] | 0.81 |
-| Path, targets of 2012-2022, 971 origins | 0.679 | 0.637 | 0.042 [0.011, 0.079] | not tested |
+| One quarter, 336 forecasts | 0.307 | 0.300 | 0.007 [-0.012, 0.028] | 0.57 |
+| Path, 252 | 0.405 | 0.399 | 0.006 [-0.018, 0.033] | 0.96 |
+| Path, targets of 2012-2022, 971 origins | 0.677 | 0.637 | 0.040 [0.008, 0.076] | not tested |
 
 Run: `psanh.py export SISTER` in the environment of that repository, which is only read; then `psanh.py run` (two minutes, 12 processes) and `psanh.py read`.
 
-## Three principles of attribution and the reports
+## Amount, confirmation and reports
 
-`triad.py` reads stored parts only and writes `triad.json` (480 third-quarter cases). The amounts stay the exact nested Shapley values. A reason is *confirmed* when five readings give its sign: the exact part and the path (integrated gradients) of the trees, and the exact part, the path and the relevance of the transformer. The rule was fixed before computing, except for the last three rows.
+`triad.py` reads stored parts only and writes `triad.json` (480 third-quarter cases). The amounts are the exact nested Shapley values. A reason is *confirmed* when the exact part and the path (integrated gradients) give one sign in the trees and in the transformer. Relevance in the transformer was tried as a fifth reading and left out by a rule fixed before computing (L129).
 
-| Question, last-year parts four quarters ahead | Result |
-|---|---|
-| Are confirmed parts more stable under five other fillings, at equal size? | +0.082 [0.015, 0.149]; level parts +0.037 [-0.051, 0.121] |
-| Are they more stable than as many parts chosen by size? | No: -0.072 [-0.130, -0.019] |
-| Does their sign go with the own report more than with those of other economies? | Confirmed +0.197 [0.074, 0.336]; other +0.091 [-0.016, 0.199]; difference +0.106 [-0.045, 0.261] |
-| Does the path place the last year in its quarters? Error against the exact ones | Trees 0.583, equal split 0.874; transformer 0.397, equal split 0.905 |
-| What does relevance add when the other four agree? (exploratory) | +0.030 [-0.074, 0.132], not established |
-| Reasons by evidence (exploratory) | confirmed and documented 118, confirmed only 938, documented only 175, open 1,649 |
-| Quarters covered by a quote, and the amount they hold (exploratory) | 2.9 of 4, and 0.755 of the amount; no more than an equal split would give |
+| Question, last-year parts four quarters ahead | Four readings | With relevance |
+|---|---|---|
+| Are confirmed parts more stable under five other fillings, at equal size? | +0.086 [0.021, 0.161] | +0.064 [-0.001, 0.132] |
+| The same for the level | +0.084 [-0.008, 0.173] | +0.050 [-0.041, 0.136] |
+| Against as many parts chosen by size | -0.074 [-0.125, -0.024] | -0.091 [-0.153, -0.033] |
+| Sign with the own report beyond those of other economies | +0.148 [0.033, 0.275] | +0.192 [0.072, 0.334] |
+| The same, confirmed minus other | +0.036 [-0.105, 0.193] | +0.103 [-0.045, 0.274] |
 
-The mark goes beside the size of a part, not in its place. Exact quarters can also be computed, so the path is a second reading of them and not a cheaper one that is as good.
+- **Dates.** Error of the last-year part placed in its quarters: path 0.583 in the trees (equal split 0.874) and 0.406 in the transformer (0.911). Relevance gives 0.696, not separated from an equal split, -0.215 [-0.559, 0.073].
+- **Grades.** Confirmed and documented 151, confirmed only 1,263, documented only 142, open 1,324.
+- The mark goes beside the size of a part, not in its place.
+
+## Would a search by content find what the readers quoted?
+
+`retrieval.py index|read`, `retrieval.json`; rule in L130, fixed before computing. The readers received whole reports chosen by economy and year, so no passage was searched for. Here 480 reports are cut into 6,515 passages of about 800 characters (median 12 for each report), and each of the 423 quotes is searched for with a question on its input.
+
+| Passages kept | By words | By vectors | Both | By chance |
+|---|---|---|---|---|
+| First five of the report | 0.72 | 0.76 | 0.79 | 0.37 |
+| First ten of the report | 0.94 | 0.98 | 0.97 | 0.73 |
+| First ten of the whole index | 0.19 | 0.33 | 0.38 | |
+
+Under the 0.90 fixed for the first five. The reading is therefore described as what it is, whole reports chosen by economy and date and read by language models, and not as retrieval-augmented generation.
+
+## Are the inputs of PSANH worth adding?
+
+`inputs.py run|read`, `inputs.json`; rule in L129, fixed before running. Path error of the forecaster minus that with the six inputs, economies and years resampled:
+
+| Added series | 2012-2021 | 2022-2025 |
+|---|---|---|
+| Rate of 25 and over, labour force by education | +0.003 [-0.012, 0.018] | +0.004 [-0.012, 0.023] |
+| Six worker flows | +0.008 [-0.014, 0.031] | +0.010 [-0.023, 0.044] |
+| All ten | +0.022 [-0.003, 0.046] | +0.016 [-0.021, 0.049] |
+| All ten, of another economy, 1 | +0.015 [-0.005, 0.036] | -0.003 [-0.027, 0.023] |
+| All ten, of another economy, 2 | +0.008 [-0.015, 0.029] | +0.008 [-0.023, 0.050] |
+
+None passes, so the six inputs stay. The flows exist for 21 of the 28 economies.
+
+## Time order
+
+`common.fold` cuts by the origin, outside and inside: a model of year Y is fitted on targets dated before Y, and its epochs or penalty are chosen by a model fitted on targets dated before Y-1 on the origins whose first target falls in Y-1. `tests/test_time_order.py` checks the dates of every year and that noise in place of everything after the cut changes no forecast. Until 2026-12-24 the inner choice validated on every target dated in Y-1, whose origins go back to Y-2; PSANH and its comparators did not. Forecasts, `quarters`, `robust`, `linear`, `observed`, `triad`, `psanh` and `inputs` were computed again. The other result files and the sections of this page above "Beside PSANH", except the forecasts themselves, belong to earlier drafts and keep the numbers of the old rule.
