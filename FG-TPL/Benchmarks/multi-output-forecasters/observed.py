@@ -27,9 +27,9 @@ RATE = re.compile(r"employment rate|tasa de (?:empleo|ocupaci)|taxa de|occupatio
 KINDS = ("documented", "states another movement", "only an estimate for the year", "only a row of a table", "estimate or table that states another", "another period", "not stated", "no data")
 
 
-def observed(case, answer):
+def observed(case, answer, names=V):
     """The statements of one reader that are sentences about an observed movement."""
-    out = ar.checked(case, answer)
+    out = ar.checked(case, answer, names)
     return {v: s if s[2] == "observed" and not ar.block(answer["variables"][v]["quote"]) else NONE for v, s in out.items()}
 
 
