@@ -416,6 +416,13 @@ This training is the one of the text. The sections below that report 0.305 and 0
 - Class of the model, rule of L159: the last year of the total has opposite clear signs in trees and transformer at one, two and three quarters, and the transformer keeps its sign when no series is hidden.
 - The five new inputs weigh 0.27, against 0.24 with those of another economy: 0.033 [-0.009, 0.077].
 
+## Relevance propagation and the relations inside economies
+
+Rule in L163, results in L164 and L166. `relevance.py run` (54 files in `multi-output-relevance/parts`, with the networks of the text: each repeats its stored path) and `relevance.py read` (`relevance.json`).
+
+- Third method: it stays out of the mark. Among the last-year reasons that two methods confirm it adds 0.034 [-0.023, 0.097] to the stability, and the confirmed share falls from 0.53 to 0.38. Its dates (error 0.65) are better than an equal split (0.95) and worse than those of the path (0.37).
+- Inside economies 28 of the 29 firm relations keep their sign, clear in both members. The whole forecast answers to a recent rise at every horizon and not clearly to the level: the parts of the levels lower it, and the base moves the other way.
+
 ## SARIMA, LSTNet and ridge explained with this method
 
 `others.py export|run`, read by `full.py`; rules in L147 and L148. The refits repeat the stored forecasts. These forecasters are not independent of PSANH: SARIMA is one of its halves and LSTNet the core of the other. The module is not called `rivals.py` because `evidence-joint-biplot`, which other modules put first in the path, already has one.
