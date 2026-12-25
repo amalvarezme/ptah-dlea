@@ -289,3 +289,19 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 | Path, targets of 2012-2022, 971 origins | 0.679 | 0.637 | 0.042 [0.011, 0.079] | not tested |
 
 Run: `psanh.py export SISTER` in the environment of that repository, which is only read; then `psanh.py run` (two minutes, 12 processes) and `psanh.py read`.
+
+## Three principles of attribution and the reports
+
+`triad.py` reads stored parts only and writes `triad.json` (480 third-quarter cases). The amounts stay the exact nested Shapley values. A reason is *confirmed* when five readings give its sign: the exact part and the path (integrated gradients) of the trees, and the exact part, the path and the relevance of the transformer. The rule was fixed before computing, except for the last three rows.
+
+| Question, last-year parts four quarters ahead | Result |
+|---|---|
+| Are confirmed parts more stable under five other fillings, at equal size? | +0.082 [0.015, 0.149]; level parts +0.037 [-0.051, 0.121] |
+| Are they more stable than as many parts chosen by size? | No: -0.072 [-0.130, -0.019] |
+| Does their sign go with the own report more than with those of other economies? | Confirmed +0.197 [0.074, 0.336]; other +0.091 [-0.016, 0.199]; difference +0.106 [-0.045, 0.261] |
+| Does the path place the last year in its quarters? Error against the exact ones | Trees 0.583, equal split 0.874; transformer 0.397, equal split 0.905 |
+| What does relevance add when the other four agree? (exploratory) | +0.030 [-0.074, 0.132], not established |
+| Reasons by evidence (exploratory) | confirmed and documented 118, confirmed only 938, documented only 175, open 1,649 |
+| Quarters covered by a quote, and the amount they hold (exploratory) | 2.9 of 4, and 0.755 of the amount; no more than an equal split would give |
+
+The mark goes beside the size of a part, not in its place. Exact quarters can also be computed, so the path is a second reading of them and not a cheaper one that is as good.
