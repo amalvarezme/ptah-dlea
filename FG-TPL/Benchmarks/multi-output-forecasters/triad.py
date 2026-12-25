@@ -1,7 +1,7 @@
 """Exact Shapley values for the amount, integrated gradients and layer-wise relevance to confirm its sign, reports for its movement.  Rule in the task log (L124).
 
-A reason is *confirmed* when five readings give one sign: the exact part and the path of the trees, and the exact part, the path and the relevance of
-the transformer.  PYTHONPATH=../../../src python triad.py     reads stored parts only and writes triad.json"""
+A reason is *confirmed* when its readings give one sign: the exact part and the path of the trees and of the transformer.  Relevance in the
+transformer was tried as a fifth reading and left out by the rule of L129 (`without relevance` holds the results of the text).  PYTHONPATH=../../../src python triad.py     reads stored parts only and writes triad.json"""
 import json
 from pathlib import Path
 
@@ -108,10 +108,11 @@ def when(q, co, year):
 
 
 def grades(rows, value, flag, stable):
-    """Evidence of each last-year reason: count, share of the weight and share of stable parts."""
+    """Evidence of each last-year reason: count, share of the weight of a case (mean of the cases) and share of stable parts."""
+    weight = np.abs(value) / np.abs(value).sum(1, keepdims=True)
     said = np.array([r["class"] == "documented" for r in rows]).reshape(value.shape)
     sets = {"confirmed and documented": flag & said, "confirmed only": flag & ~said, "documented only": ~flag & said, "open": ~flag & ~said}
-    return {k: {"reasons": int(m.sum()), "weight": float((np.abs(value) * m).sum() / np.abs(value).sum()), "stable": float(stable[m].mean())} for k, m in sets.items()}
+    return {k: {"reasons": int(m.sum()), "weight": float((weight * m).sum(1).mean()), "stable": float(stable[m].mean())} for k, m in sets.items()}
 
 
 def covered(rows, answers, quarters, co, year):
@@ -150,8 +151,13 @@ def main():
     assert [r["case"] for r in rows[::len(V)]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
     res["reports"] = reports(rows, value[:, :, LAST, H4], flag[:, :, LAST, H4], qr.moves(d, idx)[1], co, year)
     res["when"] = when(q, co, year)
-    # second reading, after the first (L126)
-    v, on, four = value[:, :, LAST], value[:, :, LAST] != 0, confirmed(reads, value, [n for n in reads if n != "transformer relevance"])[:, :, LAST]
+    # the same mark without relevance (L129), and what relevance adds (L126)
+    light = confirmed(reads, value, [n for n in reads if n != "transformer relevance"])
+    change = qr.moves(d, idx)[1]
+    res["without relevance"] = {name: stability(value[:, :, p], light[:, :, p], two[:, :, p], stable[:, :, p], co, year) for p, name in enumerate(qr.P[:2])}
+    res["without relevance"]["reports"] = reports(rows, value[:, :, LAST, H4], light[:, :, LAST, H4], change, co, year)
+    res["without relevance"]["grades"] = grades(rows, value[:, :, LAST, H4], light[:, :, LAST, H4], stable[:, :, LAST, H4])
+    v, on, four = value[:, :, LAST], value[:, :, LAST] != 0, light[:, :, LAST]
     view = lambda hs: (lambda m: hy.matched(flag[:, :, LAST], stable[:, :, LAST], hy.tenth(np.abs(v)), on & four & m, co, year))(np.isin(np.arange(4), hs)[None, None])
     res["what relevance adds"] = {k: view(hs) for k, hs in VIEWS.items()}
     res["grades"] = grades(rows, v[..., H4], flag[:, :, LAST, H4], stable[:, :, LAST, H4])

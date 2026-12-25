@@ -68,7 +68,11 @@ def test_the_stored_result_repeats_the_exact_parts_and_keeps_the_verdicts(tr):
     import json
     r = json.loads((FOLDER / "triad.json").read_text())
     assert r["cases"] == 480 and r["stored parts repeated, largest distance"] < 1e-12
-    last = r["last year"]["stability"]["four quarters"]
-    assert last["confirmed against other"]["difference_at_equal_size"]["both"][0] > 0
-    assert last["minus rivals of equal number"]["by size"]["both"][1] < 0  # size alone chooses more stable parts: the text must say it
-    assert r["level"]["stability"]["four quarters"]["confirmed against other"]["difference_at_equal_size"]["both"][0] < 0
+    # the mark of the text has four readings; with relevance as a fifth the rule fails, so relevance stays out
+    last, four = r["last year"]["stability"]["four quarters"], r["without relevance"]["last year"]["four quarters"]
+    assert last["confirmed against other"]["difference_at_equal_size"]["both"][0] < 0
+    assert four["confirmed against other"]["difference_at_equal_size"]["both"][0] > 0
+    assert four["minus rivals of equal number"]["by size"]["both"][1] < 0  # size alone chooses more stable parts: the text must say it
+    assert r["without relevance"]["reports"]["own minus other economies"]["confirmed"]["both"][0] > 0
+    assert r["without relevance"]["level"]["four quarters"]["confirmed against other"]["difference_at_equal_size"]["both"][0] < 0
+    assert sum(g["reasons"] for g in r["without relevance"]["grades"].values()) == 2880

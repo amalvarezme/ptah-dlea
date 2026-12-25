@@ -1,7 +1,7 @@
 """Two linked local biplots of the explanation, with the reasons that reports dated before the forecast document, and the contrast of two economies.
 
 A document is a sentence about an observed movement (L82); an estimate for the year or a row of a table has its own mark.  The last-year bars carry the
-part of each forecaster.  PYTHONPATH=../../../src:../../../../../paper/scripts python documented_figure.py     It is not in the paper."""
+part of each forecaster, and a frame around the mark of the report means that both methods give one sign in both forecasters (L136).  PYTHONPATH=../../../src:../../../../../paper/scripts python documented_figure.py     It is not in the paper."""
 import json
 
 import common as cm
@@ -10,6 +10,7 @@ import methods_figure as mf
 import numpy as np
 import pieces_read as pr
 import quarters_read as qr
+import triad as tr
 
 SIX, YEAR, H4, SIDE, HERE = mf.SIX, 2024, 3, mf.SIDE, mf.HERE
 COLOUR = {"level": "cBlue", "last year": "cOrange", "older": "cGray"}
@@ -25,7 +26,9 @@ def data():
     record = [[r for r in rows if r["case"] == f"{e['country'][k]}-{YEAR}"] for k in i]
     names = {"documented": "documented", "only an estimate for the year": "expected", "only a row of a table": "expected", "states another movement": "contradicted", "estimate or table that states another": "contradicted"}
     of = lambda r: names.get(r["class"], "silent") if r["issued"] <= f"{YEAR}-12" else "silent"  # noqa: E731
-    return phi[i], e["base"][i][:, H4], e["forecast"][i][:, H4], np.array([[of(r) for r in c] for c in record]), list(e["country"][i]), record, {m: q[f"{m}_owen"][i][:, :, 1, H4] for m in ("trees", "timexer")}
+    reads = tr.readings(q)
+    sure = tr.confirmed(reads, qr.value(q), [n for n in reads if n != "transformer relevance"])[i][:, :, 1, H4]
+    return phi[i], e["base"][i][:, H4], e["forecast"][i][:, H4], np.array([[of(r) for r in c] for c in record]), list(e["country"][i]), record, {m: q[f"{m}_owen"][i][:, :, 1, H4] for m in ("trees", "timexer")}, sure
 
 
 def plane(title, cloud, unit, corner, x, share=None):
@@ -69,6 +72,8 @@ def contrast(x):
             c = rf"({x+s},{y-.36:.2f}) circle (.11)"
             T.append({"documented": rf"\filldraw[fill=cGreen,draw=cGreen] {c};", "expected": rf"\filldraw[fill=white,draw=cGreen,line width=1pt] {c};", "contradicted": rf"\filldraw[fill=white,draw=cDark,line width=.8pt] {c};\draw[cDark,line width=.8pt] ({x+s-.08:.2f},{y-.44:.2f}) -- ({x+s+.08:.2f},{y-.28:.2f});",
                       "silent": rf"\draw[cGray,line width=.8pt] ({x+s-.1:.2f},{y-.36:.2f}) -- ({x+s+.1:.2f},{y-.36:.2f});"}[status[k, j]])
+            if sure[k, j]:
+                T.append(rf"\draw[cOrange,line width=.9pt] ({x+s-.19:.2f},{y-.55:.2f}) rectangle ({x+s+.19:.2f},{y-.17:.2f});")
         y -= 1.42
     T.append(rf"\draw[cGray!70,line width=0.4pt] ({px(0):.2f},{SIDE-.1}) -- ({px(0):.2f},{y+.15:.2f});")
     T += [rf"\fill[{c}] ({x+.1+s:.2f},-1.0) circle (.085);\node[anchor=west] at ({x+.2+s:.2f},-1.0) {{{t}}};" for (t, c), s in zip((("level", "cBlue"), ("last year", "cOrange"), ("older changes", "cGray")), (0, 1.4, 3.3))]
@@ -77,15 +82,16 @@ def contrast(x):
     T.append(rf"\filldraw[fill=white,draw=cGreen,line width=1pt] ({x+3.0},-1.4) circle (.1);\node[anchor=west] at ({x+3.1},-1.4) {{estimate or table}};")
     T.append(rf"\filldraw[fill=white,draw=cDark,line width=.8pt] ({x+6.2},-1.4) circle (.1);\draw[cDark,line width=.8pt] ({x+6.12},-1.48) -- ({x+6.28},-1.32);\node[anchor=west] at ({x+6.3},-1.4) {{states another}};")
     T.append(rf"\draw[cGray,line width=.8pt] ({x+8.9},-1.4) -- ({x+9.1},-1.4);\node[anchor=west] at ({x+9.1},-1.4) {{none}};")
+    T.append(rf"\draw[cOrange,line width=.9pt] ({x},-1.95) rectangle ({x+.2},-1.75);\node[anchor=west] at ({x+.2},-1.85) {{frame: last-year reason confirmed by both methods in both forecasters}};")
     return T
 
 
 if __name__ == "__main__":
-    phi, base, f, status, NAMES, record, member = data()
+    phi, base, f, status, NAMES, record, member, sure = data()
     assert np.allclose(base + phi.sum((1, 2)), f)
     size = np.abs(phi[:, :, 1])
     share = (size * (status == "documented")).sum(1) / size.sum(1)
-    ok = [k for k in range(len(f)) if status[k, 0] == "documented"]  # total unemployment, with a movement that had already happened
+    ok = [k for k in range(len(f)) if status[k, 0] == "documented" and sure[k, 0]]  # total unemployment: a movement that had already happened, and a confirmed sign
     a, b = max(((i, j) for i in ok for j in ok), key=lambda p: f[p[0]] - f[p[1]])
     mf.gf.OUT = mf.gf.ROOT = HERE
     one = plane("(a) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (2.2, 9.4), 0, (status == "documented").any(1))
