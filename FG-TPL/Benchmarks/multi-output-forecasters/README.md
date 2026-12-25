@@ -421,7 +421,8 @@ This training is the one of the text. The sections below that report 0.305 and 0
 `contrast_checks.py` writes `contrast_checks.json` (rule in L175, results in L176). It repeats Table 5 before adding anything.
 
 - Opposite signs of level and last year: 0.48, against 0.51 with the last-year part of another economy, so they are no finding.
-- Confirmed reasons where both members give at least 0.01 points: 0.162 [0.070, 0.256] at equal size, against 0.095 for all. With that size made part of the mark, 0.045 [-0.013, 0.099].
+- Confirmed reasons where both members give at least 0.01 points: 0.162 [0.070, 0.256] at equal size, against 0.095 for all. With that size made part of the mark, 0.045 [-0.013, 0.099]. When both also give one exact sign, 0.162 [-0.005, 0.347].
+- Size cancelled inside an input: 0.24 to 0.53 among the three parts, 0.17 to 0.40 between the level and all the movement.
 - Pairs with a confirmed and documented reason on both sides: 0.04 with reports issued by December, 0.06 with any.
 
 ## Relevance propagation and the relations inside economies

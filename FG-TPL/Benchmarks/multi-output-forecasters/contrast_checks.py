@@ -32,14 +32,15 @@ def ip_names():
     return wd.layout("D")[0]
 
 
-def floored(value, sure, stable, least, co, year):
+def floored(value, sure, stable, least, two, co, year):
     """The difference at equal size of Table 5 when a confirmed reason must also reach a size in both members."""
     cell, on, out = hy.tenth(np.abs(value)), np.zeros(value.shape, bool), {}
     on[..., H4] = value[..., H4] != 0
     for t in (0, *FLOORS):
         big = least >= t
         out[f"{t}"] = {"share of the confirmed that keep the mark": float((sure & big & on).sum() / (sure & on).sum()), "against all the others": hy.matched(sure & big, stable, cell, on, co, year),
-                       "among reasons of that size in both": hy.matched(sure, stable, cell, on & big, co, year)}
+                       "among reasons of that size in both": hy.matched(sure, stable, cell, on & big, co, year),
+                       "and one exact sign in both": hy.matched(sure, stable, cell, on & big & two, co, year)}
     return out
 
 
@@ -49,8 +50,12 @@ def main():
     co, year = d["country"][idx], d["end"][idx] // 4
     value, sure, stable = wd.marks(p)
     each = np.abs(np.stack([p[m]["stored"] for m in ("trees", "timexer")]))
+    one_sign = np.sign(p["trees"]["stored"])[:, :, LAST] == np.sign(p["timexer"]["stored"])[:, :, LAST]
+    lost = lambda a: [float(1 - np.abs(a[:, j].sum(1)).sum() / np.abs(a[:, j]).sum()) for j in range(len(names))]  # noqa: E731
+    v = value[..., H4]
     out = {"level against last year": opposed(value[:, :, 0, H4], value[:, :, LAST, H4], co, year),
-           "confirmed reasons of the last year with a least size in both members": floored(value[:, :, LAST], sure[:, :, LAST], stable[:, :, LAST], each.min(0)[:, :, LAST], co, year)}
+           "confirmed reasons of the last year with a least size in both members": floored(value[:, :, LAST], sure[:, :, LAST], stable[:, :, LAST], each.min(0)[:, :, LAST], one_sign, co, year)}
+    out["size cancelled inside an input"] = {k: dict(zip(names, lost(a))) for k, a in (("the three parts", v), ("level and all movement", np.stack([v[:, :, 0], v[:, :, 1:].sum(2)], 2)), ("level and last year", v[:, :, [0, LAST]]))}
     table = json.loads((HERE / "full.json").read_text())  # the same readings as in the paper before anything is added
     shown = {n: float(np.mean((np.sign(value[:, j, 0, H4]) != np.sign(value[:, j, LAST, H4]))[value[:, j, 0, H4] != 0])) for j, n in enumerate(names)}
     assert all(abs(shown[n] - v["opposite signs"]) < 1e-9 for n, v in table["level against last year"].items())
