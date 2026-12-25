@@ -109,12 +109,13 @@ def run(year, member, third):
 
 def load(which=("third",), years=ad.YEARS):
     """{"LSTNet", "ridge", "SARIMA"}: each {"idx", "mean": {filling, path, base, forecast}}, by origin and then by year, as `adopted.load`; SARIMA only where it has a forecast."""
+    import wide as wd
+
     p = ad.load(which, years)
     out = {"SARIMA": ad.pick({"idx": p["idx"], "mean": p["sarima"]}, p["idx"][p["has"]])}
     for name, members in (("LSTNet", [f"lstnet{k}" for k in ad.SEEDS]), ("ridge", ["ridge"])):
-        by = [[np.load(STORE / f"{y}-{m}-{w}.npz") for w in which for y in years] for m in members]
-        keys = [k for k in by[0][0].files if k not in ("idx", "flows") and all(k in a.files for a in by[0])]
-        out[name] = {"idx": np.concatenate([a["idx"] for a in by[0]]), "mean": {k: np.mean([np.concatenate([a[k] for a in q]) for q in by], 0) for k in keys}}
+        by = [ad.drawn([f"{y}-{m}" for y in years], which) for m in members]
+        out[name] = {"idx": by[0]["idx"], "mean": wd.pooled({k: np.mean([q[k] for q in by], 0) for k in by[0] if k not in ("idx", "flows")})}
     return out
 
 

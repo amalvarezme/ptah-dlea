@@ -26,7 +26,8 @@ import triad as tr
 import wide as wd
 
 HERE, H4, LAST, P = Path(__file__).resolve().parent, 3, 1, ("level", "last year")
-READINGS = ("stored", *rb.DRAWS, "near", "own", "quarters")
+DRAWS = ("draw0", *rb.DRAWS)
+READINGS = ("stored", *DRAWS, "near", "own", "quarters")
 NAMES, OWNER, UNIONS, GROUPS = wd.layout("D")
 FIRST = [int(np.flatnonzero(OWNER == j)[0]) for j in range(len(NAMES))]
 
@@ -79,22 +80,18 @@ def clear(t):
 def firm(res):
     """Sign of the relations clear in the sample of the text and kept by the other past origins, the near replacement and the quarters; else 0."""
     s = {k: clear(t) for k, t in res.items()}
-    return s["stored"] * np.all([s[k] == s["stored"] for k in (*rb.DRAWS, "near", "quarters")], 0)
+    return s["stored"] * np.all([s[k] == s["stored"] for k in (*DRAWS, "near", "quarters")], 0)
 
 
 def named(m):
     return {p: {v: [h + 1 for h in range(cm.H) if m[i, j, h]] for j, v in enumerate(NAMES) if m[i, j].any()} for i, p in enumerate(P)}
 
 
-def compared(res, old):
-    """Which firm relations the other forecasters hold, and which of those with six inputs remain."""
-    a, was = firm(res["this forecaster"]), np.zeros((len(P), len(NAMES), cm.H))
-    for i, p in enumerate(P):
-        for v, hs in old["verdict"]["survive both"][p].items():
-            for h in hs:
-                was[i, NAMES.index(v), h - 1] = np.sign(old["readings"]["stored"]["relations"][p][v]["trees"]["value"][h - 1])
+def compared(res):
+    """Which firm relations the other forecasters hold."""
+    a = firm(res["this forecaster"])
     count = lambda m: {p: int((m[i] != 0).sum()) for i, p in enumerate(P)}  # noqa: E731
-    out = {"possible": int(a.size), "firm": count(a), "names": named(a != 0), "firm with six inputs": count(was), "of those, firm with all": count((was == a) & (was != 0)), "their names with six inputs": named((was == a) & (was != 0))}
+    out = {"possible": int(a.size), "firm": count(a), "names": named(a != 0)}
     others = {k: firm(v) for k, v in res.items() if k != "this forecaster"}
     for k, b in others.items():
         out[k] = {"firm": count(b), "names": named(b != 0), "also firm here, same sign": count((a == b) & (a != 0)), "their names": named((a == b) & (a != 0)), "opposite signs": count(a * b < 0)}
@@ -129,7 +126,7 @@ def trust(q, co, year):
     """Of another forecaster, last year and four quarters: share of its reasons whose sign every other filling keeps, and share of the weight whose sign the path gives too."""
     v = q["stored"][:, :, LAST, H4]
     real, sign = v != 0, np.sign(v)
-    kept = np.all([np.isnan(o[:, :, LAST, H4]) | (np.sign(o[:, :, LAST, H4]) == sign) for o in (q[k] for k in wd.FILLINGS[1:])], 0)
+    kept = np.all([np.isnan(o[:, :, LAST, H4]) | (np.sign(o[:, :, LAST, H4]) == sign) for o in wd.others(q)], 0)
     both, weight = np.sign(q["path"][:, :, LAST, H4]) == sign, np.abs(v) / np.abs(v).sum(1, keepdims=True)
     return {"stable, share of the reasons": hy.interval(lambda w: (w[:, None] * kept * real).sum() / (w[:, None] * real).sum(), co, year), "both methods, share of the weight": hy.interval(lambda w: w @ (weight * both).sum(1) / w.sum(), co, year)}
 
@@ -162,7 +159,7 @@ def when(d):
         z = [[np.load(wd.STORE / f"D-{y}-{n}-dates.npz") for y in qu.YEARS] for n in names]
         join = lambda k: np.mean([np.concatenate([a[k] for a in q]) for q in z], 0)  # noqa: E731, B023
         idx = np.concatenate([a["idx"] for a in z[0]])
-        total = ad.pick({"idx": stored["idx"], "p": stored[m]["stored"]}, idx)["p"][:, :, LAST]
+        total = ad.pick({"idx": stored["idx"], "p": stored[m]["draw0"]}, idx)["p"][:, :, LAST]
         reads = {"path": pr.placed(total, join("path")[:, :, 2:]), "equal split": np.repeat(total[:, :, None] / 4, 4, 2)}
         out[m] = {"cases": len(idx)} | qr.compare(join("stored")[:, :, 2:], reads, [("path", "equal split")], d["country"][idx], d["end"][idx] // 4)
     return out
@@ -170,7 +167,7 @@ def when(d):
 
 def levels():
     """As `psanh.ours`, for the forecaster with all the series."""
-    d, f, z = cm.load(), np.load(ip.STORE / "D.npz"), np.load(wd.STORE / "D-last-quarter.npz")
+    d, f, z = cm.load(), np.load(ip.FORECASTS / "D.npz"), np.load(wd.STORE / "D-last-quarter.npz")
     stored = (f["trees"] + f["timexer"]) / 2
     same, last = stored.copy(), d["x"][:, -1, :1]
     same[z["idx"]] = (z["trees"] + z["timexer"]) / 2
@@ -214,7 +211,7 @@ def main():
     res = {who: {} for who in q}
     for (who, n), t in zip(jobs, Parallel(14)(delayed(relations)(*q[who], n, d) for who, n in jobs)):
         res[who][n] = t
-    out["firm relations"] = compared(res, json.loads((HERE / "robust.json").read_text()))
+    out["firm relations"] = compared(res)
     out["relations"] = res
 
     on = np.array(sorted(set(more["SARIMA"]["idx"]) & set(idx)))

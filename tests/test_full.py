@@ -84,8 +84,7 @@ def test_the_firm_relations_of_all_leave_out_what_sarima_does_not_read(fu):
     line = np.zeros((2, 11, 4))
     line[0, 0] = -1
     res = {"this forecaster": {n: slopes(fu, side) for n in fu.READINGS}, "SARIMA": {n: slopes(fu, line, ("whole",)) for n in fu.READINGS}}
-    old = {"verdict": {"survive both": {p: {} for p in fu.P}}}
-    out = fu.compared(res, old)
+    out = fu.compared(res)
     assert out["firm in every forecaster that reads the input"]["level"] == 8 and out["SARIMA"]["also firm here, same sign"]["level"] == 4
 
 

@@ -2,6 +2,7 @@
 
 adopted.py export SISTER YEAR [YEAR ...]   in the environment of the sister repository (read only): refits by its own code; weights and equations in the cache
 adopted.py run                             parts of the network (three seeds) and of SARIMA.  PYTHONPATH=../../../src
+adopted.py paths                           paths of these networks, of LSTNet and of ridge from the other three draws of past origins
 adopted.py read                            writes adopted.json
 
 PSANH is half a network with a linear term and half a SARIMA by economy with its equations held fixed; the network alone where SARIMA has no forecast.
@@ -247,6 +248,41 @@ def run(year, member, third):
     print(file.name, flush=True)
 
 
+def more_paths(year, member):
+    """The path from the origins of the three draws that `run` only used for the exact parts, third quarters."""
+    import robust as rb
+    import wide as wd
+
+    file = STORE / f"{year}-{member}-paths.npz"
+    if file.exists():
+        return
+    d, plan = samples(), wd.layout("D")
+    if member.isdigit():
+        m = model(year)
+        path = network(d, m, int(member))[1]
+    else:
+        import others as ot
+
+        m = ot.model(year)
+        path = (ot.ridge(d, m) if member == "ridge" else ot.lstnet(d, m, int(member[-3:])))[1]
+    idx = cases(d, m, year, True)
+    out, at = {f"path|{k}": np.zeros((len(idx), len(plan[0]), len(wd.PIECES), 4)) for k in rb.DRAWS}, {i: k for k, i in enumerate(idx)}
+    for data, some, pool in wd.split(d, idx, 6, rb.past(d, year, 2)):
+        got = wd.paths(path, some, wd.sources(data, year, 2, some, pool, wd.FILLINGS)[1], data, wd.PIECES)
+        for k in out:
+            out[k][[at[i] for i in some]] = got[k]
+        with np.load(STORE / f"{year}-{member}-third.npz") as z:
+            assert np.allclose(got["path"], z["path"][[at[i] for i in some]], atol=1e-6)
+    np.savez(file, **out)
+    print(file.name, flush=True)
+
+
+def drawn(files, which):
+    """The stored parts of one member by origin and then by year; third quarters alone bring the paths of the other draws."""
+    q = [dict(np.load(STORE / f"{f}-{w}.npz")) | (dict(np.load(STORE / f"{f}-paths.npz")) if tuple(which) == ("third",) and "sarima" not in f else {}) for w in which for f in files]
+    return {k: np.concatenate([a[k] for a in q]) for k in q[0] if all(k in a for a in q)}
+
+
 # ---------------------------------------------------------------- readings
 
 READS = ("total", "participation", "employment")  # what SARIMA reads
@@ -259,12 +295,17 @@ def whole(net, line, has):
 
 def load(which=("third",), years=YEARS):
     """{"idx", "flows", "has", "network", "sarima", "mean"}; each part {filling, path, base, forecast}, by origin and then by year."""
-    at = [(y, w) for w in which for y in years]
-    by = {m: [np.load(STORE / f"{y}-{m}-{w}.npz") for y, w in at] for m in (*map(str, SEEDS), "sarima")}
-    keys = [k for k in by["sarima"][0].files if k not in ("idx", "flows", "has") and all(k in a.files for a in by["sarima"])]
-    out = {k: np.concatenate([a[k] for a in by["sarima"]]) for k in ("idx", "flows", "has")}
-    out["sarima"] = {k: np.concatenate([a[k] for a in by["sarima"]]) for k in keys}
-    out["network"] = {k: np.mean([np.concatenate([a[k] for a in by[str(s)]]) for s in SEEDS], 0) for k in keys}
+    import robust as rb
+    import wide as wd
+
+    by = {m: drawn([f"{y}-{m}" for y in years], which) for m in (*map(str, SEEDS), "sarima")}
+    line = by["sarima"]
+    line |= {f"path|{k}": line[k] for k in rb.DRAWS if k in line and tuple(which) == ("third",)}  # linear: both methods give the same parts
+    keys = [k for k in line if k not in ("idx", "flows", "has") and k in by[str(SEEDS[0])]]
+    out = {k: line[k] for k in ("idx", "flows", "has")}
+    out["sarima"] = wd.pooled({k: line[k] for k in keys})
+    out["network"] = wd.pooled({k: np.mean([by[str(s)][k] for s in SEEDS], 0) for k in keys})
+    keys = list(out["sarima"])
     return out | {"mean": {k: whole(out["network"][k], out["sarima"][k], out["has"]) for k in keys}}
 
 
@@ -276,7 +317,7 @@ def marks(p, names):
     two = (sign(p["mean"]["path"]) == sign(v)) & (v != 0)
     reads = p["has"][:, None] & np.array([n in READS for n in names])[None]
     each = two & (sign(p["network"]["stored"]) == sign(v)) & (sign(p["network"]["path"]) == sign(v)) & (~reads[:, :, None, None] | (sign(p["sarima"]["stored"]) == sign(v)))
-    return v, two, each, np.all([np.isnan(o) | (sign(o) == sign(v)) for o in (p["mean"][k] for k in wd.FILLINGS[1:])], 0) & (v != 0)
+    return v, two, each, np.all([np.isnan(o) | (sign(o) == sign(v)) for o in wd.others(p["mean"])], 0) & (v != 0)
 
 
 def pick(a, idx):
@@ -316,7 +357,7 @@ def read():
     out["integrated gradients, residual over the size of the change"] = float(np.abs(p["network"]["path"].sum((1, 2)) - (p["network"]["forecast"] - p["network"]["base"])).mean() / np.abs(p["network"]["forecast"] - p["network"]["base"]).mean())
 
     # (1) traceability, first to third quarters of 2023 to 2025
-    z, years = np.load(wd.STORE / "psanh-parts.npz"), range(2023, 2026)
+    z, years = np.load(wd.OLD / "psanh-parts.npz"), range(2023, 2026)
     theirs = dict(zip(z["key"], z["phi"]))
     q, o = load(("third", "others"), years), wd.load("D", ("third", "others"))
     key = lambda k: f"{d['names'][d['country'][k]]}|{d['end'][k]}"  # noqa: E731
@@ -369,5 +410,9 @@ if __name__ == "__main__":
 
         jobs = [(y, m, True) for m in (*map(str, SEEDS), "sarima") for y in [*YEARS][::-1]] + [(y, m, False) for m in (*map(str, SEEDS), "sarima") for y in [*YEARS][::-1]]
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
+    elif sys.argv[1] == "paths":
+        from joblib import Parallel, delayed
+
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(more_paths)(y, m) for m in (*map(str, SEEDS), *(f"lstnet{s}" for s in SEEDS), "ridge") for y in YEARS)
     else:
         read()

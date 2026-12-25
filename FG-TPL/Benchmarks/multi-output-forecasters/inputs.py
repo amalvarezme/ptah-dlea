@@ -22,7 +22,8 @@ import tables
 import torch
 from joblib import Parallel, delayed
 
-HERE, STORE, JOBS = Path(__file__).resolve().parent, cm.CACHE / "multi-output-inputs", 18
+HERE, STORE, JOBS = Path(__file__).resolve().parent, cm.CACHE / "multi-output-inputs", int(os.environ.get("JOBS", 18))
+FORECASTS = cm.CACHE / os.environ.get("FORECASTS", "multi-output-inputs-equal")  # multi-output-inputs: the net trained with the total rate never hidden
 RATES, FLOWS = ("une25", "share_adv", "share_int", "share_bas"), ("p_EU", "p_EI", "p_UE", "p_UI", "p_IE", "p_IU")
 ARMS = {"A": (), "B": RATES, "C": FLOWS, "D": RATES + FLOWS, "E1": RATES + FLOWS, "E2": RATES + FLOWS}
 YEARS, MEMBERS = [*cm.DEV, *cm.TEST], ("trees", "timexer", "ridge")
@@ -64,13 +65,14 @@ def job(arm, kind, year, seed=0):
 
 
 def run(arms):
+    FORECASTS.mkdir(exist_ok=True)
     n = len(cm.load()["y"])
     jobs = [(a, "timexer", y, s) for y in YEARS[::-1] for a in arms for s in nets.SEEDS] + [(a, k, y) for y in YEARS for a in arms for k in ("trees", "ridge")]
     out = {(a, k): np.full((3 if k == "timexer" else 1, n, cm.H), np.nan) for a in arms for k in MEMBERS}
     for arm, kind, seed, idx, p in Parallel(JOBS)(delayed(job)(*j) for j in jobs):
         out[arm, kind][seed, idx] = p
     for a in arms:
-        np.savez(STORE / f"{a}.npz", **{k: out[a, k].mean(0) for k in MEMBERS})
+        np.savez(FORECASTS / f"{a}.npz", **{k: out[a, k].mean(0) for k in MEMBERS})
 
 
 def verdict(gain):
@@ -80,12 +82,12 @@ def verdict(gain):
 
 
 def read():
-    d, s, f = cm.load(), series(), {a: np.load(STORE / f"{a}.npz") for a in ARMS}
+    d, s, f = cm.load(), series(), {a: np.load(FORECASTS / f"{a}.npz") for a in ARMS}
     f = {a: {k: v[k] for k in MEMBERS} | {"mean": (v["trees"] + v["timexer"]) / 2} for a, v in f.items()}
     stored, year = sc.predictions(cm.CACHE / "multi-output"), d["end"] // 4
     m = np.isin(year, YEARS)
     with_flows = np.isin(d["country"], [k for k, n in enumerate(d["names"]) if s.loc[str(n), "p_EU"].notna().sum() >= cm.L])
-    out = {"largest distance of arm A to the stored forecasts": {k: float(np.nanmax(np.abs(f["A"][k] - stored[f"{k}/x"])[m])) for k in MEMBERS}, "economies with flows": [str(d["names"][k]) for k in np.unique(d["country"][with_flows])],
+    out = {"largest distance of arm A to the stored forecasts": {k: float(np.nanmax(np.abs(f["A"][k] - stored[f"{k}/x"])[m])) for k in ("trees", "ridge")}, "economies with flows": [str(d["names"][k]) for k in np.unique(d["country"][with_flows])],
            "share of windows with flows at the origin": {k: float(np.isfinite(data("C")["x"][np.isin(year, [*ys]), -1, -1]).mean()) for k, ys in PERIODS.items()}}
     miss = {a: {k: np.abs(v - d["y"]) for k, v in q.items()} for a, q in f.items()}
 

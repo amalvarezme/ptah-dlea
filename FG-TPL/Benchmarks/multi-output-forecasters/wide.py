@@ -2,6 +2,7 @@
 
 wide.py run ARM [ARM ...]    B, D or E1 of inputs.py; one file for each year and member in the cache.  PYTHONPATH=../../../src
 wide.py rest                 arm D, the other quarters of every year and the last-year part by quarter in 54 cases
+wide.py first                transformer of arm D, third quarters, first draw of past origins; HIDE=0 PARTS=multi-output-unhidden trains it with no series hidden
 wide.py last [ARM ...]       fourth-quarter origins by the model of the next year, as in psanh.py
 wide.py export SISTER        parts by group stored for PSANH, read only
 wide.py read                 writes wide.json
@@ -22,7 +23,7 @@ import quarters as qu
 import robust as rb
 import shapley as sh
 
-STORE, NEW = cm.CACHE / "multi-output-wide", ("adult", "composition", "job loss", "job finding", "inactivity")
+STORE, OLD, NEW = cm.CACHE / os.environ.get("PARTS", "multi-output-equal"), cm.CACHE / "multi-output-wide", ("adult", "composition", "job loss", "job finding", "inactivity")
 FLOWS = {"p_EU": "job loss", "p_EI": "job loss", "p_UE": "job finding", "p_IE": "job finding", "p_UI": "inactivity", "p_IU": "inactivity"}
 INPUT = {c: g for g, v in cm.GROUPS.items() for c in v} | {"une25": "adult", "share_adv": "composition", "share_int": "composition", "share_bas": "composition"} | FLOWS
 UNION = {"total": "own unemployment history", "youth": "youth and prime-age unemployment", "adult": "youth and prime-age unemployment", "participation": "participation and employment", "employment": "participation and employment",
@@ -110,18 +111,40 @@ def sources(d, year, quarter, idx, pool, kinds):
 MEMBERS = {"trees": ("trees", None), **{f"net{k}": ("timexer", k) for k in range(3)}}
 
 
+def paths(path, cases, fill, data, pieces):
+    """The path from the origins of each draw, by piece: {"path": of the first, "path|draw1": ...}."""
+    first = {k: s(cases[0])([0])[0] for k, s in fill.items() if k == "stored" or k in rb.DRAWS}  # a draw is the same for every case and mask
+    atoms = {k: path(cases, b, data) for k, b in first.items()}
+    return {"path" if k == "stored" else f"path|{k}": np.stack([v[:, :, p].sum(2) for p in pieces], 2) for k, v in atoms.items()}
+
+
+def pooled(q):
+    """The mean over the four draws of past origins as "stored" and "path", with the first draw as "draw0"; one draw stays as it is."""
+    if not all(f"path|{k}" in q for k in rb.DRAWS):
+        return q
+    mean = lambda first, more: np.mean([q[first], *(q[k] for k in more)], 0)  # noqa: E731
+    out = q | {"draw0": q["stored"], "stored": mean("stored", rb.DRAWS), "path": mean("path", [f"path|{k}" for k in rb.DRAWS])}
+    return out | {"base": q["forecast"] - out["stored"].sum((1, 2))}
+
+
+def others(q):
+    """The other fillings at hand, those that a stable sign must keep."""
+    return [q[k] for k in ("draw0", *FILLINGS[1:]) if k in q]
+
+
 def explain(d, year, quarters, idx, plan, f, path, kinds, size, pieces=PIECES):
     """Parts, path, base and forecast of the cases `idx` of a year; `path(cases, origins, data)` gives parts by atom.  `d` carries its atoms."""
     names, owner, unions, _ = plan
     at, shape, n_flows = {i: k for k, i in enumerate(idx)}, (len(idx), len(names), len(pieces), cm.H), len(FLOWS) if "job loss" in names else 0
-    out = {"idx": idx, "path": np.zeros(shape), "base": np.zeros((len(idx), cm.H)), "forecast": np.zeros((len(idx), cm.H))} | {k: np.full(shape, np.nan) for k in kinds}
+    out = {"idx": idx, "base": np.zeros((len(idx), cm.H)), "forecast": np.zeros((len(idx), cm.H))} | {k: np.full(shape, np.nan) for k in kinds} | {"path" if k == "stored" else f"path|{k}": np.zeros(shape) for k in kinds if k == "stored" or k in rb.DRAWS}
     out["flows"] = np.zeros(len(idx), bool)
     for q in quarters:
         for data, cases, pool in split(d, idx[d["end"][idx] % 4 == q], n_flows, rb.past(d, year, q)):
             played = [u for u in unions if data is d or names[u[0]] not in FLOWS.values()]  # erased flows are null players: their part is zero
-            first, fill = sources(data, year, q, cases, pool, kinds)
+            fill = sources(data, year, q, cases, pool, kinds)[1]
             out["flows"][[at[i] for i in cases]] = n_flows > 0 and data is d
-            out["path"][[at[i] for i in cases]] = np.stack([path(cases, first, data)[:, :, p].sum(2) for p in pieces], 2)
+            for k, v in paths(path, cases, fill, data, pieces).items():
+                out[k][[at[i] for i in cases]] = v
             for k, source in fill.items():
                 for i in cases:
                     s = source(i)
@@ -150,15 +173,15 @@ def forecaster(arm, year, member):
     return d, plan, f, path, 512 if kind == "trees" else 4096
 
 
-def run(arm, year, member, third):
-    """Parts, path, base and forecast of one member at the third quarters of a year, or at its other quarters."""
+def run(arm, year, member, third, first=False):
+    """Parts, path, base and forecast of one member at the third quarters of a year, or at its other quarters; only the first draw of past origins with `first`."""
     file = STORE / f"{arm}-{year}-{member}-{'third' if third else 'others'}.npz"
     if file.exists():
         return
     d, plan, f, path, size = forecaster(arm, year, member)
     quarters = (2,) if third else (0, 1, 3)
     idx = np.flatnonzero((d["end"] // 4 == year) & np.isin(d["end"] % 4, quarters))
-    np.savez(file, **explain(d, year, quarters, idx, plan, f, path, FILLINGS if third and arm != "E1" else FILLINGS[:1], size))
+    np.savez(file, **explain(d, year, quarters, idx, plan, f, path, FILLINGS if third and arm != "E1" and not first else FILLINGS[:1], size))
     print(file.name, flush=True)
 
 
@@ -201,7 +224,7 @@ def error():
     path = {m: {k: float(ps.complete(f[k], y[k]).mean()) for k in full if k in f and np.isfinite(np.array(f[k], float)).all()} for m, f in s["path"].items()}
     out, miss = {}, {}
     for arm in ("A", "B", "D"):
-        f, z = np.load(ip.STORE / f"{arm}.npz"), np.load(STORE / f"{arm}-last-quarter.npz")
+        f, z = np.load(ip.FORECASTS / f"{arm}.npz"), np.load(STORE / f"{arm}-last-quarter.npz")
         p = (f["trees"] + f["timexer"]) / 2
         p[z["idx"]] = (z["trees"] + z["timexer"]) / 2
         mine = dict(zip(keys, p + last))
@@ -230,7 +253,7 @@ def load(arm, which=("third",), others=RECENT):
     by = {m: [one(y, m, w) for y, w in at] for m in MEMBERS}
     keys = [k for k in by["trees"][0].files if k not in ("idx", "flows") and all(k in a.files for a in by["trees"])]
     out = {k: np.concatenate([a[k] for a in by["trees"]]) for k in ("idx", "flows")}
-    return out | {"trees": {k: np.concatenate([a[k] for a in by["trees"]]) for k in keys}, "timexer": {k: np.mean([np.concatenate([a[k] for a in by[f"net{n}"]]) for n in range(3)], 0) for k in keys}}
+    return out | {"trees": pooled({k: np.concatenate([a[k] for a in by["trees"]]) for k in keys}), "timexer": pooled({k: np.mean([np.concatenate([a[k] for a in by[f"net{n}"]]) for n in range(3)], 0) for k in keys})}
 
 
 def six():
@@ -251,10 +274,10 @@ def six():
 
 def marks(a):
     """Parts of the mean forecaster [cases, inputs, pieces, horizons], whether two methods and two members give one sign, and whether the sign holds in every other filling."""
-    mean = lambda k: (a["trees"][k] + a["timexer"][k]) / 2  # noqa: E731
-    v = mean("stored")
+    mean = {k: (a["trees"][k] + a["timexer"][k]) / 2 for k in a["trees"] if k in a["timexer"]}
+    v = mean["stored"]
     sure = np.all([np.sign(a[m][k]) == np.sign(v) for m in ("trees", "timexer") for k in ("stored", "path")], 0) & (v != 0)
-    return v, sure, np.all([np.isnan(o) | (np.sign(o) == np.sign(v)) for o in map(mean, FILLINGS[1:])], 0) & (v != 0)
+    return v, sure, np.all([np.isnan(o) | (np.sign(o) == np.sign(v)) for o in others(mean)], 0) & (v != 0)
 
 
 def groups(v, names):
@@ -296,7 +319,7 @@ def read():
     said = np.array([r["class"] == "documented" for r in rows]).reshape(len(idx), old)
     for a in ("B", "D"):
         v, sure, kept = got[a]
-        f = np.load(ip.STORE / f"{a}.npz")
+        f = np.load(ip.FORECASTS / f"{a}.npz")
         full = (arms[a]["trees"]["forecast"] + arms[a]["timexer"]["forecast"]) / 2
         there = np.isfinite((f["trees"] + f["timexer"])[idx]).all(1)
         res = {"largest distance to the stored forecasts": float(np.abs(full - (f["trees"] + f["timexer"])[idx] / 2)[there].max()), "largest residual of the sum": float(np.abs(v.sum((1, 2)) + (arms[a]["trees"]["base"] + arms[a]["timexer"]["base"]) / 2 - full).max())}
@@ -367,6 +390,9 @@ if __name__ == "__main__":
     elif sys.argv[1] == "rest":  # what the text needs of arm D beyond `run`: the other quarters of every year and the dates of 54 cases
         jobs = [(run, ("D", y, m, False)) for m in MEMBERS for y in [*qu.YEARS][::-1]] + [(dates, (y, m)) for m in MEMBERS for y in qu.YEARS]
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(f)(*a) for f, a in jobs)
+    elif sys.argv[1] == "first":  # the transformer of arm D, third quarters and first draw: with HIDE=0, whether a sign depends on hiding series
+        STORE.mkdir(exist_ok=True)
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)("D", y, m, True, True) for m in list(MEMBERS)[1:] for y in [*qu.YEARS][::-1])
     elif sys.argv[1] == "last":
         years = {"A": range(2023, 2026), "B": range(2023, 2026), "D": range(2012, 2026)}
         jobs = [(a, y, m) for a in sys.argv[2:] or years for y in years[a] for m in MEMBERS]
