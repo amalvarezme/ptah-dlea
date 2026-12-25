@@ -380,6 +380,8 @@ Still not established: more stable confirmed levels, and confirmed reasons that 
 
 `asked.py`, `asked.json`, `asked_*.jsonl`; rule in L146. The three models read the 480 reports again: 2 of 2,400 last-year reasons are documented, both job losses of 2020 (Finland and the Netherlands). No statement in the 20 decoys.
 
+`readers.py WORK`, `readers.json`: of the 295 documented reasons, the three models support 271 with a quote found in the text and two support 24. They read each report apart; no model reviewed the quotes of another.
+
 ## SARIMA, LSTNet and ridge explained with this method
 
 `others.py export|run`, read by `full.py`; rules in L147 and L148. The refits repeat the stored forecasts. These forecasters are not independent of PSANH: SARIMA is one of its halves and LSTNet the core of the other. The module is not called `rivals.py` because `evidence-joint-biplot`, which other modules put first in the path, already has one.
