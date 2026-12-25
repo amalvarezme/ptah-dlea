@@ -51,6 +51,11 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit, step=None,
         (x, y), w = pos(z[main][i]), .095 * len(t) + .05
         spots = [(x + dx * (w + .16 * f), y + dy * f) for f in (1, 1.7, 2.6, 3.6) for dx, dy in ((1, 0), (-1, 0), (0, .26), (0, -.26), (1, .2), (-1, .2), (1, -.2), (-1, -.2))]
         cost = lambda s: sum(abs(s[0] - p) < w + a and abs(s[1] - q) < .15 + c for p, q, a, c in boxes) + 9 * (not (x0 + w < s[0] < x0 + SIDE - w and .15 < s[1] < SIDE - .15))  # noqa: E731
+        if column:  # crowded planes: farther spots all around, never over a point or a name, the nearest first
+            away = [(x + np.cos(a) * (w + r), y + np.sin(a) * r) for r in np.arange(.2, 2.6, .12) for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)]
+            spots = [*spots[:2], *away]
+            free = cost
+            cost = lambda s: 10 * free(s) + np.hypot(max(abs(s[0] - x) - w, 0), s[1] - y)  # noqa: E731, B023
         s = min(spots, key=cost)
         boxes.append((*s, w, .11))
         if np.hypot(max(abs(s[0] - x) - w, 0), abs(s[1] - y)) > .3:
@@ -62,11 +67,13 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit, step=None,
     size = np.linalg.norm(b["axes"], axis=1)
     o, L = np.array([x0 + corner[0], corner[1]]), 1.35 / size.max()
     seen, y = [j for j in np.argsort(-b["axes"][:, 1]) if size[j] > .25 * size.max()], np.inf
-    far = o[0] + max(0, (b["axes"][seen, 0] * L).max())  # one column for the names of the arrows to the right
+    far = o[0] + .35 + max(0, (b["axes"][seen, 0] * L).max())  # one column for the names of the arrows to the right
     for j in seen:
         s, t = o + b["axes"][j] * L
         y = min(y - .27, t)
         side = 1 if s >= o[0] else -1
+        if column and side > 0:
+            T.append(rf"\draw[cGray!80,line width=0.3pt,densely dotted] ({s:.2f},{t:.2f}) -- ({far+.05:.2f},{y:.2f});")
         T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor={'west' if side > 0 else 'east'},font=\scriptsize\bfseries,inner sep=1pt] at ({(far if column and side > 0 else s)+side*.07:.2f},{y:.2f}) {{{names[j]}}};")
     short = [names[j].lower() for j in range(len(names)) if j not in seen]
     return T, b, z, short

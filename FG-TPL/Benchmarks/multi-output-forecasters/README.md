@@ -416,6 +416,14 @@ This training is the one of the text. The sections below that report 0.305 and 0
 - Class of the model, rule of L159: the last year of the total has opposite clear signs in trees and transformer at one, two and three quarters, and the transformer keeps its sign when no series is hidden.
 - The five new inputs weigh 0.27, against 0.24 with those of another economy: 0.033 [-0.009, 0.077].
 
+## Checks of the third review
+
+`contrast_checks.py` writes `contrast_checks.json` (rule in L175, results in L176). It repeats Table 5 before adding anything.
+
+- Opposite signs of level and last year: 0.48, against 0.51 with the last-year part of another economy, so they are no finding.
+- Confirmed reasons where both members give at least 0.01 points: 0.162 [0.070, 0.256] at equal size, against 0.095 for all. With that size made part of the mark, 0.045 [-0.013, 0.099].
+- Pairs with a confirmed and documented reason on both sides: 0.04 with reports issued by December, 0.06 with any.
+
 ## Relevance propagation and the relations inside economies
 
 Rules in L163 and L168, results in L164, L166 and L169. `relevance.py run` (54 files in `multi-output-relevance/parts`, with the networks of the text: each repeats its stored path) and `relevance.py read` (`relevance.json`).

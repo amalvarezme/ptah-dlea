@@ -108,7 +108,7 @@ if __name__ == "__main__":
     a, b = max(((i, j) for i in ok for j in ok), key=lambda p: f[p[0]] - f[p[1]])
     mf.gf.OUT = mf.gf.ROOT = HERE
     one = plane("(a) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (1.3, 7.2), 0, (status == "documented").any(1))
-    two = plane("(b) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (4.9, 1.8), SIDE + .8)
+    two = plane("(b) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (4.6, 1.8), SIDE + .8)
     mf.gf.compile_tikz("fig_documented_biplots", "\n".join([r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *one, *two, r"\end{tikzpicture}"]))
     seen = (status == "documented").any(1)
     c, e = ordinary(f, seen)
