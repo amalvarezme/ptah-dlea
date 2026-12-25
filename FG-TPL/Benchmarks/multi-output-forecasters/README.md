@@ -332,6 +332,23 @@ Under the 0.90 fixed for the first five. The reading is therefore described as w
 
 None passes, so the six inputs stay. The flows exist for 21 of the 28 economies.
 
+## Do the inputs of PSANH give a fuller explanation?
+
+`wide.py run|last|export|read`, `wide.json`; rule in L140, fixed before running. Parts nest in three levels, group of PSANH > input > piece, so the inputs of a group add up to the exact value of that group. B adds the four series of ILOSTAT (28 economies), D all ten series.
+
+| | Six inputs | B | D |
+|---|---|---|---|
+| Error, one quarter / four-quarter path, cells of the sister paper (PSANH 0.300 / 0.399) | 0.307 / 0.405 | 0.304 / 0.399 | 0.305 / 0.408 |
+| Weight of the new inputs, four quarters ahead | | 0.132 [0.120, 0.146] | 0.254 [0.217, 0.295] |
+| Minus the same inputs of another economy | | adults -0.026 [-0.046, -0.008], composition +0.018 [0.004, 0.033] | +0.026 [-0.018, 0.070] |
+| Stable reasons, old inputs, last year | 0.612 | 0.624 | 0.625 |
+| Weight confirmed, old inputs, last year | 0.624 | 0.599 | 0.583 |
+| Weight documented, last year | 0.135 | 0.121 | 0.111 |
+
+Error and reliability hold in both arms; the comparison with another economy holds in neither, so none is proposed. In D the three pairs of flows pass it one by one (job finding +0.048 [0.031, 0.068], inactivity +0.027 [0.008, 0.046], job loss +0.019 [0.004, 0.034]) and the rate of 25 and over fails it (-0.029 [-0.049, -0.012]); the rule asks for all of them together. Reading the flows alone would be a new rule.
+
+**The same inputs do not bring the explanations closer.** In the three groups that all share, the rank correlation with the parts of PSANH changes by -0.011 [-0.055, 0.043] in B and 0.000 [-0.062, 0.066] in D, four quarters ahead. A likely reason (description, added after the reading) is what replaces an absent group: means in PSANH, past origins here. Four quarters ahead the parts of PSANH for own history and for participation with employment average +0.63 and -0.55 and offset each other (rank correlation -0.84); here they average +0.04 and +0.01. The sums of all parts correlate 0.37 to 0.41.
+
 ## Time order
 
 `common.fold` cuts by the origin, outside and inside: a model of year Y is fitted on targets dated before Y, and its epochs or penalty are chosen by a model fitted on targets dated before Y-1 on the origins whose first target falls in Y-1. `tests/test_time_order.py` checks the dates of every year and that noise in place of everything after the cut changes no forecast. Until 2026-12-24 the inner choice validated on every target dated in Y-1, whose origins go back to Y-2; PSANH and its comparators did not. Forecasts, `quarters`, `robust`, `linear`, `observed`, `triad`, `psanh` and `inputs` were computed again. The other result files and the sections of this page above "Beside PSANH", except the forecasts themselves, belong to earlier drafts and keep the numbers of the old rule.
