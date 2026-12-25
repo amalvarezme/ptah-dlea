@@ -26,7 +26,7 @@ def frame(x0, title):
     return [rf"\draw[cGray!60,line width=0.4pt] ({x0},0) rectangle ({x0+SIDE},{SIDE});", rf"\node[anchor=south west,font=\footnotesize\bfseries,inner sep=0pt] at ({x0},{SIDE+.14}) {{{title}}};"]
 
 
-def panel(x0, title, clouds, main, names, labels, span, corner, unit):
+def panel(x0, title, clouds, main, names, labels, span, corner, unit, step=None, column=False):
     """`clouds`: vectors of parts by reading; the plane is joint, with the forecast change on the horizontal."""
     b = eb.fit(clouds[main], np.vstack(list(clouds.values())))
     z = {k: eb.place(b, v) for k, v in clouds.items()}
@@ -35,7 +35,7 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit):
     pos = lambda p: (np.asarray(p) - mid) * u + [x0 + SIDE / 2, SIDE / 2]  # noqa: E731
     T, k = frame(x0, title), len(names) ** .5
     along = span * k / 6 ** .5  # the axis is a sum, so its length grows with the number of inputs
-    step = .5 if along > 1.5 else .2 if along > .7 else .1
+    step = step or (.5 if along > 1.5 else .2 if along > .7 else .1)
     for t in np.arange(-30, 31) * step:
         x = pos([(t - b["centre"].sum()) / k, 0])[0]
         if x0 + .1 < x < x0 + SIDE - .1:
@@ -62,11 +62,12 @@ def panel(x0, title, clouds, main, names, labels, span, corner, unit):
     size = np.linalg.norm(b["axes"], axis=1)
     o, L = np.array([x0 + corner[0], corner[1]]), 1.35 / size.max()
     seen, y = [j for j in np.argsort(-b["axes"][:, 1]) if size[j] > .25 * size.max()], np.inf
+    far = o[0] + max(0, (b["axes"][seen, 0] * L).max())  # one column for the names of the arrows to the right
     for j in seen:
         s, t = o + b["axes"][j] * L
         y = min(y - .27, t)
         side = 1 if s >= o[0] else -1
-        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor={'west' if side > 0 else 'east'},font=\scriptsize\bfseries,inner sep=1pt] at ({s+side*.07:.2f},{y:.2f}) {{{names[j]}}};")
+        T.append(rf"\draw[->,cDark!75,line width=0.8pt] ({o[0]:.2f},{o[1]:.2f}) -- ({s:.2f},{t:.2f});\node[anchor={'west' if side > 0 else 'east'},font=\scriptsize\bfseries,inner sep=1pt] at ({(far if column and side > 0 else s)+side*.07:.2f},{y:.2f}) {{{names[j]}}};")
     short = [names[j].lower() for j in range(len(names)) if j not in seen]
     return T, b, z, short
 
