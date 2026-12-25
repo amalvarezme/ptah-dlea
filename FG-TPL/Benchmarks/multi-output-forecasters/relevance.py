@@ -1,5 +1,5 @@
-"""Three checks with the 18 series: relevance propagation as a third method, the relations inside economies, and the distance to the past mean.
-Rule in the task log (L163).
+"""Checks with the 18 series: relevance propagation as a third method, the relations inside economies, the distance to the past mean, and the weight of what
+the reports state.  Rules in the task log (L163, L168).
 
 PYTHONPATH=../../../src python relevance.py run     relevance of the transformer for each year and seed; JOBS sets the processes
 PYTHONPATH=../../../src python relevance.py read    reads stored parts only; writes relevance.json"""
@@ -16,6 +16,7 @@ import hybrid as hy
 import inputs as ip
 import nets
 import numpy as np
+import observed as ob
 import pieces_read as pr
 import quarters as qu
 import quarters_read as qr
@@ -98,6 +99,32 @@ def past_mean(d, idx):
     return out
 
 
+def weighted(value, d, idx):
+    """Does the forecaster give more last-year weight to what the report of its economy states rightly than weights made without it?  First set of questions.
+
+    Documented share of each case less that with the reports of the other economies of the year (`observed.gain`), with the parts and with the standardized changes as weights."""
+    co, year, change = d["country"][idx], d["end"][idx] // 4, fu.moves(d, idx)[1][:, :6]
+    word = np.where(np.isnan(change), "unknown", np.where(change > .3, "rise", np.where(change < -.3, "fall", "stable")))
+    seen, wide = json.loads((HERE / "observed.json").read_text())["rows"], json.loads((HERE / "autumn_record.json").read_text())["rows"]
+    assert [r["case"] for r in seen[::6]] == [r["case"] for r in wide[::6]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
+    says = {"observed": [r["stated"] if r["class"] in ("documented", "states another movement") else "" for r in seen], "wide": [r["stated"] if r["quarters"] >= 2 else "" for r in wide]}
+    free, out = np.nan_to_num(np.abs(change / np.nanstd(change, 0))), {}
+    for name, said in says.items():
+        said = np.array(said).reshape(-1, 6)
+        a, b = (ob.gain(w, said == word, lambda i, p: said[p] == word[i], year, co)[1] for w in (np.abs(value), free))  # noqa: B023
+        ok = ~np.isnan(a)
+        mean = lambda z: hy.interval(lambda w: (w @ z[ok]) / w.sum(), co[ok], year[ok])  # noqa: E731, B023
+        out[name] = {"forecaster": mean(a), "no forecaster": mean(b), "difference": mean(a - b)}
+    return out
+
+
+def without_years(x, co, year, steps=200):
+    """Deviations from the mean of the economy and of the year, by turns."""
+    for _ in range(steps):
+        x = rr.bf.within(rr.bf.within(x, co), year)
+    return x
+
+
 def kept(now, pooled, firm):
     """Firm relations that are clear within economies in both members with the sign of the pooled reading, and those that are not."""
     sign, lost, n = fu.clear(pooled), [], 0
@@ -123,6 +150,11 @@ def inside(d, p):
     split = lambda q: {"levels of all inputs": q["owen"][:, :, 0].sum(1), "base": q["forecast"] - q["owen"].sum((1, 2))}  # noqa: E731
     out["where the level goes"] = {m: {n: rr.inner(level, change, v, co, year)["level"] for n, v in split(q).items()} for m, q in t.items()}
 
+    ok = ~np.isnan(level) & ~np.isnan(change)
+    free = lambda v: without_years(v[ok].astype(float), co[ok], year[ok])  # noqa: E731
+    size = free(level).std() / level[ok].std()
+    out["with year effects too"] = {m: {n: (lambda g: {k: (np.array(g[k]) / size).tolist() for k in ("value", "both")})(rr.joint(free(level), free(change), free(v), co[ok], year[ok])["level"]) for n, v in (split(q) | {"whole": q["forecast"]}).items()} for m, q in t.items()}
+
     def own(k, j, q):
         ok = ~np.isnan(z[k][:, j])
         return rr.slopes(rr.bf.within(z[k][ok, j], co[ok]), rr.bf.within(q["owen"][ok, j, k], co[ok]), co[ok], year[ok])
@@ -139,4 +171,4 @@ if __name__ == "__main__":
         Parallel(int(os.environ.get("JOBS", 8)))(delayed(run)(y, k) for y in qu.YEARS for k in range(3))
     else:
         d, p = ip.data("D"), wd.load("D")
-        (HERE / "relevance.json").write_text(json.dumps({"third method": third_method(d, p), "inside economies": inside(d, p)}, indent=1) + "\n")
+        (HERE / "relevance.json").write_text(json.dumps({"third method": third_method(d, p), "inside economies": inside(d, p), "weight of what the reports state": weighted(wd.marks(p)[0][:, :6, fu.LAST, 3], d, p["idx"])}, indent=1) + "\n")

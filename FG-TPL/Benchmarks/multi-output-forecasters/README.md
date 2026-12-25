@@ -418,10 +418,11 @@ This training is the one of the text. The sections below that report 0.305 and 0
 
 ## Relevance propagation and the relations inside economies
 
-Rule in L163, results in L164 and L166. `relevance.py run` (54 files in `multi-output-relevance/parts`, with the networks of the text: each repeats its stored path) and `relevance.py read` (`relevance.json`).
+Rules in L163 and L168, results in L164, L166 and L169. `relevance.py run` (54 files in `multi-output-relevance/parts`, with the networks of the text: each repeats its stored path) and `relevance.py read` (`relevance.json`).
 
 - Third method: it stays out of the mark. Among the last-year reasons that two methods confirm it adds 0.034 [-0.023, 0.097] to the stability, and the confirmed share falls from 0.53 to 0.38. Its dates (error 0.65) are better than an equal split (0.95) and worse than those of the path (0.37).
 - Inside economies 28 of the 29 firm relations keep their sign, clear in both members. The whole forecast answers to a recent rise at every horizon and not clearly to the level: the parts of the levels lower it, and the base moves the other way.
+- Weight of what the reports state (L168): the forecaster gives no more weight than one made without it, -0.009 [-0.026, 0.009], and 0.017 [-0.003, 0.037] with the wide rule.
 
 ## SARIMA, LSTNet and ridge explained with this method
 

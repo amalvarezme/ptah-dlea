@@ -44,3 +44,20 @@ def test_stored_reading(re):
     assert (kept["firm"], kept["kept"], kept["lost"]) == (29, 28, ["level, youth, 2"])
     adds = out["third method"]["last year"]["what relevance adds among the confirmed"]["four quarters"]["difference_at_equal_size"]
     assert adds["both"][0] < 0 < adds["both"][1]  # why relevance stays out of the mark
+
+
+def test_weight_of_the_reports_repeats_the_reading_of_six_inputs(re):
+    import quarters_read as qr
+    if not (re.cm.CACHE / "multi-output-quarters").exists():
+        pytest.skip("stored parts not at hand")
+    q = qr.load()
+    now, old = re.weighted(qr.value(q)[:, :, 1, 3], re.ip.data("D"), q["idx"]), json.loads((FOLDER / "observed.json").read_text())["gains"]
+    # here a neighbor without data does not count as a statement, which moves the fifth decimal
+    assert now["observed"]["difference"]["value"] == pytest.approx(old["forecaster minus no forecaster"]["value"], abs=1e-4)
+    assert now["wide"]["difference"]["value"] == pytest.approx(old["forecaster minus no forecaster, wider rule"]["value"], abs=1e-4)
+
+
+def test_years_and_economies_leave_no_mean(re):
+    co, year = (a.ravel() for a in np.meshgrid(np.arange(4), np.arange(5)))
+    x = re.without_years(np.random.default_rng(0).normal(size=20) + co + 3 * year, co, year)
+    assert max(abs(x[co == k].mean()) for k in range(4)) < 1e-9 and max(abs(x[year == k].mean()) for k in range(5)) < 1e-9
