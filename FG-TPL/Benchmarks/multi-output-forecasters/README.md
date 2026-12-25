@@ -349,6 +349,20 @@ Error and reliability hold in both arms; the comparison with another economy hol
 
 **The same inputs do not bring the explanations closer.** In the three groups that all share, the rank correlation with the parts of PSANH changes by -0.011 [-0.055, 0.043] in B and 0.000 [-0.062, 0.066] in D, four quarters ahead. A likely reason (description, added after the reading) is what replaces an absent group: means in PSANH, past origins here. Four quarters ahead the parts of PSANH for own history and for participation with employment average +0.63 and -0.55 and offset each other (rank correlation -0.84); here they average +0.04 and +0.01. The sums of all parts correlate 0.37 to 0.41.
 
+## PSANH explained with this method
+
+`adopted.py export|run|read`, `adopted.json`; rule in L143, fixed before running. The adopted PSANH (half a network, half a SARIMA by economy) is refitted by its own code, read only; the refits repeat its stored forecasts within 0.00005 in the 14 years. Its parts use the inputs, past origins and pieces of `wide.py`, arm D. `wide.py rest|last` and `psanh.py` serve the text with 18 series.
+
+| Question | Four quarters ahead | One quarter ahead |
+|---|---|---|
+| Correlation by group with this forecaster, same replacement | 0.324 [0.243, 0.402] | 0.290 [0.191, 0.385] |
+| The same with the masks of PSANH | 0.211 [0.119, 0.304] | 0.281 [0.182, 0.377] |
+| Difference | **0.113 [0.027, 0.198]** | 0.008 [-0.071, 0.075] |
+
+So part of the disagreement between the two papers came from what replaces an absent group: for own history the correlation goes from -0.11 to 0.64. The rest does not: participation with employment stays at -0.02, and PSANH gives those two inputs 0.45 of the weight against 0.09 here.
+
+Reasons with one sign in both forecasters are not documented more often (0.087 against 0.119, difference -0.032 [-0.086, 0.015]); the rule asked for more, so agreement between them is not read as support from the reports. Last-year reasons are stable in 0.487 of PSANH and 0.594 here (-0.107 [-0.159, -0.055]). Both methods agree on 0.991 of the weight in PSANH, which says little of a forecaster whose halves are close to linear.
+
 ## Time order
 
 `common.fold` cuts by the origin, outside and inside: a model of year Y is fitted on targets dated before Y, and its epochs or penalty are chosen by a model fitted on targets dated before Y-1 on the origins whose first target falls in Y-1. `tests/test_time_order.py` checks the dates of every year and that noise in place of everything after the cut changes no forecast. Until 2026-12-24 the inner choice validated on every target dated in Y-1, whose origins go back to Y-2; PSANH and its comparators did not. Forecasts, `quarters`, `robust`, `linear`, `observed`, `triad`, `psanh` and `inputs` were computed again. The other result files and the sections of this page above "Beside PSANH", except the forecasts themselves, belong to earlier drafts and keep the numbers of the old rule.

@@ -1,0 +1,531 @@
+{
+ "refits, largest distance to the stored forecasts": 4.998855590798712e-05,
+ "cases": 385,
+ "with SARIMA": 350,
+ "years": [
+  2012,
+  2025
+ ],
+ "largest residual of the sum": 3.26405569239796e-14,
+ "integrated gradients, residual over the size of the change": 0.0031421824333748216,
+ "traceability": {
+  "origins": 252,
+  "one quarter": {
+   "same replacement": {
+    "value": 0.2895692393840891,
+    "economies": [
+     0.23610524685480644,
+     0.3447553728734247
+    ],
+    "both": [
+     0.19112486679664167,
+     0.38517758214482906
+    ]
+   },
+   "masks of the sister paper": {
+    "value": 0.2811589639386648,
+    "economies": [
+     0.2223908460111755,
+     0.335332521485353
+    ],
+    "both": [
+     0.182439349266575,
+     0.3769081393723184
+    ]
+   },
+   "difference": {
+    "value": 0.008410275445424331,
+    "economies": [
+     -0.04552282404743012,
+     0.06617773446899326
+    ],
+    "both": [
+     -0.07134031345490541,
+     0.07529619577107263
+    ]
+   },
+   "by group": {
+    "own unemployment history": {
+     "same replacement": {
+      "rank correlation": 0.21072045340190151,
+      "equal sign": 0.6587301587301587
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.18207538751450061,
+      "equal sign": 0.6547619047619048
+     }
+    },
+    "youth and prime-age unemployment": {
+     "same replacement": {
+      "rank correlation": 0.6488684824039059,
+      "equal sign": 0.7658730158730159
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.49697164663386734,
+      "equal sign": 0.6349206349206349
+     }
+    },
+    "participation and employment": {
+     "same replacement": {
+      "rank correlation": 0.01738425556197945,
+      "equal sign": 0.5277777777777778
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.09461045334941057,
+      "equal sign": 0.5436507936507936
+     }
+    },
+    "long-term unemployment share": {
+     "same replacement": {
+      "rank correlation": 0.4127011622248068,
+      "equal sign": 0.6309523809523809
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.38058818988126325,
+      "equal sign": 0.5793650793650794
+     }
+    },
+    "education composition": {
+     "same replacement": {
+      "rank correlation": -0.2096151437914819,
+      "equal sign": 0.4126984126984127
+     },
+     "masks of the sister paper": {
+      "rank correlation": -0.15839521642397097,
+      "equal sign": 0.5555555555555556
+     }
+    },
+    "unemployment by education": {
+     "same replacement": {
+      "rank correlation": 0.4015258371745467,
+      "equal sign": 0.7063492063492064
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.4063535056086589,
+      "equal sign": 0.6984126984126984
+     }
+    },
+    "labour-market flows": {
+     "same replacement": {
+      "rank correlation": 0.5453996287129655,
+      "equal sign": 0.7817460317460317
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.5659087810069238,
+      "equal sign": 0.8095238095238095
+     }
+    }
+   },
+   "mean part": {
+    "own unemployment history": {
+     "this forecaster": -0.0017762025401826126,
+     "PSANH, same replacement": 0.1368261969928252,
+     "PSANH, its masks": 0.28516801794038615
+    },
+    "youth and prime-age unemployment": {
+     "this forecaster": 0.0007152691423585627,
+     "PSANH, same replacement": 4.8332439907193976e-05,
+     "PSANH, its masks": -0.0008062616296056627
+    },
+    "participation and employment": {
+     "this forecaster": -0.0034928119180939895,
+     "PSANH, same replacement": -0.024141801920601395,
+     "PSANH, its masks": -0.2839548889111465
+    },
+    "long-term unemployment share": {
+     "this forecaster": 0.0037542644891001074,
+     "PSANH, same replacement": 0.0016397191381709898,
+     "PSANH, its masks": 0.004513360811179943
+    },
+    "education composition": {
+     "this forecaster": -0.0014583670929470027,
+     "PSANH, same replacement": -0.0030547865316891713,
+     "PSANH, its masks": 0.011548352504606965
+    },
+    "unemployment by education": {
+     "this forecaster": -0.0003985258071446149,
+     "PSANH, same replacement": 0.023830461218013473,
+     "PSANH, its masks": 0.040079263318861684
+    },
+    "labour-market flows": {
+     "this forecaster": -0.011699652695093819,
+     "PSANH, same replacement": 0.000579290468322973,
+     "PSANH, its masks": -0.011072649144703852
+    }
+   },
+   "whole forecast, rank correlation": 0.8601655864777292
+  },
+  "four quarters": {
+   "same replacement": {
+    "value": 0.32410924353595705,
+    "economies": [
+     0.25923697009730423,
+     0.3834607615840758
+    ],
+    "both": [
+     0.24310420553707326,
+     0.40208145857910593
+    ]
+   },
+   "masks of the sister paper": {
+    "value": 0.2107050092669278,
+    "economies": [
+     0.13733228483263715,
+     0.2857211036031225
+    ],
+    "both": [
+     0.11858269008246497,
+     0.30427742855211826
+    ]
+   },
+   "difference": {
+    "value": 0.11340423426902924,
+    "economies": [
+     0.035437382840147164,
+     0.19322040052355824
+    ],
+    "both": [
+     0.02729953047963471,
+     0.19834437107730138
+    ]
+   },
+   "by group": {
+    "own unemployment history": {
+     "same replacement": {
+      "rank correlation": 0.6446744548251564,
+      "equal sign": 0.8888888888888888
+     },
+     "masks of the sister paper": {
+      "rank correlation": -0.11232765156201845,
+      "equal sign": 0.6785714285714286
+     }
+    },
+    "youth and prime-age unemployment": {
+     "same replacement": {
+      "rank correlation": 0.48682064514387396,
+      "equal sign": 0.7023809523809523
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.3852161465187621,
+      "equal sign": 0.6111111111111112
+     }
+    },
+    "participation and employment": {
+     "same replacement": {
+      "rank correlation": -0.019954812783498043,
+      "equal sign": 0.44841269841269843
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.17020193271708947,
+      "equal sign": 0.4801587301587302
+     }
+    },
+    "long-term unemployment share": {
+     "same replacement": {
+      "rank correlation": 0.12505970846521686,
+      "equal sign": 0.5634920634920635
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.14574567564499735,
+      "equal sign": 0.3531746031746032
+     }
+    },
+    "education composition": {
+     "same replacement": {
+      "rank correlation": -0.1108106628633218,
+      "equal sign": 0.5079365079365079
+     },
+     "masks of the sister paper": {
+      "rank correlation": -0.17419424504129163,
+      "equal sign": 0.44841269841269843
+     }
+    },
+    "unemployment by education": {
+     "same replacement": {
+      "rank correlation": 0.6729933268994416,
+      "equal sign": 0.8611111111111112
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.5991377985142059,
+      "equal sign": 0.8174603174603174
+     }
+    },
+    "labour-market flows": {
+     "same replacement": {
+      "rank correlation": 0.4699820450648305,
+      "equal sign": 0.75
+     },
+     "masks of the sister paper": {
+      "rank correlation": 0.46115540807674993,
+      "equal sign": 0.7658730158730159
+     }
+    }
+   },
+   "mean part": {
+    "own unemployment history": {
+     "this forecaster": 0.04198163796640291,
+     "PSANH, same replacement": 0.5015421831490072,
+     "PSANH, its masks": 0.6236909575498005
+    },
+    "youth and prime-age unemployment": {
+     "this forecaster": 0.011516464942805628,
+     "PSANH, same replacement": 0.0021962184161652127,
+     "PSANH, its masks": -0.024878375064822118
+    },
+    "participation and employment": {
+     "this forecaster": 0.0015911768675635194,
+     "PSANH, same replacement": -0.17176168921203894,
+     "PSANH, its masks": -0.5457697687910813
+    },
+    "long-term unemployment share": {
+     "this forecaster": 0.020616032161130345,
+     "PSANH, same replacement": 0.00020011397838512005,
+     "PSANH, its masks": -0.01864171984759587
+    },
+    "education composition": {
+     "this forecaster": -0.009221429792392249,
+     "PSANH, same replacement": -0.015116976973031595,
+     "PSANH, its masks": -0.03611867798407246
+    },
+    "unemployment by education": {
+     "this forecaster": 0.03754951167608944,
+     "PSANH, same replacement": 0.06837060801020038,
+     "PSANH, its masks": 0.0418783006800029
+    },
+    "labour-market flows": {
+     "this forecaster": -0.02485969636654574,
+     "PSANH, same replacement": 0.010345512929085242,
+     "PSANH, its masks": -0.025127714663573476
+    }
+   },
+   "whole forecast, rank correlation": 0.561161339959192
+  }
+ },
+ "agreement and reports": {
+  "reasons": 2310,
+  "equal sign": 0.6337662337662338,
+  "documented": {
+   "equal sign": 0.08743169398907104,
+   "opposite sign": 0.11938534278959811
+  },
+  "difference": {
+   "value": -0.031953648800527076,
+   "economies": [
+    -0.06489553893962101,
+    -0.0006798839386449654
+   ],
+   "both": [
+    -0.08602451984947473,
+    0.01467974995928627
+   ]
+  },
+  "inside each input": {
+   "value": 0.0010596625150662863,
+   "economies": [
+    -0.02171139690155757,
+    0.022763903536835897
+   ],
+   "both": [
+    -0.03895031359384699,
+    0.038653115462999016
+   ]
+  },
+  "by input": {
+   "total": {
+    "equal sign": 0.561038961038961,
+    "documented": 0.22857142857142856
+   },
+   "youth": {
+    "equal sign": 0.6935064935064935,
+    "documented": 0.007792207792207792
+   },
+   "education": {
+    "equal sign": 0.7402597402597403,
+    "documented": 0.0
+   },
+   "participation": {
+    "equal sign": 0.5168831168831168,
+    "documented": 0.08831168831168831
+   },
+   "employment": {
+    "equal sign": 0.5584415584415584,
+    "documented": 0.2649350649350649
+   },
+   "long_term": {
+    "equal sign": 0.7324675324675325,
+    "documented": 0.005194805194805195
+   }
+  }
+ },
+ "reliability, last year, four quarters": {
+  "stable, share of the reasons": {
+   "PSANH": {
+    "value": 0.48710748021444983,
+    "economies": [
+     0.4556237674852231,
+     0.5168787199647292
+    ],
+    "both": [
+     0.4411759025010983,
+     0.5334255168530287
+    ]
+   },
+   "this forecaster": {
+    "value": 0.5943323972427879,
+    "economies": [
+     0.5694150409704604,
+     0.6167218145024939
+    ],
+    "both": [
+     0.5484762256700068,
+     0.6377713534299057
+    ]
+   },
+   "PSANH minus this forecaster": {
+    "value": -0.10722491702833803,
+    "economies": [
+     -0.13269397170606104,
+     -0.08358595916309555
+    ],
+    "both": [
+     -0.15860853106080872,
+     -0.05501340960240058
+    ]
+   }
+  },
+  "both methods, share of the weight": {
+   "PSANH": {
+    "value": 0.9906070253299507,
+    "economies": [
+     0.9852893929769753,
+     0.9947375465792431
+    ],
+    "both": [
+     0.9810741723218273,
+     0.9962977941648586
+    ]
+   },
+   "this forecaster": {
+    "value": 0.9766146205960016,
+    "economies": [
+     0.9734231315394075,
+     0.9794974410332312
+    ],
+    "both": [
+     0.9693203487555513,
+     0.981957987822089
+    ]
+   },
+   "PSANH minus this forecaster": {
+    "value": 0.013992404733949138,
+    "economies": [
+     0.007681384025958754,
+     0.01923446851174214
+    ],
+    "both": [
+     0.0027138391828665453,
+     0.02370537494391952
+    ]
+   }
+  },
+  "both methods and every member, share of the weight": {
+   "PSANH": {
+    "value": 0.7921950858929684,
+    "economies": [
+     0.761097821295487,
+     0.8216486598136746
+    ],
+    "both": [
+     0.7417517726198154,
+     0.8434103226238568
+    ]
+   },
+   "this forecaster": {
+    "value": 0.5868921903409611,
+    "economies": [
+     0.564209816114851,
+     0.6103182474183814
+    ],
+    "both": [
+     0.5175727481924319,
+     0.6520450817401944
+    ]
+   },
+   "PSANH minus this forecaster": {
+    "value": 0.20530289555200731,
+    "economies": [
+     0.1684930177704438,
+     0.24540736013776088
+    ],
+    "both": [
+     0.11031492584753257,
+     0.30231917815357134
+    ]
+   }
+  }
+ },
+ "weight by input, four quarters": {
+  "total": {
+   "PSANH": 0.2193533668127616,
+   "this forecaster": 0.3527241765672713
+  },
+  "youth": {
+   "PSANH": 0.029789712012496108,
+   "this forecaster": 0.04275106533075453
+  },
+  "education": {
+   "PSANH": 0.09739081455897451,
+   "this forecaster": 0.13754223934059948
+  },
+  "participation": {
+   "PSANH": 0.18948212396143732,
+   "this forecaster": 0.04565274470398181
+  },
+  "employment": {
+   "PSANH": 0.25929143375280345,
+   "this forecaster": 0.0485246074817788
+  },
+  "long_term": {
+   "PSANH": 0.02177482973395815,
+   "this forecaster": 0.10085742667517833
+  },
+  "adult": {
+   "PSANH": 0.04768778173356444,
+   "this forecaster": 0.043656410879261705
+  },
+  "composition": {
+   "PSANH": 0.030059670339715468,
+   "this forecaster": 0.0611236798373377
+  },
+  "job loss": {
+   "PSANH": 0.035224114757093784,
+   "this forecaster": 0.04375220664520884
+  },
+  "job finding": {
+   "PSANH": 0.0417682830504765,
+   "this forecaster": 0.06870093293413564
+  },
+  "inactivity": {
+   "PSANH": 0.028177869286718716,
+   "this forecaster": 0.05471450960449182
+  }
+ },
+ "last-year reasons, equal sign in both": {
+  "total": 0.561038961038961,
+  "youth": 0.6935064935064935,
+  "education": 0.7402597402597403,
+  "participation": 0.5168831168831168,
+  "employment": 0.5584415584415584,
+  "long_term": 0.7324675324675325,
+  "adult": 0.45454545454545453,
+  "composition": 0.5818181818181818,
+  "job loss": 0.6917562724014337,
+  "job finding": 0.7670250896057348,
+  "inactivity": 0.4014336917562724
+ },
+ "rule": {
+  "refits repeat the stored forecasts": true,
+  "same replacement brings the explanations closer": true,
+  "agreement goes with the reports": false
+ }
+}

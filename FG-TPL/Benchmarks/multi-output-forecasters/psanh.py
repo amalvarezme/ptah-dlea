@@ -177,9 +177,10 @@ def complete(f, y):
     return np.abs(f - np.array(y, float))
 
 
-def read():
+def read(mine=None, file="psanh.json"):
+    """`mine` gives the levels of another forecaster as `ours` does."""
     s = json.loads((STORE / "sister.json").read_text())
-    same, stored, seen = ours()
+    same, stored, seen = (mine or ours)()
     y = s["outcomes"]
     out = {"sister": s["source"] | {"sha256 of the export": hashlib.sha256((STORE / "sister.json").read_bytes()).hexdigest()}}
     gap = [abs(a - b) for k, v in y.items() for a, b in zip(v, seen[k]) if np.isfinite(a)]
@@ -207,7 +208,7 @@ def read():
     e = {OURS: {k: complete(same[k], yd[k]) for k in keys}, **{m: {k: complete(f[k], yd[k]) for k in keys} for m, f in dev.items()}}
     out["development, targets 2012-2022"] = {"origins": len(keys), "by horizon": {m: np.mean(list(v.values()), 0).tolist() for m, v in e.items()}, "path": {m: float(np.mean(list(v.values()))) for m, v in e.items()},
                                             "forecaster minus": {m: [float(np.mean([e[OURS][k].mean() - e[m][k].mean() for k in keys])), *resampled({k: float(e[OURS][k].mean() - e[m][k].mean()) for k in keys}, 0)] for m in dev}}
-    (HERE / "psanh.json").write_text(json.dumps(out, indent=1) + "\n")
+    (HERE / file).write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":
