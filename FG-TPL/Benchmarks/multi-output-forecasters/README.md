@@ -277,3 +277,15 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **It stays out of the model.** The gain needs the GDP of the origin quarter, comes mostly from the pandemic and is not seen since 2022. With years resampled too, the gain of 2012-2021 is -0.024 [-0.057, 0.004].
 - **It carries a sensible part.** Its exact value falls with growth in both members at the four horizons, -0.20 [-0.32, -0.12] and -0.24 [-0.37, -0.16] points for each standard deviation (4.1 points of growth) at four quarters, and takes 0.18 to 0.24 of the size of the parts. The second condition of the rule, for a sensitivity analysis, asked for no more than 0.005 of loss in both periods and 2022-2025 gives 0.006, so it is missed by a margin smaller than the noise.
 - The arm without GDP reproduces the stored forecasts exactly.
+
+## Beside PSANH, the hybrid of the sister paper
+
+`psanh.py`, rule fixed before running (task log, L120). Same 28 economies and outcomes, targets of 2023-2025, nine forecasters, Friedman and Wilcoxon tests by economy with Holm's correction. The code reproduces the figures published for PSANH.
+
+| View | Trees and transformer | PSANH | Difference | Corrected p |
+|---|---|---|---|---|
+| One quarter, 336 forecasts | 0.308 | 0.300 | 0.008 [-0.010, 0.027] | 0.68 |
+| Path, 252 | 0.410 | 0.399 | 0.011 [-0.023, 0.048] | 0.81 |
+| Path, targets of 2012-2022, 971 origins | 0.679 | 0.637 | 0.042 [0.011, 0.079] | not tested |
+
+Run: `psanh.py export SISTER` in the environment of that repository, which is only read; then `psanh.py run` (two minutes, 12 processes) and `psanh.py read`.
