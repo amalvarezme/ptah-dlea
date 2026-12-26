@@ -1,0 +1,443 @@
+{
+ "choice": {
+  "cases": 977,
+  "cross, as it is": {
+   "between seeds": {
+    "value": 0.28698714217860466,
+    "both": [
+     0.23673380421685683,
+     0.3332121678782203
+    ]
+   },
+   "follows the mean of each series": 0.296784373933811,
+   "with the effect": {
+    "value": 0.3539170530033917,
+    "both": [
+     0.29681064530272894,
+     0.4074030090627013
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.4508800449555462,
+    "both": [
+     0.3853321846705043,
+     0.5094197812547362
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.1854842755935537,
+    "both": [
+     0.1510452446634225,
+     0.22287209174389463
+    ]
+   }
+  },
+  "cross, share of the case": {
+   "between seeds": {
+    "value": 0.28698714217860466,
+    "both": [
+     0.23673380421685683,
+     0.3332121678782203
+    ]
+   },
+   "follows the mean of each series": 0.296784373933811,
+   "with the effect": {
+    "value": 0.3474362962516976,
+    "both": [
+     0.28961680256994055,
+     0.4016903260506343
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.4377596483834066,
+    "both": [
+     0.3682466282435998,
+     0.4981654411055861
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.17881787651942388,
+    "both": [
+     0.14210893967313473,
+     0.21740033581436147
+    ]
+   }
+  },
+  "carried, as it is": {
+   "between seeds": {
+    "value": 0.5364703540918244,
+    "both": [
+     0.5023310490308734,
+     0.5738284365758579
+    ]
+   },
+   "follows the mean of each series": 0.33714569075668477,
+   "with the effect": {
+    "value": 0.5999642094981972,
+    "both": [
+     0.5519602065593833,
+     0.6475409270365008
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.653084672968471,
+    "both": [
+     0.6039050893652964,
+     0.6999096428515202
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.3761510660217687,
+    "both": [
+     0.3250283293637606,
+     0.428387090320989
+    ]
+   }
+  },
+  "carried, share of the case": {
+   "between seeds": {
+    "value": 0.5150470628374175,
+    "both": [
+     0.47192147480604707,
+     0.5587284925944964
+    ]
+   },
+   "follows the mean of each series": 0.3030527291093851,
+   "with the effect": {
+    "value": 0.6075487854643734,
+    "both": [
+     0.5584764492746309,
+     0.6535318661507196
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.6851807253095712,
+    "both": [
+     0.6356008341203602,
+     0.7285150193264232
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.3863827175360079,
+    "both": [
+     0.3326357256833477,
+     0.4395315229523888
+    ]
+   }
+  },
+  "change, as it is": {
+   "between seeds": {
+    "value": 0.4103431205303684,
+    "both": [
+     0.34597196208562647,
+     0.47419572607824295
+    ]
+   },
+   "follows the mean of each series": 0.34195483037978075
+  },
+  "change, share of the case": {
+   "between seeds": {
+    "value": 0.4441584549206923,
+    "both": [
+     0.3811307563712919,
+     0.5064068976739114
+    ]
+   },
+   "follows the mean of each series": 0.33642569958723856
+  }
+ },
+ "choice without 2020 and 2021": {
+  "cases": 842,
+  "cross, as it is": {
+   "between seeds": {
+    "value": 0.277111180972785,
+    "both": [
+     0.22402950783727807,
+     0.3285600439888598
+    ]
+   },
+   "follows the mean of each series": 0.29627753714312327,
+   "with the effect": {
+    "value": 0.33677499107323045,
+    "both": [
+     0.2723506398576587,
+     0.3908631345449327
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.43574181454054317,
+    "both": [
+     0.3622786990995439,
+     0.49281941137140106
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.1747332642479002,
+    "both": [
+     0.1404817647943369,
+     0.20753155485421917
+    ]
+   }
+  },
+  "cross, share of the case": {
+   "between seeds": {
+    "value": 0.277111180972785,
+    "both": [
+     0.22402950783727807,
+     0.3285600439888598
+    ]
+   },
+   "follows the mean of each series": 0.29627753714312327,
+   "with the effect": {
+    "value": 0.3279035287907721,
+    "both": [
+     0.26574234533418706,
+     0.3843306185249144
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.4208117926505519,
+    "both": [
+     0.3465438520424925,
+     0.4835766782866208
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.16645950739757498,
+    "both": [
+     0.12902097103846044,
+     0.20231338539218957
+    ]
+   }
+  },
+  "carried, as it is": {
+   "between seeds": {
+    "value": 0.5326816791641438,
+    "both": [
+     0.4927905738494845,
+     0.5739174931691383
+    ]
+   },
+   "follows the mean of each series": 0.3266431077577508,
+   "with the effect": {
+    "value": 0.5985301880055269,
+    "both": [
+     0.5459019787896794,
+     0.6456130345363849
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.6510933351963112,
+    "both": [
+     0.59965243720439,
+     0.6975927494863288
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.3782543896418424,
+    "both": [
+     0.32544077188902615,
+     0.43218223440996617
+    ]
+   }
+  },
+  "carried, share of the case": {
+   "between seeds": {
+    "value": 0.5220986058714856,
+    "both": [
+     0.4751738627786816,
+     0.5671548966721849
+    ]
+   },
+   "follows the mean of each series": 0.3032811699501654,
+   "with the effect": {
+    "value": 0.6045790446027975,
+    "both": [
+     0.5511413913012886,
+     0.6523145891356394
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.6853983279772714,
+    "both": [
+     0.6335101898194883,
+     0.729966750949475
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.3913612159036219,
+    "both": [
+     0.33481400717229987,
+     0.44463065127727097
+    ]
+   }
+  },
+  "change, as it is": {
+   "between seeds": {
+    "value": 0.42446303541210617,
+    "both": [
+     0.3578983725165036,
+     0.4918175548112882
+    ]
+   },
+   "follows the mean of each series": 0.3450099358825082
+  },
+  "change, share of the case": {
+   "between seeds": {
+    "value": 0.4585167202272833,
+    "both": [
+     0.39487146350487273,
+     0.5218129714903829
+    ]
+   },
+   "follows the mean of each series": 0.3457619191778057
+  }
+ },
+ "held out": {
+  "cases": 336,
+  "cross, as it is": {
+   "between seeds": {
+    "value": 0.21198062558356673,
+    "both": [
+     0.156353704676315,
+     0.26519589606676003
+    ]
+   },
+   "follows the mean of each series": 0.33176986072206655,
+   "with the effect": {
+    "value": 0.26930390211640215,
+    "both": [
+     0.19186362044817928,
+     0.33925532018362897
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.3446910014005602,
+    "both": [
+     0.25498201884920635,
+     0.4254064907212885
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.11147340880796763,
+    "both": [
+     0.06164331183862434,
+     0.16117290232065046
+    ]
+   }
+  },
+  "cross, share of the case": {
+   "between seeds": {
+    "value": 0.21198062558356673,
+    "both": [
+     0.156353704676315,
+     0.26519589606676003
+    ]
+   },
+   "follows the mean of each series": 0.33176986072206655,
+   "with the effect": {
+    "value": 0.20648537192654842,
+    "both": [
+     0.1255626556178027,
+     0.28032772136632433
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.2684771825396825,
+    "both": [
+     0.16945410976890754,
+     0.36370543008870215
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.0557780403828198,
+    "both": [
+     -0.002437546199035171,
+     0.11123469353018982
+    ]
+   }
+  },
+  "carried, as it is": {
+   "between seeds": {
+    "value": 0.5282494942421413,
+    "both": [
+     0.45328639268207277,
+     0.6025673290149394
+    ]
+   },
+   "follows the mean of each series": 0.4239077575474634,
+   "with the effect": {
+    "value": 0.6828241713352008,
+    "both": [
+     0.630516894257703,
+     0.7340092981637099
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.6859900210084033,
+    "both": [
+     0.6221372403127918,
+     0.7459936318277309
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.40953256302521013,
+    "both": [
+     0.33291729886399,
+     0.4906912287484438
+    ]
+   }
+  },
+  "carried, share of the case": {
+   "between seeds": {
+    "value": 0.4513767312480547,
+    "both": [
+     0.36993099323062556,
+     0.5324060092787114
+    ]
+   },
+   "follows the mean of each series": 0.31148362122626827,
+   "with the effect": {
+    "value": 0.654239126206038,
+    "both": [
+     0.600797662815126,
+     0.7056714178727046
+    ]
+   },
+   "mean of the seeds with the mean effect": {
+    "value": 0.7097265989729225,
+    "both": [
+     0.642984798085901,
+     0.7726420255602241
+    ]
+   },
+   "with the effect in another seed": {
+    "value": 0.369671306022409,
+    "both": [
+     0.2903845218643013,
+     0.45547722995448175
+    ]
+   }
+  },
+  "change, as it is": {
+   "between seeds": {
+    "value": 0.41449531201369444,
+    "both": [
+     0.33573197508169933,
+     0.4957364369358854
+    ]
+   },
+   "follows the mean of each series": 0.3630247237784003
+  },
+  "change, share of the case": {
+   "between seeds": {
+    "value": 0.43136525443510737,
+    "both": [
+     0.3421935180322129,
+     0.5152857410325241
+    ]
+   },
+   "follows the mean of each series": 0.3285480859010271
+  }
+ }
+}
