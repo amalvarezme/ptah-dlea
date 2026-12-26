@@ -218,7 +218,7 @@ Agreement of contrasts between economies of the same origin year, data (SHAP) ag
 - **18 of the 24 relations clear in both forecasters are firm**: levels of the total and low education at every horizon, of youth and long-term unemployment from two quarters on; last-year changes of employment from two quarters on and of long-term unemployment at four.
 - **Not firm.** The level of participation turns positive with the near replacement at three quarters.
 - **The whole forecast falls with the level of the total at every horizon once the season is removed**: -0.07, -0.14, -0.24, -0.30, all clear; outcomes -0.09, -0.18, -0.27, -0.36. With third quarters alone it does so only at three and four.
-- **Within economies** the level part is negative, the whole forecast is not clearly so: -0.08 [-0.24, 0.02] at four quarters.
+- **Within economies** the level part is negative, the whole forecast on the level alone is not clearly so; with the last-year change beside it, it is (below, after the review of r16).
 - **The last-year change of the total** is positive in TimeXer in every reading and negative in the trees up to three quarters, except with the near replacement.
 
 ### After the review of r15
@@ -229,3 +229,227 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 - **Reports by source**, observed sentences, own minus others: ECLAC and national 0.200 [0.127, 0.272], 99 cases; European Commission 0.009 [-0.025, 0.046], 381 cases.
 - **`ltu12` is the share of the unemployed who are long-term**, not a rate.
 - **Within economies** 17 of the 18 firm relations stay clear. Slopes of outcomes within economies are not evidence: random walks with the dates of the panel give -0.50 at four quarters.
+
+### After the review of r16
+
+- **Two measures of the reports**, `gains.statements` in `observed.json`: how often a report states an observed movement of the last year and how often that movement is the one of the data. Own minus others, on the same input: 0.219 [0.132, 0.310]; Commission 0.194 [0.106, 0.294]; ECLAC and national 0.251 [0.130, 0.388]; issued by December 0.247 [0.151, 0.353]. The documented share joins both measures and is not established by December nor in 2017-2025.
+- **Slopes within economies** in the unit of the panel, `within economies` in `robust.json`: with level and last-year change together the whole forecast falls with the level within economies too, except in the trees at one quarter. Slopes standardised again after removing the means are not comparable with the pooled ones: the deviation of the level is 0.55 of that of the panel.
+
+### X5: a linear forecaster as a third reader
+
+`linear.py run`, `linear.py read`, `linear.json`; rule in L104, fixed before computing. A ridge on the features of the trees, with exact nested values in the readings of X2 and X3. Its sum misses the forecast by 3e-15.
+
+- **It expects the same of level and recent rise.** Whole forecast, every quarter without season, both in one regression: level -0.06, -0.12, -0.18, -0.23, last-year change +0.06, +0.16, +0.26, +0.39, all clear. Within economies the last-year change is clear at the four horizons and the level at two and three quarters.
+- **13 of the 18 firm relations are clear with the same sign in it, in every reading**: 12 of 14 levels (not the total at three and four quarters) and 1 of 4 last-year changes (the long-term share; employment is not).
+- **It divides the rise as the trees do**: low education +0.26 at four quarters, the total -0.01.
+- **It is the worse forecaster in 2012-2021**, path 0.771 against 0.706, difference -0.064 [-0.116, -0.024]; in 2022-2025 0.442 against 0.418, not established, -0.025 [-0.066, 0.015].
+
+### After the review of r17
+
+- **An error of ours in the statements.** An input without data carries the word `not_stated`, and the count of statements looked for `unknown`: two statements without data counted as wrong. 423 and not 425; own minus others 0.220 [0.133, 0.312] and not 0.219 [0.132, 0.310]. The documented share does not change.
+- **The rule fixed before reading (L70, estimates and tables count) gives H5 too**, `statements, wider rule`: 0.187 [0.128, 0.250] over 898 compared; by December 0.189 [0.130, 0.255]; 2017-2025 0.119 [0.045, 0.203]; Commission 2017-2025 0.109 [0.043, 0.186].
+- **The gain is smaller of late.** 2022-2025: observed 0.092 [-0.069, 0.240], wider 0.111 [-0.020, 0.239]. By year it is about zero in 2020 to 2022, when the economies moved together.
+- **A test on new origins needs years**: about 15 with observed sentences and 8 with the wider rule, at the gain of 2017-2025 (`years of new origins for a test`).
+- **A rival without reports**, the commonest movement in the data of the other economies of the year: the report is right 0.151 [0.028, 0.277] more often; not established for the Commission alone, 0.074 [-0.055, 0.215].
+- **Level beside the past of the economy**, in `robust.json`: with the mean of the years before the origin in the regression, the level stays clear in both from two quarters on and that mean adds nothing clear. The forecasters respond to the level, not to the distance from what is usual.
+
+## A person checks the quotes (X6)
+
+`quote_check.py draw PACKETS SHEET.xlsx KEY.json`, `quote_check.py score SHEET.xlsx KEY.json [OUT.json]`; needs openpyxl. Rule in L111, fixed before drawing: 100 of the 423 statements with an observed sentence, seed 20261223, and 12 rows that are wrong on purpose (another economy or another input). The person sees the sentence with its context and answers five questions; the answers of the readers, the data and the forecast are not in the sheet. A quote is right when input and economy are right, the direction is that of the readers, it is observed and it covers two quarters or more. The check is used only if every row is answered and 10 of the 12 wrong rows are refused. The sheet and the key stay outside the repositories, because they hold passages of the reports.
+
+## After the review of r18
+
+- **A rival without reports, by period** (`observed.json`, "report minus the commonest movement in the data of the other economies, by period"). The gain over the guess "the same as the other economies" is 0.261 [0.081, 0.404] in 2008-2016 and is not established since: 0.046 [-0.088, 0.210] in 2017-2025 and -0.036 [-0.224, 0.157] in 2022-2025, with observed sentences; the rule fixed before reading says the same.
+- **H5 without the years of common shocks.** In 2017-2025 without 2020 to 2022 it is 0.214 [0.077, 0.352] with observed sentences and 0.165 [0.080, 0.255] with the first rule. The years left out were chosen after seeing the values by year.
+- **Level or distance** (`robust.json`, "level, last-year change and distance to the past mean together"). With the distance to the past mean beside it, the level keeps its slope at every horizon in both forecasters, -0.31 [-0.56, -0.23] and -0.30 [-0.50, -0.22] at four quarters: they do not answer to the distance alone.
+
+## Is GDP worth a seventh input?
+
+`gdp.py`, rule fixed before running (task log, L117). Quarterly real GDP of Eurostat and the World Bank, 27 of the 28 economies, four-quarter growth, as revised today. Path error of the forecaster minus that without GDP, economies resampled:
+
+| Arm | 2012-2021 | 2022-2025 | 2012-2019 | 2020-2021 |
+|---|---|---|---|---|
+| GDP up to the origin | -0.024 [-0.040, -0.010] | +0.006 [-0.011, 0.025] | -0.010 [-0.023, 0.002] | -0.091 [-0.150, -0.041] |
+| GDP one quarter late | +0.000 [-0.014, 0.013] | +0.006 [-0.009, 0.021] | -0.001 [-0.014, 0.011] | +0.008 [-0.036, 0.056] |
+| GDP of another economy, 1 | -0.006 [-0.020, 0.008] | +0.006 [-0.012, 0.026] | +0.000 [-0.013, 0.014] | -0.037 [-0.079, 0.005] |
+| GDP of another economy, 2 | -0.009 [-0.022, 0.003] | +0.016 [-0.003, 0.036] | -0.009 [-0.023, 0.002] | -0.012 [-0.061, 0.033] |
+
+- **It stays out of the model.** The gain needs the GDP of the origin quarter, comes mostly from the pandemic and is not seen since 2022. With years resampled too, the gain of 2012-2021 is -0.024 [-0.057, 0.004].
+- **It carries a sensible part.** Its exact value falls with growth in both members at the four horizons, -0.20 [-0.32, -0.12] and -0.24 [-0.37, -0.16] points for each standard deviation (4.1 points of growth) at four quarters, and takes 0.18 to 0.24 of the size of the parts. The second condition of the rule, for a sensitivity analysis, asked for no more than 0.005 of loss in both periods and 2022-2025 gives 0.006, so it is missed by a margin smaller than the noise.
+- The arm without GDP reproduces the stored forecasts exactly.
+
+## Beside PSANH, the hybrid of the sister paper
+
+`psanh.py`, rule fixed before running (task log, L120). Same 28 economies and outcomes, targets of 2023-2025, nine forecasters, Friedman and Wilcoxon tests by economy with Holm's correction. The code reproduces the figures published for PSANH.
+
+| View | Trees and transformer | PSANH | Difference | Corrected p |
+|---|---|---|---|---|
+| One quarter, 336 forecasts | 0.307 | 0.300 | 0.007 [-0.012, 0.028] | 0.57 |
+| Path, 252 | 0.405 | 0.399 | 0.006 [-0.018, 0.033] | 0.96 |
+| Path, targets of 2012-2022, 971 origins | 0.677 | 0.637 | 0.040 [0.008, 0.076] | not tested |
+
+Run: `psanh.py export SISTER` in the environment of that repository, which is only read; then `psanh.py run` (two minutes, 12 processes) and `psanh.py read`.
+
+## Amount, confirmation and reports
+
+`triad.py` reads stored parts only and writes `triad.json` (480 third-quarter cases). The amounts are the exact nested Shapley values. A reason is *confirmed* when the exact part and the path (integrated gradients) give one sign in the trees and in the transformer. Relevance in the transformer was tried as a fifth reading and left out by a rule fixed before computing (L129).
+
+| Question, last-year parts four quarters ahead | Four readings | With relevance |
+|---|---|---|
+| Are confirmed parts more stable under five other fillings, at equal size? | +0.086 [0.021, 0.161] | +0.064 [-0.001, 0.132] |
+| The same for the level | +0.084 [-0.008, 0.173] | +0.050 [-0.041, 0.136] |
+| Against as many parts chosen by size | -0.074 [-0.125, -0.024] | -0.091 [-0.153, -0.033] |
+| Sign with the own report beyond those of other economies | +0.148 [0.033, 0.275] | +0.192 [0.072, 0.334] |
+| The same, confirmed minus other | +0.036 [-0.105, 0.193] | +0.103 [-0.045, 0.274] |
+
+- **Dates.** Error of the last-year part placed in its quarters: path 0.583 in the trees (equal split 0.874) and 0.406 in the transformer (0.911). Relevance gives 0.696, not separated from an equal split, -0.215 [-0.559, 0.073].
+- **Grades.** Confirmed and documented 151, confirmed only 1,263, documented only 142, open 1,324.
+- The mark goes beside the size of a part, not in its place.
+
+## Would a search by content find what the readers quoted?
+
+`retrieval.py index|read`, `retrieval.json`; rule in L130, fixed before computing. The readers received whole reports chosen by economy and year, so no passage was searched for. Here 480 reports are cut into 6,515 passages of about 800 characters (median 12 for each report), and each of the 423 quotes is searched for with a question on its input.
+
+| Passages kept | By words | By vectors | Both | By chance |
+|---|---|---|---|---|
+| First five of the report | 0.72 | 0.76 | 0.79 | 0.37 |
+| First ten of the report | 0.94 | 0.98 | 0.97 | 0.73 |
+| First ten of the whole index | 0.19 | 0.33 | 0.38 | |
+
+Under the 0.90 fixed for the first five. The reading is therefore described as what it is, whole reports chosen by economy and date and read by language models, and not as retrieval-augmented generation.
+
+## Are the inputs of PSANH worth adding?
+
+`inputs.py run|read`, `inputs.json`; rule in L129, fixed before running. Path error of the forecaster minus that with the six inputs, economies and years resampled:
+
+| Added series | 2012-2021 | 2022-2025 |
+|---|---|---|
+| Rate of 25 and over, labour force by education | +0.003 [-0.012, 0.018] | +0.004 [-0.012, 0.023] |
+| Six worker flows | +0.008 [-0.014, 0.031] | +0.010 [-0.023, 0.044] |
+| All ten | +0.022 [-0.003, 0.046] | +0.016 [-0.021, 0.049] |
+| All ten, of another economy, 1 | +0.015 [-0.005, 0.036] | -0.003 [-0.027, 0.023] |
+| All ten, of another economy, 2 | +0.008 [-0.015, 0.029] | +0.008 [-0.023, 0.050] |
+
+None passes, so the six inputs stay. The flows exist for 21 of the 28 economies.
+
+## Do the inputs of PSANH give a fuller explanation?
+
+`wide.py run|last|export|read`, `wide.json`; rule in L140, fixed before running. Parts nest in three levels, group of PSANH > input > piece, so the inputs of a group add up to the exact value of that group. B adds the four series of ILOSTAT (28 economies), D all ten series.
+
+| | Six inputs | B | D |
+|---|---|---|---|
+| Error, one quarter / four-quarter path, cells of the sister paper (PSANH 0.300 / 0.399) | 0.307 / 0.405 | 0.304 / 0.399 | 0.305 / 0.408 |
+| Weight of the new inputs, four quarters ahead | | 0.132 [0.120, 0.146] | 0.254 [0.217, 0.295] |
+| Minus the same inputs of another economy | | adults -0.026 [-0.046, -0.008], composition +0.018 [0.004, 0.033] | +0.026 [-0.018, 0.070] |
+| Stable reasons, old inputs, last year | 0.612 | 0.624 | 0.625 |
+| Weight confirmed, old inputs, last year | 0.624 | 0.599 | 0.583 |
+| Weight documented, last year | 0.135 | 0.121 | 0.111 |
+
+Error and reliability hold in both arms; the comparison with another economy holds in neither, so none is proposed. In D the three pairs of flows pass it one by one (job finding +0.048 [0.031, 0.068], inactivity +0.027 [0.008, 0.046], job loss +0.019 [0.004, 0.034]) and the rate of 25 and over fails it (-0.029 [-0.049, -0.012]); the rule asks for all of them together. Reading the flows alone would be a new rule.
+
+**The same inputs do not bring the explanations closer.** In the three groups that all share, the rank correlation with the parts of PSANH changes by -0.011 [-0.055, 0.043] in B and 0.000 [-0.062, 0.066] in D, four quarters ahead. A likely reason (description, added after the reading) is what replaces an absent group: means in PSANH, past origins here. Four quarters ahead the parts of PSANH for own history and for participation with employment average +0.63 and -0.55 and offset each other (rank correlation -0.84); here they average +0.04 and +0.01. The sums of all parts correlate 0.37 to 0.41.
+
+## PSANH explained with this method
+
+`adopted.py export|run|read`, `adopted.json`; rule in L143, fixed before running. The adopted PSANH (half a network, half a SARIMA by economy) is refitted by its own code, read only; the refits repeat its stored forecasts within 0.00005 in the 14 years. Its parts use the inputs, past origins and pieces of `wide.py`, arm D. `wide.py rest|last` and `psanh.py` serve the text with 18 series.
+
+| Question | Four quarters ahead | One quarter ahead |
+|---|---|---|
+| Correlation by group with this forecaster, same replacement | 0.324 [0.243, 0.402] | 0.290 [0.191, 0.385] |
+| The same with the masks of PSANH | 0.211 [0.119, 0.304] | 0.281 [0.182, 0.377] |
+| Difference | **0.113 [0.027, 0.198]** | 0.008 [-0.071, 0.075] |
+
+So part of the disagreement between the two papers came from what replaces an absent group: for own history the correlation goes from -0.11 to 0.64. The rest does not: participation with employment stays at -0.02. PSANH gives those two inputs 0.45 of the weight against 0.09 here, but this is not reliance on them: see the tied inputs below.
+
+Reasons with one sign in both forecasters are not documented more often (0.087 against 0.119, difference -0.032 [-0.086, 0.015]); the rule asked for more, so agreement between them is not read as support from the reports. Last-year reasons are stable in 0.487 of PSANH and 0.594 here (-0.107 [-0.159, -0.055]). Both methods agree on 0.991 of the weight in PSANH, which says little of a forecaster whose halves are close to linear.
+
+## The forecaster of the text reads all 18 series
+
+`full.py`, `full.json`, `full_psanh.json`; rule in L144. The rule of L140 had left the ten added series out; the author keeps them so that reasons can be compared with PSANH input by input. Eleven inputs in seven groups, 480 origins.
+
+| | Six inputs | Eleven inputs |
+|---|---|---|
+| Error, one quarter / path (PSANH 0.300 / 0.399) | 0.307 / 0.405 | 0.305 / 0.408 |
+| Gain in stability of confirmed last-year reasons, equal size | 0.086 [0.021, 0.161] | 0.077 [0.017, 0.143] |
+| Firm relations | 16 of 48 | 21 of 88; 15 of the 16 remain |
+| Last-year weight documented | 0.13 | 0.11 |
+
+Still not established: more stable confirmed levels, and confirmed reasons that agree more with the reports than the others. Choosing by size still gives more stable reasons (0.075 [0.035, 0.115]).
+
+### The reports, asked about the five new inputs
+
+`asked.py`, `asked.json`, `asked_*.jsonl`; rule in L146. The three models read the 480 reports again: 2 of 2,400 last-year reasons are documented, both job losses of 2020 (Finland and the Netherlands). No statement in the 20 decoys.
+
+`readers.py WORK`, `readers.json`: of the 295 documented reasons, the three models support 271 with a quote found in the text and two support 24. They read each report apart; no model reviewed the quotes of another.
+
+## Every series hidden alike, and four draws of past origins
+
+Rule in L159, fixed before running. In training each of the 18 series, the total rate included, is hidden whole with probability 0.15. Parts are the mean of four draws of 16 past origins, 64 in all.
+
+| Command, in this order | Writes to the cache |
+|---|---|
+| `inputs.py run A B C D E1 E2` | `multi-output-inputs-equal`, forecasts |
+| `wide.py last A D` | one-quarter forecasts of the last cuts |
+| `adopted.py paths` | the further draws of PSANH, LSTNet and ridge |
+| `HIDE=0 PARTS=multi-output-unhidden wide.py first` | the transformer trained with no series hidden, first draw |
+| `wide.py run D E1`, `wide.py rest` | `multi-output-equal`, parts |
+| `full.py`, `limits.py` | read only; `full.json`, `full_psanh.json`, `limits.json` |
+
+Finished files are skipped, so a stopped run continues. `JOBS` sets the processes. The earlier training, which never hid the total rate, is repeated exactly with `SPARE_TOTAL=1 PARTS=multi-output-wide FORECASTS=multi-output-inputs`; `wide.json` is its reading and is kept as a record.
+
+This training is the one of the text. The sections below that report 0.305 and 0.408 points, 21 firm relations, or 6.87 / 0.82 describe the earlier one.
+
+| | Earlier | Now |
+|---|---|---|
+| Error, one quarter and path | 0.305, 0.408 | 0.309, 0.413 |
+| Error added by the ten series, 2012-2021, economies resampled | 0.022 [0.005, 0.039] | 0.029 [0.013, 0.046] |
+| Last-year reasons confirmed; stable at equal size | 0.45; 0.077 [0.017, 0.143] | 0.53; 0.095 [0.034, 0.160] |
+| Level reasons confirmed; stable at equal size | 0.60; 0.051 [-0.017, 0.119] | 0.67; 0.095 [0.018, 0.172] |
+| Largest reasons minus confirmed ones, stable, same number | 0.075 [0.035, 0.115] | 0.074 [0.033, 0.119] |
+| Firm relations, level and last year | 16, 5 | 16, 13 |
+| Firm in every forecaster that reads the input | 8, 0 | 8, 5 |
+| Same and other replacement in PSANH, rank correlation | 0.324, 0.211 | 0.345, 0.230 |
+
+- Chance (`limits.json`): both methods agree for 0.42 of the last-year reasons and 0.45 of the levels when the parts of one member are those of another economy; own minus that, 0.107 [0.075, 0.137] and 0.221 [0.190, 0.254].
+- Past origins: two draws of 16 change the sign of 0.13 of the last-year reasons (0.03 of the weight), two halves of 64 that of 0.09 (0.01).
+- With intervals for the 88 relations at once, none is clear in both members.
+- Class of the model, rule of L159: the last year of the total has opposite clear signs in trees and transformer at one, two and three quarters, and the transformer keeps its sign when no series is hidden.
+- The five new inputs weigh 0.27, against 0.24 with those of another economy: 0.033 [-0.009, 0.077].
+
+## Checks of the third review
+
+`contrast_checks.py` writes `contrast_checks.json` (rule in L175, results in L176). It repeats Table 5 before adding anything.
+
+- Opposite signs of level and last year: 0.48, against 0.51 with the last-year part of another economy, so they are no finding.
+- Confirmed reasons where both members give at least 0.01 points: 0.162 [0.070, 0.256] at equal size, against 0.095 for all. With that size made part of the mark, 0.045 [-0.013, 0.099]. When both also give one exact sign, 0.162 [-0.005, 0.347].
+- Size cancelled inside an input: 0.24 to 0.53 among the three parts, 0.17 to 0.40 between the level and all the movement.
+- Pairs with a confirmed and documented reason on both sides: 0.04 with reports issued by December, 0.06 with any.
+
+## Relevance propagation and the relations inside economies
+
+Rules in L163 and L168, results in L164, L166 and L169. `relevance.py run` (54 files in `multi-output-relevance/parts`, with the networks of the text: each repeats its stored path) and `relevance.py read` (`relevance.json`).
+
+- Third method: it stays out of the mark. Among the last-year reasons that two methods confirm it adds 0.034 [-0.023, 0.097] to the stability, and the confirmed share falls from 0.53 to 0.38. Its dates (error 0.65) are better than an equal split (0.95) and worse than those of the path (0.37).
+- Inside economies 28 of the 29 firm relations keep their sign, clear in both members. The whole forecast answers to a recent rise at every horizon and not clearly to the level: the parts of the levels lower it, and the base moves the other way.
+- Weight of what the reports state (L168): the forecaster gives no more weight than one made without it, -0.009 [-0.026, 0.009], and 0.017 [-0.003, 0.037] with the wide rule.
+
+## SARIMA, LSTNet and ridge explained with this method
+
+`others.py export|run`, read by `full.py`; rules in L147 and L148. The refits repeat the stored forecasts. These forecasters are not independent of PSANH: SARIMA is one of its halves and LSTNet the core of the other. The module is not called `rivals.py` because `evidence-joint-biplot`, which other modules put first in the path, already has one.
+
+| Four quarters ahead | Text | PSANH | SARIMA | LSTNet | Ridge |
+|---|---|---|---|---|---|
+| Firm relations, level and last year | 16, 5 | 24, 7 | 12, 0 | 27, 18 | 32, 22 |
+| Also firm in the text, same sign | | 8, 1 | 3, 0 | 15, 0 | 12, 4 |
+| Rank correlation by group with trees, transformer | 0.24 | 0.31, 0.17 | 0.39, 0.40 | 0.37, 0.16 | 0.31, 0.18 |
+| Stable last-year reasons | 0.59 | 0.48 | 0.54 | 0.45 | 0.51 |
+| Size of all parts / net change | 1.21 / 0.51 | 6.87 / 0.82 | 11.06 / 1.31 | 2.75 / 0.59 | 2.67 / 0.45 |
+
+- Eight relations, all of levels, are firm in every forecaster that reads the input: total at two to four quarters, education at every horizon, youth at four.
+- One year ahead the whole forecast falls with the level and rises with the recent change in all but SARIMA, whose intervals include zero.
+- Where all agree on the sign of a last-year reason it is documented less (0.051 against 0.113, difference -0.062 [-0.110, -0.021]), and inside each input there is no difference (-0.018 [-0.057, 0.020]): it is a matter of which inputs they agree on.
+- Tied inputs, seen after the results: unemployment = 1 - employment / participation. Replacing one of the three alone breaks the identity, and SARIMA, and PSANH through it, answers with large parts that cancel. Added as one part, the size falls to 1.59 and 2.17.
+
+## Time order
+
+`common.fold` cuts by the origin, outside and inside: a model of year Y is fitted on targets dated before Y, and its epochs or penalty are chosen by a model fitted on targets dated before Y-1 on the origins whose first target falls in Y-1. `tests/test_time_order.py` checks the dates of every year and that noise in place of everything after the cut changes no forecast. Until 2026-12-24 the inner choice validated on every target dated in Y-1, whose origins go back to Y-2; PSANH and its comparators did not. Forecasts, `quarters`, `robust`, `linear`, `observed`, `triad`, `psanh` and `inputs` were computed again. The other result files and the sections of this page above "Beside PSANH", except the forecasts themselves, belong to earlier drafts and keep the numbers of the old rule.

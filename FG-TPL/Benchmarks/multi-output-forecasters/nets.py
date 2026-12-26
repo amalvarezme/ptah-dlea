@@ -17,6 +17,7 @@ from joblib import Parallel, delayed
 from torch import nn
 
 SEEDS, EPOCHS, W = (0, 1, 2), 150, 32
+HIDE, SPARED = float(os.environ.get("HIDE", .15)), os.environ.get("SPARE_TOTAL") == "1"  # SPARE_TOTAL=1: the training of every result stored before full.json of L159
 
 
 class Net(nn.Module):
@@ -100,6 +101,14 @@ def targets(d, idx, y, s, multi):
     return torch.tensor(out, dtype=torch.float32)
 
 
+def shown(n, channels):
+    """1 for each series that a sample keeps and 0 for those hidden whole [n, 1, series]; every series is hidden alike, so none is always there to lean on."""
+    keep = (torch.rand(n, 1, channels) > HIDE).float()
+    if SPARED:
+        keep[..., 0] = 1
+    return keep
+
+
 def train(d, kind, mode, seed, tr, va, epochs):
     torch.manual_seed(seed)
     (idx, y), extra, multi = tr, mode != "u", mode == "m"
@@ -116,9 +125,8 @@ def train(d, kind, mode, seed, tr, va, epochs):
         net.train()
         for b in torch.randperm(n).split(256):
             xb = [a[b] for a in x]
-            if extra:  # whole series are hidden at random, so the net does not lean on one of them
-                keep = (torch.rand(len(b), 1, xb[0].shape[2]) > .15).float()
-                keep[..., 0] = 1
+            if extra:
+                keep = shown(len(b), xb[0].shape[2])
                 xb[0], xb[1], xb[2] = xb[0] * keep, xb[1] * keep, xb[2] * keep[:, 0]
             e = nn.functional.smooth_l1_loss(net(*xb), torch.nan_to_num(t[b]), reduction="none", beta=.5) * ok[b]
             loss = e[:, 0].sum() / ok[b][:, 0].sum().clamp(min=1)

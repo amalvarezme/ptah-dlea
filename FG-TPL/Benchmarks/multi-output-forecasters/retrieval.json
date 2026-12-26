@@ -1,0 +1,107 @@
+{
+ "reports": 480,
+ "passages": 6515,
+ "passages in a report, median": 12.0,
+ "quotes": 423,
+ "quotes not found in any passage": [],
+ "share of the report in its first five passages": 0.38185393581702853,
+ "found": {
+  "report given": {
+   "words": {
+    "first 1": 0.2647754137115839,
+    "first 3": 0.541371158392435,
+    "first 5": 0.7210401891252955,
+    "first 10": 0.9385342789598109
+   },
+   "vectors": {
+    "first 1": 0.2576832151300236,
+    "first 3": 0.5508274231678487,
+    "first 5": 0.7635933806146572,
+    "first 10": 0.9810874704491725
+   },
+   "both": {
+    "first 1": 0.2293144208037825,
+    "first 3": 0.5886524822695035,
+    "first 5": 0.7943262411347518,
+    "first 10": 0.9716312056737588
+   },
+   "chance": {
+    "first 1": 0.07371234676998277,
+    "first 3": 0.22102314132245668,
+    "first 5": 0.36818207055827773,
+    "first 10": 0.7341016127797676
+   },
+   "both, by input, first 5": {
+    "total": [
+     142,
+     170
+    ],
+    "youth": [
+     8,
+     8
+    ],
+    "participation": [
+     51,
+     66
+    ],
+    "employment": [
+     131,
+     175
+    ],
+    "long_term": [
+     4,
+     4
+    ]
+   }
+  },
+  "whole index": {
+   "words": {
+    "first 1": 0.04728132387706856,
+    "first 3": 0.10874704491725769,
+    "first 5": 0.14420803782505912,
+    "first 10": 0.19148936170212766
+   },
+   "vectors": {
+    "first 1": 0.11583924349881797,
+    "first 3": 0.19621749408983452,
+    "first 5": 0.25059101654846333,
+    "first 10": 0.32860520094562645
+   },
+   "both": {
+    "first 1": 0.09929078014184398,
+    "first 3": 0.17966903073286053,
+    "first 5": 0.2458628841607565,
+    "first 10": 0.375886524822695
+   },
+   "chance": {
+    "first 1": 0.0006015497921404465,
+    "first 3": 0.0018046422328286738,
+    "first 5": 0.0030077251487267086,
+    "first 10": 0.006015390767514426
+   },
+   "both, by input, first 5": {
+    "total": [
+     48,
+     170
+    ],
+    "youth": [
+     5,
+     8
+    ],
+    "participation": [
+     23,
+     66
+    ],
+    "employment": [
+     27,
+     175
+    ],
+    "long_term": [
+     1,
+     4
+    ]
+   }
+  }
+ },
+ "name allowed for a pipeline that reads the first five": false
+}

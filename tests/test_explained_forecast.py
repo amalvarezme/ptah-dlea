@@ -324,3 +324,94 @@ def test_equal_correction_never_moves_away_from_values_with_the_same_total(mods)
     fixed = qr.equal(real.sum(2), shape)
     np.testing.assert_allclose(fixed.sum(2), real.sum(2))
     assert (((fixed - real) ** 2).sum(2) <= ((shape - real) ** 2).sum(2) + 1e-12).all()
+
+
+def test_linear_reader_is_the_ridge_of_the_tables_and_its_parts_add_up(mods):
+    pytest.importorskip("torch")
+    import common as cm
+    import linear
+    import quarters as qu
+    import tables
+
+    rng = np.random.default_rng(0)
+    n = 160
+    d = {"x": rng.normal(size=(n, 8, len(qu.OWNER))), "brk": np.zeros((n, 8), bool), "country": np.arange(n) % 4, "region": np.arange(n) % 2, "end": 8000 + np.arange(n) // 4, "names": list("abcd"), "regions": ["r", "s"]}
+    d["x"][3, 2, 1] = np.nan
+    y = np.repeat((d["x"][:, 7, 0] - d["x"][:, 3, 0])[:, None], cm.H, 1)
+    part, idx = (np.arange(120), y), np.arange(120, n)
+    f = linear.model(d, part, 1.0)
+    at = {k: d[k][idx] for k in ("x", "brk", "country", "region", "end")} | {"names": d["names"], "regions": d["regions"]}
+    np.testing.assert_allclose(f(at), tables.fit_predict("ridge", True, d, part, idx, 1.0))
+    d["atoms"] = qu.atoms(d["x"])
+    back = np.arange(5)
+    owen, base, whole = linear.rb.parts(f, d, 130, lambda on: np.repeat(back[None], len(on), 0))
+    np.testing.assert_allclose(owen.sum((0, 1)) + base, whole)
+    np.testing.assert_allclose(whole, f(at)[10])
+    assert np.abs(owen[0, 1]).min() > 3 * np.abs(owen[1:]).max()  # the last-year change of the first input is what made the target
+
+
+def test_sign_of_a_slope_is_zero_when_its_interval_holds_zero(mods):
+    pytest.importorskip("torch")
+    import linear
+
+    assert linear.sign({"both": [[.1, .2], [-.2, -.1], [-.1, .1], [0., .1]]}) == [1, -1, 0, 0]
+
+
+def test_slopes_taken_together_tell_the_level_from_the_past_of_the_economy(mods):
+    pytest.importorskip("torch")
+    import robust_read as rr
+
+    rng = np.random.default_rng(0)
+    co, year = (q.ravel() for q in np.meshgrid(np.arange(12), np.arange(2000, 2020), indexing="ij"))
+    past, change = rng.normal(size=12)[co], rng.normal(size=len(co))
+    level = past + rng.normal(size=len(co))
+    t = np.repeat((-2 * level + change)[:, None], 4, 1)
+    got = rr.joint(level, change, t, co, year, {"past mean": past}, {"level": 1, "last year": 1, "past mean": 1})
+    np.testing.assert_allclose([got[k]["value"][0] for k in ("level", "last year", "past mean")], [-2, 1, 0], atol=1e-9)
+    np.testing.assert_allclose(rr.joint(level, change, t, co, year)["level"]["value"], -2 * level.std())
+
+
+def test_rival_without_reports_guesses_the_commonest_movement_and_skips_inputs_without_data(mods):
+    pytest.importorskip("torch")
+    import observed as ob
+
+    V, none = ob.V, ("not_stated", 0, "none")
+    word = np.full((4, len(V)), "unknown")
+    word[:, 0] = ["rise", "rise", "rise", "fall"]
+    reads = [{v: ("fall", 3, "observed") if k in (0, 3) and v == V[0] else ("rise", 3, "observed") if v == V[1] else none for v in V} for k in range(4)]
+    got = ob.against(reads, word, np.full(4, 2010), np.arange(4), {"all": np.ones(4, bool)})["all"]
+    assert got["right, rival"]["value"] == .5 and got["report minus rival"]["value"] == 0  # the rival is right for the first, the report for the last
+    assert ob.years({"value": 1, "both": [0, 3.92]}, 5) == pytest.approx(5 * 2.8**2)
+
+
+def test_quote_check_draws_blind_rows_and_scores_them(mods):
+    import json
+
+    import quote_check as qc
+
+    rows = json.loads((Path(qc.__file__).parent / "observed.json").read_text())["rows"]
+    said = {(r["case"], r["input"]): r["stated"] for r in rows if r["class"] in qc.STATED and r["quarters"] >= 2}
+    gain = qc.against_others(rows, said)  # the readers themselves give the H5 of observed.json
+    whole = json.loads((Path(qc.__file__).parent / "observed.json").read_text())["gains"]["statements"]["all"]
+    assert len(gain) == whole["compared"] and abs(sum(gain.values()) / len(gain) - whole["own minus others"]["value"]) < 1e-9
+
+    packets = {r["case"]: {"text": ""} for r in rows}
+    named = {c: w.split("|")[0].replace("[eé]", "e").replace("[uú]", "u") for c, w in qc.ROOT.items()}
+    for r in rows:
+        if r["class"] in qc.STATED:
+            packets[r["case"]]["text"] += f" {named[r['case'][:3]]} {r['quote']}"
+    chosen = qc.sample(rows, packets)
+    assert chosen == qc.sample(rows, packets) and len({k["id"] for k in chosen}) == 112
+    real, decoys = [k for k in chosen if not k["decoy"]], [k for k in chosen if k["decoy"]]
+    assert len({(k["case"], k["input"]) for k in real}) == 100 and all((k["case"], k["input"]) == (k["shown_case"], k["shown_input"]) for k in real)
+    assert sorted(k["decoy"] for k in decoys) == ["economy"] * 6 + ["input"] * 6 and all((k["case"], k["input"]) != (k["shown_case"], k["shown_input"]) for k in decoys)
+
+    way = {v: k for k, v in qc.WAY.items()}
+    good = {k["id"]: {"input": "No" if k["decoy"] == "input" else "Sí", "economy": "No" if k["decoy"] == "economy" else "Sí", "way": way[k["stated"]], "seen": "Observado", "quarters": "3", "comment": None} for k in chosen}
+    out = qc.score(good, chosen, rows)
+    assert out["usable"] and out["sound"] and out["right"]["value"] == 1 and out["decoys refused"] == 12
+    first = real[0]["id"]
+    for change in ({"input": "Dudoso"}, {"economy": "No"}, {"way": "No dice un cambio"}, {"seen": "Estimado o proyectado"}, {"quarters": "1"}):
+        assert qc.score(good | {first: good[first] | change}, chosen, rows)["wrong rows"] == [first]
+    assert not qc.score({k: v | {"input": "Sí", "economy": "Sí"} for k, v in good.items()}, chosen, rows)["usable"]
+    assert qc.score(good | {first: good[first] | {"way": None}}, chosen, rows)["missing"] == [first]

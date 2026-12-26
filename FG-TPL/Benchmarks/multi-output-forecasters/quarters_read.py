@@ -172,9 +172,11 @@ def documents(q, d):
     return out
 
 
-def accuracy(d):
+def accuracy(d, more=()):
+    """Errors of the forecaster of the text and of its rivals, `more` being other stored forecasts to set beside."""
     p, out = sc.predictions(cm.CACHE / "multi-output"), {}
-    p = {"mean of trees and transformer": (p["trees/x"] + p["timexer/x"]) / 2, "same, total only": (p["trees/u"] + p["timexer/u"]) / 2, "sarima": p["sarima"], "no change": next(p[k] for k in p if "no_change" in k)}
+    more = {k: p[k] for k in more}
+    p = {"mean of trees and transformer": (p["trees/x"] + p["timexer/x"]) / 2, "same, total only": (p["trees/u"] + p["timexer/u"]) / 2, "sarima": p["sarima"], "no change": next(p[k] for k in p if "no_change" in k)} | more
     mine = next(iter(p))
     for name, ys in (("2012-2021", cm.DEV), ("2022-2025", cm.TEST)):
         m = np.isin(d["end"] // 4, [*ys])

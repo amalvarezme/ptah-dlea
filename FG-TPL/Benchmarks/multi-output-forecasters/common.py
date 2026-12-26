@@ -2,7 +2,8 @@
 
 A sample is an economy at a quarter: eight quarters of eight labour series (six groups of inputs) and, as target, the change of the
 unemployment rate from that quarter to each of the next four.  A fold is the four origins of one year; training uses only targets dated
-before that year, and the choice of epochs or penalties uses the targets of the year before."""
+before that year.  Epochs and penalties are chosen with the same cut one year earlier: fitted on targets dated before the year before and
+validated on the origins whose first target falls in it, so nothing is fitted on a date later than an origin it serves."""
 from pathlib import Path
 
 import numpy as np
@@ -41,7 +42,8 @@ def fold(d, year):
     due = d["end"][:, None] + np.arange(1, H + 1)
     cut = lambda lo, hi: np.where((due >= lo) & (due < hi), d["y"], np.nan)
     q = 4 * year
-    parts = {"train": cut(0, q), "inner": cut(0, q - 4), "valid": cut(q - 4, q)}
+    issued = (due[:, :1] >= q - 4) & (due[:, :1] < q)
+    parts = {"train": cut(0, q), "inner": cut(0, q - 4), "valid": np.where(issued, cut(q - 4, q), np.nan)}
     parts = {k: (np.flatnonzero(~np.isnan(v).all(1)), v) for k, v in parts.items()}
     parts["test"] = (np.flatnonzero(d["end"] // 4 == year), d["y"])
     return parts
