@@ -1,0 +1,32 @@
+# Reports and quotes
+
+Two tables that support the documented reasons of the paper. Both are UTF-8 with a header row.
+
+## `report_sources.csv` (Data File S1)
+
+911 rows: the 480 reports read for the paper (`used_in_paper` = `yes`, one for each economy and year) and 431 other documents that were examined and not used.
+
+| Column | Meaning |
+|---|---|
+| `case` | Economy and year of the origin, such as `DEU-2024` |
+| `country_code`, `country`, `year` | Economy and year that the document is about |
+| `document`, `publisher`, `issued` | Title, institution, and month of issue |
+| `download_link` | Public address of the document; empty for 13 documents that were not used |
+| `local_file`, `sha256` | Name and checksum of the copy that was read; the copies are not stored here |
+
+Several economies share one document when the report has a chapter for each.
+
+## `quote_review.csv` (Data File S2)
+
+1,185 rows: every pair of a case and an input on which at least one of the three language models gave a statement. The other pairs, up to 5,280, are silences.
+
+| Column | Meaning |
+|---|---|
+| `movement_in_the_data` | Rise, fall, or stable in the labor force data over the last year |
+| `quote`, `statement_of_the_majority`, `quarters_covered`, `readers_with_that_statement` | Result of the vote |
+| `mark_in_the_paper` | Class of the reason; 295 are `documented` |
+| `known_doubt` | Why a quote fits its mark only loosely; filled in 12 rows |
+| `<model>: ...` | Statement, quarters, kind, and quote of each model, and whether the quote was found in the text |
+| `human_review`, `human_comment` | Empty: no person has checked the quotes one by one |
+
+The quotes belong to the institutions that published the reports.
