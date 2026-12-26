@@ -25,8 +25,12 @@ Several economies share one document when the report has a chapter for each.
 | `movement_in_the_data` | Rise, fall, or stable in the labor force data over the last year |
 | `quote`, `statement_of_the_majority`, `quarters_covered`, `readers_with_that_statement` | Result of the vote |
 | `mark_in_the_paper` | Class of the reason; 295 are `documented` |
-| `known_doubt` | Why a quote fits its mark only loosely; filled in 12 rows |
+| `known_doubt` | Why a quote fits its mark only loosely; filled in 16 rows |
 | `<model>: ...` | Statement, quarters, kind, and quote of each model, and whether the quote was found in the text |
-| `human_review`, `human_comment` | Empty: no person has checked the quotes one by one |
+| `person: ...` | Answers of the person who read a random sample of 100 quotes: whether the passage speaks of the input and of the economy, the movement, its kind, and the quarters of the year that it covers |
+| `human_review` | `right` (46), `economy in doubt` (49: the other answers agree with the models), or `differs` (5); empty in the rows that no person read |
+| `human_comment` | Comment of that person, in Spanish |
+
+The person saw each quote with up to 450 characters on either side, without the title of the chapter. That is why the economy is in doubt in 52 rows, three of them among those that differ.
 
 The quotes belong to the institutions that published the reports.

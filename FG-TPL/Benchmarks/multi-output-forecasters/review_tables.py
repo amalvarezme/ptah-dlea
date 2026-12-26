@@ -1,7 +1,7 @@
 """Two tables for a person: the reports that were downloaded, with their links, and every quote with what each reader said of it.
 
 PYTHONPATH=../../../src python review_tables.py EVENT_TEXT_FOLDER WORK OUT     writes OUT/report_sources.csv and OUT/quote_review.csv
-WORK holds autumn_packets.json. The column human_review is left empty."""
+WORK holds autumn_packets.json. The answers of the person who read 100 quotes come from quote_check.json (quote_check.py)."""
 import csv
 import hashlib
 import json
@@ -13,6 +13,7 @@ import asked
 import autumn_reading as ar
 import autumn_record as rec
 import observed as ob
+import quote_check as qc
 
 HERE = Path(__file__).resolve().parent
 P, D, S = "https://ec.europa.eu/economy_finance/publications", "https://economy-finance.ec.europa.eu/document/download", "https://economy-finance.ec.europa.eu/system/files"
@@ -29,6 +30,12 @@ COUNTRY = dict(x.split("=") for x in "AUT=Austria;BEL=Belgium;CHE=Switzerland;CH
                "NLD=Netherlands;NOR=Norway;PER=Peru;POL=Poland;PRT=Portugal;ROU=Romania;SRB=Serbia;SVN=Slovenia;SWE=Sweden;TUR=Turkiye;URY=Uruguay".split(";"))
 PUBLISHER = {"dane": "DANE", "bcch": "Banco Central de Chile", "banrep": "Banco de la Republica", "POL": "Narodowy Bank Polski", "bcrp": "Banco Central de Reserva del Peru", "ec-accession": "European Commission", "cuesta-duarte": "Instituto Cuesta Duarte"}
 EC, ECLAC = "European Commission", "Economic Commission for Latin America and the Caribbean (ECLAC)"
+REVIEW = ("right", "economy in doubt", "differs")  # differs: on the input, the direction, the kind or the quarters
+DOUBT = {  # documented quotes on which the person who read the sample differs from the models; the others are in observed.WEAK
+    ("CHL-2023", "total"): "one quarter of the year, for the person who read it", ("MNE-2024", "employment"): "gives no quarters, for the person who read it",
+    ("DEU-2008", "total"): "gives no quarters, for the person who read it", ("AUT-2020", "total"): "a rise and then a fall"}
+ENGLISH = {"Sí": "yes", "No": "no", "Dudoso": "in doubt", "Sube": "rise", "Baja": "fall", "Estable": "stable", "No dice un cambio": "no change stated", "Observado": "observed", "Estimado o proyectado": "estimate", "No queda claro": "unclear", "No se sabe": "unknown"}
+PERSON = {"input": "speaks of the input", "economy": "speaks of the economy", "way": "movement", "seen": "kind", "quarters": "quarters covered"}
 MARK = {"documented": "documented", "states another movement": "a sentence saw another movement"}
 
 
@@ -99,9 +106,22 @@ def flat(t):
     return "'" + t if t.startswith(("=", "+", "-", "@")) else t  # a spreadsheet would read it as a formula
 
 
+def person():
+    """What the person answered on each sampled reason, and how it compares with the models; the decoys are left out."""
+    given, _, key = qc.stored(json.loads((HERE / "quote_check.json").read_text())["rows"], json.loads((HERE / "observed.json").read_text())["rows"])
+    out = {}
+    for k in key:
+        if not k["decoy"]:
+            a = given[k["id"]]
+            same = a["input"] == "Sí" and qc.WAY[a["way"]] == k["stated"] and a["seen"] == "Observado" and a["quarters"] in ("2", "3", "4")
+            out[k["case"], k["input"]] = {f"person: {n}": ENGLISH.get(a[q], a[q]) for q, n in PERSON.items()} | {"human_review": REVIEW[2] if not same else REVIEW[0] if a["economy"] == "Sí" else REVIEW[1], "human_comment": flat(a["comment"] or "")}
+    return out
+
+
 def quotes(root, cases):
     """One row for each reason on which at least one reader gave a quote."""
-    where, out = links(root), []
+    where, out, read = links(root), [], person()
+    blank = dict.fromkeys([*(f"person: {n}" for n in PERSON.values()), "human_review", "human_comment"], "")
     sets = (("observed.json", "autumn", ar.V), ("asked.json", "asked", asked.V))
     for file, name, inputs in sets:
         raw = {m: {x["id"]: x["answer"] for x in map(json.loads, (HERE / f"{name}_{m}.jsonl").read_text().splitlines())} for m in ar.READERS}
@@ -120,13 +140,13 @@ def quotes(root, cases):
                      "movement_in_the_data": r["moved"], "document": c["document"], "issued": c["issued"], "download_link": where[source(root, c).stem].partition(" (")[0],
                      "quote": flat(r["quote"]), "statement_of_the_majority": r["stated"], "quarters_covered": r["quarters"],
                      "readers_with_that_statement": sum(z[v][0] == r["stated"] for z in reads) if r["stated"] != "not_stated" else 0, "mark_in_the_paper": MARK.get(r["class"], r["class"]),
-                     "known_doubt": ob.WEAK.get((c["id"], v), "")}
+                     "known_doubt": ob.WEAK.get((c["id"], v)) or DOUBT.get((c["id"], v), "")}
                 for m, s, w in zip(ar.READERS, said, wide):
                     k = m.replace("-medium", "")
                     none = s["direction"] == "not_stated"
                     x |= {f"{k}: statement": s["direction"], f"{k}: from": s["from_quarter"], f"{k}: to": s["to_quarter"], f"{k}: kind": "" if none else s["kind"],
                           f"{k}: quote found in the report": "" if none else "yes" if w[v][0] != "not_stated" else "no", f"{k}: quote": "" if none else flat(s["quote"])}
-                out.append(x | {"human_review": "", "human_comment": ""})
+                out.append(x | read.get((c["id"], v), blank))
     return out
 
 

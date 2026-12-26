@@ -1,8 +1,8 @@
 """X6: a person checks 100 quotes of the reports without seeing what the readers answered (rule L111, fixed before drawing).
 
 python quote_check.py draw  PACKETS SHEET.xlsx KEY.json     writes the sheet for the person and, apart, the key
-python quote_check.py score SHEET.xlsx KEY.json [OUT.json]  scores the filled sheet
-Needs openpyxl.  The sheet holds passages of the reports, so it stays outside the repositories."""
+python quote_check.py score SHEET.xlsx KEY.json [OUT.json]  scores the filled sheet; OUT also keeps the answers, without the passages
+Needs openpyxl.  The sheet holds passages of the reports, so it stays outside the repositories; quote_check.json is the stored OUT."""
 import json
 import random
 import re
@@ -170,6 +170,17 @@ def answers(path):
     return out, took
 
 
+def record(given, key):
+    """The answers by row, without the passages, for the repository."""
+    return [{k: r[k] for k in ("id", "case", "input", "shown_case", "shown_input", "decoy")} | {"answers": given[r["id"]]} for r in key]
+
+
+def stored(kept, rows):
+    """The answers and the key again, from what record() left and the rows of observed.json."""
+    read = {(r["case"], r["input"]): r for r in rows}
+    return {r["id"]: r["answers"] for r in kept}, None, [read[r["case"], r["input"]] | {k: v for k, v in r.items() if k != "answers"} for r in kept]
+
+
 def share(values, economies, seed=0, draws=4000):
     """A mean with the 95% interval of resampled economies."""
     by, rng = {}, random.Random(seed)
@@ -206,7 +217,8 @@ def score(given, key, rows, took=None):
     parts = {n: [bool(f(a, k)) for a, k in zip(g, real)] for n, f in tests.items()}
     right = [all(x) for x in zip(*parts.values())]
     sure = [i for i, a in enumerate(g) if not {"Dudoso", "No queda claro", "No se sabe"} & set(map(str, a.values()))]
-    out |= {"right": share(right, co), "right, without the doubtful rows": share([right[i] for i in sure], [co[i] for i in sure]) if sure else None, "parts": {n: share(x, co) for n, x in parts.items()},
+    rest = [all(parts[n][i] for n in parts if n != "economy") for i in range(len(g))]  # added after seeing the answers: the passages shown often left the economy unnamed
+    out |= {"right": share(right, co), "right, without the economy (after seeing the answers)": share(rest, co), "right, without the doubtful rows": share([right[i] for i in sure], [co[i] for i in sure]) if sure else None, "parts": {n: share(x, co) for n, x in parts.items()},
             "right by class": {c: share([r for r, k in zip(right, real) if k["class"] == c], [e for e, k in zip(co, real) if k["class"] == c]) for c in STATED if any(k["class"] == c for k in real)}, "wrong rows": [k["id"] for k, r in zip(real, right) if not r]}
     keep = [i for i, a in enumerate(g) if all(parts[n][i] for n in parts if n != "direction") and WAY[a["way"]]]
     for name, said in (("H5 on the checked rows, readers", {(k["case"], k["input"]): k["stated"] for k in real}), ("H5 on the checked rows, person", {(real[i]["case"], real[i]["input"]): WAY[g[i]["way"]] for i in keep})):
@@ -230,7 +242,7 @@ def main(step, *paths):
         given, took = answers(paths[0])
         out = score(given, json.loads(Path(paths[1]).read_text()), rows, took)
         if len(paths) > 2:
-            Path(paths[2]).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+            Path(paths[2]).write_text(json.dumps({"score": out, "rows": record(given, json.loads(Path(paths[1]).read_text()))}, indent=1, ensure_ascii=False) + "\n")
         print(json.dumps(out, indent=1, ensure_ascii=False))
 
 

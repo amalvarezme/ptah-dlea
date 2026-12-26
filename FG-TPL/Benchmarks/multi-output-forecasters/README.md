@@ -257,6 +257,14 @@ Readings added after seeing results, in `robust.json` (`recent rise, after the r
 
 `quote_check.py draw PACKETS SHEET.xlsx KEY.json`, `quote_check.py score SHEET.xlsx KEY.json [OUT.json]`; needs openpyxl. Rule in L111, fixed before drawing: 100 of the 423 statements with an observed sentence, seed 20261223, and 12 rows that are wrong on purpose (another economy or another input). The person sees the sentence with its context and answers five questions; the answers of the readers, the data and the forecast are not in the sheet. A quote is right when input and economy are right, the direction is that of the readers, it is observed and it covers two quarters or more. The check is used only if every row is answered and 10 of the 12 wrong rows are refused. The sheet and the key stay outside the repositories, because they hold passages of the reports.
 
+Result, 26 December 2026 (`quote_check.json`, which keeps the answers without the passages). The reader is an author of the paper.
+
+- **The rule is not met.** Right 0.46 [0.34, 0.59]; the lower end had to be 0.80. The 12 wrong rows were refused, so the check is usable.
+- **The loss comes from the economy**, confirmed in 0.48 and in doubt in the other 52. None of those 52 passages names the country, which the title of the chapter or the heading of the section does. The sheet did not show it.
+- **The other answers agree with the models**: input 1.00, direction 0.98, observed 1.00, two quarters or more 0.97. Without the rows in doubt 0.98 [0.93, 1.00] of 47 are right. Without the question on the economy, a figure added after seeing the answers, 0.95 [0.91, 0.98] of 100.
+- **H5 with the direction given by the person**: 0.216 [0.077, 0.334] over 45 rows; with that of the models, over the 95 sampled rows that can be compared, 0.261 [0.168, 0.364].
+- **Five rows differ**: PRT-2010 long-term, CHL-2023 total, MNE-2024 employment, AUT-2020 total, DEU-2008 total. The first was already a known doubt; the other four are now in `review_tables.DOUBT`. Without the 16 doubtful quotes the documented weight is 0.088 (0.094 with them).
+
 ## After the review of r18
 
 - **A rival without reports, by period** (`observed.json`, "report minus the commonest movement in the data of the other economies, by period"). The gain over the guess "the same as the other economies" is 0.261 [0.081, 0.404] in 2008-2016 and is not established since: 0.046 [-0.088, 0.210] in 2017-2025 and -0.036 [-0.224, 0.157] in 2022-2025, with observed sentences; the rule fixed before reading says the same.

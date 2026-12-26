@@ -1,0 +1,1961 @@
+{
+ "score": {
+  "rows": 112,
+  "missing": [],
+  "decoys refused": 12,
+  "decoys": 12,
+  "took part in the work": null,
+  "usable": true,
+  "right": {
+   "value": 0.46,
+   "ci95": [
+    0.3375,
+    0.5865384615384616
+   ],
+   "n": 100
+  },
+  "right, without the economy (after seeing the answers)": {
+   "value": 0.95,
+   "ci95": [
+    0.91,
+    0.9836065573770492
+   ],
+   "n": 100
+  },
+  "right, without the doubtful rows": {
+   "value": 0.9787234042553191,
+   "ci95": [
+    0.926829268292683,
+    1.0
+   ],
+   "n": 47
+  },
+  "parts": {
+   "input": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 100
+   },
+   "economy": {
+    "value": 0.48,
+    "ci95": [
+     0.36,
+     0.6063829787234043
+    ],
+    "n": 100
+   },
+   "direction": {
+    "value": 0.98,
+    "ci95": [
+     0.9504950495049505,
+     1.0
+    ],
+    "n": 100
+   },
+   "observed": {
+    "value": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "n": 100
+   },
+   "two quarters or more": {
+    "value": 0.97,
+    "ci95": [
+     0.9354838709677419,
+     1.0
+    ],
+    "n": 100
+   }
+  },
+  "right by class": {
+   "documented": {
+    "value": 0.46835443037974683,
+    "ci95": [
+     0.3333333333333333,
+     0.6153846153846154
+    ],
+    "n": 79
+   },
+   "states another movement": {
+    "value": 0.42857142857142855,
+    "ci95": [
+     0.21739130434782608,
+     0.6666666666666666
+    ],
+    "n": 21
+   }
+  },
+  "wrong rows": [
+   "C002",
+   "C003",
+   "C005",
+   "C009",
+   "C010",
+   "C011",
+   "C015",
+   "C016",
+   "C017",
+   "C019",
+   "C020",
+   "C022",
+   "C024",
+   "C025",
+   "C026",
+   "C028",
+   "C030",
+   "C031",
+   "C035",
+   "C036",
+   "C037",
+   "C038",
+   "C041",
+   "C044",
+   "C048",
+   "C050",
+   "C054",
+   "C055",
+   "C056",
+   "C057",
+   "C058",
+   "C059",
+   "C061",
+   "C062",
+   "C065",
+   "C067",
+   "C069",
+   "C073",
+   "C074",
+   "C075",
+   "C078",
+   "C082",
+   "C086",
+   "C087",
+   "C090",
+   "C091",
+   "C093",
+   "C094",
+   "C100",
+   "C102",
+   "C105",
+   "C106",
+   "C107",
+   "C108"
+  ],
+  "H5 on the checked rows, readers": {
+   "value": 0.2613841198361322,
+   "ci95": [
+    0.16764672019678278,
+    0.36354190780995593
+   ],
+   "n": 95
+  },
+  "H5 on the checked rows, person": {
+   "value": 0.21584557055145293,
+   "ci95": [
+    0.07711517718691321,
+    0.33366225277989986
+   ],
+   "n": 45
+  },
+  "sound": false
+ },
+ "rows": [
+  {
+   "id": "C001",
+   "case": "ROU-2014",
+   "input": "employment",
+   "shown_case": "ROU-2014",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El número de asalariados no varió, pero el empleo total cayó un 1 % por la pérdida de trabajo autónomo."
+   }
+  },
+  {
+   "id": "C002",
+   "case": "GRC-2012",
+   "input": "total",
+   "shown_case": "GRC-2012",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Se compara el desempleo del segundo trimestre de 2012 con el de 2011, pasó de algo más del 16 % a más del 23 %, el pasaje no nombra a Grecia."
+   }
+  },
+  {
+   "id": "C003",
+   "case": "URY-2008",
+   "input": "total",
+   "shown_case": "URY-2008",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El promedio de enero a octubre bajó del 9,4 % al 7,8 %, octubre queda fuera del periodo y el texto no identifica a Uruguay."
+   }
+  },
+  {
+   "id": "C004",
+   "case": "MNE-2023",
+   "input": "employment",
+   "shown_case": "MNE-2023",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 6,6 % corresponde al PIB, el empleo figura entre los factores que impulsaron el consumo, sin una tasa propia."
+   }
+  },
+  {
+   "id": "C005",
+   "case": "URY-2015",
+   "input": "participation",
+   "shown_case": "URY-2015",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La actividad cayó dos puntos y el empleo tres, para participación se toma la primera cifra, sin embargo, el país no se precisa."
+   }
+  },
+  {
+   "id": "C006",
+   "case": "MEX-2014",
+   "input": "total",
+   "shown_case": "MEX-2014",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El desempleo fue del 5 % en ambos periodos de enero a septiembre, aunque bajaron la ocupación y la participación."
+   }
+  },
+  {
+   "id": "C007",
+   "case": "CHE-2023",
+   "input": "employment",
+   "shown_case": "CHE-2023",
+   "shown_input": "total",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Sí",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El 2,5 % mide el crecimiento del empleo en Suiza, la frase no indica cómo varió el desempleo."
+   }
+  },
+  {
+   "id": "C008",
+   "case": "GRC-2017",
+   "input": "employment",
+   "shown_case": "GRC-2017",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 1,5 % compara el empleo con el mismo semestre anterior, el intervalo interanual incluye el último trimestre de 2016."
+   }
+  },
+  {
+   "id": "C009",
+   "case": "MKD-2008",
+   "input": "total",
+   "shown_case": "MKD-2008",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El 33,8 % es la tasa final de desempleo, la caída del 1,5 % se refiere al número de desempleados, sin embargo, no se identifica el país."
+   }
+  },
+  {
+   "id": "C010",
+   "case": "FIN-2025",
+   "input": "participation",
+   "shown_case": "FIN-2025",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La mayor participación se menciona como causa del alza del desempleo, el 9,8 % mide desempleo y el país no se precisa."
+   }
+  },
+  {
+   "id": "C011",
+   "case": "FIN-2022",
+   "input": "total",
+   "shown_case": "FIN-2022",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La caída de 0,6 puntos en agosto ya se observó, el segundo 7 % es una previsión anual, sin embargo, no se identifica a Finlandia."
+   }
+  },
+  {
+   "id": "C012",
+   "case": "SWE-2009",
+   "input": "employment",
+   "shown_case": "SWE-2009",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "Los recortes indican pérdida de empleo en Suecia, la industria fue la más afectada, aunque otros sectores resistieron mejor."
+   }
+  },
+  {
+   "id": "C013",
+   "case": "MEX-2024",
+   "input": "employment",
+   "shown_case": "MEX-2024",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Los 59,9 millones son el total de ocupados, el aumento fue de 459.000 frente a octubre de 2023, la comparación termina fuera del periodo."
+   }
+  },
+  {
+   "id": "C014",
+   "case": "LTU-2013",
+   "input": "total",
+   "shown_case": "MKD-2013",
+   "shown_input": "total",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El desempleo disminuyó, pero el contexto sitúa el cambio en Lituania y la fila pregunta por Macedonia del Norte."
+   }
+  },
+  {
+   "id": "C015",
+   "case": "CYP-2018",
+   "input": "long_term",
+   "shown_case": "CYP-2018",
+   "shown_input": "long_term",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 2,5 % corresponde al desempleo de larga duración y el 19 % al juvenil, ambos bajaron, el pasaje no identifica a Chipre."
+   }
+  },
+  {
+   "id": "C016",
+   "case": "URY-2009",
+   "input": "employment",
+   "shown_case": "URY-2009",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 58,3 % es el nivel de empleo, el alza de 1,1 puntos compara enero a septiembre de ambos años, no se nombra el país."
+   }
+  },
+  {
+   "id": "C017",
+   "case": "DOM-2019",
+   "input": "total",
+   "shown_case": "DOM-2019",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El desempleo abierto subió 0,4 puntos frente al promedio de 2018, el dato nuevo cubre solo el primer semestre y no precisa el país."
+   }
+  },
+  {
+   "id": "C018",
+   "case": "MNE-2011",
+   "input": "employment",
+   "shown_case": "MNE-2011",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El 14,3 % corresponde a las ventas minoristas, del empleo en Montenegro solo se indica que creció en el primer semestre."
+   }
+  },
+  {
+   "id": "C019",
+   "case": "PRT-2010",
+   "input": "long_term",
+   "shown_case": "PRT-2010",
+   "shown_input": "long_term",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "Más de la mitad llevaba un año sin trabajo, falta una proporción anterior para saber si aumentó el desempleo de larga duración."
+   }
+  },
+  {
+   "id": "C020",
+   "case": "GRC-2022",
+   "input": "employment",
+   "shown_case": "GRC-2022",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "Se siguieron creando puestos, aunque más despacio, el 12,2 % mide desempleo y el fragmento no identifica a Grecia."
+   }
+  },
+  {
+   "id": "C021",
+   "case": "MEX-2012",
+   "input": "total",
+   "shown_case": "MEX-2012",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La desocupación bajó del 5,4 % al 5,1 % al comparar los primeros nueve meses de ambos años."
+   }
+  },
+  {
+   "id": "C022",
+   "case": "CHE-2020",
+   "input": "employment",
+   "shown_case": "CHE-2020",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El descenso interanual del 1,2 % indica pérdida de empleo pese a las medidas de protección, el país no se especifica."
+   }
+  },
+  {
+   "id": "C023",
+   "case": "COL-2010",
+   "input": "employment",
+   "shown_case": "COL-2010",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La generación de puestos indica más empleo, la estabilidad que se menciona después corresponde a la tasa de desempleo."
+   }
+  },
+  {
+   "id": "C024",
+   "case": "URY-2021",
+   "input": "employment",
+   "shown_case": "URY-2021",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La recuperación indica un repunte desde la caída inicial, en septiembre aún faltaba medio punto para volver al nivel de febrero de 2020."
+   }
+  },
+  {
+   "id": "C025",
+   "case": "URY-2016",
+   "input": "total",
+   "shown_case": "URY-2016",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 8 % supera en 0,6 puntos el promedio de 2015, el contexto sitúa el dato en enero a septiembre, sin identificar al país."
+   }
+  },
+  {
+   "id": "C026",
+   "case": "CHL-2023",
+   "input": "total",
+   "shown_case": "CHL-2023",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "1",
+    "comment": "El desempleo pasó de cerca del 7,8 % al 8,9 %, agosto y septiembre pertenecen al tercer trimestre y octubre queda fuera del periodo."
+   }
+  },
+  {
+   "id": "C027",
+   "case": "MEX-2023",
+   "input": "total",
+   "shown_case": "MEX-2023",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 2,7 % está 0,6 puntos por debajo del mismo mes de 2022, el contexto sitúa la comparación en octubre."
+   }
+  },
+  {
+   "id": "C028",
+   "case": "PRT-2023",
+   "input": "participation",
+   "shown_case": "PRT-2023",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La mejora de la actividad laboral apunta a mayor participación, la primera oración describe empleo sectorial y no identifica el país."
+   }
+  },
+  {
+   "id": "C029",
+   "case": "CHL-2015",
+   "input": "total",
+   "shown_case": "CHL-2015",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El 6,3 % es menor que el del mismo trimestre móvil del año anterior, la comparación interanual abarca los cuatro trimestres de la fila."
+   }
+  },
+  {
+   "id": "C030",
+   "case": "CHL-2019",
+   "input": "total",
+   "shown_case": "CHL-2019",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Durante el periodo observado, el desempleo rondó el 7 %, el aumento se esperaba para finales de 2019 y comienzos de 2020."
+   }
+  },
+  {
+   "id": "C031",
+   "case": "AUT-2008",
+   "input": "total",
+   "shown_case": "AUT-2008",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El desempleo ya había bajado del 4 % a mediados de 2008, la previsión se refiere al futuro del empleo, no a esa caída."
+   }
+  },
+  {
+   "id": "C032",
+   "case": "NLD-2015",
+   "input": "total",
+   "shown_case": "NLD-2015",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa neerlandesa bajó 0,4 puntos entre enero y septiembre, el aumento de la oferta laboral no impidió esa caída."
+   }
+  },
+  {
+   "id": "C033",
+   "case": "MEX-2022",
+   "input": "employment",
+   "shown_case": "MEX-2022",
+   "shown_input": "participation",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Dudoso",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Los dos millones adicionales son personas ocupadas, para conocer la fuerza laboral también habría que contar a quienes buscan empleo."
+   }
+  },
+  {
+   "id": "C034",
+   "case": "NOR-2022",
+   "input": "employment",
+   "shown_case": "NOR-2022",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El contexto sitúa el aumento del empleo en Noruega en el segundo trimestre de 2022, el 3,9 % mide el crecimiento del PIB."
+   }
+  },
+  {
+   "id": "C035",
+   "case": "NLD-2018",
+   "input": "employment",
+   "shown_case": "NLD-2018",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Los primeros nueve meses abarcan tres trimestres, se describe un crecimiento rápido del empleo sin precisar el país."
+   }
+  },
+  {
+   "id": "C036",
+   "case": "URY-2017",
+   "input": "employment",
+   "shown_case": "URY-2017",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 58 % de empleo quedó por debajo del año anterior, el 63 % corresponde a la actividad laboral, no se identifica a Uruguay."
+   }
+  },
+  {
+   "id": "C037",
+   "case": "MNE-2024",
+   "input": "employment",
+   "shown_case": "MNE-2024",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "No se sabe",
+    "comment": "La creación de empleo continuó en 2024, pero la frase no dice hasta qué mes, la fecha del desempleo no resuelve esa duda."
+   }
+  },
+  {
+   "id": "C038",
+   "case": "PRT-2017",
+   "input": "employment",
+   "shown_case": "PRT-2017",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo creció más que el PIB en el primer semestre, turismo y construcción explican parte del avance, sin identificar al país."
+   }
+  },
+  {
+   "id": "C039",
+   "case": "COL-2013",
+   "input": "total",
+   "shown_case": "COL-2013",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa bajó 0,7 puntos frente a enero-octubre del año anterior, octubre queda fuera del periodo evaluado."
+   }
+  },
+  {
+   "id": "C040",
+   "case": "CHL-2014",
+   "input": "employment",
+   "shown_case": "CHL-2014",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La ocupación creció un 1,5 %, que ese ritmo sea menor que el 2,1 % de 2013 no implica una pérdida de puestos."
+   }
+  },
+  {
+   "id": "C041",
+   "case": "NLD-2025",
+   "input": "participation",
+   "shown_case": "NLD-2025",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El contexto atribuye parte del aumento del desempleo a nuevas entradas al mercado laboral, no identifica el país."
+   }
+  },
+  {
+   "id": "C042",
+   "case": "GRC-2016",
+   "input": "total",
+   "shown_case": "GRC-2016",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa griega de julio fue del 23,2 %, frente al 24,9 % medio de 2015, la referencia es el promedio anual, no julio de 2015."
+   }
+  },
+  {
+   "id": "C043",
+   "case": "FIN-2024",
+   "input": "total",
+   "shown_case": "POL-2024",
+   "shown_input": "total",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "La tasa subió en el primer semestre de 2024, el contexto identifica a Finlandia, mientras la fila pregunta por Polonia."
+   }
+  },
+  {
+   "id": "C044",
+   "case": "AUT-2011",
+   "input": "employment",
+   "shown_case": "AUT-2011",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 1,5 % interanual indica que el empleo siguió creciendo en 2011, el fragmento no permite confirmar que sea Austria."
+   }
+  },
+  {
+   "id": "C045",
+   "case": "COL-2023",
+   "input": "employment",
+   "shown_case": "COL-2023",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El 58,4 % de ocupación supera en 1,6 puntos el 56,8 % del mismo trimestre de 2022, la comparación cubre un año."
+   }
+  },
+  {
+   "id": "C046",
+   "case": "MKD-2014",
+   "input": "youth",
+   "shown_case": "MKD-2014",
+   "shown_input": "youth",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "La tasa juvenil subió en el primer semestre, aunque el contexto menciona descensos del desempleo general."
+   }
+  },
+  {
+   "id": "C047",
+   "case": "PRT-2021",
+   "input": "employment",
+   "shown_case": "PRT-2021",
+   "shown_input": "total",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Dudoso",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "1",
+    "comment": "Los máximos históricos de la frase corresponden al empleo y la participación, el descenso del desempleo aparece en otra oración."
+   }
+  },
+  {
+   "id": "C048",
+   "case": "CYP-2011",
+   "input": "total",
+   "shown_case": "CYP-2011",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El 7,3 % de los dos primeros trimestres supera el 6,2 % de 2010, el texto no permite confirmar que se trate de Chipre."
+   }
+  },
+  {
+   "id": "C049",
+   "case": "SWE-2019",
+   "input": "employment",
+   "shown_case": "SWE-2019",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "En Suecia se desaceleró la creación de empleo, el empleo seguía creciendo, aunque a menor ritmo."
+   }
+  },
+  {
+   "id": "C050",
+   "case": "ITA-2011",
+   "input": "long_term",
+   "shown_case": "ITA-2011",
+   "shown_input": "long_term",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Subió casi cinco puntos la proporción de desempleados de larga duración dentro del total de desempleados, el país no se precisa."
+   }
+  },
+  {
+   "id": "C051",
+   "case": "COL-2015",
+   "input": "employment",
+   "shown_case": "COL-2015",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El 58,9 % es un promedio móvil de doce meses, no el dato aislado de octubre, supera en 0,6 puntos el promedio anterior."
+   }
+  },
+  {
+   "id": "C052",
+   "case": "URY-2013",
+   "input": "participation",
+   "shown_case": "URY-2013",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La participación se mide aquí por la tasa de actividad, que bajó del 63,9 % al 63,6 %, el 59,3 % corresponde al empleo."
+   }
+  },
+  {
+   "id": "C053",
+   "case": "NLD-2015",
+   "input": "employment",
+   "shown_case": "PRT-2015",
+   "shown_input": "employment",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo siguió creciendo en el primer semestre, pero el contexto identifica a Países Bajos y la fila pregunta por Portugal."
+   }
+  },
+  {
+   "id": "C054",
+   "case": "AUT-2020",
+   "input": "total",
+   "shown_case": "AUT-2020",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Se toma el último cambio observado, tras el alza inicial, el desempleo austríaco bajó del 6,2 % en junio al 5,4 % en agosto."
+   }
+  },
+  {
+   "id": "C055",
+   "case": "URY-2023",
+   "input": "participation",
+   "shown_case": "URY-2023",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El 64,1 % supera en más de un punto el nivel prepandemia, octubre queda fuera de la ventana, pero la comparación comienza antes."
+   }
+  },
+  {
+   "id": "C056",
+   "case": "PER-2018",
+   "input": "total",
+   "shown_case": "PER-2018",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La desocupación fue del 4,5 % en ambos periodos, la diferencia de una décima corresponde a la ocupación."
+   }
+  },
+  {
+   "id": "C057",
+   "case": "PER-2019",
+   "input": "total",
+   "shown_case": "PER-2019",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La frase califica de estable la desocupación del 4,2 % frente a 2018, el 72,2 % corresponde a la ocupación."
+   }
+  },
+  {
+   "id": "C058",
+   "case": "ITA-2011",
+   "input": "total",
+   "shown_case": "ITA-2011",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El contexto muestra que la tasa bajó desde un máximo del 8,5 % y después se estabilizó cerca del 8 %, no se identifica el país."
+   }
+  },
+  {
+   "id": "C059",
+   "case": "CHL-2018",
+   "input": "participation",
+   "shown_case": "CHL-2018",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La fuerza laboral creció más que el número de ocupados, esa comparación explica por qué subió el desempleo pese a la ocupación estable."
+   }
+  },
+  {
+   "id": "C060",
+   "case": "TUR-2023",
+   "input": "total",
+   "shown_case": "TUR-2023",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa cayó desde comienzos del año, la referencia a casi una década describe lo excepcional del mínimo, no la duración de la caída."
+   }
+  },
+  {
+   "id": "C061",
+   "case": "FIN-2018",
+   "input": "employment",
+   "shown_case": "FIN-2018",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Más de la mitad de los nuevos ocupados venía de la inactividad, la frase confirma un aumento del empleo sin identificar el país."
+   }
+  },
+  {
+   "id": "C062",
+   "case": "ROU-2008",
+   "input": "total",
+   "shown_case": "ROU-2008",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "La tasa bajó hasta cerca del 6 % durante el primer semestre, el 6 % es el nivel alcanzado, no el tamaño de la caída."
+   }
+  },
+  {
+   "id": "C063",
+   "case": "MNE-2020",
+   "input": "employment",
+   "shown_case": "MNE-2020",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La frase distingue la caída del empleo del leve deterioro del desempleo, la fila pide el primero, que se refiere a los puestos perdidos."
+   }
+  },
+  {
+   "id": "C064",
+   "case": "DOM-2024",
+   "input": "total",
+   "shown_case": "DOM-2024",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa total bajó del 5,6 % al 5,3 % entre los segundos trimestres de 2023 y 2024, las demás cifras se desglosan por sexo."
+   }
+  },
+  {
+   "id": "C065",
+   "case": "CYP-2014",
+   "input": "participation",
+   "shown_case": "CYP-2014",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "La contracción de la fuerza laboral indica menor participación, el umbral del 16 % se refiere al desempleo, no a la participación."
+   }
+  },
+  {
+   "id": "C066",
+   "case": "PER-2015",
+   "input": "participation",
+   "shown_case": "PER-2015",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La población económicamente activa creció un 1,3 %, el 0,6 % corresponde a los ocupados, el contexto sitúa la comparación en Lima."
+   }
+  },
+  {
+   "id": "C067",
+   "case": "POL-2023",
+   "input": "employment",
+   "shown_case": "POL-2023",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo aumentó durante los dos primeros trimestres pese a la desaceleración económica, el fragmento no identifica a Polonia."
+   }
+  },
+  {
+   "id": "C068",
+   "case": "PER-2014",
+   "input": "total",
+   "shown_case": "PER-2014",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 6,1 % apenas cambió frente al mismo periodo de 2013, la cifra corresponde a Lima y tiene alcance local."
+   }
+  },
+  {
+   "id": "C069",
+   "case": "COL-2008",
+   "input": "employment",
+   "shown_case": "COL-2008",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "Las variaciones interanuales positivas indican más ocupación frente al año anterior, la comparación llega al tercer trimestre."
+   }
+  },
+  {
+   "id": "C070",
+   "case": "CHL-2011",
+   "input": "total",
+   "shown_case": "CHL-2011",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El texto señala una reducción sostenida del desempleo en Chile, el 6,3 % mide el crecimiento del PIB."
+   }
+  },
+  {
+   "id": "C071",
+   "case": "COL-2009",
+   "input": "total",
+   "shown_case": "COL-2009",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La tasa nacional subió del 11,3 % al 11,8 %, el año móvil de octubre a septiembre coincide con los cuatro trimestres solicitados."
+   }
+  },
+  {
+   "id": "C072",
+   "case": "AUT-2024",
+   "input": "participation",
+   "shown_case": "AUT-2024",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La oferta laboral sigue aumentando en Austria, el pasaje lo atribuye a la migración y al cambio gradual en la edad de jubilación."
+   }
+  },
+  {
+   "id": "C073",
+   "case": "CHL-2018",
+   "input": "employment",
+   "shown_case": "CHL-2018",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La ocupación fue del 55,5 % en ambos periodos, el aumento del 6,8 % al 7 % corresponde al desempleo."
+   }
+  },
+  {
+   "id": "C074",
+   "case": "HUN-2025",
+   "input": "total",
+   "shown_case": "HUN-2025",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La tasa osciló cerca del 4,5 % durante un año, esas fluctuaciones no muestran una tendencia clara al alza o a la baja."
+   }
+  },
+  {
+   "id": "C075",
+   "case": "PER-2009",
+   "input": "employment",
+   "shown_case": "PER-2009",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El aumento del 1,9 % se limita al empleo urbano en empresas de más de diez trabajadores, enero-agosto toca tres trimestres."
+   }
+  },
+  {
+   "id": "C076",
+   "case": "PER-2015",
+   "input": "total",
+   "shown_case": "PER-2015",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El desempleo subió 0,7 puntos en Lima, la comparación abarca enero a septiembre y no representa una tasa nacional."
+   }
+  },
+  {
+   "id": "C077",
+   "case": "DOM-2024",
+   "input": "participation",
+   "shown_case": "DOM-2024",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La participación total pasó del 63,7 % al 65,3 % entre los segundos trimestres de 2023 y 2024, las otras tasas corresponden a cada sexo."
+   }
+  },
+  {
+   "id": "C078",
+   "case": "MKD-2008",
+   "input": "employment",
+   "shown_case": "MKD-2008",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo aumentó cerca del 3,5 % en el primer semestre, la caída del 1,5 % corresponde al número de desempleados."
+   }
+  },
+  {
+   "id": "C079",
+   "case": "SWE-2013",
+   "input": "employment",
+   "shown_case": "SWE-2013",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El crecimiento del empleo sueco ya se observó en 2012 y 2013, su continuidad en años posteriores era una previsión."
+   }
+  },
+  {
+   "id": "C080",
+   "case": "COL-2016",
+   "input": "employment",
+   "shown_case": "COL-2016",
+   "shown_input": "participation",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Dudoso",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La frase informa menos ocupación y más desempleo, no indica directamente cómo cambió la tasa de participación."
+   }
+  },
+  {
+   "id": "C081",
+   "case": "ROU-2020",
+   "input": "total",
+   "shown_case": "ROU-2020",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "En Rumania el desempleo aumentó en el primer semestre, la estabilidad posterior indica que dejó de subir, sin señalar una caída."
+   }
+  },
+  {
+   "id": "C082",
+   "case": "CHE-2020",
+   "input": "total",
+   "shown_case": "CHE-2020",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El desempleo aumentó especialmente en turismo y construcción, el contexto sitúa el cambio en el primer semestre sin identificar el país."
+   }
+  },
+  {
+   "id": "C083",
+   "case": "SVN-2020",
+   "input": "employment",
+   "shown_case": "SVN-2020",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El empleo esloveno fue un 1,9 % menor en el segundo trimestre de 2020 que un año antes, tres trimestres coinciden con la ventana."
+   }
+  },
+  {
+   "id": "C084",
+   "case": "MEX-2019",
+   "input": "total",
+   "shown_case": "URY-2019",
+   "shown_input": "total",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La desocupación subió del 3,3 % al 3,5 %, el contexto menciona a México, mientras la fila pregunta por Uruguay."
+   }
+  },
+  {
+   "id": "C085",
+   "case": "PER-2016",
+   "input": "employment",
+   "shown_case": "PER-2016",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "En Lima, el número de ocupados creció un 1,9 %, el 2,2 % mide el aumento de la población económicamente activa."
+   }
+  },
+  {
+   "id": "C086",
+   "case": "DOM-2024",
+   "input": "employment",
+   "shown_case": "DOM-2024",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Los cinco millones son el total de ocupados, los 238.000 puestos adicionales miden el cambio frente al mismo trimestre de 2023."
+   }
+  },
+  {
+   "id": "C087",
+   "case": "DOM-2020",
+   "input": "employment",
+   "shown_case": "DOM-2020",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La pérdida de 410.367 puestos y la caída del 8,8 % expresan el mismo cambio interanual, el fragmento no nombra el país."
+   }
+  },
+  {
+   "id": "C088",
+   "case": "PRT-2020",
+   "input": "employment",
+   "shown_case": "PRT-2020",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "En Portugal, el empleo de agosto fue cerca de un 3 % inferior al de un año antes, la inactividad amortiguó el efecto sobre el desempleo."
+   }
+  },
+  {
+   "id": "C089",
+   "case": "COL-2009",
+   "input": "participation",
+   "shown_case": "COL-2009",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "La oferta laboral creció más rápido que la ocupación, por eso pudo aumentar el desempleo incluso con más personas trabajando."
+   }
+  },
+  {
+   "id": "C090",
+   "case": "MKD-2012",
+   "input": "total",
+   "shown_case": "MKD-2012",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La tasa pasó del 31,5 % al 31,4 %, el informe considera que esa diferencia de una décima representa estabilidad."
+   }
+  },
+  {
+   "id": "C091",
+   "case": "PRT-2021",
+   "input": "total",
+   "shown_case": "PRT-2021",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El contexto sitúa la tasa en agosto de 2021, el 6,4 % es inferior al 8,2 % de un año antes y al 6,5 % de 2019."
+   }
+  },
+  {
+   "id": "C092",
+   "case": "MEX-2018",
+   "input": "total",
+   "shown_case": "MEX-2018",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La desocupación nacional bajó una décima frente a enero-octubre de 2017, el 7 % corresponde a la subocupación."
+   }
+  },
+  {
+   "id": "C093",
+   "case": "POL-2008",
+   "input": "employment",
+   "shown_case": "POL-2008",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo aumentó un 3 % en el primer semestre, la reducción de la fuerza laboral por jubilaciones es un fenómeno distinto."
+   }
+  },
+  {
+   "id": "C094",
+   "case": "CHL-2021",
+   "input": "total",
+   "shown_case": "CHL-2021",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El desempleo se situó por debajo del 10 % en abril-junio y llegó al 8,1 % en agosto-octubre, la ventana termina en septiembre."
+   }
+  },
+  {
+   "id": "C095",
+   "case": "NOR-2015",
+   "input": "total",
+   "shown_case": "NOR-2015",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El aumento del desempleo en Noruega se remonta al verano de 2014, la duda se refiere a su efecto sobre la confianza."
+   }
+  },
+  {
+   "id": "C096",
+   "case": "NLD-2016",
+   "input": "employment",
+   "shown_case": "NLD-2016",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo aumentó en el primer semestre, los datos de enero a septiembre corresponden al desempleo y abarcan un periodo distinto."
+   }
+  },
+  {
+   "id": "C097",
+   "case": "MKD-2024",
+   "input": "employment",
+   "shown_case": "DEU-2024",
+   "shown_input": "employment",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El empleo cayó en 2023 y en el primer semestre de 2024, la referencia geográfica es Macedonia del Norte, no Alemania."
+   }
+  },
+  {
+   "id": "C098",
+   "case": "LTU-2014",
+   "input": "employment",
+   "shown_case": "LTU-2014",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El contexto sitúa el aumento del empleo en Lituania en el primer semestre, el 3,1 % mide el crecimiento del PIB."
+   }
+  },
+  {
+   "id": "C099",
+   "case": "CHE-2019",
+   "input": "employment",
+   "shown_case": "CHE-2019",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo suizo aumentó un 0,9 % durante el primer semestre, la desaceleración mencionada corresponde a la producción."
+   }
+  },
+  {
+   "id": "C100",
+   "case": "PER-2019",
+   "input": "employment",
+   "shown_case": "PER-2019",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Estable",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El 72,2 % mide la ocupación, que se mantuvo estable frente a 2018, el 4,2 % mide la desocupación."
+   }
+  },
+  {
+   "id": "C101",
+   "case": "PRT-2022",
+   "input": "employment",
+   "shown_case": "PRT-2022",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "En Portugal, el empleo superó al del año anterior tanto en enero como en agosto, lo que bajó del 5 % al 1 % fue su ritmo de crecimiento."
+   }
+  },
+  {
+   "id": "C102",
+   "case": "DEU-2008",
+   "input": "total",
+   "shown_case": "DEU-2008",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "No se sabe",
+    "comment": "El menor gasto en prestaciones se atribuye a una caída del desempleo en Alemania, faltan fechas para contar los trimestres."
+   }
+  },
+  {
+   "id": "C103",
+   "case": "ROU-2009",
+   "input": "total",
+   "shown_case": "ROU-2009",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "4",
+    "comment": "El desempleo rumano pasó del 5,4 % al 6,6 % de agosto a agosto, la comparación interanual cubre los cuatro trimestres."
+   }
+  },
+  {
+   "id": "C104",
+   "case": "SVN-2009",
+   "input": "total",
+   "shown_case": "SVN-2009",
+   "shown_input": "participation",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Dudoso",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "El paso del 4 % al 6 % describe el desempleo, la frase no informa cuántas personas entraron o salieron de la fuerza laboral."
+   }
+  },
+  {
+   "id": "C105",
+   "case": "AUT-2019",
+   "input": "total",
+   "shown_case": "AUT-2019",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El desempleo siguió bajando durante el primer semestre, la menor expansión económica no describe la dirección del desempleo."
+   }
+  },
+  {
+   "id": "C106",
+   "case": "COL-2014",
+   "input": "employment",
+   "shown_case": "COL-2014",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La frase atribuye el descenso del desempleo a un aumento del empleo, la tasa que permaneció estable fue la de participación."
+   }
+  },
+  {
+   "id": "C107",
+   "case": "MNE-2016",
+   "input": "participation",
+   "shown_case": "MNE-2016",
+   "shown_input": "participation",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Baja",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La salida de mujeres reduce la participación de ese grupo, el pasaje no cuantifica el cambio de la fuerza laboral total."
+   }
+  },
+  {
+   "id": "C108",
+   "case": "CYP-2015",
+   "input": "employment",
+   "shown_case": "CYP-2015",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Dudoso",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El repunte del empleo corresponde al primer semestre de 2015, la cifra cercana al 16 % es la tasa inicial de desempleo."
+   }
+  },
+  {
+   "id": "C109",
+   "case": "MKD-2010",
+   "input": "total",
+   "shown_case": "MKD-2010",
+   "shown_input": "total",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "Aunque hubo menos desempleados, la fuerza laboral también se redujo, por eso la tasa pudo subir del 31,9 % al 32,1 %."
+   }
+  },
+  {
+   "id": "C110",
+   "case": "DOM-2023",
+   "input": "participation",
+   "shown_case": "MEX-2023",
+   "shown_input": "participation",
+   "decoy": "economy",
+   "answers": {
+    "input": "Sí",
+    "economy": "No",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "3",
+    "comment": "La participación subió del 63,1 % al 63,7 %, el contexto identifica a República Dominicana, mientras la fila pregunta por México."
+   }
+  },
+  {
+   "id": "C111",
+   "case": "SWE-2022",
+   "input": "employment",
+   "shown_case": "SWE-2022",
+   "shown_input": "employment",
+   "decoy": null,
+   "answers": {
+    "input": "Sí",
+    "economy": "Sí",
+    "way": "Sube",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El empleo y los ingresos impulsaron el crecimiento sueco, el periodo señalado es el primer semestre de 2022."
+   }
+  },
+  {
+   "id": "C112",
+   "case": "POL-2015",
+   "input": "employment",
+   "shown_case": "POL-2015",
+   "shown_input": "total",
+   "decoy": "input",
+   "answers": {
+    "input": "No",
+    "economy": "Sí",
+    "way": "No dice un cambio",
+    "seen": "Observado",
+    "quarters": "2",
+    "comment": "El aumento del empleo ayudó al consumo en Polonia, la frase no dice si la tasa de desempleo subió o bajó."
+   }
+  }
+ ]
+}

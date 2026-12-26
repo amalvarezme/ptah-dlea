@@ -415,3 +415,27 @@ def test_quote_check_draws_blind_rows_and_scores_them(mods):
         assert qc.score(good | {first: good[first] | change}, chosen, rows)["wrong rows"] == [first]
     assert not qc.score({k: v | {"input": "Sí", "economy": "Sí"} for k, v in good.items()}, chosen, rows)["usable"]
     assert qc.score(good | {first: good[first] | {"way": None}}, chosen, rows)["missing"] == [first]
+    dim = qc.score(good | {first: good[first] | {"economy": "Dudoso"}}, chosen, rows)
+    assert dim["right"]["value"] == .99 and dim["right, without the economy (after seeing the answers)"]["value"] == 1
+
+
+def test_stored_check_of_the_quotes_gives_the_published_values_and_fills_data_file_s2(mods):
+    import csv
+    import json
+
+    import quote_check as qc
+    import review_tables as rt
+
+    here = Path(qc.__file__).parent
+    stored = json.loads((here / "quote_check.json").read_text())
+    rows = json.loads((here / "observed.json").read_text())["rows"]
+    given, took, key = qc.stored(stored["rows"], rows)
+    assert json.loads(json.dumps(qc.score(given, key, rows, took))) == stored["score"]
+    assert stored["score"]["decoys refused"] == 12 and round(stored["score"]["right"]["value"], 2) == .46 and not stored["score"]["sound"]
+
+    with (here.parents[1] / "Reports" / "quote_review.csv").open(encoding="utf-8-sig", newline="") as f:
+        table = {r["id"]: r for r in csv.DictReader(f)}
+    read = {i: r for i, r in table.items() if r["human_review"]}
+    assert len(table) == 1185 and set(read) == {f"{r['case']}-{r['input']}" for r in stored["rows"] if not r["decoy"]}
+    assert {k: sum(r["human_review"] == k for r in read.values()) for k in rt.REVIEW} == {"right": 46, "economy in doubt": 49, "differs": 5}
+    assert sum(bool(r["known_doubt"]) for r in table.values()) == 16 and all(table[f"{c}-{v}"]["mark_in_the_paper"] == "documented" for c, v in rt.DOUBT)
