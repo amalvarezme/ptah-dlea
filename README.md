@@ -1,4 +1,50 @@
-# FG-TPL · r05 / v02 local implementation
+# PTAH and DLEA: explained unemployment forecasts for 28 economies
+
+Code and stored results of the paper *Explaining Unemployment Forecasts Across
+Economies with Public Reports*
+([PDF](https://amalvarezme.github.io/ExplicableMLempleo/explained-forecasts.pdf)).
+
+* **PTAH**, Pooled Tree-Attention Hybrid: the mean of boosted trees and a
+  transformer. It forecasts the unemployment rate one to four quarters ahead.
+* **DLEA**, Document-Linked Evidence and Attribution: nested Shapley parts,
+  integrated gradients that confirm their sign, and quotes from public reports.
+
+The parts explain the forecast. They do not identify causes of unemployment.
+
+## Where to look
+
+Everything of the paper is in `FG-TPL/Benchmarks/multi-output-forecasters/`
+(called `M/` below) and `FG-TPL/Reports/`. Most scripts write their results to a JSON file of the same name.
+
+| Content | Files |
+|---|---|
+| Members of PTAH, folds, and samples | `M/nets.py`, `M/common.py` |
+| Accuracy, intervals, and ways of joining the members | `M/accuracy.py`, `M/uncertainty.py`, `M/gate.py`, `M/trees_added.py` |
+| Nested parts, confirmed reasons, and relations | `M/shapley.py`, `M/pieces.py`, `M/full.py` |
+| The same explanation in other forecasters | `M/adopted.py`, `M/others.py` |
+| Reading of the reports by three language models | `M/autumn_reading.py`, `M/asked.py` |
+| Precedents and share of attention | `M/structures.py`, `M/scores_checks.py`, `M/precedents.py` |
+| Reports read and their links (Data File S1) | `FG-TPL/Reports/report_sources.csv` |
+| Quotes and the record of each reader (Data File S2) | `FG-TPL/Reports/quote_review.csv` |
+
+## What is not here
+
+* The panel. ILOSTAT and Eurostat data are public in
+  [hamiltonianEconomia](https://github.com/amalvarezme/hamiltonianEconomia/tree/ec84d4640b684625c37666adc53b4f289c8439fd/datasets/mixed-panel).
+  The scripts read it, and the fitted models, from a local cache that is not
+  stored, so they do not run from a fresh clone alone.
+* The text of the reports. `report_sources.csv` gives the public address and
+  the checksum of each one.
+
+The quotes were checked word for word by a program. No person has reviewed them one by one.
+
+The repository was named `fg-tpl`; the folder and package names keep that
+name, so that earlier links and results stay valid. The rest of this file
+describes the earlier FG-TPL pilots, which the paper does not use.
+
+---
+
+# Earlier work: FG-TPL, r05 / v02 local implementation
 
 This repository implements the E0–E3 pilot map. The [synthetic timing
 probe](FG-TPL/Synthetic-timing.md) ran one epoch per CPU configuration.
