@@ -6,7 +6,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "FG-TPL/Benchmarks/multi-output-forecasters"))
 pytest.importorskip("torch")
-import members as mb  # noqa: E402
+import trees_added as mb  # noqa: E402
 import precedents as pr  # noqa: E402
 import structures as st  # noqa: E402
 
