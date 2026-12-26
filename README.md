@@ -38,6 +38,12 @@ Everything of the paper is in `FG-TPL/Benchmarks/multi-output-forecasters/`
 
 The quotes were checked word for word by a program. No person has reviewed them one by one.
 
+## License
+
+Apache License 2.0; see [LICENSE](LICENSE). Quotes of public reports and values
+from ILOSTAT and Eurostat are not covered and keep the terms of their owners;
+see [NOTICE](NOTICE).
+
 The repository was named `fg-tpl`; the folder and package names keep that
 name, so that earlier links and results stay valid. The rest of this file
 describes the earlier FG-TPL pilots, which the paper does not use.
