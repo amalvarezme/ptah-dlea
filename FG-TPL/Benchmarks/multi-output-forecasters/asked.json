@@ -71,6 +71,34 @@
 "own minus others": {
 "statements with a peer": 3
 },
+"own minus others, 2022-2025": {
+"statements with a peer": 0
+},
+"own minus others, issued by December": {
+"statements with a peer": 3
+},
+"own minus others by input": {
+"adult": {
+"statements with a peer": 0
+},
+"composition": {
+"statements with a peer": 0
+},
+"job loss": {
+"statements with a peer": 3
+},
+"job finding": {
+"statements with a peer": 0
+},
+"inactivity": {
+"statements with a peer": 0
+}
+},
+"kappa of the direction": {
+"claude-opus-5-6 / gpt-6.3-astra": 0.5643334301481245,
+"claude-opus-5-6 / gemini-helium-medium": 0.7238031469702038,
+"gpt-6.3-astra / gemini-helium-medium": 0.6218205477502382
+},
 "rows": [
 {
 "case": "AUT-2008",

@@ -8,5 +8,10 @@
   "documented": 2,
   "three readers": 2,
   "two readers": 0
+ },
+ "asked_growth.json": {
+  "documented": 232,
+  "three readers": 184,
+  "two readers": 48
  }
 }

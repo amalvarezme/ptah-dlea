@@ -60,7 +60,7 @@ def main():
     shown = {n: float(np.mean((np.sign(value[:, j, 0, H4]) != np.sign(value[:, j, LAST, H4]))[value[:, j, 0, H4] != 0])) for j, n in enumerate(names)}
     assert all(abs(shown[n] - v["opposite signs"]) < 1e-9 for n, v in table["level against last year"].items())
     assert out["confirmed reasons of the last year with a least size in both members"]["0"]["against all the others"] == table["last year"]["stability"]["four quarters"]["confirmed against other"]
-    rows = [r for f in ("observed.json", "asked.json") for r in json.loads((HERE / f).read_text())["rows"]]
+    rows = [r for part in wd.answers() for r in part]
     at = {f"{d['names'][c]}-{y}": i for i, (c, y) in enumerate(zip(co, year))}
     any_date, december = np.zeros((len(idx), len(names)), bool), np.zeros((len(idx), len(names)), bool)
     seen = [r for r in rows if r["class"] == "documented"]
@@ -71,6 +71,7 @@ def main():
     whole = value.sum((1, 2))[:, H4]
     out["pairs of one origin"] = {k: lm.pairs(base, whole, (m & sure[:, :, LAST, H4]).any(1), year) for k, m in (("report of any date", any_date), ("report issued by December", december))}
     quotes = Counter((r["case"], r["quote"]) for r in seen)
+    out["inputs not read"] = fl.NOT_READ
     out["documented reasons"] = {"all": len(seen), "by December": int(december.sum()), "stated as stable": sum(r["stated"] == "stable" for r in seen), "that share their sentence with another": sum(n for n in quotes.values() if n > 1)}
     m = (sure & (value != 0))[:, :, LAST, H4]
     out["confirmed with a member below 0.01"] = float((each.min(0)[:, :, LAST, H4][m] < .01).mean())

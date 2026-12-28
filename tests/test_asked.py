@@ -53,3 +53,27 @@ def test_the_stored_reading_has_every_case(asked):
     out = json.loads(file.read_text())
     assert out["cases"] == 480 and len(out["rows"]) == 480 * 5
     assert all(sum(v.values()) == 480 for v in out["classes by input"].values())
+
+
+def test_growth_and_inflation_are_asked_as_rates_and_the_first_set_stays(asked):
+    case = {"id": "DEU-2024", "country": "DEU", "end": 2024 * 4 + 2, "issued": "2024-11", "document": "a report", "text": "Growth slowed to 0.1% after 1.8% the year before. Inflation eased from 6% to 2.5%."}
+    text = asked.ar.prompt(case, meaning=asked.GROWTH, events=False)
+    assert "- output: the growth rate of GDP" in text and "- prices: the inflation rate" in text and "- adult:" not in text
+    assert list(asked.SETS) == ["asked", "asked_growth"] and asked.SETS["asked"] is asked.MEANING and asked.V == list(asked.MEANING)
+    say = lambda q: {"direction": "fall", "from_quarter": "2023Q4", "to_quarter": "2024Q3", "kind": "observed", "quote": q}  # noqa: E731
+    one = {"variables": {"output": say("Growth slowed to 0.1% after 1.8% the year before."), "prices": say("Inflation eased from 6% to 2.5%.")}}
+    word = {"output": asked.moved(-1.7, "output"), "prices": asked.moved(-.5, "prices")}
+    rows = {r["input"]: r["class"] for r in asked.classes(case, [one, one, one], word, list(asked.GROWTH))}
+    assert word == {"output": "fall", "prices": "stable"} and rows == {"output": "documented", "prices": "states another movement"}
+
+
+def test_the_stored_reading_of_growth_and_inflation_has_every_case_and_no_decoy_speaks(asked):
+    import wide as wd
+
+    file = FOLDER / "asked_growth.json"
+    if not file.exists():
+        pytest.skip("not read yet")
+    out = json.loads(file.read_text())
+    assert len(out["rows"]) == 960 and not any(out["decoys with any statement"].values()) and min(out["quotes found in the text"].values()) > .9
+    assert sum(r["class"] == "documented" for r in out["rows"]) == sum(v["documented"] for v in out["classes by input"].values()) == 232
+    assert [len(part) // 480 for part in wd.answers()] == [6, 5, 2] and not wd.UNREAD

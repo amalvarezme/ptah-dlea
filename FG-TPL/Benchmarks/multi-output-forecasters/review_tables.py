@@ -122,7 +122,7 @@ def quotes(root, cases):
     """One row for each reason on which at least one reader gave a quote."""
     where, out, read = links(root), [], person()
     blank = dict.fromkeys([*(f"person: {n}" for n in PERSON.values()), "human_review", "human_comment"], "")
-    sets = (("observed.json", "autumn", ar.V), ("asked.json", "asked", asked.V))
+    sets = (("observed.json", "autumn", ar.V), ("asked.json", "asked", asked.V), ("asked_growth.json", "asked_growth", list(asked.GROWTH)))
     for file, name, inputs in sets:
         raw = {m: {x["id"]: x["answer"] for x in map(json.loads, (HERE / f"{name}_{m}.jsonl").read_text().splitlines())} for m in ar.READERS}
         done = {(r["case"], r["input"]): r for r in json.loads((HERE / file).read_text())["rows"]}

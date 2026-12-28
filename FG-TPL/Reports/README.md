@@ -18,16 +18,16 @@ Several economies share one document when the report has a chapter for each.
 
 ## `quote_review.csv` (Data File S2)
 
-1,185 rows: every pair of a case and an input on which at least one of the three language models gave a statement. The other pairs, up to 5,280, are silences.
+2,102 rows: every pair of a case and an input on which at least one of the three language models gave a statement, 917 of them on GDP growth (`output`) and inflation (`prices`). The other pairs, up to 6,240, are silences.
 
 | Column | Meaning |
 |---|---|
-| `movement_in_the_data` | Rise, fall, or stable in the labor force data over the last year |
+| `movement_in_the_data` | Rise, fall, or stable in the data over the last year; for `output` and `prices`, of their year-on-year growth |
 | `quote`, `statement_of_the_majority`, `quarters_covered`, `readers_with_that_statement` | Result of the vote |
-| `mark_in_the_paper` | Class of the reason; 295 are `documented` |
-| `known_doubt` | Why a quote fits its mark only loosely; filled in 16 rows |
+| `mark_in_the_paper` | Class of the reason; 527 are `documented`, 232 of them on `output` or `prices` |
+| `known_doubt` | Why a quote fits its mark only loosely; filled in 16 rows, all on labor inputs, since the quotes on `output` and `prices` were not reviewed |
 | `<model>: ...` | Statement, quarters, kind, and quote of each model, and whether the quote was found in the text |
-| `person: ...` | Answers of the person who read a random sample of 100 quotes: whether the passage speaks of the input and of the economy, the movement, its kind, and the quarters of the year that it covers |
+| `person: ...` | Answers of the person who read a random sample of 100 quotes of the first six inputs: whether the passage speaks of the input and of the economy, the movement, its kind, and the quarters of the year that it covers |
 | `human_review` | `right` (46), `economy in doubt` (49: the other answers agree with the models), or `differs` (5); empty in the rows that no person read |
 | `human_comment` | Comment of that person, in Spanish |
 

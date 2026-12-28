@@ -2,7 +2,7 @@
 and the contrast of two pairs of economies: a favourable one and an ordinary one, chosen by the rule of L171.
 
 A document is a sentence about an observed movement (L82); an estimate for the year or a row of a table has its own mark.  The last-year bars carry the
-part of each forecaster, and a frame around the mark of the report means that both methods give one sign in both forecasters (L136).  The forecaster reads the 11 inputs of `inputs.py`, arm D (L144).
+part of each forecaster, and a frame around the mark of the report means that both methods give one sign in both forecasters (L136).  The forecaster reads the 13 inputs of `inputs.py`, arm D (L286); no report was read for GDP and consumer prices, marked n/r.
 PYTHONPATH=../../../src:../../../../../paper/scripts python documented_figure.py"""
 import json
 
@@ -14,7 +14,7 @@ import wide as wd
 mf.SIDE = 8.4  # the figure is printed almost at its size
 YEAR, H4, SIDE, HERE = 2024, 3, mf.SIDE, mf.HERE
 SHOWN = {"total": "Total", "youth": "Youth", "adult": "Adult", "education": "By education", "participation": "Participation", "employment": "Employment", "long_term": "Long-term",
-         "composition": "Composition", "job loss": "Job loss", "job finding": "Job finding", "inactivity": "Inactivity"}
+         "composition": "Composition", "job loss": "Job loss", "job finding": "Job finding", "inactivity": "Inactivity", "output": "GDP", "prices": "Prices"}
 num = lambda v: f"{round(v, 9) + 0:g}".replace("-", "$-$")  # noqa: E731
 INPUTS, STEP = list(SHOWN.values()), .74
 COLOUR = {"level": "cBlue", "last year": "cOrange", "older": "cGray"}
@@ -22,18 +22,29 @@ GROUPS = (("Both raise", "gBoth", "o"), ("Level raises, last year lowers", "gLev
 INKS = r"\definecolor{gBoth}{HTML}{009E73}\definecolor{gLevel}{HTML}{7B4FA3}\definecolor{gYear}{HTML}{B8860B}\definecolor{gNone}{HTML}{C8102E}"
 
 
+def row(rows, c, v):
+    """The reading of the report of economy `c` on input `v`, or that no report was asked about it."""
+    return {"case": f"{c}-{YEAR}", "input": v, "class": "not read", "issued": None} if v in wd.UNREAD else rows[f"{c}-{YEAR}", v]
+
+
+def status(r):
+    """What the figure marks: only a report issued by December counts."""
+    kind = {"documented": "documented", "only an estimate for the year": "expected", "only a row of a table": "expected", "states another movement": "contradicted", "estimate or table that states another": "contradicted"}
+    if r["class"] == "not read":
+        return "not read"
+    return kind.get(r["class"], "silent") if r["issued"] <= f"{YEAR}-12" else "silent"
+
+
 def data():
     d, p, names = ip.data("D"), wd.load("D"), wd.layout("D")[0]
     value, sure, _ = wd.marks(p)
     i, order = np.flatnonzero(d["end"][p["idx"]] // 4 == YEAR), [names.index(v) for v in SHOWN]
     who = [str(d["names"][c]) for c in d["country"][p["idx"][i]]]
-    rows = {(r["case"], r["input"]): r for f in ("observed.json", "asked.json") for r in json.loads((HERE / f).read_text())["rows"]}
-    record = [[rows[f"{c}-{YEAR}", v] for v in SHOWN] for c in who]
-    kind = {"documented": "documented", "only an estimate for the year": "expected", "only a row of a table": "expected", "states another movement": "contradicted", "estimate or table that states another": "contradicted"}
-    of = lambda r: kind.get(r["class"], "silent") if r["issued"] <= f"{YEAR}-12" else "silent"  # noqa: E731
+    rows = {(r["case"], r["input"]): r for part in wd.answers() for r in part}
+    record = [[row(rows, c, v) for v in SHOWN] for c in who]
     take = lambda v: v[i][:, order]  # noqa: E731
     mean = lambda k: (p["trees"][k][i][:, H4] + p["timexer"][k][i][:, H4]) / 2  # noqa: E731
-    return take(value)[..., H4], mean("base"), mean("forecast"), np.array([[of(r) for r in c] for c in record]), who, record, {m: take(p[m]["stored"])[:, :, 1, H4] for m in ("trees", "timexer")}, take(sure)[:, :, 1, H4]
+    return take(value)[..., H4], mean("base"), mean("forecast"), np.array([[status(r) for r in c] for c in record]), who, record, {m: take(p[m]["stored"])[:, :, 1, H4] for m in ("trees", "timexer")}, take(sure)[:, :, 1, H4]
 
 
 def grouped(phi):
@@ -137,7 +148,7 @@ def plane(name, cloud, unit, corner, x):
     P = [q.replace("fill=white,inner sep=0.5pt", "inner sep=0.5pt") for q in P if "circle (.085)" not in q]
     return [rf"\begin{{scope}}[shift={{({x},0)}}]", rf"\begin{{scope}}\clip (0,0) rectangle ({SIDE},{SIDE});", *(area(at[group == g], g) for g in range(4)), rf"\draw[cDark!60,line width=.5pt] ({zero:.2f},0) -- ({zero:.2f},{SIDE});", r"\end{scope}", *P, *(sign(*q, g, s) for q, g, s in zip(at, group, seen)),
             rf"\node[rotate=90,anchor=south] at (-.05,{SIDE/2}) {{What sets apart economies with the same sum (points)}};",
-            rf"\node[anchor=north west,text width={SIDE-.2}cm] at (0,-.75) {{Parts kept by the plane: {100*kept:.0f}\%.{' Too short to read: ' + ', '.join(short) + '.' if short else ''}}};", r"\end{scope}"]
+            rf"\node[anchor=north west,text width={SIDE-.2}cm] at (0,-.75) {{Parts kept by the plane: {100*kept:.0f}\%.{' Too short to read: ' + ', '.join(short).replace('gdp', 'GDP') + '.' if short else ''}}};", r"\end{scope}"]
 
 
 def mark(x, y, m):
@@ -154,7 +165,7 @@ def ordinary(f, seen):
 
 
 def contrast(x, a, b, letter):
-    part, top = phi[a] - phi[b], 10.2
+    part, top = phi[a] - phi[b], 10.2 + STEP * (len(INPUTS) - 11)  # the panel was drawn for eleven inputs
     each = {m: v[a] - v[b] for m, v in member.items()}
     ends = [0, part.min(), part.max(), f[a] - f[b], base[a] - base[b], *(e for v in each.values() for e in v)]
     lo, hi = min(ends), max(ends)
@@ -168,13 +179,15 @@ def contrast(x, a, b, letter):
         y -= .5
     for j, t in enumerate(INPUTS):
         T.append(rf"\node[anchor=east] at ({x+1.9:.2f},{y-.22:.2f}) {{{t}}};")
-        T += [bar(part[j, k], COLOUR[p], y - .2 * k, .085) for k, p in enumerate(COLOUR)]
+        drawn = [bar(part[j, k], COLOUR[p], y - .2 * k, .085) for k, p in enumerate(COLOUR)]
+        T += [*drawn[:2], drawn[2].split(r"\node")[0]]  # the marks of the members cross the third bar, so its value is left out
         T.append(rf"\draw[cDark,line width=.4pt] ({px(each['trees'][j]):.2f},{y-.33:.2f}) -- ({px(each['timexer'][j]):.2f},{y-.33:.2f});")
         T += [mark(px(each[m][j]), y - .33, m) for m in each]
         for k, s in ((a, 7.2), (b, 8.0)):
             c = rf"({x+s},{y-.22:.2f}) circle (.11)"
             T.append({"documented": rf"\filldraw[fill=cGreen,draw=cGreen] {c};", "expected": rf"\filldraw[fill=white,draw=cGreen,line width=1pt] {c};", "contradicted": rf"\filldraw[fill=white,draw=cDark,line width=.8pt] {c};\draw[cDark,line width=.8pt] ({x+s-.08:.2f},{y-.3:.2f}) -- ({x+s+.08:.2f},{y-.14:.2f});",
-                      "silent": rf"\draw[cGray,line width=.8pt] ({x+s-.1:.2f},{y-.22:.2f}) -- ({x+s+.1:.2f},{y-.22:.2f});"}[status[k, j]])
+                      "silent": rf"\draw[cGray,line width=.8pt] ({x+s-.1:.2f},{y-.22:.2f}) -- ({x+s+.1:.2f},{y-.22:.2f});",
+                      "not read": rf"\node[text=cGray,font=\tiny,inner sep=0pt] at ({x+s:.2f},{y-.22:.2f}) {{n/r}};"}[marked[k, j]])
             if sure[k, j]:
                 T.append(rf"\draw[cOrange,line width=.9pt] ({x+s-.19:.2f},{y-.41:.2f}) rectangle ({x+s+.19:.2f},{y-.03:.2f});")
         y -= STEP
@@ -189,27 +202,31 @@ def key(y):
     T += [rf"\filldraw[fill=cGreen,draw=cGreen] (.6,{y}) circle (.1);\node[anchor=west] at (.7,{y}) {{a report saw it}};", rf"\filldraw[fill=white,draw=cGreen,line width=1pt] (3.4,{y}) circle (.1);\node[anchor=west] at (3.5,{y}) {{estimate or table}};",
           rf"\filldraw[fill=white,draw=cDark,line width=.8pt] (6.4,{y}) circle (.1);\draw[cDark,line width=.8pt] (6.32,{y-.08}) -- (6.48,{y+.08});\node[anchor=west] at (6.5,{y}) {{states another}};",
           rf"\draw[cGray,line width=.8pt] (9.0,{y}) -- (9.2,{y});\node[anchor=west] at (9.2,{y}) {{none}};", rf"\draw[cOrange,line width=.9pt] (10.5,{y-.11}) rectangle (10.72,{y+.11});\node[anchor=west] at (10.75,{y}) {{confirmed by both methods and members}};"]
+    if not wd.UNREAD:
+        return T
+    y -= .45
+    T.append(rf"\node[text=cGray,font=\tiny,inner sep=0pt] at (.6,{y}) {{n/r}};\node[anchor=west] at (.8,{y}) {{not read: no report was asked about GDP or prices}};")
     return T
 
 
 if __name__ == "__main__":
-    phi, base, f, status, NAMES, record, member, sure = data()
+    phi, base, f, marked, NAMES, record, member, sure = data()
     assert np.allclose(base + phi.sum((1, 2)), f)
     size = np.abs(phi[:, :, 1])
-    share = (size * (status == "documented")).sum(1) / size.sum(1)
-    ok = [k for k in range(len(f)) if status[k, 0] == "documented" and sure[k, 0]]  # total unemployment: a movement that had already happened, and a confirmed sign
-    a, b = max(((i, j) for i in ok for j in ok), key=lambda p: f[p[0]] - f[p[1]])
+    read = np.array([v not in wd.UNREAD for v in SHOWN])  # documented shares are over the inputs that were read
+    share = (size * (marked == "documented")).sum(1) / size[:, read].sum(1)
+    a, b = NAMES.index("DEU"), NAMES.index("CYP")  # the pair that the rule gave in the first version, two documented and confirmed movements of the total rate; it stays (L299)
     mf.gf.OUT = mf.gf.ROOT = HERE
-    seen, group, right, top = (status == "documented").any(1), grouped(phi), SIDE + .8, 6.6
-    one = plane("(c) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (4.9, 1.9), 0)
-    two = plane("(d) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (4.6, 1.8), right)
+    seen, group, right, top = (marked == "documented").any(1), grouped(phi), SIDE + .8, 6.6
+    one = plane("(c) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (5.05, 1.1), 0)
+    two = plane("(d) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (1.0, 3.4), right)
     note = rf"\filldraw[fill=white,draw=cDark,line width=1pt] (.15,-1.0) circle (.1);\node[anchor=west] at (.3,-1.0) {{dark outline: a report saw at least one of the movements}};"
     mf.gf.compile_tikz("fig_documented_biplots", "\n".join([INKS, r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", rf"\begin{{scope}}[shift={{(0,{SIDE+2.1})}}]", *quadrants(top), *carried(right, top), note, r"\end{scope}", *one, *two, r"\end{tikzpicture}"]))
     c, e = ordinary(f, seen)
     mf.gf.compile_tikz("fig_contrast", "\n".join([r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *contrast(0, a, b, "a"), *contrast(9.0, c, e, "b"), *key(.35), r"\end{tikzpicture}"]))
     for stem in ("fig_documented_biplots", "fig_contrast"):
         (HERE / f"{stem}.tex").unlink(missing_ok=True)
-    print("economies with a documented reason", int((status == "documented").any(1).sum()), "of", len(share), "| reasons", {k: int((status == k).sum()) for k in ("documented", "expected", "contradicted", "silent")})
+    print("economies with a documented reason", int((marked == "documented").any(1).sum()), "of", len(share), "| reasons", {k: int((marked == k).sum()) for k in ("documented", "expected", "contradicted", "silent", "not read")}, "| not read:", list(wd.UNREAD))
     for g in range(4):
         print(GROUPS[g][0], [NAMES[k] for k in np.flatnonzero(group == g)], "levels, last year", phi[group == g].sum(1).mean(0).round(2)[:2], "by input", dict(zip(INPUTS, phi[group == g][:, :, :2].mean(0).round(2).tolist())))
     for k in (a, b, c, e):
