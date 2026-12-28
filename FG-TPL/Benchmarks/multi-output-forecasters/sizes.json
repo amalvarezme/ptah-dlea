@@ -1,0 +1,63 @@
+{
+ "PTAH": {
+  "trees": {
+   "trees": 800,
+   "leaves": 6400,
+   "parameters": 17600
+  },
+  "one network": 29192,
+  "networks": 3,
+  "parameters": 105176
+ },
+ "PSANH": {
+  "one network": 23136,
+  "networks": 3,
+  "SARIMA": 560,
+  "parameters": 69968
+ },
+ "SARIMA": {
+  "economies": 28,
+  "parameters": 560
+ },
+ "TSMixer": {
+  "one network": 7128,
+  "networks": 3,
+  "parameters": 21384
+ },
+ "Pooled LSTNet": {
+  "one network": 17496,
+  "networks": 3,
+  "parameters": 52488
+ },
+ "Persistence": {
+  "parameters": 0
+ },
+ "Seasonal naive": {
+  "parameters": 0
+ },
+ "Gradient boosting": {
+  "trees": 800,
+  "leaves": 24800,
+  "parameters": 72800
+ },
+ "Pooled ridge": {
+  "parameters": 1976
+ },
+ "Local linear": {
+  "fits": 112,
+  "parameters": 1792
+ },
+ "TabICLv2": {
+  "file": "tabicl-regressor-v2-20260212.ckpt",
+  "parameters": 28544991
+ },
+ "Chronos-2": {
+  "file": "model.safetensors",
+  "parameters": 119477664
+ },
+ "windows with a target": {
+  "here": 2194,
+  "sister": 2357,
+  "targets here": 8459
+ }
+}
