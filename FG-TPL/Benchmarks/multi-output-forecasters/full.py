@@ -3,8 +3,9 @@ Rules in the task log (L144, L147, L148).
 
 PYTHONPATH=../../../src python full.py     reads stored parts only; writes full.json and full_psanh.json
 
-The definitions are those of quarters_read.py, triad.py and robust_read.py; what changes is that there are eleven inputs, that an economy without
-flows has no reasons from them, and that the reports were read twice, for six inputs (observed.py) and for the other five (asked.py)."""
+The definitions are those of quarters_read.py, triad.py and robust_read.py; what changes is that there are thirteen inputs, that an economy without
+flows has no reasons from them, and that the reports were read three times: for six inputs (observed.py), for another five and for GDP growth and
+inflation (asked.py).  The documented shares are over the thirteen, with those of the eleven labor inputs beside them."""
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,10 @@ DRAWS = ("draw0", *rb.DRAWS)
 READINGS = ("stored", *DRAWS, "near", "own", "quarters")
 NAMES, OWNER, UNIONS, GROUPS = wd.layout("D")
 FIRST = [int(np.flatnonzero(OWNER == j)[0]) for j in range(len(NAMES))]
+READ = np.array([n not in wd.UNREAD for n in NAMES])  # the inputs that reports were read for
+NOT_READ = [n for n in NAMES if n in wd.UNREAD]
+SIX = len(cm.GROUPS)  # those of observed.py, first in the layout
+LABOR = np.array([n not in ("output", "prices") for n in NAMES])
 
 
 def moves(d, idx):
@@ -145,6 +150,11 @@ def offset(parts):
     return {"size": float(np.abs(v).sum((1, 2)).mean()), "net": float(np.abs(v.sum((1, 2))).mean()), "size with the tied inputs joined": float(np.abs(joined).sum((1, 2)).mean())}
 
 
+def by_input(said):
+    """Documented reasons of each input [cases, inputs]; an input that no report was read for is not a zero."""
+    return {n: int(said[:, j].sum()) if READ[j] else "not read" for j, n in enumerate(NAMES)}
+
+
 def grades(value, sure, said, stable):
     """Evidence of each last-year reason [cases, inputs]: count, share of the weight of a case and share of stable reasons."""
     weight, real = np.abs(value) / np.abs(value).sum(1, keepdims=True), value != 0
@@ -193,16 +203,20 @@ def main():
                      "stability": tr.stability(value[:, :, k], sure[:, :, k], two[:, :, k], stable[:, :, k], co, year)}
 
     rows = json.loads((HERE / "observed.json").read_text())["rows"]
-    assert [r["case"] for r in rows[::6]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
-    said, more = np.zeros(year_part.shape, bool), json.loads((HERE / "asked.json").read_text())["rows"]
-    assert [r["case"] for r in more[::5]] == [r["case"] for r in rows[::6]]
-    for part in (rows, more):
+    assert [r["case"] for r in rows[::SIX]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
+    said = np.zeros(year_part.shape, bool)
+    for part in wd.answers():
         n = len(part) // len(idx)
+        assert [r["case"] for r in part[::n]] == [r["case"] for r in rows[::SIX]]
         said[:, [NAMES.index(r["input"]) for r in part[:n]]] = np.array([r["class"] == "documented" for r in part]).reshape(-1, n)
-    out["documented by input"] = dict(zip(NAMES, said.sum(0).tolist()))
-    out["grades"] = grades(year_part, sure[:, :, LAST, H4], said, stable[:, :, LAST, H4])
-    out["weight of the last year documented"] = float((size[:, :, LAST, H4] * said).sum(1).__truediv__(size[:, :, LAST, H4].sum(1)).mean())
-    out["reports"] = tr.reports(rows, year_part[:, :6], sure[:, :6, LAST, H4], moves(d, idx)[1][:, :6], co, year)
+    out["documented by input"] = by_input(said)
+    out["inputs not read"] = {"inputs": NOT_READ, "reasons, four quarters": int((year_part[:, ~READ] != 0).sum())}
+    out["grades"] = grades(year_part[:, READ], sure[:, READ, LAST, H4], said[:, READ], stable[:, READ, LAST, H4])
+    out["weight of the last year documented"] = float((size[:, READ, LAST, H4] * said[:, READ]).sum(1).__truediv__(size[:, READ, LAST, H4].sum(1)).mean())
+    out["labor inputs only"] = {"grades": grades(year_part[:, LABOR], sure[:, LABOR, LAST, H4], said[:, LABOR], stable[:, LABOR, LAST, H4]), "cases with a documented reason": int(said[:, LABOR].any(1).sum()),
+                                "weight of the last year documented": float(((size[:, LABOR, LAST, H4] * said[:, LABOR]).sum(1) / size[:, LABOR, LAST, H4].sum(1)).mean())}
+    out["cases with a documented reason"] = int(said[:, READ].any(1).sum())
+    out["reports"] = tr.reports(rows, year_part[:, :SIX], sure[:, :SIX, LAST, H4], moves(d, idx)[1][:, :SIX], co, year)
     out["dates"] = when(d)
 
     psanh, more, every = ad.load(), ot.load(), ot.load(("third", "others"))
@@ -220,7 +234,7 @@ def main():
     parts = {k: wd.groups(v, NAMES)[0] for k, v in ({"trees": here["trees"]["stored"], "transformer": here["timexer"]["stored"]} | {k: v["stored"] for k, v in theirs.items()}).items()}
     c, y = d["country"][on], d["end"][on] // 4
     out["parts by group, rank correlation"] = {"cases": len(on), "one quarter": alike(parts, 0), "four quarters": alike(parts, H4)}
-    out["agreement of the forecasters and the reports"] = consensus(here["value"][:, :6, LAST, H4], {k: v["stored"][:, :6, LAST, H4] for k, v in theirs.items()}, here["said"][:, :6], c, y)
+    out["agreement of the forecasters and the reports"] = consensus(here["value"][:, :SIX, LAST, H4], {k: v["stored"][:, :SIX, LAST, H4] for k, v in theirs.items()}, here["said"][:, :SIX], c, y)
     out["explanations of the others"] = {k: trust(v, c, y) for k, v in theirs.items()}
     out["size of the parts and net change"] = {}
     for fill in ("stored", "own"):  # the same cases for all, those with a past of their own economy in the second

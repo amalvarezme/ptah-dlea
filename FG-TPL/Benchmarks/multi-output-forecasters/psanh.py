@@ -1,75 +1,182 @@
 """The forecaster of the text beside PSANH and its seven comparators, on the cells and with the tests of the sister paper.
 Rule in the task log (L120), fixed before running.
 
-psanh.py export SISTER   in the environment of the sister repository (read only): its stored forecasts, in the cache
+psanh.py export SISTER [YEAR ...] [--only WHAT ...]   refits with GDP and prices (sister_macro.py) the forecasters that read several series, by the code of
+                        the sister repository (read only); WHAT of psanh, rivals (LSTNet and ridge), boosting, local.  JOBS processes; a file on disk
+                        is kept.  Then `join`, if every year is there
+psanh.py join SISTER    sister.json of the cache oe1-r06: that of the first version with the refitted forecasts, at the same cells
+psanh.py check SISTER YEAR   without GDP and prices, one fold of each (one seed): distance to the stored forecasts of the first version
 psanh.py run             fourth-quarter origins again, by the model of the year of their first target
 psanh.py read            writes psanh.json"""
-import csv
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
+import sister_macro as sm
 
 HERE = Path(__file__).resolve().parent
-STORE = Path(__file__).resolve().parents[5] / ".papersmith/cache/oe1-r05/multi-output-psanh"
+STORE = sm.CACHE / "multi-output-psanh"
 OURS, PSANH, DRAWS = "Trees and transformer", "PSANH", 2000
 VIEWS = {"one quarter": lambda e: e[0], "path": lambda e: e.mean()}
-PILOT = {"SARIMA": "SARIMA", "Persistence": "Persistence", "Ridge": "Pooled ridge", "LSTNet": "Pooled LSTNet", "Local linear": "Local linear", "Seasonal naive": "Seasonal naive", "Gradient boosting": "Gradient boosting"}
+REFITTED = (PSANH, "Pooled LSTNet", "Pooled ridge", "Gradient boosting", "Local linear")
+WHAT, YEARS = ("psanh", "rivals", "boosting", "local"), range(2012, 2026)
 
 
-# ---------------------------------------------------------------- forecasts of the sister paper, as stored there
+# ---------------------------------------------------------------- forecasts of the sister paper, refitted with GDP and prices
 
-def export(root):
-    """{forecaster: {"economy|origin": levels}} of the held-out years and of the development folds, with their outcomes."""
-    root = Path(root)
-    code = root / "implementations/unemployment-forecast"
-    sys.path.insert(0, str(code / "src"))
-    from Unemployment_Forecast import adopted as A
-    from Unemployment_Forecast import combined as B
-    from Unemployment_Forecast import comparison as C
-    from Unemployment_Forecast import heldout as H
+def origins(q, idx):
+    return np.array([f"{q.d['keys'][k][0]}|{q.d['keys'][k][1]}" for k in idx])
 
-    paths, _ = C.paths()
-    one = defaultdict(dict)
-    for model, name in C.STORED.items():
-        one[name] = {(c, o): f for (c, o, h), (f, _) in H.forecasts("comparators.csv", model).items() if h == 1}
-    for y in H.FOLDS:
-        pred, scored = C.new_forecasts(y)
-        for m, by in pred.items():
-            one[m].update({k: v[1] for k, v in by.items() if (*k, 1) in scored})
-    for f in map(B.load, H.FOLDS):  # the final version of that paper refits these two with the cut by origin
-        for m in ("LSTNet", "Ridge"):
-            one[m] = {**{k: v for k, v in one[m].items() if k not in f["keys"]}, **{k: float(v[0]) for k, v in zip(f["keys"], f[m])}}
-            paths[m] = {**paths[m], **{k: v for k, v in zip(f["keys"], f[m]) if k in paths[m]}}
-    held = A.heldout_paths(A.PSANH)
-    key = lambda k: f"{k[0]}|{k[1]}"  # noqa: E731
-    names = [m for m in C.RANKED if m != C.PSANH]
-    out = {"outcomes": {key(k): y.tolist() for k, (_, y) in held.items()},
-           "path": {PSANH: {key(k): f.tolist() for k, (f, _) in held.items()}, **{PILOT[m]: {key(k): f.tolist() for k, f in paths[m].items()} for m in names}},
-           "one quarter": {PSANH: {key(k): float(f[0]) for k, (f, _) in held.items()}, **{PILOT[m]: {key(k): float(f) for k, f in one[m].items()} for m in names}}}
-    dev, runs = {PSANH: {}}, root / "datasets/path-pilot/runs"
-    seen = {}
-    for (c, o), (f, y) in A.pilot_paths(A.PSANH).items():
-        if 4 * 2012 <= o + 1 < 4 * 2023:
-            dev[PSANH][key((c, o))], seen[key((c, o))] = f.tolist(), y.tolist()
-    for path in [*sorted(runs.glob("comparators-20*.csv")), *sorted(runs.glob("lstnet-20*.csv"))]:
-        for r in csv.DictReader(open(path)):
-            if r["model"] in PILOT and r["pred"] not in ("", "nan"):
-                dev.setdefault(PILOT[r["model"]], {}).setdefault(key((r["country"], r["origin"])), {}).setdefault(int(r["h"]), []).append(float(r["pred"]))
-    for m in dev:
-        if m != PSANH:
-            dev[m] = {k: [float(np.mean(v[h])) if h in v else None for h in (1, 2, 3, 4)] for k, v in dev[m].items()}
-    out["development"], out["development outcomes"] = dev, seen
+
+def boosting(root, year, on=True):
+    """Its pooled gradient boosting at the origins whose first target is in `year`, fitted as in the run that stored it."""
+    with sm.fold(root, year, on) as q:
+        ns, d = q.ns, q.d
+        if q.pilot is None:  # the held-out folds: those of `families.fold`
+            first = np.array([o + 1 for _, o in d["keys"]])
+            tr, y_tr, ev = np.flatnonzero(first < 4 * year), ns.sz.labels(d, year)[0], np.flatnonzero((first >= 4 * year) & (first < 4 * year + 4))
+            stats = ns.m.fit_stats(d, tr)
+        else:
+            tr, y_tr, ev, stats = (q.s[k] for k in ("tr", "y_tr", "ev", "stats"))
+        p = q.F.predict_boosting(ns, d, ev, stats, q.F.fit_boosting(ns, d, tr, y_tr, stats))
+        return {"key": origins(q, ev), "forecast": p, "base": d["base"][ev]}
+
+
+def local(root, year, on=True):
+    """Its local linear model, held-out years only: `mixed.evaluate` fits it on every origin with a target in `year`."""
+    with sm.fold(root, year, on) as q:
+        m, d = q.ns.m, q.d
+        o = np.array([o for _, o in d["keys"]])
+        due = o[:, None] + np.array(m.H)
+        tr, ev = np.flatnonzero(o + 1 < 4 * year), np.flatnonzero(((due >= 4 * year) & (due < 4 * year + 4)).any(1))
+        fit = sm.local_linear if on else (lambda m, *a: m.local_linear(*a))
+        p = fit(m, d | {"y": np.where(due < 4 * year, d["y"], np.nan)}, tr, ev)
+        keep = (o[ev] + 1) // 4 == year
+        return {"key": origins(q, ev[keep]), "forecast": p[keep], "base": d["base"][ev[keep]]}
+
+
+def one(root, what, year):
+    """One refit on disk."""
+    import adopted as ad
+    import others as ot
+
+    start = time.time()
+    if what == "psanh":
+        ad.export(root, year)
+    elif what == "rivals":
+        ot.export(root, year)
+    else:
+        file = STORE / f"{what}-{year}.npz"
+        if file.exists():
+            return
+        sm.save(file, **(boosting if what == "boosting" else local)(root, year))
+    print(f"{what} {year}: {time.time() - start:.0f} s", flush=True)
+
+
+def export(root, years=YEARS, what=WHAT):
+    import adopted as ad
+
+    sm.parallel([(one, root, w, y) for w in what for y in years if w != "local" or y >= 2023])
+    ad.traced()
+    if not missing():
+        join(root)
+
+
+def missing():
+    """Refits that `join` still lacks."""
+    import adopted as ad
+
+    files = [ad.STORE / f"{k}-{y}.npz" for k in ("model", "rivals") for y in YEARS] + [STORE / f"boosting-{y}.npz" for y in YEARS] + [STORE / f"local-{y}.npz" for y in YEARS if y >= 2023]
+    return [f.name for f in files if not f.exists()]
+
+
+def refitted():
+    """{forecaster: {"economy|origin": levels}} of the refits on disk, each origin by the fold of its first target."""
+    import adopted as ad
+
+    out = {m: {} for m in REFITTED}
+    for year in YEARS:
+        a, b = (dict(np.load(ad.STORE / f"{k}-{year}.npz")) for k in ("model", "rivals"))
+        keys, base = [f"{c}|{o}" for c, o in zip(a["economy"], a["end"])], a["base"][:, None]
+        net, line = np.mean([a[f"forecast|{k}"] for k in ad.SEEDS], 0) + base, a["sarima path"]
+        # half SARIMA where it forecasts: the held-out paper needs the four quarters, the pilot took each quarter it had
+        use = np.isfinite(line).all(1, keepdims=True) if year >= 2023 else np.isfinite(line)
+        add = {PSANH: np.where(use, (net + line) / 2, net), "Pooled LSTNet": np.mean([b[f"forecast|{k}"] for k in ad.SEEDS], 0) + base, "Pooled ridge": b["forecast|ridge"] + base}
+        for m, v in add.items():
+            out[m] |= dict(zip(keys, v))
+        for what, m in (("boosting", "Gradient boosting"), ("local", "Local linear")):
+            if what == "boosting" or year >= 2023:
+                z = np.load(STORE / f"{what}-{year}.npz")
+                out[m] |= dict(zip(z["key"].tolist(), z["forecast"] + z["base"][:, None]))
+    return out
+
+
+def replaced(old, new):
+    """The stored forecasts of the first version with those of `new` at the same cells; what was absent stays absent."""
+    out = json.loads(json.dumps(old))
+    for m in REFITTED:
+        for k in old["path"][m]:
+            out["path"][m][k] = new[m][k].tolist()
+        for k in old["one quarter"][m]:
+            out["one quarter"][m][k] = float(new[m][k][0])
+        for k, v in old["development"].get(m, {}).items():
+            out["development"][m][k] = [x if x is None or not np.isfinite(x) else float(new[m][k][h]) for h, x in enumerate(v)]
+        cells = [out["path"][m][k] for k in out["path"][m]] + [[out["one quarter"][m][k]] for k in out["one quarter"][m]]
+        cells += [[x for x, y in zip(v, old["development"].get(m, {})[k]) if y is not None and np.isfinite(y)] for k, v in out["development"].get(m, {}).items()]
+        assert all(np.isfinite(v).all() for v in cells), f"{m}: a cell of the first version has no forecast"
+    return out
+
+
+def join(root):
+    old = sm.FIRST / "multi-output-psanh/sister.json"
+    out = replaced(json.loads(old.read_text()), refitted())
     git = lambda p: subprocess.run(["git", "-C", str(p), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()  # noqa: E731
-    out["source"] = {"workspace": git(root), "code": git(code)}
-    STORE.mkdir(exist_ok=True)
+    out["source"] = {"workspace": git(root), "code": git(Path(root) / "implementations/unemployment-forecast")}
+    STORE.mkdir(parents=True, exist_ok=True)
     (STORE / "sister.json").write_text(json.dumps(out))
+    print("sister.json written", flush=True)
+
+
+def check(root, year):
+    """Without GDP and prices the refits of one fold must give the stored forecasts of the first version (one seed of each network)."""
+    import adopted as ad
+    import others as ot
+
+    old, seed = json.loads((sm.FIRST / "multi-output-psanh/sister.json").read_text()), ad.SEEDS[:1]
+    for what in WHAT:
+        start = time.time()
+        if what in ("psanh", "rivals"):
+            got = ad.fit(root, year, False, seed, parts=False) if what == "psanh" else ot.fit(root, year, False, seed)
+            z = np.load(sm.FIRST / "multi-output-adopted" / f"{'model' if what == 'psanh' else 'rivals'}-{year}.npz")
+            off = {k: float(np.abs(got[k] - z[k]).max()) for k in got if k.startswith("forecast|")}
+        elif what == "local" and year < 2023:
+            continue
+        else:
+            got = (boosting if what == "boosting" else local)(root, year, False)
+            m = "Gradient boosting" if what == "boosting" else "Local linear"
+            new = dict(zip(got["key"].tolist(), got["forecast"] + got["base"][:, None]))
+            cells = [(new[k][h], v) for k, f in old["path" if year >= 2023 else "development"][m].items() if k in new for h, v in enumerate(f) if v is not None and np.isfinite(v)]
+            if year >= 2023:
+                cells += [(new[k][0], v) for k, v in old["one quarter"][m].items() if k in new]
+            a = np.array(cells)
+            off = {"cells": len(a), "forecast": float(np.abs(a[:, 0] - a[:, 1]).max())}
+        print(what, year, f"{time.time() - start:.0f} s, largest distance", off, flush=True)
+
+
+def arguments(args):
+    """SISTER [YEAR ...] [--only WHAT ...]"""
+    root, rest = args[0], args[1:]
+    at = rest.index("--only") if "--only" in rest else len(rest)
+    what = tuple(rest[at + 1:]) or WHAT
+    assert set(what) <= set(WHAT), f"--only takes {WHAT}"
+    return root, [int(y) for y in rest[:at]] or YEARS, what
 
 
 # ---------------------------------------------------------------- our forecaster with the cut of the sister paper
@@ -94,6 +201,7 @@ def run():
     from joblib import Parallel, delayed
 
     got = Parallel(12)(delayed(last_quarter)(y) for y in range(2012, 2026))
+    STORE.mkdir(parents=True, exist_ok=True)
     np.savez(STORE / "last-quarter.npz", idx=np.concatenate([g[0] for g in got]), trees=np.concatenate([g[1] for g in got]), timexer=np.concatenate([g[2] for g in got]))
 
 
@@ -212,4 +320,5 @@ def read(mine=None, file="psanh.json"):
 
 
 if __name__ == "__main__":
-    {"export": lambda: export(sys.argv[2]), "run": run, "read": read}[sys.argv[1]]()
+    {"export": lambda: export(*arguments(sys.argv[2:])), "join": lambda: join(sys.argv[2]), "check": lambda: check(sys.argv[2], int(sys.argv[3])),
+     "run": run, "read": read}[sys.argv[1]]()

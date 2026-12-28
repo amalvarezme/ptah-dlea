@@ -1,0 +1,278 @@
+{
+ "h1": {
+  "persistence": {
+   "trained": 0.5344495951650934,
+   "untrained_5_50_95": [
+    0.40389068303192094,
+    0.5662107592812885,
+    0.703760859217136
+   ],
+   "untrained_at_or_above": 0.64
+  },
+  "persistence_with_controls": {
+   "trained": 0.46780538987771714,
+   "untrained_5_50_95": [
+    0.23329098325455683,
+    0.47554199062524805,
+    0.6277226163147174
+   ],
+   "untrained_at_or_above": 0.535
+  },
+  "trees and ridge": {
+   "trained": 0.5922066005549927,
+   "untrained_5_50_95": [
+    0.46907486992211644,
+    0.7122281584034509,
+    0.8591688492530009
+   ],
+   "untrained_at_or_above": 0.87
+  },
+  "trees and gam": {
+   "trained": 0.645511872357599,
+   "untrained_5_50_95": [
+    0.46907486992211644,
+    0.7122281584034509,
+    0.8591688492530009
+   ],
+   "untrained_at_or_above": 0.75
+  },
+  "ridge and gam": {
+   "trained": 0.6955701608862684,
+   "untrained_5_50_95": [
+    0.46907486992211644,
+    0.7122281584034509,
+    0.8591688492530009
+   ],
+   "untrained_at_or_above": 0.57
+  },
+  "left": {
+   "persistence": {
+    "correlation": 0.3041815436973654,
+    "p_within_region": 0.0122,
+    "mean_relabelled": 0.0756903335525729
+   },
+   "trees and ridge": {
+    "correlation": 0.24395279659133806,
+    "p_within_region": 0.0014,
+    "mean_relabelled": -0.036237349682083114
+   },
+   "trees and gam": {
+    "correlation": 0.4473314409083123,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.052193394567535786
+   },
+   "ridge and gam": {
+    "correlation": 0.5569173593991744,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.035616074680871475
+   }
+  }
+ },
+ "h2": {
+  "persistence": {
+   "trained": 0.5308121710806548,
+   "untrained_5_50_95": [
+    0.3767942235006303,
+    0.5588770091654176,
+    0.7142356327783038
+   ],
+   "untrained_at_or_above": 0.59
+  },
+  "persistence_with_controls": {
+   "trained": 0.49909518432627553,
+   "untrained_5_50_95": [
+    0.2068385716413093,
+    0.47495991593689235,
+    0.6367467456025558
+   ],
+   "untrained_at_or_above": 0.4
+  },
+  "trees and ridge": {
+   "trained": 0.7877030651413078,
+   "untrained_5_50_95": [
+    0.45929375764030833,
+    0.7071243865479079,
+    0.8447268620132806
+   ],
+   "untrained_at_or_above": 0.28
+  },
+  "trees and gam": {
+   "trained": 0.8281070212183046,
+   "untrained_5_50_95": [
+    0.45929375764030833,
+    0.7071243865479079,
+    0.8447268620132806
+   ],
+   "untrained_at_or_above": 0.1
+  },
+  "ridge and gam": {
+   "trained": 0.8120581685647283,
+   "untrained_5_50_95": [
+    0.45929375764030833,
+    0.7071243865479079,
+    0.8447268620132806
+   ],
+   "untrained_at_or_above": 0.16
+  },
+  "left": {
+   "persistence": {
+    "correlation": 0.08719216243097798,
+    "p_within_region": 0.3716,
+    "mean_relabelled": 0.05190917932594202
+   },
+   "trees and ridge": {
+    "correlation": 0.4708577183096492,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.004912221117991649
+   },
+   "trees and gam": {
+    "correlation": 0.6040800277626122,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.08565850950062928
+   },
+   "ridge and gam": {
+    "correlation": 0.6039375887764392,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.05310216724605107
+   }
+  }
+ },
+ "h3": {
+  "persistence": {
+   "trained": 0.5197348955887939,
+   "untrained_5_50_95": [
+    0.3095363876399242,
+    0.5375714564234517,
+    0.7102577302536356
+   ],
+   "untrained_at_or_above": 0.55
+  },
+  "persistence_with_controls": {
+   "trained": 0.41919682751340187,
+   "untrained_5_50_95": [
+    0.2198709040052172,
+    0.4634754742083038,
+    0.6349390120480238
+   ],
+   "untrained_at_or_above": 0.61
+  },
+  "trees and ridge": {
+   "trained": 0.7187221732070094,
+   "untrained_5_50_95": [
+    0.4574655852175852,
+    0.708468961945635,
+    0.8420784092462534
+   ],
+   "untrained_at_or_above": 0.44
+  },
+  "trees and gam": {
+   "trained": 0.8278165029197918,
+   "untrained_5_50_95": [
+    0.4574655852175852,
+    0.708468961945635,
+    0.8420784092462534
+   ],
+   "untrained_at_or_above": 0.09
+  },
+  "ridge and gam": {
+   "trained": 0.726116688327336,
+   "untrained_5_50_95": [
+    0.4574655852175852,
+    0.708468961945635,
+    0.8420784092462534
+   ],
+   "untrained_at_or_above": 0.4
+  },
+  "left": {
+   "persistence": {
+    "correlation": 0.22815114510266354,
+    "p_within_region": 0.0406,
+    "mean_relabelled": 0.04991614620908682
+   },
+   "trees and ridge": {
+    "correlation": 0.48119994937930083,
+    "p_within_region": 0.0004,
+    "mean_relabelled": 0.027786173061375992
+   },
+   "trees and gam": {
+    "correlation": 0.6481528008647797,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.11248614163304607
+   },
+   "ridge and gam": {
+    "correlation": 0.45065353203072683,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.023612332327519886
+   }
+  }
+ },
+ "h4": {
+  "persistence": {
+   "trained": 0.4206726967246962,
+   "untrained_5_50_95": [
+    0.24023906896791528,
+    0.4833897114449539,
+    0.6517323412516308
+   ],
+   "untrained_at_or_above": 0.645
+  },
+  "persistence_with_controls": {
+   "trained": 0.25808051216043,
+   "untrained_5_50_95": [
+    0.1728136249921102,
+    0.4205445508810629,
+    0.6011804418029844
+   ],
+   "untrained_at_or_above": 0.835
+  },
+  "trees and ridge": {
+   "trained": 0.5925428364218396,
+   "untrained_5_50_95": [
+    0.49283803804367016,
+    0.726129473249115,
+    0.8380544981853115
+   ],
+   "untrained_at_or_above": 0.85
+  },
+  "trees and gam": {
+   "trained": 0.8082054984513333,
+   "untrained_5_50_95": [
+    0.49283803804367016,
+    0.726129473249115,
+    0.8380544981853115
+   ],
+   "untrained_at_or_above": 0.13
+  },
+  "ridge and gam": {
+   "trained": 0.5063614287267285,
+   "untrained_5_50_95": [
+    0.49283803804367016,
+    0.726129473249115,
+    0.8380544981853115
+   ],
+   "untrained_at_or_above": 0.93
+  },
+  "left": {
+   "persistence": {
+    "correlation": 0.3878423426985391,
+    "p_within_region": 0.0102,
+    "mean_relabelled": 0.13528608092246702
+   },
+   "trees and ridge": {
+    "correlation": 0.521904451699423,
+    "p_within_region": 0.0008,
+    "mean_relabelled": 0.18131202643632097
+   },
+   "trees and gam": {
+    "correlation": 0.7625561205003123,
+    "p_within_region": 0.0002,
+    "mean_relabelled": 0.19744025453060135
+   },
+   "ridge and gam": {
+    "correlation": 0.4046019156639682,
+    "p_within_region": 0.0156,
+    "mean_relabelled": 0.17865217712073275
+   }
+  }
+ }
+}

@@ -18,6 +18,7 @@ import numpy as np
 import quarters_read as qr
 
 HERE, V, NONE = Path(__file__).resolve().parent, ar.V, ("not_stated", 0, "none")
+SIX = len(V)  # the inputs that these readers were asked about
 WEAK = {  # quotes named by the reviews of r15 and r16 that do not show the movement of the input, or barely; they stay in the record with this note
     ("PER-2021", "employment"): "compares with 2019", ("ITA-2011", "youth"): "a level", ("URY-2023", "participation"): "compares with the years before the pandemic", ("COL-2010", "employment"): "cut before its figure",
     ("PRT-2017", "long_term"): "speaks of a rate, the input is a share", ("CYP-2018", "long_term"): "speaks of a rate, the input is a share",
@@ -114,7 +115,7 @@ def main(work):
     idx = q["idx"]
     co, year, region, change = d["country"][idx], d["end"][idx] // 4, d["region"][idx], qr.moves(d, idx)[1]
     ids = [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
-    assert ids == [r["case"] for r in rows[::6]]
+    assert ids == [r["case"] for r in rows[::SIX]]
     alone = [[observed(data[k], a[k]) for k in ids] for a in raw]
     most = [ar.majority(r) for r in zip(*alone)]
     e = ex.load(("trees", "timexer"))
@@ -122,7 +123,7 @@ def main(work):
     word = np.where(word == "not_stated", "unknown", word)  # an input without data: no statement on it can be right or wrong
 
     for n, r in enumerate(rows):
-        k, v = divmod(n, 6)
+        k, v = divmod(n, SIX)
         said, quarters, _ = most[k][V[v]]
         r["class"] = kind(r, said, quarters)
         if r["class"] in ("documented", "states another movement"):
@@ -162,7 +163,7 @@ def main(work):
 
     res["share by source and date"] = {k: {"cases": int(m.sum()), "own minus others": both(more, m), "own minus others of the same kind of source": both(same, m)} for k, m in cuts.items()}
     res["statements"] = truth(most)
-    wide = [{v: (r["stated"], r["quarters"], "wide") if r["quarters"] >= 2 else NONE for v, r in zip(V, rows_[6 * k:6 * k + 6])} for rows_ in [json.loads((HERE / "autumn_record.json").read_text())["rows"]] for k in range(len(ids))]
+    wide = [{v: (r["stated"], r["quarters"], "wide") if r["quarters"] >= 2 else NONE for v, r in zip(V, rows_[SIX * k:SIX * k + SIX])} for rows_ in [json.loads((HERE / "autumn_record.json").read_text())["rows"]] for k in range(len(ids))]
     res["wider rule by source"] = {k: {"own minus others": both(read(wide)[1], m), "own minus others of the same kind of source": both(read(wide, where=source)[1], m)} for k, m in parts.items()}
     # after the review of r17: H5 by the rule fixed before reading (L70, estimates and tables count), by year, by the cut of a movement, against a rival, and the size of a new test
     res["statements, wider rule"] = truth(wide)
@@ -183,7 +184,7 @@ def main(work):
         if note := WEAK.get((r["case"], r["input"])):
             assert r["class"] == "documented", (r["case"], r["class"])
             r["note"] = note
-    drop = lambda f: [{v: NONE if f(rows[6 * k + j]) else x[v] for j, v in enumerate(V)} for k, x in enumerate(most)]  # noqa: E731
+    drop = lambda f: [{v: NONE if f(rows[SIX * k + j]) else x[v] for j, v in enumerate(V)} for k, x in enumerate(most)]  # noqa: E731
     people = lambda r: r["class"] in ("documented", "states another movement") and r["input"] == "employment" and not RATE.search(r["quote"].replace("unemployment", ""))  # noqa: E731
     res["without the weak quotes"], res["without employment quotes that name no rate"] = both(read(drop(lambda r: "note" in r))[1]), both(read(drop(people))[1])
     res["statements without the weak quotes"] = truth(drop(lambda r: "note" in r))["all"]
@@ -193,7 +194,7 @@ def main(work):
            "employment documents that name a rate": sum(r["input"] == "employment" and not people(r) for r in ok),
            "last-year weight of each input": {m: dict(zip(V, (weights[m] / weights[m].sum(1, keepdims=True)).mean(0).tolist())) for m in ("forecaster", "trees", "transformer")},
            "documented cases by December": len({r["case"] for r in ok if r["issued"] <= f"{r['case'][-4:]}-12"}), "documented cases of 2024": len({r["case"] for r in ok if r["case"].endswith("2024")}),
-           "share of the weight": {c: float(np.mean([sum(abs(r["part"]) * (r["class"] == c) for r in rows[i:i + 6]) / sum(abs(r["part"]) for r in rows[i:i + 6]) for i in range(0, len(rows), 6)])) for c in KINDS}, "gains": res}
+           "share of the weight": {c: float(np.mean([sum(abs(r["part"]) * (r["class"] == c) for r in rows[i:i + SIX]) / sum(abs(r["part"]) for r in rows[i:i + SIX]) for i in range(0, len(rows), SIX)])) for c in KINDS}, "gains": res}
     assert sum(out["classes"].values()) == len(rows)
     (HERE / "observed.json").write_text(json.dumps(out | {"rows": rows}, indent=0, ensure_ascii=False))
     print(json.dumps(out, indent=1))

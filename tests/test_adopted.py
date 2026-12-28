@@ -80,7 +80,9 @@ def test_the_stored_reading_follows_the_rule(ad):
     if not file.exists():
         pytest.skip("needs the reading")
     out = json.loads(file.read_text())
-    assert out["refits, largest distance to the stored forecasts"] < .01 and out["largest residual of the sum"] < 1e-5
+    assert out["refits, largest distance between the two forward passes"] < .01 and out["largest residual of the sum"] < 1e-5
+    holes = out["windows with a quarter without survey, where both read GDP and prices"]
+    assert 0 < holes["cases"] < 40 and max(holes["largest distance by year"].values()) < 1e-4
     for who in ("PSANH", "this forecaster"):
         assert sum(v[who] for v in out["weight by input, four quarters"].values()) == pytest.approx(1)
     assert out["rule"]["same replacement brings the explanations closer"] == (out["traceability"]["four quarters"]["difference"]["both"][0] > 0)

@@ -11,6 +11,12 @@ import psanh as ps
 import wide as wd
 
 HERE = Path(__file__).resolve().parent
+FIRST = cm.CACHE.parent / "oe1-r05/multi-output-inputs-equal/D.npz"  # forecasts of the first version, read only
+
+
+def distance(new, old):
+    """Largest difference between the forecasts of two stores; infinite when one has a forecast that the other lacks."""
+    return max(float(np.where(np.isnan(new[k]) & np.isnan(old[k]), 0, np.nan_to_num(np.abs(new[k] - old[k]), nan=np.inf)).max()) for k in ("trees", "timexer", "ridge"))
 
 
 def levels(arm="D"):
@@ -38,7 +44,8 @@ def compared(f, y):
 
 
 if __name__ == "__main__":
+    gap = distance(np.load(ip.FORECASTS / "W.npz"), np.load(FIRST))
+    assert gap < 1e-6, f"arm W does not repeat the forecasts of the first version: {gap}"
     out = compared(levels(), json.loads((ps.STORE / "sister.json").read_text())["outcomes"])
-    assert abs(out["one quarter"]["mae"]["PTAH"] - .309) < 5e-4 and abs(out["path"]["mae"]["PTAH"] - .413) < 1e-3
     (HERE / "members.json").write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

@@ -25,11 +25,11 @@ def slopes(fu, side, members=("trees", "timexer")):
 def test_the_first_series_gives_the_movement_of_each_input(fu):
     channels = [*fu.cm.CHANNELS, *fu.ip.ARMS["D"]]
     assert dict(zip(fu.NAMES, (channels[k] for k in fu.FIRST))) == {"total": "une15", "youth": "une1524", "education": "une_bas", "participation": "part15", "employment": "emp15", "long_term": "ltu12", "adult": "une25",
-                                                                   "composition": "share_adv", "job loss": "p_EU", "job finding": "p_UE", "inactivity": "p_UI"}
+                                                                   "composition": "share_adv", "output": "gdp", "prices": "cpi", "job loss": "p_EU", "job finding": "p_UE", "inactivity": "p_UI"}
 
 
 def test_a_relation_is_firm_only_if_every_reading_keeps_it(fu):
-    side = np.zeros((2, 11, 4))
+    side = np.zeros((2, len(fu.NAMES), 4))
     side[0, 0], side[1, 3, 2] = -1, 1
     res = {n: slopes(fu, side) for n in fu.READINGS}
     assert (fu.firm(res) == side).all()
@@ -40,17 +40,17 @@ def test_a_relation_is_firm_only_if_every_reading_keeps_it(fu):
 
 
 def test_members_must_share_the_sign(fu):
-    side = np.ones((2, 11, 4))
+    side = np.ones((2, len(fu.NAMES), 4))
     t = slopes(fu, side)
     t["relations"]["level"]["youth"]["trees"] = {"value": [0] * 4, "both": [[-.2, -.1]] * 4}
-    assert (fu.clear(t)[0, 1] == 0).all() and fu.clear(t).sum() == 21 * 4
+    assert (fu.clear(t)[0, 1] == 0).all() and fu.clear(t).sum() == (2 * len(fu.NAMES) - 1) * 4
 
 
 def test_the_grades_split_the_weight_of_the_reasons(fu):
     rng = np.random.default_rng(0)
-    value, flag = rng.normal(size=(50, 11)), lambda: rng.random((50, 11)) > .5  # noqa: E731
+    value, flag = rng.normal(size=(50, len(fu.NAMES))), lambda: rng.random((50, len(fu.NAMES))) > .5  # noqa: E731
     out = fu.grades(value, flag(), flag(), flag())
-    assert sum(v["reasons"] for v in out.values()) == 550 and sum(v["weight"] for v in out.values()) == pytest.approx(1)
+    assert sum(v["reasons"] for v in out.values()) == 50 * len(fu.NAMES) and sum(v["weight"] for v in out.values()) == pytest.approx(1)
 
 
 def test_the_stored_reading_is_whole(fu):
@@ -60,7 +60,7 @@ def test_the_stored_reading_is_whole(fu):
     out = json.loads(file.read_text())
     assert out["cases"] == 480 and out["largest residual of the sum"] < 1e-5
     assert sum(v["weight"] for v in out["grades"].values()) == pytest.approx(1)
-    assert sum(v["reasons"] for v in out["grades"].values()) == out["last year"]["reasons, four quarters"]
+    assert sum(v["reasons"] for v in out["grades"].values()) == out["last year"]["reasons, four quarters"] - out["inputs not read"]["reasons, four quarters"]
     r = out["firm relations"]
     for k in ("PSANH", "SARIMA", "LSTNet", "ridge"):
         assert all(r[k]["also firm here, same sign"][p] + r[k]["opposite signs"][p] <= min(r["firm"][p], r[k]["firm"][p]) for p in fu.P)
@@ -79,9 +79,9 @@ def test_agreement_counts_only_forecasters_that_read_the_input(fu, monkeypatch):
 
 
 def test_the_firm_relations_of_all_leave_out_what_sarima_does_not_read(fu):
-    side = np.zeros((2, 11, 4))
+    side = np.zeros((2, len(fu.NAMES), 4))
     side[0, 0], side[0, 1] = -1, 1
-    line = np.zeros((2, 11, 4))
+    line = np.zeros((2, len(fu.NAMES), 4))
     line[0, 0] = -1
     res = {"this forecaster": {n: slopes(fu, side) for n in fu.READINGS}, "SARIMA": {n: slopes(fu, line, ("whole",)) for n in fu.READINGS}}
     out = fu.compared(res)

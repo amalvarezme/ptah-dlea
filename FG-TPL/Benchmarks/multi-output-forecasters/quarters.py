@@ -9,6 +9,8 @@ import sys
 import warnings
 
 import common as cm
+import fast_nets as fn
+import fast_trees as ft
 import methods as me
 import numpy as np
 import shapley as sh
@@ -101,7 +103,7 @@ def net_atoms(net, x, b, steps):
             after = torch.where(m[:, t] > 0, z[:, t], after)
             full.insert(0, after)
         move = torch.stack(full, 1).diff(dim=1)
-        before = torch.tril(torch.ones(A - 1, A - 1)).T[None, :, :, None]  # quarter t, change s >= t
+        before = torch.tril(torch.ones(A - 1, A - 1, device=z.device)).T[None, :, :, None]  # quarter t, change s >= t
         return -before * m[:, :-1, None] * move[:, None], m, level
 
     def parts(g, v):
@@ -114,13 +116,14 @@ def net_atoms(net, x, b, steps):
         path[k] = sum(parts(me.relevance(lambda *q: net(*q)[:, 0], [q + float(t) * (p - q) for p, q in zip(far, near)] + far[3:])[1], step) for t in (np.arange(k) + .5) / k) / k
     rel = lambda y, v: parts(me.relevance(lambda *q: me.frozen(net, *q), y)[1], v)
     lrp = rel(x, value(*x[:3])) - rel(near + far[3:], c).reshape(n, r, cm.H, A, -1).mean(1)
-    return {k: v.reshape(n, r, *v.shape[1:]).mean(1).numpy() for k, v in path.items()}, lrp.numpy()
+    return {k: v.reshape(n, r, *v.shape[1:]).mean(1).cpu().numpy() for k, v in path.items()}, lrp.cpu().numpy()
 
 
 def tree_atoms(model, d, idx, back, steps):
     """Path parts [cases, inputs, atoms, horizons] of the trees, one atom at a time over a grid."""
     m, _, feat, s = model
-    f, c, L1 = lambda x: np.column_stack([q.predict(x) for q in m]), len(OWNER), A - 1
+    quick, c, L1 = [ft.fast(q) for q in m], len(OWNER), A - 1
+    f = lambda x: np.column_stack([q(x) for q in quick])  # noqa: E731
 
     def coordinates(a):
         z = a[:, :L1 * c].reshape(-1, L1, c)
@@ -152,24 +155,38 @@ def by_input(c):
     return np.moveaxis(np.stack([c[..., OWNER == j].sum(-1) for j in range(K)], 1), 2, 3)
 
 
-def forecasters(d, year, y=None, seeds=None):
-    """Functions of the windows, and the attributions of each model."""
+def tree_forecaster(d, year, y=None):
+    """The trees of `forecasters`."""
+    model = me.tree_models(d, (cm.fold(d, year)["train"][0], y) if y is not None else cm.fold(d, year)["train"])
+    m, _, feat, s = model
+    quick = [ft.fast(q) for q in m]
+    return "trees", lambda z: np.column_stack([q(a) for a in [feat(np.arange(len(z["end"])), z)] for q in quick]) * s[z["country"]][:, None], lambda i, b, steps: ({k: tree_atoms(model, d, i, b, k) for k in steps}, None)
+
+
+def forecasters(d, year, y=None, seeds=None, device="cpu", only=None):
+    """Functions of the windows, and the attributions of each model.  The networks are always fitted on the CPU, so they are the same everywhere;
+    `device` only says where they are evaluated.  `only`: "trees" or "timexer", to fit no more than that."""
     import nets
     import torch
 
-    model = me.tree_models(d, (cm.fold(d, year)["train"][0], y) if y is not None else cm.fold(d, year)["train"])
-    m, _, feat, s = model
-    yield "trees", lambda z: np.column_stack([q.predict(a) for a in [feat(np.arange(len(z["end"])), z)] for q in m]) * s[z["country"]][:, None], lambda i, b, steps: ({k: tree_atoms(model, d, i, b, k) for k in steps}, None)
+    if only != "timexer":
+        yield tree_forecaster(d, year, y)
+    if only == "trees":
+        return
     for net, stats, s in me.nets_of(d, "x", year, y, seeds):
-        def f(z, net=net, stats=stats, s=s):
-            with torch.no_grad():
-                x = nets.tensors(z, np.arange(len(z["end"])), stats, True)[0]
-                return np.concatenate([net(*[a[i:i + 8192] for a in x])[:, 0].numpy() for i in range(0, len(x[0]), 8192)]) * s[z["country"]][:, None]
+        net.to(device)
+        put = lambda z, i, stats=stats: [a.to(device) for a in nets.tensors(z, i, stats, True)[0]]  # noqa: E731
 
-        def parts(i, b, steps, net=net, stats=stats, s=s):
-            path, lrp = net_atoms(net, nets.tensors(d, i, stats, True)[0], nets.tensors(d, b, stats, True)[0], steps)
+        def f(z, net=net, s=s, put=put):
+            with torch.no_grad():
+                x = put(z, np.arange(len(z["end"])))
+                return np.concatenate([net(*[a[i:i + 8192] for a in x])[:, 0].cpu().numpy() for i in range(0, len(x[0]), 8192)]) * s[z["country"]][:, None]
+
+        def parts(i, b, steps, net=net, s=s, put=put):
+            path, lrp = net_atoms(net, put(d, i), put(d, b), steps)
             c = s[d["country"][i]][:, None, None, None]
             return {k: by_input(v) * c for k, v in path.items()}, by_input(lrp) * c
+        f.quick = fn.quick(net, stats, s, device)
         yield "timexer", f, parts
 
 

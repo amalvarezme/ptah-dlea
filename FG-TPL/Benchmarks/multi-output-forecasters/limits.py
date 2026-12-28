@@ -98,11 +98,11 @@ def main():
     out["integrated gradients, residual over the size of the change"] = {"trees": gap(two[0]), "transformer": gap(two[1])}
 
     # one origin, two economies
-    grades = json.loads((HERE / "observed.json").read_text())["rows"], json.loads((HERE / "asked.json").read_text())["rows"]
     said = np.zeros(value.shape[:2], bool)
-    for rows in grades:
+    for rows in wd.answers():
         n = len(rows) // len(idx)
         said[:, [fu.NAMES.index(r["input"]) for r in rows[:n]]] = np.array([r["class"] == "documented" for r in rows]).reshape(-1, n)
+    out["inputs not read"] = fu.NOT_READ
     out["pairs of economies"] = pairs(((two[0]["base"] + two[1]["base"]) / 2)[:, H4], value[..., H4].sum((1, 2)), (said & sure[:, :, LAST, H4]).any(1), year)
 
     # all the relations at once
@@ -116,13 +116,13 @@ def main():
     apart = (clear(equal["trees"]) * clear(equal["timexer"]) < 0) & (clear(free) == clear(equal["timexer"]))
     out["last year of the total by member"] = {**equal, "transformer, no series hidden": free, "horizons with opposite clear signs that hiding does not change": (np.flatnonzero(apart) + 1).tolist()}
 
-    # the ten series against those of another economy, first draw on both sides
+    # the new series against those of another economy, first draw on both sides
     e = wd.load("E1")
     assert (e["idx"] == idx).all()
     new = [k for k, n in enumerate(fu.NAMES) if n in wd.NEW]
     share = lambda q, f: (lambda v: v[:, new].sum((1, 2)) / v.sum((1, 2)))(np.abs((q["trees"][f] + q["timexer"][f])[..., H4]))  # noqa: E731
     a, b = share(p, "draw0"), share(e, "stored")
-    out["weight of the five new inputs"] = {"own": float(a.mean()), "of another economy": float(b.mean()), "difference": hy.interval(lambda w: w @ (a - b) / w.sum(), co, year)}
+    out["weight of the new inputs"] = {"inputs": [fu.NAMES[k] for k in new], "own": float(a.mean()), "of another economy": float(b.mean()), "difference": hy.interval(lambda w: w @ (a - b) / w.sum(), co, year)}
     out["flows"] = {"economies with flows": len(set(co[p["flows"]])), "share of the cases": float(p["flows"].mean())}
     (HERE / "limits.json").write_text(json.dumps(out, indent=1) + "\n")
 

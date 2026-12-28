@@ -33,7 +33,7 @@ def test_only_cells_of_both_forecasters_are_compared(ps):
 
 
 def test_the_code_gives_the_figures_published_by_the_sister_paper(ps):
-    r = json.loads((FOLDER / "psanh.json").read_text())
+    r = json.loads((FOLDER / "labor-only" / "psanh.json").read_text())  # its models, without GDP and prices
     assert r["largest distance between the outcomes of both papers"] == 0 and r["held-out cells"] == 1176
     one, path = r["published there"]["one quarter"], r["published there"]["path"]
     assert [round(one["mae"][m], 3) for m in ("PSANH", "SARIMA", "Gradient boosting", "Pooled LSTNet", "Pooled ridge")] == [.300, .328, .325, .368, .367]

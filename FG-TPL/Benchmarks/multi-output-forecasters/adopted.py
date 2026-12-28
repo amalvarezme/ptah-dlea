@@ -1,13 +1,16 @@
 """PSANH, the hybrid of the sister paper, explained with the method of this one.  Rule in the task log (L143), fixed before running.
 
-adopted.py export SISTER YEAR [YEAR ...]   in the environment of the sister repository (read only): refits by its own code; weights and equations in the cache
+adopted.py export SISTER YEAR [YEAR ...]   refits by the code of the sister repository (read only) with GDP and prices (sister_macro.py); weights, equations
+                                           and, from 2023, its parts by group in the cache oe1-r06.  JOBS years at once; a year on disk is kept
+adopted.py agree YEAR [YEAR ...]           distance of our forward passes to the forecasts of those refits
 adopted.py run                             parts of the network (three seeds) and of SARIMA.  PYTHONPATH=../../../src
 adopted.py paths                           paths of these networks, of LSTNet and of ridge from the other three draws of past origins
 adopted.py read                            writes adopted.json
 
 PSANH is half a network with a linear term and half a SARIMA by economy with its equations held fixed; the network alone where SARIMA has no forecast.
 Both read the windows of `inputs.py`, arm D, so an absent input is replaced here as in wide.py.  Economy, season and regime flags stay those of the
-case.  SARIMA is linear, so its integrated gradients are its Shapley values."""
+case.  SARIMA is linear, so its integrated gradients are its Shapley values.  It reads only the labor market triplet, so GDP and prices give it a part of zero."""
+import itertools
 import os
 import sys
 import warnings
@@ -15,9 +18,11 @@ from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import numpy as np
+import sister_macro as sm
 
-STORE = Path(__file__).resolve().parents[5] / ".papersmith/cache/oe1-r05/multi-output-adopted"
+STORE, PARTS = sm.CACHE / "multi-output-adopted", sm.CACHE / "multi-output-wide" / "psanh-parts.npz"
 SEEDS, YEARS, STEPS = (801, 802, 803), range(2012, 2026), 24
+TRACED = range(2023, 2026)  # the years whose parts by group the sister paper publishes
 
 
 # ---------------------------------------------------------------- in the environment of the sister repository
@@ -28,56 +33,72 @@ def refit(pilot, d, s, seed):
     return pilot.fit(d, s["tr"], s["y_tr"], None, None, s["stats"], seed, s["W"], n, s["cw"], **o)[0]
 
 
+def fit(root, year, on=True, seeds=SEEDS, parts=True):
+    """Weights, scales, equations and forecasts of the fold, refitted with GDP and prices unless `on` is False."""
+    with sm.fold(root, year, on) as q:
+        ns, d, s, F = q.ns, q.d, q.s, q.F
+        ev, base = s["ev"], d["base"][s["ev"]][:, None]
+        keys = [d["keys"][k] for k in ev]
+        out = {"economy": np.array([c for c, _ in keys]), "end": np.array([o for _, o in keys]), "country": d["country"][ev], "group": d["group"][ev], "flags": d["x"][ev][:, :, -3:], "x": d["x"][ev][:, :, :-3],
+               "features": np.array(ns.ph.FEATURES), "mean": s["stats"][0][:-3], "scale": s["stats"][1][:-3], "base": d["base"][ev]}
+        nets = {}
+        for seed in seeds:
+            net = nets[seed] = q.C.fit_network(ns, d, s, q.C.NETWORK, seed) if q.pilot is None else refit(q.pilot, d, s, seed)
+            with ns.torch.no_grad():
+                out[f"forecast|{seed}"] = net.forward_all(*ns.ph.tensors(d, ev, s["stats"], d["y"])[:7]).numpy()
+            out |= {f"{seed}|{k}": v.numpy() for k, v in net.state_dict().items()}
+        n = len(ev)
+        e_ = {"sarima": np.full((n, 4), np.nan), "rows": np.full((n, 9, 3), np.nan), "constant": np.zeros((n, 4)), "slopes": np.zeros((n, 4, 2)), "centre": np.zeros((n, 4, 2)), "spread": np.ones((n, 4, 2)), "errors": np.zeros((n, 4, 3)), "sarima path": np.full((n, 4), np.nan)}
+        for i, k in enumerate(keys):
+            line, e = F.country_series(q.panel, *k), []
+            path = e_["sarima path"][i] = F.sarima_path(line, k[1], trace=e)
+            if np.isfinite(path).all():
+                start = e[0]["start"]
+                rows = np.array([line[t][0] for t in range(start, k[1] + 1)])[-9:]
+                e_["sarima"][i], e_["rows"][i, -len(rows):] = path - rows[-1, 2], rows
+                for h, z in enumerate(e):
+                    e_["constant"][i, h], e_["slopes"][i, h], e_["centre"][i, h], e_["spread"][i, h], e_["errors"][i, h] = z["level"] + z["coef"][0], z["coef"][1:], z["centre"], z["spread"], z["weights"][1:]
+        out |= e_
+        if parts and year in TRACED:
+            out["groups"], out["phi"] = np.array(ns.ph.NAMES), by_group(q, nets, keys)
+    return out
+
+
+def by_group(q, nets, keys):
+    """Parts of PSANH by group of the sister paper, its absent groups masked as it masks them: [cases, groups, horizons], mean of the seeds."""
+    ns, C, d, s = q.ns, q.C, q.d, q.s
+    ev, names = s["ev"], list(ns.ph.NAMES)
+    lines = [C.sarima_values(q.F.country_series(q.panel, *k), k[1]) for k in keys]
+    has = np.array([v is not None for v in lines])
+    part = {S: np.array([v[S] if v is not None else np.zeros(4) for v in lines]) for S in itertools.product((False, True), repeat=2)}
+    own, work, n = names.index(C.OWN), names.index(C.WORK), len(names)
+    sets = [S for r in range(n + 1) for S in itertools.combinations(range(n), r)]
+    data, out = {S: C.A.masked(ns, d, ev, set(S)) for S in sets}, []
+    for net in nets.values():
+        v = {}
+        for S, z in data.items():
+            with ns.torch.no_grad():
+                x = net.forward_all(*ns.ph.tensors(z, ev, s["stats"], d["y"], z["x"], z["country"])[:7]).numpy().astype(float)
+            v[S] = np.where(has[:, None], (x + part[own in S, work in S]) / 2, x)
+        out.append(np.moveaxis(C.X.shapley_from_values(v, n), 0, 1))
+    return np.mean(out, 0)
+
+
 def export(root, year):
-    """Weights, scales and equations of the fold, and its forecasts; they must repeat the stored ones."""
-    import csv
+    file = STORE / f"model-{year}.npz"
+    if file.exists():
+        return
+    out = fit(root, year)
+    sm.save(file, **out)
+    print(file.name, len(out["end"]), "cases,", int(np.isfinite(out["sarima"]).all(1).sum()), "with SARIMA", flush=True)
 
-    root = Path(root)
-    sys.path.insert(0, str(root / "implementations/unemployment-forecast/src"))
-    from Unemployment_Forecast import combined as C
-    from Unemployment_Forecast import families as F
-    from Unemployment_Forecast import heldout as H
 
-    ns = H.pipeline(F.cutoff_of(year))
-    ns.torch.set_num_threads(1)
-    d, panel = ns.sz.prepare(), ns.m.load()
-    if year < 2023:  # the development folds were run by the pilot's file: the same function, but its rounding moves the epoch chosen in some fits
-        sys.path.insert(0, str(root / "datasets/path-pilot"))
-        import pilot
-    s = C.setup(ns, d, year) if year >= 2023 else pilot.setup(d, year)
-    ev, base = s["ev"], d["base"][s["ev"]][:, None]
-    keys = [d["keys"][k] for k in ev]
-    out = {"economy": np.array([c for c, _ in keys]), "end": np.array([o for _, o in keys]), "country": d["country"][ev], "group": d["group"][ev], "flags": d["x"][ev][:, :, -3:], "x": d["x"][ev][:, :, :-3],
-           "features": np.array(ns.ph.FEATURES), "mean": s["stats"][0][:-3], "scale": s["stats"][1][:-3]}
-    for seed in SEEDS:
-        net = C.fit_network(ns, d, s, C.NETWORK, seed) if year >= 2023 else refit(pilot, d, s, seed)
-        with ns.torch.no_grad():
-            out[f"forecast|{seed}"] = net.forward_all(*ns.ph.tensors(d, ev, s["stats"], d["y"])[:7]).numpy()
-        out |= {f"{seed}|{k}": v.numpy() for k, v in net.state_dict().items()}
-    n = len(ev)
-    q = {"sarima": np.full((n, 4), np.nan), "rows": np.full((n, 9, 3), np.nan), "constant": np.zeros((n, 4)), "slopes": np.zeros((n, 4, 2)), "centre": np.zeros((n, 4, 2)), "spread": np.ones((n, 4, 2)), "errors": np.zeros((n, 4, 3))}
-    for i, k in enumerate(keys):
-        series, e = F.country_series(panel, *k), []
-        path = F.sarima_path(series, k[1], trace=e)
-        if np.isfinite(path).all():
-            start = e[0]["start"]
-            rows = np.array([series[t][0] for t in range(start, k[1] + 1)])[-9:]
-            q["sarima"][i], q["rows"][i, -len(rows):] = path - rows[-1, 2], rows
-            for h, z in enumerate(e):
-                q["constant"][i, h], q["slopes"][i, h], q["centre"][i, h], q["spread"][i, h], q["errors"][i, h] = z["level"] + z["coef"][0], z["coef"][1:], z["centre"], z["spread"], z["weights"][1:]
-    out |= q
-    # against the forecasts stored there
-    if year >= 2023:
-        z = np.load(H.RESULTS / "e30" / "folds" / f"{year}.npz")
-        off = [np.abs(z[f"network|{seed}"] - base - out[f"forecast|{seed}"]).max() for seed in SEEDS]
-    else:
-        at, off = {k: i for i, k in enumerate(keys)}, []
-        for r in csv.DictReader(open(root / f"datasets/path-pilot/runs/ridge-line-{year}.csv")):
-            i = at[r["country"], int(r["origin"])]
-            off.append(abs(float(r["pred"]) - base[i, 0] - out[f"forecast|{r['seed']}"][i, int(r["h"]) - 1]))
-    out["largest distance to the stored forecasts"] = np.max(off)
-    np.savez(STORE / f"model-{year}.npz", **out)
-    print(year, len(ev), "cases,", int(np.isfinite(q["sarima"]).all(1).sum()), "with SARIMA, distance", float(np.max(off)), flush=True)
+def traced():
+    """The parts by group of the three years in the form that wide.py and `read` take, once all of them are on disk."""
+    files = [STORE / f"model-{y}.npz" for y in TRACED]
+    if all(f.exists() for f in files):
+        z = [dict(np.load(f)) for f in files]
+        sm.save(PARTS, key=np.concatenate([[f"{c}|{o}" for c, o in zip(a["economy"], a["end"])] for a in z]), groups=z[0]["groups"], phi=np.concatenate([a["phi"] for a in z]))
 
 
 # ---------------------------------------------------------------- its two halves as functions of the windows
@@ -113,6 +134,11 @@ def recurrent(w, before):
 
 def network(d, m, seed):
     """Forecasts of windows and parts by atom along the straight path, for one seed."""
+    return along(d, m, lambda: half(m, seed))
+
+
+def half(m, seed):
+    """The network of one seed, a function of its design and of the rows of the fold."""
     import torch
 
     torch.set_num_threads(1)
@@ -127,18 +153,20 @@ def network(d, m, seed):
     def net(z, r):
         line = torch.cat([torch.ones(len(z), 1), z.reshape(len(z), -1), fixed[r]], 1) @ w["skip.weight"].T
         return line + torch.cat([states(z), known[r]], 1) @ w["head.weight"].T + w["head.bias"] + turn[r]
-    return along(d, m, net)
+    return net
 
 
-def along(d, m, inner):
+def along(d, m, make):
     """Forecasts of windows and parts by atom along the straight path of a differentiable model of the sister paper: `inner(z, r)` takes its design
-    (scaled series, regime flags, presence of each series; in its order) and the rows of the fold."""
+    (scaled series, regime flags, presence of each series; in its order) and the rows of the fold.  `make()` returns `inner`: with DEVICE=cuda:0 it is
+    made again there, for the forecasts of the exact parts; the path stays on the CPU."""
     import common as cm
     import inputs as ip
     import quarters as qu
     import torch
 
     torch.set_num_threads(1)
+    inner, device = make(), os.environ.get("DEVICE", "cpu")
     row, channels, order = tables(d, m)
     unit = np.array([100. if c in ip.FLOWS else 1. for c in channels])  # flows are shares there and percentages here
     mean, scale = np.empty(len(order)), np.empty(len(order))
@@ -157,6 +185,18 @@ def along(d, m, inner):
         r = row[z["country"], z["end"]]
         with torch.no_grad():
             return net(tensor(np.where(seen, (np.nan_to_num(z["x"]) - mean) / scale, 0)), tensor(seen), r).numpy().astype(float)
+
+    if device != "cpu":
+        import fast_nets as fn
+
+        with torch.device(device):
+            there, on = make(), [torch.tensor(q) for q in (mean, scale)] + [flags.to(device)]
+
+        def forecast(d, i, x, seen):
+            z = torch.where(seen, (torch.nan_to_num(x) - on[0]) / on[1], 0).float()
+            r = np.full(len(x), row[d["country"][i], d["end"][i]])
+            return there(torch.cat([z[..., order], on[2][r], seen.float()[..., order]], 2), r).double()
+        f.quick = fn.over_windows(forecast, device)
 
     def shares(x):
         """How much of each scaled cell belongs to the last value [n, 8, series] and to each change [n, change, 8, series], and the presence."""
@@ -224,6 +264,29 @@ def samples():
     return d | {"atoms": qu.atoms(d["x"])}
 
 
+def agree(year, gaps=False):
+    """Largest distance of our forward passes on our windows to the forecasts that the sister code made in the refit.
+
+    The sister table has no row for a quarter without a labor force survey; `sister_macro.unsurveyed` puts GDP and prices there, as our inputs have them.  The two
+    passes are compared on the windows without such a quarter, or, with `gaps`, on those that have one."""
+    import others as ot
+
+    d, m = samples(), model(year)
+    row = tables(d, m)[0]
+    i = np.flatnonzero((row[d["country"], d["end"]] >= 0) & (np.isnan(d["x"][:, :, 0]).any(1) == gaps))
+    if not len(i):
+        return {"cases": 0, "of": len(m["end"])}
+    r, z = row[d["country"][i], d["end"][i]], {k: d[k][i] for k in ("x", "country", "end")}
+    has = np.isfinite(m["sarima"]).all(1)[r]
+    out = {str(k): np.abs(network(d, m, k)[0](z) - m[f"forecast|{k}"][r]).max() for k in SEEDS}
+    out["sarima"] = np.abs(sarima(d, m)(z) - np.nan_to_num(m["sarima"][r]))[has].max(initial=0)
+    if (STORE / f"rivals-{year}.npz").exists():
+        q = ot.model(year)
+        out |= {f"lstnet{k}": np.abs(ot.lstnet(d, q, k)[0](z) - q[f"forecast|{k}"][r]).max() for k in SEEDS}
+        out["ridge"] = np.abs(ot.ridge(d, q)[0](z) - q["forecast|ridge"][r]).max()
+    return {k: float(v) for k, v in out.items()} | {"cases": len(i), "of": len(m["end"])}
+
+
 def cases(d, m, year, third):
     """Our samples of the third quarters of a year, or of the first and second, that the sister paper also forecasts."""
     idx = np.flatnonzero((d["end"] // 4 == year) & np.isin(d["end"] % 4, (2,) if third else (0, 1)))
@@ -248,8 +311,15 @@ def run(year, member, third):
     print(file.name, flush=True)
 
 
+def named(jobs):
+    """The jobs (year, member, third) of the members and years in MEMBERS=801,802 and YEARS=2012,2013, or all of them."""
+    members, years = (os.environ[k].split(",") if os.environ.get(k) else None for k in ("MEMBERS", "YEARS"))
+    return [j for j in jobs if (members is None or j[1] in members) and (years is None or str(j[0]) in years)]
+
+
 def more_paths(year, member):
     """The path from the origins of the three draws that `run` only used for the exact parts, third quarters."""
+    import inputs as ip
     import robust as rb
     import wide as wd
 
@@ -267,7 +337,7 @@ def more_paths(year, member):
         path = (ot.ridge(d, m) if member == "ridge" else ot.lstnet(d, m, int(member[-3:])))[1]
     idx = cases(d, m, year, True)
     out, at = {f"path|{k}": np.zeros((len(idx), len(plan[0]), len(wd.PIECES), 4)) for k in rb.DRAWS}, {i: k for k, i in enumerate(idx)}
-    for data, some, pool in wd.split(d, idx, 6, rb.past(d, year, 2)):
+    for data, some, pool in wd.split(d, idx, len(ip.FLOWS), rb.past(d, year, 2)):
         got = wd.paths(path, some, wd.sources(data, year, 2, some, pool, wd.FILLINGS)[1], data, wd.PIECES)
         for k in out:
             out[k][[at[i] for i in some]] = got[k]
@@ -347,7 +417,11 @@ def read():
 
     d, names, h, last = cm.load(), wd.layout("D")[0], 3, 1
     m = {y: model(y) for y in YEARS}
-    out = {"refits, largest distance to the stored forecasts": max(float(q["largest distance to the stored forecasts"]) for q in m.values())}
+    passes = [agree(y) for y in YEARS]
+    largest = lambda a: max((v for k, v in a.items() if k in (*map(str, SEEDS), "sarima")), default=0.)  # noqa: E731
+    holes = {y: agree(y, gaps=True) for y in YEARS}
+    out = {"refits, largest distance between the two forward passes": max(map(largest, passes)),
+           "windows with a quarter without survey, where both read GDP and prices": {"cases": sum(a["cases"] for a in holes.values()), "largest distance by year": {str(y): largest(a) for y, a in holes.items() if a["cases"]}}}
     p = load()
     idx = p["idx"]
     a = pick(wd.load("D"), idx)
@@ -357,7 +431,7 @@ def read():
     out["integrated gradients, residual over the size of the change"] = float(np.abs(p["network"]["path"].sum((1, 2)) - (p["network"]["forecast"] - p["network"]["base"])).mean() / np.abs(p["network"]["forecast"] - p["network"]["base"]).mean())
 
     # (1) traceability, first to third quarters of 2023 to 2025
-    z, years = np.load(wd.OLD / "psanh-parts.npz"), range(2023, 2026)
+    z, years = np.load(PARTS), TRACED
     theirs = dict(zip(z["key"], z["phi"]))
     q, o = load(("third", "others"), years), wd.load("D", ("third", "others"))
     key = lambda k: f"{d['names'][d['country'][k]]}|{d['end'][k]}"  # noqa: E731
@@ -372,10 +446,13 @@ def read():
         out["traceability"][n]["mean part"] = {u: {"this forecaster": float(ours[:, g, k].mean()), "PSANH, same replacement": float(same[:, g, k].mean()), "PSANH, its masks": float(masks[:, g, k].mean())} for g, u in enumerate(every)}
         out["traceability"][n]["whole forecast, rank correlation"] = float(wd.alike(one, (o["trees"]["forecast"] + o["timexer"]["forecast"])[:, k], q["mean"]["forecast"][:, k]))
 
-    # (2) agreement and reports, the six inputs that were read
+    # (2) agreement and reports, the inputs that were read
     rows = json.loads((Path(__file__).parent / "observed.json").read_text())["rows"]
-    at, asked = {r["case"]: k for k, r in enumerate(rows[::6])}, slice(0, 6)
-    said = np.array([r["class"] == "documented" for r in rows]).reshape(-1, 6)[[at[f"{d['names'][i]}-{t}"] for i, t in zip(co, year)]]
+    read_ = list(dict.fromkeys(r["input"] for r in rows))
+    k_, asked = len(read_), [names.index(n) for n in read_]
+    assert [r["input"] for r in rows] == read_ * (len(rows) // k_)
+    at = {r["case"]: k for k, r in enumerate(rows[::k_])}
+    said = np.array([r["class"] == "documented" for r in rows]).reshape(-1, k_)[[at[f"{d['names'][i]}-{t}"] for i, t in zip(co, year)]]
     v, two, each, kept = marks(p, names)
     w, sure, stays = wd.marks(a)
     path = (a["trees"]["path"] + a["timexer"]["path"]) / 2
@@ -383,8 +460,8 @@ def read():
     share = lambda s, on: (s[:, None] * on * said).sum() / (s[:, None] * on).sum()  # noqa: E731
     out["agreement and reports"] = {"reasons": int(both.sum()), "equal sign": float(equal[both].mean()), "documented": {"equal sign": float(said[equal & both].mean()), "opposite sign": float(said[~equal & both].mean())},
                                     "difference": hy.interval(lambda s: share(s, equal & both) - share(s, ~equal & both), co, year),
-                                    "inside each input": hy.matched(equal[..., None], said[..., None], np.broadcast_to(np.arange(6)[None, :, None], (*equal.shape, 1)), both[..., None], co, year)["difference_at_equal_size"],
-                                    "by input": {n: {"equal sign": float(equal[both[:, k], k].mean()), "documented": float(said[:, k].mean())} for k, n in enumerate(names[asked])}}
+                                    "inside each input": hy.matched(equal[..., None], said[..., None], np.broadcast_to(np.arange(k_)[None, :, None], (*equal.shape, 1)), both[..., None], co, year)["difference_at_equal_size"],
+                                    "by input": {n: {"equal sign": float(equal[both[:, k], k].mean()), "documented": float(said[:, k].mean())} for k, n in enumerate(read_)}}
 
     # (3) described: how far each explanation can be trusted
     size = lambda x: np.abs(x[:, :, last, h])  # noqa: E731
@@ -395,21 +472,24 @@ def read():
                                                     for n, g, mine, other in (("stable, share of the reasons", mean, kept, stays), ("both methods, share of the weight", heavy, two, ours_two), ("both methods and every member, share of the weight", heavy, each, sure))}
     out["weight by input, four quarters"] = {n: {"PSANH": float((np.abs(v[:, k, :, h]).sum(1) / np.abs(v[..., h]).sum((1, 2))).mean()), "this forecaster": float((np.abs(w[:, k, :, h]).sum(1) / np.abs(w[..., h]).sum((1, 2))).mean())} for k, n in enumerate(names)}
     out["last-year reasons, equal sign in both"] = {n: float((np.sign(v) == np.sign(w))[:, k, last, h][(v != 0)[:, k, last, h] & (w != 0)[:, k, last, h]].mean()) for k, n in enumerate(names)}
-    out["rule"] = {"refits repeat the stored forecasts": out["refits, largest distance to the stored forecasts"] < .01, "same replacement brings the explanations closer": out["traceability"]["four quarters"]["difference"]["both"][0] > 0,
+    out["rule"] = {"our forward pass repeats the refits": out["refits, largest distance between the two forward passes"] < .01, "same replacement brings the explanations closer": out["traceability"]["four quarters"]["difference"]["both"][0] > 0,
                    "agreement goes with the reports": out["agreement and reports"]["difference"]["both"][0] > 0}
     (Path(__file__).parent / "adopted.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":
-    STORE.mkdir(exist_ok=True)
+    STORE.mkdir(parents=True, exist_ok=True)
     if sys.argv[1] == "export":
-        for y in sys.argv[3:]:
-            export(sys.argv[2], int(y))
+        sm.parallel([(export, sys.argv[2], int(y)) for y in sys.argv[3:]])
+        traced()
+    elif sys.argv[1] == "agree":
+        for y in sys.argv[2:]:
+            print(y, agree(int(y)), flush=True)
     elif sys.argv[1] == "run":
         from joblib import Parallel, delayed
 
         jobs = [(y, m, True) for m in (*map(str, SEEDS), "sarima") for y in [*YEARS][::-1]] + [(y, m, False) for m in (*map(str, SEEDS), "sarima") for y in [*YEARS][::-1]]
-        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in named(jobs))
     elif sys.argv[1] == "paths":
         from joblib import Parallel, delayed
 

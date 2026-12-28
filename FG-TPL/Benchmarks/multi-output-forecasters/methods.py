@@ -138,7 +138,23 @@ def by_age(c):
     return np.stack([c[:, :, 8, 0], c[:, :, 3:8, 0].sum(2), c[:, :, :3, 0].sum(2)], 1)
 
 
+def kept(d, mode, year, seed):
+    """File of a fitted network under NETS, or None; the name carries what its fit depends on: the data, the year, the seed and the hidden share."""
+    import os
+    from pathlib import Path
+
+    import nets
+
+    if "NETS" not in os.environ:
+        return None
+    return Path(os.environ["NETS"]) / f"{mode}-{d['x'].shape[2]}-{np.nansum(np.abs(d['x'])):.0f}-{year}-{seed}-{nets.HIDE}.pt"
+
+
 def nets_of(d, mode, year, y=None, seeds=None):
+    """The fitted networks of a year.  A fit is not the same bit for bit on two processors, so with NETS=folder each network is fitted once and read
+    afterwards; FITTED=1 forbids fitting, for the machines that only evaluate."""
+    import os
+
     import nets
     import torch
 
@@ -146,9 +162,18 @@ def nets_of(d, mode, year, y=None, seeds=None):
     p = cm.fold(d, year)
     swap = lambda q: (q[0], np.where(np.isnan(q[1]), np.nan, y) if y is not None else q[1])
     for seed in seeds or nets.SEEDS:
+        file = kept(d, mode, year, seed) if y is None else None
+        if file and file.exists():
+            yield torch.load(file, weights_only=False)
+            continue
+        if os.environ.get("FITTED") == "1":
+            raise FileNotFoundError(f"no fitted network {file}")
         chosen = nets.train(d, "timexer", mode, seed, swap(p["inner"]), swap(p["valid"]), nets.EPOCHS)[1]
         net, _, stats, s = nets.train(d, "timexer", mode, seed, swap(p["train"]), None, chosen)
         net.eval()
+        if file:
+            file.parent.mkdir(exist_ok=True)
+            torch.save((net, stats, s), file)
         yield net, stats, s
 
 

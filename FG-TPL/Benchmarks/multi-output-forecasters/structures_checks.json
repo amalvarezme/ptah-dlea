@@ -1,134 +1,134 @@
 {
  "choice": {
   "as the rule": [
-   -0.085,
+   -0.093,
    [
-    -0.128,
-    -0.043
+    -0.135,
+    -0.047
    ],
-   2970
+   2914
   ],
   "no precedents of the same economy": [
-   -0.064,
+   -0.075,
    [
-    -0.113,
-    -0.017
+    -0.121,
+    -0.03
    ],
-   2378
+   2314
   ],
   "against the first ones of the trees": [
-   -0.014,
+   -0.012,
    [
-    -0.051,
-    0.023
+    -0.054,
+    0.028
    ],
-   2970
+   2914
   ],
   "against the first ones of the plain distance": [
-   -0.05,
+   -0.076,
    [
-    -0.106,
-    0.01
+    -0.131,
+    -0.022
    ],
-   2970
+   2914
   ],
   "against those confirmed by trees and plain distance": [
-   -0.034,
+   -0.058,
    [
-    -0.081,
-    0.013
-   ],
-   2853
-  ],
-  "confirmed by trees and plain, less the others of the two": [
-   -0.052,
-   [
-    -0.091,
+    -0.1,
     -0.015
    ],
-   3446
+   2751
+  ],
+  "confirmed by trees and plain, less the others of the two": [
+   -0.053,
+   [
+    -0.089,
+    -0.014
+   ],
+   3369
   ],
   "among those shared with the plain distance, confirmed less not": [
-   -0.086,
+   -0.1,
    [
-    -0.157,
-    -0.013
+    -0.176,
+    -0.022
    ],
-   1866
+   1757
   ],
   "among those not shared with it": [
-   -0.042,
+   -0.054,
    [
-    -0.097,
-    0.014
+    -0.108,
+    0.008
    ],
-   2259
+   2207
   ]
  },
  "held out": {
   "as the rule": [
-   -0.096,
+   -0.098,
    [
-    -0.158,
-    -0.027
+    -0.162,
+    -0.024
    ],
-   832
+   787
   ],
   "no precedents of the same economy": [
-   -0.077,
+   -0.07,
    [
-    -0.155,
-    0.01
+    -0.159,
+    0.028
    ],
-   627
+   592
   ],
   "against the first ones of the trees": [
-   0.018,
+   -0.023,
    [
-    -0.04,
-    0.073
+    -0.106,
+    0.054
    ],
-   832
+   787
   ],
   "against the first ones of the plain distance": [
-   0.008,
+   -0.054,
    [
-    -0.073,
-    0.094
+    -0.158,
+    0.039
    ],
-   832
+   787
   ],
   "against those confirmed by trees and plain distance": [
-   0.002,
+   -0.031,
    [
-    -0.051,
-    0.058
+    -0.107,
+    0.043
    ],
-   770
+   692
   ],
   "confirmed by trees and plain, less the others of the two": [
-   -0.074,
+   -0.066,
    [
     -0.127,
-    -0.027
+    -0.004
    ],
-   1046
+   969
   ],
   "among those shared with the plain distance, confirmed less not": [
-   0.005,
+   -0.009,
    [
-    -0.108,
-    0.144
+    -0.124,
+    0.109
    ],
-   385
+   329
   ],
   "among those not shared with it": [
-   -0.059,
+   -0.065,
    [
     -0.145,
-    0.027
+    0.023
    ],
-   641
+   608
   ]
  }
 }

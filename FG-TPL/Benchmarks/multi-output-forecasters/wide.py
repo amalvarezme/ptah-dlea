@@ -7,12 +7,17 @@ wide.py last [ARM ...]       fourth-quarter origins by the model of the next yea
 wide.py export SISTER        parts by group stored for PSANH, read only
 wide.py read                 writes wide.json
 
+`run`, `rest` and `first` skip the files that exist and can be restricted: MEMBERS=net0,net1 YEARS=2012-2016,2024.  DEVICE=cuda evaluates the
+transformer members on a GPU (keep JOBS small there); they are fitted on the CPU as everywhere, and the trees stay on it.
+
 The parts nest in three levels, group of PSANH > input > piece, so the inputs of a group add up to its exact Shapley value.  An economy without
 flows is explained with flows erased from the past origins too: what the case does not have gets a part of zero."""
 import itertools
+import json
 import os
 import sys
 import warnings
+from pathlib import Path
 
 os.environ.setdefault("OMP_NUM_THREADS", "1")
 import common as cm
@@ -23,11 +28,19 @@ import quarters as qu
 import robust as rb
 import shapley as sh
 
-STORE, OLD, NEW = cm.CACHE / os.environ.get("PARTS", "multi-output-equal"), cm.CACHE / "multi-output-wide", ("adult", "composition", "job loss", "job finding", "inactivity")
+STORE, OLD, NEW = cm.CACHE / os.environ.get("PARTS", "multi-output-equal"), cm.CACHE / "multi-output-wide", ("adult", "composition", "output", "prices", "job loss", "job finding", "inactivity")
 FLOWS = {"p_EU": "job loss", "p_EI": "job loss", "p_UE": "job finding", "p_IE": "job finding", "p_UI": "inactivity", "p_IU": "inactivity"}
-INPUT = {c: g for g, v in cm.GROUPS.items() for c in v} | {"une25": "adult", "share_adv": "composition", "share_int": "composition", "share_bas": "composition"} | FLOWS
+INPUT = {c: g for g, v in cm.GROUPS.items() for c in v} | {"une25": "adult", "share_adv": "composition", "share_int": "composition", "share_bas": "composition", "gdp": "output", "cpi": "prices"} | FLOWS
 UNION = {"total": "own unemployment history", "youth": "youth and prime-age unemployment", "adult": "youth and prime-age unemployment", "participation": "participation and employment", "employment": "participation and employment",
-         "long_term": "long-term unemployment share", "composition": "education composition", "education": "unemployment by education", "job loss": "labour-market flows", "job finding": "labour-market flows", "inactivity": "labour-market flows"}
+         "long_term": "long-term unemployment share", "composition": "education composition", "education": "unemployment by education", "job loss": "labour-market flows", "job finding": "labour-market flows", "inactivity": "labour-market flows", "output": "output and prices", "prices": "output and prices"}
+ANSWERS = tuple(f for f in ("observed.json", "asked.json", "asked_growth.json") if (Path(__file__).resolve().parent / f).exists())  # what the reports say, one file for each set of questions
+UNREAD = () if "asked_growth.json" in ANSWERS else ("output", "prices")  # inputs that no report was read for: neither mentioned nor left out by a report
+
+
+def answers():
+    """Rows of each set of questions: one for each case and input, in the order of the cases."""
+    return [json.loads((Path(__file__).resolve().parent / f).read_text())["rows"] for f in ANSWERS]
+
 DATED = [[0], [1, 2, 3], [4], [5], [6], [7]]  # level, older, and the four quarters of the last year
 PIECES, FILLINGS, RECENT = list(qu.PIECES.values()), ("stored", *rb.DRAWS, "near", "own"), range(2022, 2026)
 
@@ -79,7 +92,8 @@ def parts(f, d, i, source, owner, unions, size=512, pieces=PIECES):
         flat = on.reshape(-1, qu.A, len(owner))
         src = source(flat)
         r = src.shape[1]
-        v = blocks(f, d, np.full(src.size, i), src.ravel(), np.repeat(flat, r, 0), size).reshape(*on.shape[:3], r, cm.H).mean(3)
+        v = f.quick(d, i, src, flat) if hasattr(f, "quick") else blocks(f, d, np.full(src.size, i), src.ravel(), np.repeat(flat, r, 0), size)
+        v = v.reshape(*on.shape[:3], r, cm.H).mean(3)
         out[j] = qu.inside(np.einsum("o,s,osph->ph", w1, w2, v)[None], len(pieces))[0]
     return out, v[0, 0, 0], v[-1, -1, -1]
 
@@ -155,6 +169,23 @@ def explain(d, year, quarters, idx, plan, f, path, kinds, size, pieces=PIECES):
     return out
 
 
+def chosen(jobs, key):
+    """The jobs of the members and years named in MEMBERS and YEARS; `key(job)` is (member, year).  Without them, every job."""
+    members, years = os.environ.get("MEMBERS"), os.environ.get("YEARS")
+    if members:
+        members = members.split(",")
+        if set(members) - set(MEMBERS):
+            raise ValueError(f"unknown members {sorted(set(members) - set(MEMBERS))}")
+    if years:
+        years = {y for part in years.split(",") for y in range(int(part.split("-")[0]), int(part.split("-")[-1]) + 1)}
+    return [j for j in jobs if (not members or key(j)[0] in members) and (not years or key(j)[1] in years)]
+
+
+def device(member):
+    """Where a member is evaluated: DEVICE for a transformer member, the CPU for the trees."""
+    return os.environ.get("DEVICE", "cpu") if MEMBERS[member][0] == "timexer" else "cpu"
+
+
 def forecaster(arm, year, member):
     """Data of an arm, its layout, one fitted member with its path by atom, and the size of its blocks."""
     warnings.filterwarnings("ignore")
@@ -163,7 +194,7 @@ def forecaster(arm, year, member):
     d["atoms"] = qu.atoms(d["x"])
     kind, seed = MEMBERS[member]
     fitted, steps = dict(d), 16 if kind == "trees" else 24
-    f, along = next((f, p) for name, f, p in qu.forecasters(fitted, year, seeds=(nets.SEEDS[seed or 0],)) if name == kind)
+    f, along = next((f, p) for _, f, p in qu.forecasters(fitted, year, seeds=(nets.SEEDS[seed or 0],), device=device(member), only=kind))
 
     def path(cases, first, data):
         fitted["x"] = data["x"]  # the path reads its windows from here
@@ -213,7 +244,6 @@ def last_quarter(arm, year, member):
 
 def error():
     """{arm: errors against the forecasters of the sister paper}, held-out cells, same cut and tests; and each arm against the six inputs."""
-    import json
 
     import psanh as ps
 
@@ -223,7 +253,7 @@ def error():
     one = {m: {k: abs(v - y[k][0]) for k, v in f.items() if k in y and np.isfinite(y[k][0])} for m, f in s["one quarter"].items()}
     path = {m: {k: float(ps.complete(f[k], y[k]).mean()) for k in full if k in f and np.isfinite(np.array(f[k], float)).all()} for m, f in s["path"].items()}
     out, miss = {}, {}
-    for arm in ("A", "B", "D"):
+    for arm in ("A", *stored_arms()):
         f, z = np.load(ip.FORECASTS / f"{arm}.npz"), np.load(STORE / f"{arm}-last-quarter.npz")
         p = (f["trees"] + f["timexer"]) / 2
         p[z["idx"]] = (z["trees"] + z["timexer"]) / 2
@@ -239,7 +269,6 @@ def error():
 
 def export(root):
     """Parts by group stored by the sister paper for PSANH, mean of its seeds (read only)."""
-    from pathlib import Path
 
     z = [np.load(f) for f in sorted((Path(root) / "implementations/unemployment-forecast/Unemployment-Forecast-Heldout/Results/e30/folds").glob("*.npz"))]
     seeds = [k for k in z[0].files if k.startswith("phi|")]
@@ -280,6 +309,11 @@ def marks(a):
     return v, sure, np.all([np.isnan(o) | (np.sign(o) == np.sign(v)) for o in others(mean)], 0) & (v != 0)
 
 
+def matched_groups(v, theirs, every):
+    """Parts [cases, groups of `theirs`, horizons] in the order of `every`; a group that `theirs` does not have is nan."""
+    return np.stack([v[:, theirs.index(u)] if u in theirs else np.full_like(v[:, 0], np.nan) for u in every], 1)
+
+
 def groups(v, names):
     """Parts added into the seven groups of PSANH [cases, groups, horizons]; an absent group is nan."""
     total, every = v.sum(2), list(dict.fromkeys(UNION.values()))
@@ -295,29 +329,32 @@ def alike(w, a, b):
     return (w * a) @ b / np.sqrt((w * a) @ a * ((w * b) @ b))
 
 
+def stored_arms():
+    """Arms with their parts in the cache; those of B, an intermediate step of the first version, were not computed again."""
+    return tuple(a for a in ("B", "D") if (STORE / f"{a}-2008-trees-third.npz").exists())
+
+
 def read():
-    import json
-    from pathlib import Path
 
     import hybrid as hy
     import robust_read as rr
 
     d, h, last = cm.load(), 3, 1
-    base, arms = six(), {a: load(a) for a in ("B", "D", "E1")}
+    base, arms = six(), {a: load(a) for a in (*stored_arms(), "E1")}
     idx, old = base["idx"], len(cm.GROUPS)
     assert all((a["idx"] == idx).all() for a in arms.values())
     co, year = d["country"][idx], d["end"][idx] // 4
     i = lambda f: hy.interval(f, co, year)  # noqa: E731
     mean = lambda z, on=None: i(lambda w: np.nansum(w * np.where(True if on is None else on, z, np.nan)) / (w * (~np.isnan(z) & (True if on is None else on))).sum())  # noqa: E731
     out = {"cases": len(idx), "error": error()}
-    got = {"A": marks(base)} | {a: marks(arms[a]) for a in ("B", "D")}
-    names = {a: layout(a)[0] for a in ("B", "D")}
+    got = {"A": marks(base)} | {a: marks(arms[a]) for a in stored_arms()}
+    names = {a: layout(a)[0] for a in stored_arms()}
     vE = (arms["E1"]["trees"]["stored"] + arms["E1"]["timexer"]["stored"]) / 2
     share = lambda v, on: np.abs(v[..., h][:, on]).sum((1, 2)) / np.abs(v[..., h]).sum((1, 2))  # noqa: E731
     v0, sure0, kept0 = (x[:, :, last, h] for x in got["A"])
     rows = json.loads((Path(__file__).parent / "observed.json").read_text())["rows"]
     said = np.array([r["class"] == "documented" for r in rows]).reshape(len(idx), old)
-    for a in ("B", "D"):
+    for a in stored_arms():
         v, sure, kept = got[a]
         f = np.load(ip.FORECASTS / f"{a}.npz")
         full = (arms[a]["trees"]["forecast"] + arms[a]["timexer"]["forecast"]) / 2
@@ -336,6 +373,7 @@ def read():
         res["six old inputs, last year"] = {"stable": {"six inputs": float(kept0.mean()), "arm": float(kept[:, :old, last, h].mean()), "difference": mean(kept[:, :old, last, h].mean(1) - kept0.mean(1))},
                                             "weight confirmed": {"six inputs": float(confirmed(sure0, v0).mean()), "arm": float(confirmed(sure[:, :old, last, h], ll[:, :old]).mean()), "difference": mean(confirmed(sure[:, :old, last, h], ll[:, :old]) - confirmed(sure0, v0))},
                                             "equal sign with the six inputs, share of their weight": float(((np.sign(ll[:, :old]) == np.sign(v0)) * np.abs(v0)).sum() / np.abs(v0).sum())}
+        res["inputs no report was read for"] = [n for n in names[a] if n in UNREAD]
         res["all inputs, last year"] = {"weight confirmed": float(confirmed(sure[:, :, last, h], ll).mean()), "stable": float(kept[:, :, last, h][ll != 0].mean()), "weight documented by the reports read": float((size[:, :old] * said).sum(1).__truediv__(size.sum(1)).mean()), "weight documented, six inputs": float((np.abs(v0) * said).sum(1).__truediv__(np.abs(v0).sum(1)).mean()),
                                         "weight of inputs that no reading asked about": float((size[:, old:].sum(1) / size.sum(1)).mean())}
         out[a] = res
@@ -343,7 +381,7 @@ def read():
     ok = lambda a: {"error": all(out["error"][a]["minus the six inputs"][n]["value"] <= .02 and out["error"][a][n]["against " + next(iter(out["error"][a][n]["mae"]))]["PSANH"]["wilcoxon holm"] >= .05 for n in ("one quarter", "path")),  # noqa: E731
                     "new inputs carry reasons": (out[a]["minus the same inputs of another economy"] or min(out[a]["one by one, minus those of another economy"].values(), key=lambda q: q["both"][0]))["both"][0] > 0,
                     "not less reliable": all(out[a]["six old inputs, last year"][k]["difference"]["value"] >= -.05 for k in ("stable", "weight confirmed"))}
-    out["rule"] = {a: ok(a) for a in ("B", "D")}
+    out["rule"] = {a: ok(a) for a in stored_arms()}
     (Path(__file__).parent / "wide.json").write_text(json.dumps(out, indent=1) + "\n")
 
 
@@ -351,29 +389,32 @@ def traced(d, hy):
     """Parts by group against those of PSANH at the common origins, for the six inputs and both arms."""
     import robust_read as rr
 
-    z, s = np.load(STORE / "psanh-parts.npz"), rr.load()
+    parts_file = next(p for p in (OLD / "psanh-parts.npz", STORE / "psanh-parts.npz") if p.exists())  # adopted.py exports to the first
+    z, s = np.load(parts_file), rr.load()
     theirs, sums, every = dict(zip(z["key"], z["phi"])), {}, None
-    for a in ("B", "D"):
+    for a in stored_arms():
         q = load(a, ("third", "others"))
         g, every = groups((q["trees"]["stored"] + q["timexer"]["stored"]) / 2, layout(a)[0])
         sums[a] = dict(zip(q["idx"], g))
     v = [(s[f"{r}_idx"], (s[f"{r}_trees_owen"] + s[f"{r}_timexer_owen"]) / 2) for r in ("stored", "q0", "q1", "q3")]
     sums["A"] = {k: x for i, p in v for k, x in zip(i, groups(p, list(cm.GROUPS))[0])}
     key = lambda k: f"{d['names'][d['country'][k]]}|{d['end'][k]}"  # noqa: E731
-    idx = np.array(sorted(k for k in sums["D"] if key(k) in theirs and k in sums["A"] and k in sums["B"]))
-    ref = np.stack([theirs[key(k)] for k in idx])[:, [z["groups"].tolist().index(u) for u in every]]
+    idx = np.array(sorted(k for k in sums["D"] if key(k) in theirs and all(k in v for v in sums.values())))
+    ref = matched_groups(np.stack([theirs[key(k)] for k in idx]), z["groups"].tolist(), every)
+    have = [u for u in every if u in z["groups"].tolist()]
     co, year, x = d["country"][idx], d["end"][idx] // 4, {a: np.stack([g[k] for k in idx]) for a, g in sums.items()}
-    out = {"origins": len(idx), "economies": len(set(co))}
+    out = {"origins": len(idx), "economies": len(set(co)), "groups that PSANH does not have": [u for u in every if u not in have]}
     for name, hs in (("one quarter", [0]), ("four quarters", [3]), ("mean of the horizons", range(4))):
         rho = lambda w, a, gs: np.mean([alike(w, x[a][:, g, k], ref[:, g, k]) for g in gs for k in hs])  # noqa: E731
         common = [k for k, u in enumerate(every) if u in ("own unemployment history", "long-term unemployment share", "unemployment by education")]
         i = lambda f: hy.interval(f, co, year)  # noqa: E731
-        out[name] = {a: {u: {"rank correlation": float(rho(np.ones(len(idx)), a, [g])), "equal sign": float((np.sign(x[a][:, g][:, list(hs)]) == np.sign(ref[:, g][:, list(hs)])).mean())} for g, u in enumerate(every) if np.isfinite(x[a][:, g]).all()} for a in x}
-        out[name]["shared groups, arm minus six inputs"] = {a: i(lambda w: rho(w, a, common) - rho(w, "A", common)) for a in ("B", "D")}
-        out[name]["weight by group"] = {"PSANH": dict(zip(every, (np.abs(ref[:, :, list(hs)]).sum(0) / np.abs(ref[:, :, list(hs)]).sum((0, 1))).mean(1).tolist())), "D": dict(zip(every, (np.abs(x["D"][:, :, list(hs)]).sum(0) / np.abs(x["D"][:, :, list(hs)]).sum((0, 1))).mean(1).tolist()))}
+        out[name] = {a: {u: {"rank correlation": float(rho(np.ones(len(idx)), a, [g])), "equal sign": float((np.sign(x[a][:, g][:, list(hs)]) == np.sign(ref[:, g][:, list(hs)])).mean())} for g, u in enumerate(every) if u in have and np.isfinite(x[a][:, g]).all()} for a in x}
+        out[name]["shared groups, arm minus six inputs"] = {a: i(lambda w: rho(w, a, common) - rho(w, "A", common)) for a in stored_arms()}
+        theirs_size = np.abs(ref[:, [every.index(u) for u in have]][:, :, list(hs)])
+        out[name]["weight by group"] = {"PSANH": dict(zip(have, (theirs_size.sum(0) / theirs_size.sum((0, 1))).mean(1).tolist())), "D": dict(zip(every, (np.abs(x["D"][:, :, list(hs)]).sum(0) / np.abs(x["D"][:, :, list(hs)]).sum((0, 1))).mean(1).tolist()))}
     # added after the reading, so a description: the two papers fill an absent group differently, PSANH with means and this one with past origins
     pair, rank = [every.index("own unemployment history"), every.index("participation and employment")], lambda p, q: float(alike(np.ones(len(idx)), p, q))
-    out["the reference"] = {f"{k + 1} quarters": {"sum of the parts, rank correlation": {a: rank(np.nansum(v[..., k], 1), ref[..., k].sum(1)) for a, v in x.items()},
+    out["the reference"] = {f"{k + 1} quarters": {"sum of the parts, rank correlation": {a: rank(np.nansum(v[..., k], 1), np.nansum(ref[..., k], 1)) for a, v in x.items()},
                                                  "own history and participation with employment together": {a: rank(v[:, pair, k].sum(1), ref[:, pair, k].sum(1)) for a, v in x.items()},
                                                  "mean part of these two groups": {a: v[:, pair, k].mean(0).tolist() for a, v in (x | {"PSANH": ref}).items()},
                                                  "these two groups against each other": {a: rank(v[:, pair[0], k], v[:, pair[1], k]) for a, v in (x | {"PSANH": ref}).items()}} for k in range(4)}
@@ -386,13 +427,19 @@ if __name__ == "__main__":
     if sys.argv[1] == "run":
         STORE.mkdir(exist_ok=True)
         jobs = [(a, y, m, True) for a in sys.argv[2:] for m in MEMBERS for y in [*qu.YEARS][::-1]] + [(a, y, m, False) for a in sys.argv[2:] if a != "E1" for m in MEMBERS for y in RECENT]
+        jobs = chosen(jobs, lambda j: (j[2], j[1]))
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
+    elif sys.argv[1] == "nets":  # fits the networks of some arms and leaves them under NETS, for a machine that only evaluates them
+        jobs = chosen([(a, y, m) for a in sys.argv[2:] for m in list(MEMBERS)[1:] for y in qu.YEARS], lambda j: (j[2], j[1]))
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(lambda *j: len(forecaster(*j)))(*j) for j in jobs)
     elif sys.argv[1] == "rest":  # what the text needs of arm D beyond `run`: the other quarters of every year and the dates of 54 cases
         jobs = [(run, ("D", y, m, False)) for m in MEMBERS for y in [*qu.YEARS][::-1]] + [(dates, (y, m)) for m in MEMBERS for y in qu.YEARS]
+        jobs = chosen(jobs, lambda j: (j[1][2], j[1][1]) if j[0] is run else (j[1][1], j[1][0]))
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(f)(*a) for f, a in jobs)
     elif sys.argv[1] == "first":  # the transformer of arm D, third quarters and first draw: with HIDE=0, whether a sign depends on hiding series
         STORE.mkdir(exist_ok=True)
-        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)("D", y, m, True, True) for m in list(MEMBERS)[1:] for y in [*qu.YEARS][::-1])
+        jobs = chosen([("D", y, m, True, True) for m in list(MEMBERS)[1:] for y in [*qu.YEARS][::-1]], lambda j: (j[2], j[1]))
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
     elif sys.argv[1] == "last":
         years = {"A": range(2023, 2026), "B": range(2023, 2026), "D": range(2012, 2026)}
         jobs = [(a, y, m) for a in sys.argv[2:] or years for y in years[a] for m in MEMBERS]

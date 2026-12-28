@@ -54,7 +54,7 @@ def run(year, k):
                 path[pos] = p[24]
     old = np.load(wd.STORE / f"D-{year}-net{k}-third.npz")
     gap = np.abs(np.stack([path[:, :, p].sum(2) for p in wd.PIECES], 2) - old["path"]).max()
-    assert np.array_equal(old["idx"], idx) and gap < 1e-6
+    assert np.array_equal(old["idx"], idx) and gap < 1e-4  # the stored path may come from a GPU, in single precision
     STORE.mkdir(parents=True, exist_ok=True)
     np.savez(file, idx=idx, lrp=out, gap=gap)
     print(file.name, flush=True)
@@ -103,14 +103,14 @@ def weighted(value, d, idx):
     """Does the forecaster give more last-year weight to what the report of its economy states rightly than weights made without it?  First set of questions.
 
     Documented share of each case less that with the reports of the other economies of the year (`observed.gain`), with the parts and with the standardized changes as weights."""
-    co, year, change = d["country"][idx], d["end"][idx] // 4, fu.moves(d, idx)[1][:, :6]
+    co, year, change = d["country"][idx], d["end"][idx] // 4, fu.moves(d, idx)[1][:, :fu.SIX]
     word = np.where(np.isnan(change), "unknown", np.where(change > .3, "rise", np.where(change < -.3, "fall", "stable")))
     seen, wide = json.loads((HERE / "observed.json").read_text())["rows"], json.loads((HERE / "autumn_record.json").read_text())["rows"]
-    assert [r["case"] for r in seen[::6]] == [r["case"] for r in wide[::6]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
+    assert [r["case"] for r in seen[::fu.SIX]] == [r["case"] for r in wide[::fu.SIX]] == [f"{d['names'][c]}-{y}" for c, y in zip(co, year)]
     says = {"observed": [r["stated"] if r["class"] in ("documented", "states another movement") else "" for r in seen], "wide": [r["stated"] if r["quarters"] >= 2 else "" for r in wide]}
     free, out = np.nan_to_num(np.abs(change / np.nanstd(change, 0))), {}
     for name, said in says.items():
-        said = np.array(said).reshape(-1, 6)
+        said = np.array(said).reshape(-1, fu.SIX)
         a, b = (ob.gain(w, said == word, lambda i, p: said[p] == word[i], year, co)[1] for w in (np.abs(value), free))  # noqa: B023
         ok = ~np.isnan(a)
         mean = lambda z: hy.interval(lambda w: (w @ z[ok]) / w.sum(), co[ok], year[ok])  # noqa: E731, B023
@@ -139,7 +139,7 @@ def kept(now, pooled, firm):
 
 
 def inside(d, p):
-    """Every quarter without season: the whole forecast on level and recent rise within economies and beside the distance to the past mean, and the 88 relations within economies."""
+    """Every quarter without season: the whole forecast on level and recent rise within economies and beside the distance to the past mean, and each relation within economies."""
     every = wd.load("D", ("third", "others"), qu.YEARS)
     idx, z, t = fu.reading(p, every, "quarters", d)
     co, year, level, change = d["country"][idx], d["end"][idx] // 4, z[0][:, 0], z[1][:, 0]
@@ -171,4 +171,4 @@ if __name__ == "__main__":
         Parallel(int(os.environ.get("JOBS", 8)))(delayed(run)(y, k) for y in qu.YEARS for k in range(3))
     else:
         d, p = ip.data("D"), wd.load("D")
-        (HERE / "relevance.json").write_text(json.dumps({"third method": third_method(d, p), "inside economies": inside(d, p), "weight of what the reports state": weighted(wd.marks(p)[0][:, :6, fu.LAST, 3], d, p["idx"])}, indent=1) + "\n")
+        (HERE / "relevance.json").write_text(json.dumps({"third method": third_method(d, p), "inside economies": inside(d, p), "weight of what the reports state": weighted(wd.marks(p)[0][:, :fu.SIX, fu.LAST, 3], d, p["idx"]), "inputs not read": fu.NOT_READ}, indent=1) + "\n")

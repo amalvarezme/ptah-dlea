@@ -2,6 +2,7 @@
 
 inputs.py run ARM [ARM...]  forecasts of trees, transformer and ridge: A the eight series, B with four more of ILOSTAT, C with six Eurostat flows, D with the ten,
                             E1 E2 with the ten of another economy
+Since L286 D also has the growth of GDP and of consumer prices, and W is D without them, the forecaster of the first version.
 inputs.py read              writes inputs.json
 The flows come from `sister-panel.csv` in the cache, the panel that the sister repository builds (read only)."""
 import json
@@ -25,16 +26,19 @@ from joblib import Parallel, delayed
 HERE, STORE, JOBS = Path(__file__).resolve().parent, cm.CACHE / "multi-output-inputs", int(os.environ.get("JOBS", 18))
 FORECASTS = cm.CACHE / os.environ.get("FORECASTS", "multi-output-inputs-equal")  # multi-output-inputs: the net trained with the total rate never hidden
 RATES, FLOWS = ("une25", "share_adv", "share_int", "share_bas"), ("p_EU", "p_EI", "p_UE", "p_UI", "p_IE", "p_IU")
-ARMS = {"A": (), "B": RATES, "C": FLOWS, "D": RATES + FLOWS, "E1": RATES + FLOWS, "E2": RATES + FLOWS}
+MACRO = ("gdp", "cpi")  # four-quarter growth, from panel_macro.py; before the flows, which must stay last (wide.split)
+ARMS = {"A": (), "B": RATES, "C": FLOWS, "W": RATES + FLOWS, "D": RATES + MACRO + FLOWS, "E1": RATES + MACRO + FLOWS, "E2": RATES + MACRO + FLOWS}
 YEARS, MEMBERS = [*cm.DEV, *cm.TEST], ("trees", "timexer", "ridge")
 PERIODS = {"2012-2021": cm.DEV, "2022-2025": cm.TEST, "2012-2019": range(2012, 2020), "2020-2021": (2020, 2021)}
 
 
 def series():
     """{(economy, quarter): the ten series}; flows in percent, like the rest."""
-    a = pd.read_csv(cm.CACHE / "ilostat/panel.csv").set_index(["country", "quarter"])[list(RATES)]
+    a = pd.read_csv(cm.CACHE / "ilostat/panel.csv").set_index(["country", "quarter"])
+    macro = a[list(MACRO)]
     b = 100 * pd.read_csv(STORE / "sister-panel.csv").set_index(["country", "quarter"])[list(FLOWS)]
-    return a.join(b)
+    a = a[a.une15.notna() | a.part15.notna() | a.emp15.notna() | a[list(RATES)].notna().any(axis=1)][list(RATES)].join(b)  # the rows of the first version
+    return a.join(macro, how="outer")
 
 
 def add(d, s, names, take=None):
@@ -91,16 +95,17 @@ def read():
            "share of windows with flows at the origin": {k: float(np.isfinite(data("C")["x"][np.isin(year, [*ys]), -1, -1]).mean()) for k, ys in PERIODS.items()}}
     miss = {a: {k: np.abs(v - d["y"]) for k, v in q.items()} for a, q in f.items()}
 
-    def less(arm, kind, ys, h, only=True):
-        z = miss[arm][kind] - miss["A"][kind]
+    def less(arm, kind, ys, h, only=True, base="A"):
+        z = miss[arm][kind] - miss[base][kind]
         z = z.mean(1) if h is None else z[:, h]
         ok = np.isin(year, [*ys]) & np.isfinite(z) & only
         i = hy.interval(lambda w: (w @ z[ok]) / w.sum(), d["country"][ok], year[ok])
-        return {"error of A": float((miss["A"][kind].mean(1) if h is None else miss["A"][kind][:, h])[ok].mean()), "origins": int(ok.sum())} | i
+        return {f"error of {base}": float((miss[base][kind].mean(1) if h is None else miss[base][kind][:, h])[ok].mean()), "origins": int(ok.sum())} | i
 
     for name, h in (("path", None), ("one quarter", 0), ("four quarters", 3)):
         out[name] = {k: {a: {p: less(a, k, ys, h) for p, ys in PERIODS.items()} for a in list(ARMS)[1:]} for k in ("mean", *MEMBERS)}
     out["path, economies with flows"] = {a: {p: less(a, "mean", ys, None, with_flows) for p, ys in PERIODS.items()} for a in ("C", "D")}
+    out["GDP and prices: D less W"] = {name: {k: {p: less("D", k, ys, h, base="W") for p, ys in PERIODS.items()} for k in ("mean", *MEMBERS)} for name, h in (("path", None), *((f"quarter {h + 1}", h) for h in range(cm.H)))}
     out["adopted by the rule"] = verdict(out["path"]["mean"])
     (HERE / "inputs.json").write_text(json.dumps(out, indent=1) + "\n")
 

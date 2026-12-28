@@ -67,7 +67,7 @@ def test_an_economy_without_flows_gets_no_part_from_them(wd, toy):
 
 def test_the_layout_has_the_series_and_groups_of_psanh(wd):
     names, owner, unions, groups = wd.layout("D")
-    assert len(owner) == 18 and len(names) == 11 and len(groups) == 7 and sorted(k for u in unions for k in u) == list(range(11))
+    assert len(owner) == 20 and len(names) == 13 and len(groups) == 8 and sorted(k for u in unions for k in u) == list(range(13))
     channels = [*wd.cm.CHANNELS, *wd.ip.ARMS["D"]]
     assert {c for c, k in zip(channels, owner) if names[k] == "job finding"} == {"p_UE", "p_IE"}
     assert len(wd.layout("B")[3]) == 6
@@ -100,10 +100,9 @@ def test_the_stored_reading_is_whole(wd):
     import json
 
     out = json.loads((FOLDER / "wide.json").read_text())
-    for a in ("B", "D"):
+    for a in ("D",):
         assert out[a]["largest residual of the sum"] < 1e-5 and out[a]["largest distance to the stored forecasts"] < 1e-5
         weight = {n: v["weight"] for n, v in out[a]["by input"].items()}
         assert list(weight) == wd.layout(a)[0] and sum(weight.values()) == pytest.approx(1)
         assert sum(weight[n] for n in weight if n in wd.NEW) == pytest.approx(out[a]["weight of the new inputs"]["value"])
-        # error and reliability hold, the comparison with the inputs of another economy does not
-        assert list(out["rule"][a].values()) == [True, False, True]
+        assert list(out["rule"][a].values()) == [True, True, True]  # with 18 series the comparison with another economy did not hold

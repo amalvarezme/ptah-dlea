@@ -18,8 +18,10 @@ import numpy as np
 import tables
 import uncertainty as un
 import weights as wt
+import wide as wd
 
 STORE, YEARS, K, KINDS = cm.CACHE / "multi-output-structures", g.YEARS, 10, ("trees", "transformer", "both", "plain", "random")
+WIDTH = len(wd.layout("D")[1]) - 1  # one attention share for each series of arm D but the total rate
 
 
 # ---------------------------------------------------------------- trees
@@ -153,7 +155,7 @@ def run():
     d, n = ip.data("D"), len(ip.data("D")["y"])
     got = {(y, s): r for y, s, *r in Parallel(18)(delayed(job)(y, s) for y in YEARS[::-1] for s in (*nets.SEEDS, None))}
     out = {k: np.full((n, K), -1) for k in ("trees", "transformer", "plain", "random")} | {"s": np.full(n, np.nan), "f trees": np.full((n, cm.H), np.nan), "f transformer": np.full((n, cm.H), np.nan)}
-    out |= {k: np.full((3, n, w), np.nan) for k, w in (("cross", 17), ("carried", 17), ("change", 17), ("past", cm.L // 2))}
+    out |= {k: np.full((3, n, w), np.nan) for k, w in (("cross", WIDTH), ("carried", WIDTH), ("change", WIDTH), ("past", cm.L // 2))}
     for y in YEARS:
         idx, pool, t = got[y, None]
         label = d["country"][pool] * 10000 + d["end"][pool] // 4

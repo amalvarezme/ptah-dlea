@@ -23,7 +23,7 @@ Mean absolute error in points, averaged over the four horizons, each economy wit
 - **No model has a detectable gain from the extra inputs over the path.** Trees gain at one quarter in 2012-2021 (-0.019 [-0.038, -0.003]) and not in 2022-2025. In the chosen mean the inputs cost nothing measurable, unlike in the yearly ridge of `annual-forecast-baselines`.
 - The gain of the chosen forecaster comes from combining models. Attributions to the extra inputs describe what it uses, not a source of accuracy.
 - Learning the paths of all series together ("/m") does not help either. In Chronos-2, giving the other series as targets or as past covariates gives the same forecast.
-- Pre-training data of Chronos-2 may include public labour series; TabICLv2 was pre-trained on synthetic tables only.
+- The real series listed by the authors of Chronos-2 include no labour collection; TabICLv2 was pre-trained on synthetic tables only.
 - The nets are compact versions written here (32 units, three seeds averaged) with one setting each, not the published code; tuning was not explored.
 
 Run from this folder, predictions in `.papersmith/cache/oe1-r05/multi-output`: `tables.py` (reference, ridge, trees; seconds), `nets.py` (ten minutes, 20 processes), `series.py sarima`, and `series.py chronos` and `tables.py tabicl` with an environment that has `chronos-forecasting` and `tabicl` (ten minutes). Then `score.py dev`, `choose.py`, `held.py`. `checks.py` reruns two nets and replaces the future with noise: no forecast changes.  `checks.py tabicl/x` does the same for TabICLv2.
@@ -388,7 +388,15 @@ Still not established: more stable confirmed levels, and confirmed reasons that 
 
 `asked.py`, `asked.json`, `asked_*.jsonl`; rule in L146. The three models read the 480 reports again: 2 of 2,400 last-year reasons are documented, both job losses of 2020 (Finland and the Netherlands). No statement in the 20 decoys.
 
-`readers.py WORK`, `readers.json`: of the 295 documented reasons, the three models support 271 with a quote found in the text and two support 24. They read each report apart; no model reviewed the quotes of another.
+The third set, on GDP growth and inflation: `asked.py read|score ... asked_growth`, `asked_growth.json`, `asked_growth_*.jsonl`; rule in L308, fixed before reading. The question is on the change of a growth rate, since that is the input.
+
+- 232 of 960 reasons are documented, 105 on GDP and 127 on prices. No statement in the 20 decoys; kappa 0.79 to 0.81.
+- Right for the own economy less for the others: 0.151 [0.078, 0.221]; prices 0.198 [0.100, 0.307]; GDP 0.101 [-0.006, 0.204], not established; 2022-2025 alone 0.070 [-0.061, 0.226], not established.
+- Over the 13 inputs 527 reasons are documented, 0.151 of the last-year weight (`full.json`); over the 11 labor inputs, as before, 295 and 0.101.
+- No person read these quotes, and some only call a rate low or subdued.
+- `wide.answers()` gives the rows of the three sets to every reading.
+
+`readers.py WORK`, `readers.json`: of the 527 documented reasons, the three models support 455 with a quote found in the text and two support 72. They read each report apart; no model reviewed the quotes of another.
 
 ## Every series hidden alike, and four draws of past origins
 
@@ -461,3 +469,50 @@ Rules in L163 and L168, results in L164, L166 and L169. `relevance.py run` (54 f
 ## Time order
 
 `common.fold` cuts by the origin, outside and inside: a model of year Y is fitted on targets dated before Y, and its epochs or penalty are chosen by a model fitted on targets dated before Y-1 on the origins whose first target falls in Y-1. `tests/test_time_order.py` checks the dates of every year and that noise in place of everything after the cut changes no forecast. Until 2026-12-24 the inner choice validated on every target dated in Y-1, whose origins go back to Y-2; PSANH and its comparators did not. Forecasts, `quarters`, `robust`, `linear`, `observed`, `triad`, `psanh` and `inputs` were computed again. The other result files and the sections of this page above "Beside PSANH", except the forecasts themselves, belong to earlier drafts and keep the numbers of the old rule.
+
+## TabICLv2, Chronos-2 and TSMixer beside PTAH
+
+`modern.py`, `modern.json`; rule in L258, fixed before computing. Same origins, cut and 18 series as the other forecasters, one setting each, no fine-tuning, one family of eleven comparisons in each view.
+
+| Mean absolute error, 2023-2025 | One quarter | Path | PTAH minus it, path, over economies | Path, total rate only |
+|---|---|---|---|---|
+| PSANH | 0.300 | 0.399 | 0.014 [-0.021, 0.048] | |
+| TabICLv2 | 0.303 | 0.408 | 0.005 [-0.016, 0.028] | 0.411 |
+| PTAH | 0.309 | 0.413 | | |
+| TSMixer | 0.318 | 0.420 | -0.006 [-0.027, 0.012] | 0.409 |
+| Chronos-2 | 0.313 | 0.455 | -0.041 [-0.117, 0.020] | 0.458 |
+
+- None of the three is separated from PTAH in the held-out years after Holm. No verdict of the former eight comparisons changes with eleven.
+- Paths up to 2022: PTAH minus TabICLv2 0.011 [-0.006, 0.031], Chronos-2 -0.057 [-0.097, -0.024], TSMixer -0.039 [-0.069, -0.015].
+- The 18 series do not lower the error of any of the three by an established amount.
+- Own limits at 5% and 95% (`modern.py tabicl-limits|chronos-limits`, `JOBS=5`, 13 minutes; rule in L263). Interval score, held out: PTAH 2.990, TabICLv2 2.736, Chronos-2 2.610; PTAH minus TabICLv2 0.254 [0.053, 0.460], minus Chronos-2 0.381 [-0.120, 0.729]. Up to 2022 neither is separated from PTAH, and at four quarters TabICLv2 held only 0.757 of the outcomes.
+- TabICLv2 with the total rate alone has the lowest error at one quarter, 0.295, not separated from PTAH.
+- Not blind: the first table of this file read the three with six inputs and another cut, and TabICLv2 was in the mean first adopted. PTAH kept the two members on which both explanation methods had been worked out.
+- The real series listed by the authors of Chronos-2 include no labor collection; the M4 set may hold earlier macroeconomic series.
+
+Run: `modern.py data` and `modern.py tsmixer` in the main environment (83 s); `modern.py tabicl` (`JOBS` sets the processes, 5 GB each; 15 minutes with six) and `modern.py chronos` in the environment with `tabicl` 2.2.1 and `chronos-forecasting` 3.0.0; then `modern.py read`. Do not run two `tabicl` at a time: memory runs out and the processes are killed.
+
+`balance.py`, `balance.json` (rule in L275, main environment, five seconds): error with one output and with four, size, way of reaching four quarters and stable share of the last-year reasons on 350 shared cases (PTAH 0.606 [0.580, 0.630]). Frontier of size and error, in both views: PSANH, TSMixer, SARIMA. Frontier of path error and stable reasons: PTAH, PSANH.
+
+## GDP and prices enter the forecaster (T123, T124)
+
+The text now reports PTAH with 20 series: the 18 labor series and the year-on-year growth of GDP and of consumer prices, two inputs more (13) and one group more (8). Rules in L279 to L299. The two are kept for what they explain; no gain in accuracy is established. **Every section above describes the version with 18 series or an earlier one.** Its results are kept in `labor-only/`, under the same file names.
+
+| | 18 series | 20 series |
+|---|---|---|
+| Error of PTAH, one quarter and path | 0.309, 0.413 | 0.302, 0.394 |
+| PSANH, path | 0.399 | 0.421 |
+| TabICLv2, path | 0.408 | 0.433 |
+| Firm relations | 29 of 88 | 25 of 104 |
+| Confirmed minus other last-year reasons, stable, equal size | 0.095 [0.034, 0.160] | 0.065 [0.026, 0.108] |
+| Relations common to the forecasters that read the input | 13 | 9 |
+
+- `panel_macro.py` builds the table with the two series; `macro.py` compares PTAH with and without them; `sister_macro.py` and `psanh.py export` refit the forecasters of the sister paper; `modern-beside.json` sets PTAH with 20 series beside the others with 18.
+- `fast_nets.py` and `fast_trees.py` compute the same parts faster; their tests compare them with the plain code.
+- `dlea_tabicl.py` explains TabICLv2 at the third quarter of 2024, four horizons, by the four estimators of the accuracy table.
+- `sizes.py` counts parameters and `balance.py` joins size, error, outputs and stable reasons.
+- The reports were then asked about GDP growth and inflation; see the third set of questions below the second.
+- Not repeated with 20 series: `robust.json`, `triad.json`, `linear.json`, `quarters.json` and the readings of the reports, which use no forecast.
+- The heavy runs were made on Kaggle and Colab; a known case was repeated on each before using it.
+- In quarters without a labor force survey the code of the sister paper also missed GDP and prices. `sister_macro.unsurveyed` puts them there and its models were refitted (T126). Both passes agree to 1e-5 on all windows, those 15 of 2014-2016 and 2022 included (`adopted.json`).
+- Limits: revised data, not those known at each date; the lead of PTAH belongs to 2023-2025 and shrinks when the others keep 18 series.

@@ -54,11 +54,13 @@ def inside(key, period, n):
     return period[0] <= (o + 1) // 4 and (o + n) // 4 <= period[1]
 
 
-def read():
+def read(more=None):
+    """`more` adds forecasters {name: {origin: levels}} to those stored by the sister paper."""
+    more = more or {}
     s, mine = json.loads((ps.STORE / "sister.json").read_text()), levels()
     y = {k: v for k, v in s["outcomes"].items()}
-    e = errors(mine | s["path"], y)
-    one = {m: {k: v[0] for k, v in e[m].items()} for m in mine} | {m: {k: abs(v - y[k][0]) for k, v in f.items() if k in y} for m, f in s["one quarter"].items()}
+    e = errors(mine | s["path"] | more, y)
+    one = {m: {k: v[0] for k, v in e[m].items()} for m in (*mine, *more)} | {m: {k: abs(v - y[k][0]) for k, v in f.items() if k in y} for m, f in s["one quarter"].items()}
     held = views(e, one)
     out = {"held out": {v: {"error": {m: mean(f) for m, f in t.items()}, "PTAH minus": {m: minus(t["PTAH"], f) for m, f in t.items() if m != "PTAH"}} for v, t in held.items()}}
     full = {m: {k: v for k, v in f.items() if np.isfinite(v).all()} for m, f in e.items()}
@@ -68,10 +70,10 @@ def read():
     place = lambda f, c: mean({k: v for k, v in f.items() if k.split("|")[0] in c})  # noqa: E731
     names = sorted(region)
     groups = {str(r): [n for n in names if region[n] == r] for r in d["regions"]}
-    out["groups"] = groups
-    out["by economy"] = {v: {n: {m: place(t[m], [n]) for m in BY_ECONOMY if any(k.startswith(n) for k in t[m])} for n in names} for v, t in held.items()}
-    out["by group"] = {v: {r: {m: float(np.mean([out["by economy"][v][n][m] for n in c if m in out["by economy"][v][n]])) for m in BY_ECONOMY} for r, c in groups.items() if c} for v in held}
-    dev = views(errors({m: f for m, f in mine.items() if m == "PTAH"} | s["development"], s["development outcomes"]))
+    out["groups"], shown = groups, [*BY_ECONOMY, *more]
+    out["by economy"] = {v: {n: {m: place(t[m], [n]) for m in shown if any(k.startswith(n) for k in t[m])} for n in names} for v, t in held.items()}
+    out["by group"] = {v: {r: {m: float(np.mean([out["by economy"][v][n][m] for n in c if m in out["by economy"][v][n]])) for m in shown} for r, c in groups.items() if c} for v in held}
+    dev = views(errors({m: f for m, f in mine.items() if m == "PTAH"} | s["development"] | more, s["development outcomes"]))
     out["by period"] = {}
     for v, n in (("one quarter", 1), ("path", 4)):
         every = {m: dev[v][m] | {k: x for k, x in held[v][m].items() if inside(k, PERIODS["2023--2025"], n)} for m in dev[v]}

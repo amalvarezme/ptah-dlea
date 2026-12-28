@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-CACHE = Path(__file__).resolve().parents[5] / ".papersmith/cache/oe1-r05"
+CACHE = Path(__file__).resolve().parents[5] / ".papersmith/cache/oe1-r06"  # oe1-r05 holds the runs without GDP and prices
 GROUPS = {"total": ["une15"], "youth": ["une1524"], "education": ["une_bas", "une_int", "une_adv"], "participation": ["part15"], "employment": ["emp15"], "long_term": ["ltu12"]}
 CHANNELS = [c for v in GROUPS.values() for c in v]
 L, H, DEV, TEST = 8, 4, range(2012, 2022), range(2022, 2026)
