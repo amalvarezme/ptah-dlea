@@ -1,7 +1,7 @@
 # PTAH and DLEA: explained unemployment forecasts for 28 economies
 
-Code and stored results of the paper *Explaining Unemployment Forecasts Across
-Economies with Public Reports*
+Code and stored results of the paper *Hybrid Unemployment
+Forecasting and Explainability with Evidence from Public Reports*
 ([PDF](https://amalvarezme.github.io/ExplicableMLempleo/explained-forecasts.pdf)).
 
 * **PTAH**, Pooled Tree-Attention Hybrid: the mean of boosted trees and a
@@ -18,6 +18,7 @@ Everything of the paper is in `FG-TPL/Benchmarks/multi-output-forecasters/`
 
 | Content | Files |
 |---|---|
+| Main tables and figures, for a quick reading | `PTAH-DLEA/` |
 | Members of PTAH, folds, and samples | `M/nets.py`, `M/common.py` |
 | Accuracy, intervals, and ways of joining the members | `M/accuracy.py`, `M/uncertainty.py`, `M/gate.py`, `M/trees_added.py` |
 | Nested parts, confirmed reasons, and relations | `M/shapley.py`, `M/pieces.py`, `M/full.py` |
@@ -36,7 +37,7 @@ Everything of the paper is in `FG-TPL/Benchmarks/multi-output-forecasters/`
 * The text of the reports. `report_sources.csv` gives the public address and
   the checksum of each one.
 
-The quotes were checked word for word by a program. No person has reviewed them one by one.
+The quotes were checked word for word by a program. One author has read 100 of them, drawn at random; the full reading by a person is pending.
 
 ## License
 

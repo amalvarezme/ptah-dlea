@@ -1,5 +1,7 @@
 # Which multi-output forecaster profits from the labour inputs?
 
+Working notes, in the order in which the study was made; the first sections describe forecasters that were later replaced. For the main results of the paper see [`PTAH-DLEA`](../../../PTAH-DLEA/README.md).
+
 Exploratory. Target: change of the quarterly unemployment rate from the origin to each of the next four quarters. 28 economies, eight quarters of six groups of inputs (total, youth, education, participation, employment, long-term unemployment). For each year, models are trained on targets dated before it. Design choices use origins of 2012-2021 (1074); origins of 2022-2025 (447) were read once, after choosing. Those of 2022-2024 had been seen in earlier comparisons of other models, so they are not a clean test. Data are the latest vintage, not what was published at each date, and all inputs of the origin's quarter are taken as known.
 
 Mean absolute error in points, averaged over the four horizons, each economy with equal weight. "Gain" is the error with all inputs minus the error with total unemployment only, 95% interval over economies.
