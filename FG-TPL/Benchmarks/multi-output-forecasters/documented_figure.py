@@ -1,4 +1,4 @@
-"""The economies of one origin in four groups, by the sign of their level parts and of their last-year parts (L186), followed through two linked local biplots,
+"""The economies of one origin in four groups, by the sign of their level parts and of their last-year parts (L186), followed through two local biplots, and every part in a heat map,
 and the contrast of two pairs of economies: a favourable one and an ordinary one, chosen by the rule of L171.
 
 A document is a sentence about an observed movement (L82); an estimate for the year or a row of a table has its own mark.  The last-year bars carry the
@@ -13,6 +13,7 @@ import wide as wd
 
 mf.SIDE = 8.4  # the figure is printed almost at its size
 YEAR, H4, SIDE, HERE = 2024, 3, mf.SIDE, mf.HERE
+WEAK = .5  # an arrow whose reading correlates less than this with the part is dashed
 SHOWN = {"total": "Total", "youth": "Youth", "adult": "Adult", "education": "By education", "participation": "Participation", "employment": "Employment", "long_term": "Long-term",
          "composition": "Composition", "job loss": "Job loss", "job finding": "Job finding", "inactivity": "Inactivity", "output": "GDP", "prices": "Prices",
          "expected growth": "Expected growth", "sentiment": "Sentiment", "vacancies": "Vacancies", "protection": "Protection", "union density": "Union density", "self-employment": "Self-employed"}
@@ -61,17 +62,6 @@ def sign(x, y, g, seen=False, r=.1):
     shape = {"o": rf"({x:.2f},{y:.2f}) circle ({r})", "s": rf"({x-r*.9:.2f},{y-r*.9:.2f}) rectangle ({x+r*.9:.2f},{y+r*.9:.2f})", "t": rf"({x-r*1.2:.2f},{y-r:.2f}) -- ({x+r*1.2:.2f},{y-r:.2f}) -- ({x:.2f},{y+r*1.25:.2f}) -- cycle",
              "d": rf"({x-r*1.25:.2f},{y:.2f}) -- ({x:.2f},{y+r*1.25:.2f}) -- ({x+r*1.25:.2f},{y:.2f}) -- ({x:.2f},{y-r*1.25:.2f}) -- cycle"}[m]
     return rf"\filldraw[fill={c},draw={line}] {shape};"
-
-
-def area(points, g):
-    """Shaded hull of a group, with round corners."""
-    from scipy.spatial import ConvexHull
-
-    p = np.asarray(points)
-    p = p[ConvexHull(p).vertices] if len(p) > 2 else p
-    way = " -- ".join(f"({x:.2f},{y:.2f})" for x, y in p)
-    c = GROUPS[g][1]
-    return rf"\filldraw[fill={c}!14,draw={c}!14,line width=15pt,line join=round,line cap=round] {way} -- cycle;"
 
 
 def labels(at, w, h, busy=()):
@@ -137,19 +127,78 @@ def carried(x0, h):
     return [rf"\begin{{scope}}[shift={{({x0},0)}}]", *T, r"\end{scope}"]
 
 
-def plane(name, cloud, unit, corner, x):
-    """A local biplot with the groups shaded; the arrows are the inputs."""
-    mf.READ = {"shapley": ("cGray", "forecaster")}
-    span = mf.width({"shapley": cloud}, "shapley")
-    P, b, z, short = mf.panel(0, name, {"shapley": cloud}, "shapley", INPUTS, NAMES, span, corner, unit, .4 if name.startswith("(c)") else .2, True)
-    z = z["shapley"]
-    at = (z - (z.min(0) + z.max(0)) / 2) * (SIDE - 1.2) / span + SIDE / 2
-    zero = (np.interp(0, *zip(*sorted(zip(cloud.sum(1), at[:, 0])))))
-    kept = mf.eb.fidelity(b, cloud)["contributions"]
-    P = [q.replace("fill=white,inner sep=0.5pt", "inner sep=0.5pt") for q in P if "circle (.085)" not in q]
-    return [rf"\begin{{scope}}[shift={{({x},0)}}]", rf"\begin{{scope}}\clip (0,0) rectangle ({SIDE},{SIDE});", *(area(at[group == g], g) for g in range(4)), rf"\draw[cDark!60,line width=.5pt] ({zero:.2f},0) -- ({zero:.2f},{SIDE});", r"\end{scope}", *P, *(sign(*q, g, s) for q, g, s in zip(at, group, seen)),
-            rf"\node[rotate=90,anchor=south] at (-.05,{SIDE/2}) {{What sets apart economies with the same sum (points)}};",
-            rf"\node[anchor=north west,text width={SIDE-.2}cm] at (0,-.75) {{Parts kept by the plane: {100*kept:.0f}\%.{' Too short to read: ' + ', '.join(short).replace('gdp', 'GDP') + '.' if short else ''}}};", r"\end{scope}"]
+def local_map(name, v, x0):
+    """A local biplot: the 480 cases by their parts, their clusters, and at the centre of each cluster the arrows of its leading inputs."""
+    z, lab, now = np.array(v["layout"]), np.array(v["cluster"]), [k for k, y in enumerate(MAPS["year"]) if y == YEAR]
+    lo, u = (z.min(0) + z.max(0)) / 2, (SIDE - .7) / np.ptp(z, axis=0)
+    at = (z - lo) * u + SIDE / 2
+    here = at[[next(k for k in now if MAPS["economy"][k] == n) for n in NAMES]]
+    T = [title(name, SIDE), rf"\begin{{scope}}\clip (0,0) rectangle ({SIDE},{SIDE});"]
+    from scipy.spatial import ConvexHull
+    for c in range(lab.max() + 1):
+        q = at[lab == c]
+        q = q[ConvexHull(q).vertices]
+        way = " -- ".join(f"({a:.2f},{b:.2f})" for a, b in q)
+        T.append(rf"\filldraw[fill=cGray!{(7, 13, 20, 26, 32, 38)[c]},draw=white,line width=1.2pt,rounded corners=3pt] {way} -- cycle;")
+    T += [rf"\fill[cGray!60] ({a:.2f},{b:.2f}) circle (.032);" for k, (a, b) in enumerate(at) if k not in now]
+    T += [r"\end{scope}", rf"\draw[cGray!60,line width=.4pt] (0,0) rectangle ({SIDE},{SIDE});"]
+    span = max(np.hypot(*(np.array(a["to"]) * u)) for b in v["biplots"] for a in b["arrows"])
+    halo, drawn, busy, tips = [], [], [], []
+    for c, b in enumerate(v["biplots"]):
+        o = (np.array(b["centre"]) - lo) * u + SIDE / 2
+        back = -sum(np.array(a["to"]) * u / np.hypot(*(np.array(a["to"]) * u)) for a in b["arrows"])
+        badge = o + back / np.hypot(*back) * .34  # the letter stands beside the centre, away from the arrows
+        busy.append((*badge, .22, .22))
+        for a in b["arrows"]:
+            w = np.array(a["to"]) * u
+            e = o + w / np.hypot(*w) * max(2.0 * np.hypot(*w) / span, .8)
+            weak = a["read"] < WEAK
+            halo.append(rf"\draw[white,line width=2.6pt] ({o[0]:.2f},{o[1]:.2f}) -- ({e[0]:.2f},{e[1]:.2f});")
+            drawn.append(rf"\draw[->,cDark,line width=1.1pt{',densely dashed' if weak else ''}] ({o[0]:.2f},{o[1]:.2f}) -- ({e[0]:.2f},{e[1]:.2f});")
+            busy += [(*(o + (e - o) * t), .05, .05) for t in np.linspace(.1, 1, 12)]
+            tips.append((e, (e - o) / np.hypot(*(e - o)), a["input"]))
+        drawn.append(rf"\fill[cDark] ({o[0]:.2f},{o[1]:.2f}) circle (.06);\filldraw[fill=white,draw=cDark,line width=.8pt] ({badge[0]:.2f},{badge[1]:.2f}) circle (.19);\node[font=\scriptsize\bfseries,inner sep=0pt] at ({badge[0]:.2f},{badge[1]:.2f}) {{{'ABCDEF'[c]}}};")
+    taken, words = [(*q, .12, .12) for q in here], []
+    for e, d, t in tips:
+        half, best = .1 * len(t) + .04, None
+        for r in np.arange(.14, 1.5, .08):
+            for turn in np.linspace(-1.5, 1.5, 13):
+                q = np.array([d[0] * np.cos(turn) - d[1] * np.sin(turn), d[0] * np.sin(turn) + d[1] * np.cos(turn)])
+                s = e + q * r + [q[0] * half, 0]
+                hit = sum(abs(s[0] - a) < half + w and abs(s[1] - b) < .14 + h for a, b, w, h in [*taken, *busy]) + 9 * (not (half < s[0] < SIDE - half and .17 < s[1] < SIDE - .17))
+                if best is None or 10 * hit + r + .15 * abs(turn) < best[0]:
+                    best = (10 * hit + r + .15 * abs(turn), s)
+        s = best[1]
+        taken.append((*s, half, .14))
+        words.append(rf"\node[text=cDark,font=\scriptsize\bfseries,fill=white,fill opacity=.8,text opacity=1,inner sep=.8pt] at ({s[0]:.2f},{s[1]:.2f}) {{{t}}};")
+    T += [*labels(here, SIDE, SIDE, [*busy, *taken]), *halo, *drawn, *(sign(*q, g, s) for q, g, s in zip(here, group, seen)), *words]
+    mean = ", ".join(f"{'ABCDEF'[c]} {num(round(b['sum'], 2))}" for c, b in enumerate(v["biplots"]))
+    return [rf"\begin{{scope}}[shift={{({x0},0)}}]", *T, rf"\node[anchor=north west,inner sep=0pt] at (0,-.15) {{Mean sum of the parts by cluster (points): {mean}}};", r"\end{scope}"]
+
+
+def heat(y0, k, name, evidence):
+    """Every part of one piece: an economy in each row, by group, and an input in each column; numbers, and the mark of a confirmed one, for parts of at least 0.05 points."""
+    order = sorted(range(len(NAMES)), key=lambda i: (group[i], -phi[i, :, k].sum()))
+    left, w, h = 1.15, .82, .335
+    T, y = [title(name, y0 + 1.15)], y0
+    T += [rf"\node[rotate=38,anchor=south west,inner sep=1pt] at ({left+w*(j+.35):.2f},{y0+.02}) {{{t}}};" for j, t in enumerate(INPUTS)]
+    T.append(rf"\node[rotate=38,anchor=south west,inner sep=1pt,font=\scriptsize\bfseries] at ({left+w*(len(INPUTS)+.5):.2f},{y0+.02}) {{Sum}};")
+    for n, i in enumerate(order):
+        y -= h + (.1 if n and group[i] != group[order[n - 1]] else 0)
+        T += [sign(.1, y + h / 2, group[i], r=.075), rf"\node[anchor=east,inner sep=1pt] at ({left-.08},{y+h/2:.2f}) {{{NAMES[i]}}};"]
+        for j in range(len(INPUTS) + 1):
+            v = phi[i, j, k] if j < len(INPUTS) else phi[i, :, k].sum()
+            x = left + w * j + (.15 if j == len(INPUTS) else 0)
+            tone = min(100, round(100 * (abs(v) / .4) ** .8))
+            if j < len(INPUTS):
+                T.append(rf"\fill[{'cOrange' if v > 0 else 'cBlue'}!{tone}!cLight] ({x+.015:.3f},{y+.012:.3f}) rectangle ({x+w-.015:.3f},{y+h-.012:.3f});")
+            if abs(v) >= .05 or j == len(INPUTS):
+                T.append(rf"\node[font=\tiny{chr(92)+'bfseries' if j == len(INPUTS) else ''},text={'white' if tone > 62 and j < len(INPUTS) else 'cDark'},inner sep=0pt] at ({x+w/2:.2f},{y+h/2:.2f}) {{{f'{v:+.2f}'.replace('-', '$-$').replace('+', '$+$')}}};")
+            if evidence and j < len(INPUTS) and marked[i, j] == "documented":
+                T.append(rf"\draw[cDark,line width=.9pt] ({x+.035:.3f},{y+.03:.3f}) rectangle ({x+w-.035:.3f},{y+h-.03:.3f});")
+            if evidence and j < len(INPUTS) and sure[i, j] and abs(v) >= .05:
+                T.append(rf"\fill[cDark] ({x+w-.03:.3f},{y+h-.03:.3f}) -- ++(-.13,0) -- ++(.13,-.13) -- cycle;")
+    return T, y
 
 
 def mark(x, y, m):
@@ -219,13 +268,20 @@ if __name__ == "__main__":
     a, b = NAMES.index("DEU"), NAMES.index("CYP")  # the pair that the rule gave in the first version, two documented and confirmed movements of the total rate; it stays (L299)
     mf.gf.OUT = mf.gf.ROOT = HERE
     seen, group, right, top = (marked == "documented").any(1), grouped(phi), SIDE + .8, 6.6
-    one = plane("(c) What moved in the last year", phi[:, :, 1], "Parts of the last-year changes, sum (points)", (5.05, 1.1), 0)
-    two = plane("(d) Where each economy stands", phi[:, :, 0], "Parts of the levels, sum (points)", (1.0, 3.4), right)
+    MAPS = json.loads((HERE / "local_biplots.json").read_text())
+    assert [e for e, y in zip(MAPS["economy"], MAPS["year"]) if y == YEAR] == NAMES
+    one, two = local_map("(c) Local biplot of the last-year parts", MAPS["last year"], 0), local_map("(d) Local biplot of the parts of the levels", MAPS["level"], right)
     note = rf"\filldraw[fill=white,draw=cDark,line width=1pt] (.15,-1.0) circle (.1);\node[anchor=west] at (.3,-1.0) {{dark outline: a report saw at least one of the movements}};"
     mf.gf.compile_tikz("fig_documented_biplots", "\n".join([INKS, r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", rf"\begin{{scope}}[shift={{(0,{SIDE+2.1})}}]", *quadrants(top), *carried(right, top), note, r"\end{scope}", *one, *two, r"\end{tikzpicture}"]))
+    upper, low = heat(0, 1, "(a) Parts of the last-year changes", True)
+    lower, end = heat(low - 2.0, 0, "(b) Parts of the levels", False)
+    bar = [rf"\fill[{'cOrange' if v > 0 else 'cBlue'}!{min(100, round(100 * (abs(v) / .4) ** .8))}!cLight] ({1.15+.5*n:.2f},{end-.5:.2f}) rectangle ({1.65+.5*n:.2f},{end-.25:.2f});\node[anchor=north,font=\tiny] at ({1.4+.5*n:.2f},{end-.5:.2f}) {{{num(v)}}};" for n, v in enumerate((-.4, -.3, -.2, -.1, 0, .1, .2, .3, .4))]
+    bar += [rf"\node[anchor=west] at (5.75,{end-.38:.2f}) {{points: blue lowers the forecast, orange raises it}};", rf"\draw[cDark,line width=.9pt] (12.0,{end-.5:.2f}) rectangle (12.4,{end-.25:.2f});\node[anchor=west] at (12.45,{end-.38:.2f}) {{documented}};",
+            rf"\fill[cDark] (14.75,{end-.27:.2f}) -- ++(-.15,0) -- ++(.15,-.15) -- cycle;\node[anchor=west] at (14.8,{end-.38:.2f}) {{confirmed}};"]
+    mf.gf.compile_tikz("fig_parts_heat", "\n".join([INKS, r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *upper, *lower, *bar, r"\end{tikzpicture}"]))
     c, e = ordinary(f, seen)
     mf.gf.compile_tikz("fig_contrast", "\n".join([r"\begin{tikzpicture}[font=\scriptsize,>=Stealth]", *contrast(0, a, b, "a"), *contrast(9.0, c, e, "b"), *key(.35), r"\end{tikzpicture}"]))
-    for stem in ("fig_documented_biplots", "fig_contrast"):
+    for stem in ("fig_documented_biplots", "fig_parts_heat", "fig_contrast"):
         (HERE / f"{stem}.tex").unlink(missing_ok=True)
     print("economies with a documented reason", int((marked == "documented").any(1).sum()), "of", len(share), "| reasons", {k: int((marked == k).sum()) for k in ("documented", "expected", "contradicted", "silent", "not read")}, "| not read:", list(wd.UNREAD))
     for g in range(4):

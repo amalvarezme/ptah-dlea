@@ -525,3 +525,12 @@ The text now reports PTAH with 20 series: the 18 labor series and the year-on-ye
 - The heavy runs were made on Kaggle and Colab; a known case was repeated on each before using it.
 - In quarters without a labor force survey the code of the sister paper also missed GDP and prices. `sister_macro.unsurveyed` puts them there and its models were refitted (T126). Both passes agree to 1e-5 on all windows, those 15 of 2014-2016 and 2022 included (`adopted.json`).
 - Limits: revised data, not those known at each date; the lead of PTAH belongs to 2023-2025 and shrinks when the others keep 18 series.
+
+## Local biplots and the map of every part
+
+`local_biplots.py`, `local_biplots.json`, `documented_figure.py`; rule in L382, fixed before computing. The earlier planes were one global biplot for all the economies. These are the local biplots of [Pérez-Rosero et al. (2025)](https://doi.org/10.3390/computation13050116), with the settings of the companion study: UMAP, K-means on the layout, and one SVD biplot for each cluster, aligned to the layout, with its arrows at the centre of the cluster. The points are the parts of the 480 cases, four quarters ahead.
+
+- **Last-year parts.** Three clusters in each of five seeds, adjusted Rand index 0.87 to 0.97. Mean sums -0.27, 0.07 and 0.44 points.
+- **Levels.** Three clusters in four seeds, index 0.80 or more among them, and five in the other one.
+- **Reading.** Inside a cluster, the part of an input and the position along its arrow correlate by 0.63 to 0.90 in 14 of 18 arrows; the other four are below 0.5 and are dashed in the figure.
+- **`fig_parts_heat.pdf`**: every last-year part and every part of the levels of the 28 economies at 2024Q3.
