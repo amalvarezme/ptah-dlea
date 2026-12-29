@@ -19,7 +19,7 @@ def support(rows, cases, raw):
 
 if __name__ == "__main__":
     cases, out = {c["id"]: c for c in json.loads((Path(sys.argv[1]) / "autumn_packets.json").read_text())}, {}
-    for name, file in (("autumn", "observed.json"), ("asked", "asked.json"), ("asked_growth", "asked_growth.json")):
+    for name, file in (("autumn", "observed.json"), ("asked", "asked.json"), ("asked_growth", "asked_growth.json"), ("asked_outlook", "asked_outlook.json")):
         raw = {m: {x["id"]: x["answer"] for x in map(json.loads, (HERE / f"{name}_{m}.jsonl").read_text().splitlines())} for m in ar.READERS}
         n = support(json.loads((HERE / file).read_text())["rows"], cases, raw)
         out[file] = {"documented": len(n), "three readers": n.count(3), "two readers": n.count(2)}

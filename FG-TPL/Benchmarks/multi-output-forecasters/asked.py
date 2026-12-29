@@ -1,7 +1,7 @@
-"""The autumn reports read again for the inputs that were added to the forecaster: five of the labour market (rule L146 of the task log) and GDP growth and inflation (L308), each rule fixed before reading.
+"""The autumn reports read again for the inputs that were added to the forecaster: five of the labour market (rule L146 of the task log) GDP growth and inflation (L308), and expectations, vacancies and institutions (L348), each rule fixed before reading.
 
 PYTHONPATH=../../../src python asked.py read WORK MODEL WORKERS [SET]     appends to SET_MODEL.jsonl; a run can resume
-PYTHONPATH=../../../src python asked.py score WORK [SET]                  writes SET.json; SET is asked (default) or asked_growth
+PYTHONPATH=../../../src python asked.py score WORK [SET]                  writes SET.json; SET is asked (default), asked_growth or asked_outlook
 
 Packets, readers, prompt and checks are those of autumn_reading.py; only the indicators change, and the question on events is left out."""
 import itertools
@@ -22,8 +22,15 @@ MEANING = {"adult": "the unemployment rate of adults (people aged 25 and over)",
            "job finding": "hiring of the unemployed: unemployed people who find a job (open vacancies alone do not count)", "inactivity": "unemployed people who stop looking for work and leave the labour force (discouraged workers)"}
 GROWTH = {"output": "the growth rate of GDP: rise if growth speeds up, or if output stops falling and grows; fall if growth slows down, or if output stops growing and falls. How much GDP grew or fell in one period, without a comparison with an earlier one, is not_stated",
           "prices": "the inflation rate of consumer prices: rise if inflation speeds up; fall if inflation slows down, even if prices keep rising. A rate of inflation for one period, without a comparison with an earlier one, is not_stated"}
-SETS = {"asked": MEANING, "asked_growth": GROWTH}
-V, STABLE = list(MEANING), {"adult": .3, "composition": .3, "job loss": .1, "job finding": .8, "inactivity": .9, "output": 1.3, "prices": .8}
+OUTLOOK = {"expected growth": "the economic growth that is expected for the coming year, as an outlook that changes: rise if the report says that the outlook improved or that a growth forecast was revised up from an earlier one; fall if the outlook worsened or a forecast was revised down. The revision is the movement, and it has already happened. A forecast without a comparison with an earlier forecast, or growth in one year compared with another year, is not_stated",
+           "sentiment": "economic sentiment or confidence, of consumers or of firms: rise if it improves, fall if it worsens",
+           "vacancies": "open job vacancies or the vacancy rate, or job advertisements: rise if there are more, fall if there are fewer. Labour shortages alone do not count",
+           "protection": "the strictness of employment protection in the law, for dismissals or for temporary contracts: rise if a reform makes it stricter, fall if a reform makes it more flexible",
+           "union density": "the share of workers who belong to a trade union: rise or fall of that share",
+           "self-employment": "the share of self-employed or own-account workers in employment: rise if their share grows, fall if it shrinks. If the report only gives their number, take the movement of the number"}
+SETS = {"asked": MEANING, "asked_growth": GROWTH, "asked_outlook": OUTLOOK, "second_outlook": OUTLOOK}  # second_outlook: WORK holds the second documents
+V, STABLE = list(MEANING), {"adult": .3, "composition": .3, "job loss": .1, "job finding": .8, "inactivity": .9, "output": 1.3, "prices": .8,
+                            "expected growth": .3, "sentiment": 2.3, "vacancies": .1, "protection": .02, "union density": .3, "self-employment": .2}
 
 
 def moved(x, v):

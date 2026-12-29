@@ -118,35 +118,42 @@ def person():
     return out
 
 
+def quote_rows(cases, raw, done, inputs, link):
+    """Rows of one set of answers: `raw` {reader: {case: answer}}, `done` {(case, input): mark}, `link` gives the address of the document of a case."""
+    out = []
+    for c in cases:
+        answers = [raw[m][c["id"]] for m in ar.READERS]
+        wide, seen = [ar.checked(c, a, inputs) for a in answers], [ob.observed(c, a, inputs) for a in answers]
+        for v in inputs:
+            said = [a["variables"][v] for a in answers]
+            if all(s["direction"] == "not_stated" for s in said):
+                continue
+            r = done[c["id"], v]
+            own = r["class"] in MARK
+            reads = seen if own else wide
+            x = {"id": f"{c['id']}-{v}".replace(" ", "_"), "country": COUNTRY[c["country"]], "year": c["id"][-4:], "input": v, "last_year_from": quarter(c["end"] - 4), "last_year_to": quarter(c["end"]),
+                 "movement_in_the_data": r["moved"], "document": c["document"], "issued": c["issued"], "download_link": link(c),
+                 "quote": flat(r["quote"]), "statement_of_the_majority": r["stated"], "quarters_covered": r["quarters"],
+                 "readers_with_that_statement": sum(z[v][0] == r["stated"] for z in reads) if r["stated"] != "not_stated" else 0, "mark_in_the_paper": MARK.get(r["class"], r["class"]),
+                 "known_doubt": ob.WEAK.get((c["id"], v)) or DOUBT.get((c["id"], v), "")}
+            for m, s, w in zip(ar.READERS, said, wide):
+                k = m.replace("-medium", "")
+                none = s["direction"] == "not_stated"
+                x |= {f"{k}: statement": s["direction"], f"{k}: from": s["from_quarter"], f"{k}: to": s["to_quarter"], f"{k}: kind": "" if none else s["kind"],
+                      f"{k}: quote found in the report": "" if none else "yes" if w[v][0] != "not_stated" else "no", f"{k}: quote": "" if none else flat(s["quote"])}
+            out.append(x)
+    return out
+
+
 def quotes(root, cases):
     """One row for each reason on which at least one reader gave a quote."""
     where, out, read = links(root), [], person()
     blank = dict.fromkeys([*(f"person: {n}" for n in PERSON.values()), "human_review", "human_comment"], "")
-    sets = (("observed.json", "autumn", ar.V), ("asked.json", "asked", asked.V), ("asked_growth.json", "asked_growth", list(asked.GROWTH)))
+    sets = (("observed.json", "autumn", ar.V), ("asked.json", "asked", asked.V), ("asked_growth.json", "asked_growth", list(asked.GROWTH)), ("asked_outlook.json", "asked_outlook", list(asked.OUTLOOK)))
     for file, name, inputs in sets:
         raw = {m: {x["id"]: x["answer"] for x in map(json.loads, (HERE / f"{name}_{m}.jsonl").read_text().splitlines())} for m in ar.READERS}
         done = {(r["case"], r["input"]): r for r in json.loads((HERE / file).read_text())["rows"]}
-        for c in cases:
-            answers = [raw[m][c["id"]] for m in ar.READERS]
-            wide, seen = [ar.checked(c, a, inputs) for a in answers], [ob.observed(c, a, inputs) for a in answers]
-            for v in inputs:
-                said = [a["variables"][v] for a in answers]
-                if all(s["direction"] == "not_stated" for s in said):
-                    continue
-                r = done[c["id"], v]
-                own = r["class"] in MARK
-                reads = seen if own else wide
-                x = {"id": f"{c['id']}-{v}".replace(" ", "_"), "country": COUNTRY[c["country"]], "year": c["id"][-4:], "input": v, "last_year_from": quarter(c["end"] - 4), "last_year_to": quarter(c["end"]),
-                     "movement_in_the_data": r["moved"], "document": c["document"], "issued": c["issued"], "download_link": where[source(root, c).stem].partition(" (")[0],
-                     "quote": flat(r["quote"]), "statement_of_the_majority": r["stated"], "quarters_covered": r["quarters"],
-                     "readers_with_that_statement": sum(z[v][0] == r["stated"] for z in reads) if r["stated"] != "not_stated" else 0, "mark_in_the_paper": MARK.get(r["class"], r["class"]),
-                     "known_doubt": ob.WEAK.get((c["id"], v)) or DOUBT.get((c["id"], v), "")}
-                for m, s, w in zip(ar.READERS, said, wide):
-                    k = m.replace("-medium", "")
-                    none = s["direction"] == "not_stated"
-                    x |= {f"{k}: statement": s["direction"], f"{k}: from": s["from_quarter"], f"{k}: to": s["to_quarter"], f"{k}: kind": "" if none else s["kind"],
-                          f"{k}: quote found in the report": "" if none else "yes" if w[v][0] != "not_stated" else "no", f"{k}: quote": "" if none else flat(s["quote"])}
-                out.append(x | read.get((c["id"], v), blank))
+        out += [x | read.get((x["id"].rsplit("-", 1)[0], x["input"]), blank) for x in quote_rows(cases, raw, done, inputs, lambda c: where[source(root, c).stem].partition(" (")[0])]
     return out
 
 

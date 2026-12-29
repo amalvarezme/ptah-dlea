@@ -59,7 +59,7 @@ def test_growth_and_inflation_are_asked_as_rates_and_the_first_set_stays(asked):
     case = {"id": "DEU-2024", "country": "DEU", "end": 2024 * 4 + 2, "issued": "2024-11", "document": "a report", "text": "Growth slowed to 0.1% after 1.8% the year before. Inflation eased from 6% to 2.5%."}
     text = asked.ar.prompt(case, meaning=asked.GROWTH, events=False)
     assert "- output: the growth rate of GDP" in text and "- prices: the inflation rate" in text and "- adult:" not in text
-    assert list(asked.SETS) == ["asked", "asked_growth"] and asked.SETS["asked"] is asked.MEANING and asked.V == list(asked.MEANING)
+    assert list(asked.SETS)[:2] == ["asked", "asked_growth"] and asked.SETS["asked"] is asked.MEANING and asked.V == list(asked.MEANING)
     say = lambda q: {"direction": "fall", "from_quarter": "2023Q4", "to_quarter": "2024Q3", "kind": "observed", "quote": q}  # noqa: E731
     one = {"variables": {"output": say("Growth slowed to 0.1% after 1.8% the year before."), "prices": say("Inflation eased from 6% to 2.5%.")}}
     word = {"output": asked.moved(-1.7, "output"), "prices": asked.moved(-.5, "prices")}
@@ -76,4 +76,14 @@ def test_the_stored_reading_of_growth_and_inflation_has_every_case_and_no_decoy_
     out = json.loads(file.read_text())
     assert len(out["rows"]) == 960 and not any(out["decoys with any statement"].values()) and min(out["quotes found in the text"].values()) > .9
     assert sum(r["class"] == "documented" for r in out["rows"]) == sum(v["documented"] for v in out["classes by input"].values()) == 232
-    assert [len(part) // 480 for part in wd.answers()] == [6, 5, 2] and not wd.UNREAD
+    assert [len(part) // 480 for part in wd.answers()] [:3] == [6, 5, 2] and not {"output", "prices"} & set(wd.UNREAD)
+
+
+def test_a_forecast_alone_is_not_a_movement_of_the_expected_growth(asked):
+    """The input is a dated forecast, so the form asks for a revision (L348)."""
+    import wide as wd
+
+    assert list(asked.OUTLOOK) == list(wd.FURTHER.values()) and asked.SETS["asked_outlook"] is asked.SETS["second_outlook"] is asked.OUTLOOK
+    text = asked.ar.prompt({"id": "DEU-2024", "country": "DEU", "end": 2024 * 4 + 2, "issued": "2024-11", "document": "a report", "text": "x"}, meaning=asked.OUTLOOK, events=False)
+    assert "revised up from an earlier one" in text and "without a comparison with an earlier forecast" in text and "- output:" not in text
+    assert [asked.moved(x, v) for x, v in ((-.4, "expected growth"), (.2, "expected growth"), (-3, "sentiment"), (.15, "vacancies"), (.01, "protection"), (float("nan"), "vacancies"))] == ["fall", "stable", "fall", "rise", "stable", "unknown"]

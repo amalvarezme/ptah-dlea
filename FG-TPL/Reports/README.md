@@ -1,6 +1,6 @@
 # Reports and quotes
 
-Two tables that support the documented reasons of the paper. Both are UTF-8 with a header row.
+Four tables that support the documented reasons of the paper: two on the first document of each case and two on the second. All are UTF-8 with a header row.
 
 ## `report_sources.csv` (Data File S1)
 
@@ -32,5 +32,12 @@ Several economies share one document when the report has a chapter for each.
 | `human_comment` | Comment of that person, in Spanish |
 
 The person saw each quote with up to 450 characters on either side, without the title of the chapter. That is why the economy is in doubt in 52 rows, three of them among those that differ.
+
+## `second_sources.csv` and `second_quotes.csv`
+
+A second public document for 433 of the 480 cases: the spring European Economic Forecast of the year after for 381 and a national document for 52. Each was issued up to a year after the forecast, so it checks a reason and was not at hand when the forecast was made. The first documents keep their quotes and marks.
+
+- `second_sources.csv`, one row for each case, has the columns of `report_sources.csv`. Three documents have no public link.
+- `second_quotes.csv`, 1,789 rows, has the columns of `quote_review.csv` up to the answers of the models, for the 13 inputs together. 548 rows are `documented`. No person read these quotes.
 
 The quotes belong to the institutions that published the reports.

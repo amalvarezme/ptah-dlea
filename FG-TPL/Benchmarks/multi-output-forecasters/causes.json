@@ -1,0 +1,4256 @@
+{
+ "documented quotes": 591,
+ "name a cause": 265,
+ "causes": {
+  "none": 326,
+  "demand": 106,
+  "prices_energy": 71,
+  "other": 25,
+  "policy": 21,
+  "migration_labour_supply": 17,
+  "pandemic": 13,
+  "sector": 8,
+  "another": 4
+ },
+ "by input": {
+  "employment": {
+   "quotes": 127,
+   "name a cause": 33
+  },
+  "expected growth": {
+   "quotes": 11,
+   "name a cause": 5
+  },
+  "job loss": {
+   "quotes": 2,
+   "name a cause": 0
+  },
+  "long_term": {
+   "quotes": 4,
+   "name a cause": 2
+  },
+  "output": {
+   "quotes": 105,
+   "name a cause": 79
+  },
+  "participation": {
+   "quotes": 42,
+   "name a cause": 9
+  },
+  "prices": {
+   "quotes": 127,
+   "name a cause": 85
+  },
+  "protection": {
+   "quotes": 1,
+   "name a cause": 0
+  },
+  "self-employment": {
+   "quotes": 5,
+   "name a cause": 1
+  },
+  "sentiment": {
+   "quotes": 39,
+   "name a cause": 5
+  },
+  "total": {
+   "quotes": 116,
+   "name a cause": 43
+  },
+  "vacancies": {
+   "quotes": 8,
+   "name a cause": 1
+  },
+  "youth": {
+   "quotes": 4,
+   "name a cause": 2
+  }
+ },
+ "by movement": {
+  "fall": {
+   "quotes": 259,
+   "name a cause": 121
+  },
+  "rise": {
+   "quotes": 300,
+   "name a cause": 131
+  },
+  "stable": {
+   "quotes": 32,
+   "name a cause": 13
+  }
+ },
+ "each reader": {
+  "claude-opus-5-6": 267,
+  "gpt-6.3-astra": 247,
+  "gemini-helium-medium": 271
+ },
+ "words not in the passage": {
+  "claude-opus-5-6": 0,
+  "gpt-6.3-astra": 0,
+  "gemini-helium-medium": 0
+ },
+ "decoys": 10,
+ "decoys with a cause": 0,
+ "kappa of naming a cause": {
+  "claude-opus-5-6 / gpt-6.3-astra": 0.8830901347483069,
+  "claude-opus-5-6 / gemini-helium-medium": 0.9454180231350002,
+  "gpt-6.3-astra / gemini-helium-medium": 0.8559072121859471
+ },
+ "reasons for activity": {
+  "cases": 480,
+  "with a reason": 477,
+  "by reason": {
+   "household_consumption": 343,
+   "external_demand_trade": 341,
+   "investment_construction": 328,
+   "fiscal_policy": 95,
+   "energy_inflation_monetary": 67,
+   "pandemic": 58,
+   "financial_debt_crisis": 57,
+   "sectoral_shock": 50,
+   "commodity_prices": 29,
+   "structural_reform_integration": 1
+  },
+  "decoys with a reason": 0
+ },
+ "rows": [
+  {
+   "id": "AUT-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "other",
+   "words": "the strong employment growth that by mid 2008\nhas brought the unemployment rate down below\n4%"
+  },
+  {
+   "id": "DEU-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2008-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2008-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "persistently high wages and increases in labour\ntaxes. This together with changes in retirement\nregulations has led to a decline in employment"
+  },
+  {
+   "id": "LTU-2008-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2008-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "other",
+   "words": "lo que se debió\na la absorción de una parte de la fuerza de trabajo por el\nsector informal"
+  },
+  {
+   "id": "MKD-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Employment rose by some\n3½% during the first half of 2008, while the\nnumber of unemployed dropped by 1½%. As a\nresult, unemployment declined to 33.8%"
+  },
+  {
+   "id": "MKD-2008-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2008-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "migration_labour_supply",
+   "words": "solo gracias a una\nbaja de la participación laboral la tasa de desempleo se\nmantuvo sin grandes cambios"
+  },
+  {
+   "id": "PER-2008-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2008-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "other",
+   "words": "se contrajo el empleo en microempresas y el trabajo\nindependiente, de manera que"
+  },
+  {
+   "id": "POL-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "migration_labour_supply",
+   "words": "part of the drop in\nthe unemployment rate may be attributed to the\nlabour force contracting due to increased early\nretirement"
+  },
+  {
+   "id": "POL-2008-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2008-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2008-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Labour markets appeared to react to the economic\nslowdown. The unemployment rate went up"
+  },
+  {
+   "id": "URY-2008-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2008-participation",
+   "input": "participation",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2008-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2009-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2009-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "another",
+   "words": "A number of factors have\nbeen responsible for this. First, companies took\nadvantage of the increased use of flexible working\ntime arrangements, cushioning the impact of the\ncrisis by reducing overtime work and depleting\nworking time accounts. Second, they resorted on a\nlarge scale to short-time work, especially since the\nGerman stimulus package increased the maximum\nduration of short-time work to 24 months"
+  },
+  {
+   "id": "ITA-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "the evolution of the\nlabour force has almost matched the fall in\nheadcount employment, in particular in the poorer\nSouthern regions where discouragement over the\nprospects of finding a job is more widespread. As a\nconsequence, the unemployment rate has increased\nonly moderately so far"
+  },
+  {
+   "id": "ITA-2009-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2009-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "El mercado de trabajo resintió la caída de la producción."
+  },
+  {
+   "id": "MEX-2009-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "El mercado de trabajo resintió la caída de la producción."
+  },
+  {
+   "id": "PER-2009-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The downturn has brought the unemployment rate\nup"
+  },
+  {
+   "id": "SWE-2009-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2009-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2009-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "other",
+   "words": "La tasa de empleo continuó creciendo, aunque con\nfluctuaciones a lo largo del año debido a la incertidumbre\ngenerada a raíz de la crisis financiera internacional, y\nalcanzó a nivel nacional el 58,3% en los primeros nueve\nmeses de 2009, es decir 1,1 puntos porcentuales por\nencima de la registrada en igual período de 2008. La\ntasa de actividad se incrementó un punto y alcanzó el\n63,1%. Como resultado, el desempleo se redujo"
+  },
+  {
+   "id": "URY-2009-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2009-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2010-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2010-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2010-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2010-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2010-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "other",
+   "words": "a shrinking labour supply in\nresponse to the depressed labour market\nconditions"
+  },
+  {
+   "id": "MEX-2010-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2010-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "as a result of\na shrinking labour force, the unemployment rate\nnevertheless increased slightly"
+  },
+  {
+   "id": "MKD-2010-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2010-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2010-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2010-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "merely slowed down the shedding of jobs, as\ninvestment activity remained subdued"
+  },
+  {
+   "id": "PRT-2010-long_term",
+   "input": "long_term",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2010-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "With the strong\nrecovery in GDP growth in the first half of 2010,\nemployment has started to grow again"
+  },
+  {
+   "id": "TUR-2010-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2011-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "as a result of steadily growing\nlabour demand in services and a recovery in\nindustrial employment"
+  },
+  {
+   "id": "CHL-2011-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "un crecimiento del PIB de un 6,3%, lo que representa una evolución por encima de la tendencia. En consecuencia, las tasas de desempleo se redujeron sostenidamente"
+  },
+  {
+   "id": "CHL-2011-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2011-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2011-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2011-youth",
+   "input": "youth",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2011-long_term",
+   "input": "long_term",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2011-employment",
+   "input": "employment",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2011-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2011-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2011-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2011-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2011-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2012-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2012-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2012-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2012-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2012-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "sector",
+   "words": "El dinamismo que presentaron en 2012 \nsectores como la construcción, así como el \nfortalecimiento de las políticas de empleo, \nconsensuadas con actores locales y diferenciadas por \nregión, se reflejan tanto en la reducción del desempleo \ncomo en el mayor aumento del empleo asalariado"
+  },
+  {
+   "id": "FIN-2012-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2012-employment",
+   "input": "employment",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2012-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The labour market continues to suffer from the\nprolonged contraction in economic activity"
+  },
+  {
+   "id": "GRC-2012-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The labour market continues to suffer from the\nprolonged contraction in economic activity"
+  },
+  {
+   "id": "ITA-2012-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "the recently adopted pension reforms are\npushing older workers to remain in the labour\nmarket"
+  },
+  {
+   "id": "LTU-2012-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2012-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2012-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2012-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2012-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2013-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "A estos resultados\ncontribuyeron la Ley de primer empleo y la reforma tributaria de finales de 2012"
+  },
+  {
+   "id": "COL-2013-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "A estos resultados\ncontribuyeron la Ley de primer empleo y la reforma tributaria de finales de 2012"
+  },
+  {
+   "id": "CZE-2013-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2013-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2013-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2013-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2013-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "which reflects to some extent increased\nparticipation of formerly unemployed persons in\nactive labour market policies, as well as stricter\nregistration procedures"
+  },
+  {
+   "id": "MKD-2013-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "the nascent recovery seems to offer some\nsupport to employment"
+  },
+  {
+   "id": "SWE-2013-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2013-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2013-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2014-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2014-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2014-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "other",
+   "words": "gracias a un aumento del nivel de empleo"
+  },
+  {
+   "id": "FIN-2014-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2014-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2014-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2014-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2014-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2014-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2014-youth",
+   "input": "youth",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2014-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2014-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "migration_labour_supply",
+   "words": "debido a las caídas simultáneas de las\ntasas de ocupación y participación"
+  },
+  {
+   "id": "POL-2014-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2014-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "as tight labour market conditions drew\nmore workers into the labour force"
+  },
+  {
+   "id": "ITA-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "A three-year social contribution exemption for new\npermanent hires made in 2015 supported the\nincrease in headcount employment"
+  },
+  {
+   "id": "MEX-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Growth continues supporting job creation"
+  },
+  {
+   "id": "NLD-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NOR-2015-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2015-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2015-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2015-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2015-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "migration_labour_supply",
+   "words": "With the labour force shrinking further by 0.7% y-o-y in the same period due to negative demographic developments, the unemployment rate declined"
+  },
+  {
+   "id": "PRT-2015-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "migration_labour_supply",
+   "words": "due to negative demographic developments"
+  },
+  {
+   "id": "URY-2015-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Como resultado de la menor dinámica económica, los indicadores del mercado de trabajo se\ndeterioraron gradualmente"
+  },
+  {
+   "id": "URY-2015-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Como resultado de la menor dinámica económica, los indicadores del mercado de trabajo se\ndeterioraron gradualmente"
+  },
+  {
+   "id": "URY-2015-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Como resultado de la menor dinámica económica, los indicadores del mercado de trabajo se\ndeterioraron gradualmente"
+  },
+  {
+   "id": "CHL-2016-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2016-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "La desaceleración del crecimiento en diferentes sectores debilitó los indicadores del mercado\nlaboral"
+  },
+  {
+   "id": "COL-2016-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "La desaceleración del crecimiento en diferentes sectores debilitó los indicadores del mercado\nlaboral"
+  },
+  {
+   "id": "DOM-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "el\ndinamismo de la actividad económica incidió en la reducción de la tasa de desocupación abierta"
+  },
+  {
+   "id": "GRC-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "reflecting lagged effects of economic\nrecovery"
+  },
+  {
+   "id": "GRC-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "reflecting lagged effects of economic\nrecovery"
+  },
+  {
+   "id": "HUN-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2016-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "another",
+   "words": "the tight labour\nmarket attracted more people to join the labour\nforce"
+  },
+  {
+   "id": "MEX-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2016-youth",
+   "input": "youth",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "principalmente a causa de que la\npoblación económicamente activa (PEA) creció en mayor grado que el número de empleados"
+  },
+  {
+   "id": "PER-2016-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "migration_labour_supply",
+   "words": "a\nmoderate decrease in the labour force is expected\nto bring unemployment down to 11.1% in 2016"
+  },
+  {
+   "id": "PRT-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2016-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Strong GDP growth in 2016 has been mirrored by\na rise in employment, leading to a tighter labour\nmarket. Consequently, the unemployment rate has\nfallen to an eight-year low"
+  },
+  {
+   "id": "SRB-2016-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2016-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2016-participation",
+   "input": "participation",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2016-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2017-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2017-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "la expansión de la economía incidió en la reducción de la tasa de desocupación"
+  },
+  {
+   "id": "GRC-2017-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "supported by the\npublic work scheme"
+  },
+  {
+   "id": "MKD-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2017-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Strong economic activity led to further\nimprovements in the labour market"
+  },
+  {
+   "id": "MNE-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2017-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2017-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2017-long_term",
+   "input": "long_term",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The job-rich recovery reduced substantially both\nthe headline and long-term unemployment rates"
+  },
+  {
+   "id": "ROU-2017-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SRB-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2017-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2017-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2017-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2018-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "lo que se explica por un mayor crecimiento de la fuerza de trabajo en relación con los ocupados"
+  },
+  {
+   "id": "CYP-2018-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Positive labour market dynamics, with a rapid\nemployment expansion since 2016, have\ncontinued, bringing the unemployment rate down\nto 8.1% by mid-2018"
+  },
+  {
+   "id": "CYP-2018-youth",
+   "input": "youth",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The strong expansion of the economy, and\nin particular the construction sector, provided\nemployment opportunities also for the most\nvulnerable groups – young and long-term\nunemployed – reducing their unemployment rates"
+  },
+  {
+   "id": "CYP-2018-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The strong expansion of the economy, and\nin particular the construction sector, provided\nemployment opportunities"
+  },
+  {
+   "id": "CYP-2018-long_term",
+   "input": "long_term",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The strong expansion of the economy, and\nin particular the construction sector, provided\nemployment opportunities also for the most\nvulnerable groups – young and long-term\nunemployed – reducing their unemployment rates"
+  },
+  {
+   "id": "FIN-2018-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2018-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2018-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2018-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "Labour market sustained by public subsidies"
+  },
+  {
+   "id": "MNE-2018-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2018-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2018-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2018-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "El bajo dinamismo económico se ve parcialmente reflejado en el mercado de trabajo"
+  },
+  {
+   "id": "URY-2018-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "El bajo dinamismo económico se ve parcialmente reflejado en el mercado de trabajo"
+  },
+  {
+   "id": "AUT-2019-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2019-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2019-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2019-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "al parecer relacionadas con el desaliento laboral de trabajadores de baja productividad y las\nvinculaciones precarias por la acentuada presión de la migración venezolana"
+  },
+  {
+   "id": "COL-2019-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "migration_labour_supply",
+   "words": "al parecer relacionadas con el desaliento laboral de trabajadores de baja productividad y las\nvinculaciones precarias por la acentuada presión de la migración venezolana"
+  },
+  {
+   "id": "CYP-2019-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2019-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "producto de la desaceleración de la economía"
+  },
+  {
+   "id": "DOM-2019-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2019-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2019-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2019-employment",
+   "input": "employment",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2019-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2019-participation",
+   "input": "participation",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "the effect of the\neconomic downturn on the labour market"
+  },
+  {
+   "id": "CHE-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHE-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "thanks to\nshort-time working schemes, the overall impact on\nemployment appears to have remained muted"
+  },
+  {
+   "id": "CHL-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "El cierre de fronteras, prolongadas cuarentenas y la suspensión\nde ciertas actividades económicas para controlar el avance de la enfermedad por\ncoronavirus (COVID-19) se han traducido en la caída de la demanda interna, un menor\nnivel de producción y el aumento del desempleo"
+  },
+  {
+   "id": "COL-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "La fragilidad estructural del mercado laboral colombiano se agrava en 2020 con la pandemia"
+  },
+  {
+   "id": "DOM-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "the unemployment rate is still set to rise, as some\nbusiness will be unable to hoard labour for an\nextended period of lower demand"
+  },
+  {
+   "id": "HUN-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "The impact of the COVID-19 pandemic and the\nresulting contraction of economic activity on\nunemployment"
+  },
+  {
+   "id": "MNE-2020-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "el número de ocupados se desplomó como\nconsecuencia del confinamiento y la paralización de actividades"
+  },
+  {
+   "id": "PRT-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2020-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2020-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2020-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2021-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2021-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "la reducción de las medidas de confinamiento permitió que la participación\naumentara"
+  },
+  {
+   "id": "COL-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "El dinamismo de la demanda interna, junto con las medidas implementadas para la reactivación\neconómica y los apoyos a las empresas, permitieron la recuperación parcial del empleo"
+  },
+  {
+   "id": "CYP-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2021-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2021-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NOR-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "conforme se han ido normalizando las actividades productivas y ha avanzado el proceso de vacunación"
+  },
+  {
+   "id": "PRT-2021-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2021-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2021-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2022-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "mainly because of\nincreased participation of women and older\nworkers in the labour market"
+  },
+  {
+   "id": "CHL-2022-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2022-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2022-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2022-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "sector",
+   "words": "The rebound of tourism had a positive impact\non job creation in 2022"
+  },
+  {
+   "id": "PER-2022-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2022-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The strong economic growth lifted the labour market"
+  },
+  {
+   "id": "TUR-2022-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The strong economic growth lifted the labour market and the number of jobs reached new heights in 2022"
+  },
+  {
+   "id": "CHE-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2023-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "Este\nresultado se explica por un incremento de la fuerza laboral (2,1%) mayor que el aumento del número de\npersonas ocupadas (1,0%)"
+  },
+  {
+   "id": "CHL-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHL-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2023-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Benefitting from continued strong economic growth, employment, increased by around 1.8%"
+  },
+  {
+   "id": "DEU-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2023-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2023-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2023-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "other",
+   "words": "reflecting the\ncompanies’ reluctance to lay-off workers"
+  },
+  {
+   "id": "PRT-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "helped by a substantial rise in foreign workers"
+  },
+  {
+   "id": "PRT-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2023-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2023-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2023-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2024-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2024-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "the labour market deteriorated slightly as economic output\nstagnated"
+  },
+  {
+   "id": "DEU-2024-employment",
+   "input": "employment",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "the labour market deteriorated slightly as economic output\nstagnated"
+  },
+  {
+   "id": "DOM-2024-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "El dinamismo de la actividad económica se ha visto reflejado en la reducción de la tasa de\ndesocupación"
+  },
+  {
+   "id": "DOM-2024-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2024-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2024-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2024-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2024-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2025-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "migration_labour_supply",
+   "words": "supported by significant inflows of foreign workers"
+  },
+  {
+   "id": "FIN-2025-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "influenced by\nlower demand for labour due to weak economic activity"
+  },
+  {
+   "id": "HUN-2025-total",
+   "input": "total",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2025-participation",
+   "input": "participation",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2025-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2025-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "another",
+   "words": "job creation regained momentum during the summer of\n2025, contributing to a gradual decline in the unemployment rate"
+  },
+  {
+   "id": "PRT-2025-participation",
+   "input": "participation",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2025-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Both demand and supply of labour increased at a\nfast pace, bringing the employment rate to new historic highs"
+  },
+  {
+   "id": "ROU-2025-total",
+   "input": "total",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "due to softer economic activity, leading to a gradual\nincrease in the unemployment rate"
+  },
+  {
+   "id": "SRB-2025-employment",
+   "input": "employment",
+   "moved": "fall",
+   "cause": "sector",
+   "words": "due to a notable drop in agriculture jobs"
+  },
+  {
+   "id": "TUR-2025-employment",
+   "input": "employment",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2025-total",
+   "input": "total",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2025-employment",
+   "input": "employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2020-job loss",
+   "input": "job loss",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2020-job loss",
+   "input": "job loss",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "BEL-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "related to the rise in commodity prices"
+  },
+  {
+   "id": "COL-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "fuelled by a range of administrative measures"
+  },
+  {
+   "id": "DEU-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "led by slowing domestic demand"
+  },
+  {
+   "id": "FIN-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "mainly\nreflecting higher global food and energy prices"
+  },
+  {
+   "id": "GRC-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Weakening domestic\ndemand was the main reason behind the recorded\nslowdown"
+  },
+  {
+   "id": "GRC-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "Following the developments in oil and commodity\nmarkets"
+  },
+  {
+   "id": "ITA-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "It was fuelled mainly by rising food and\nenergy prices"
+  },
+  {
+   "id": "MKD-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "higher food and energy prices had\nbrought inflation close to 10%"
+  },
+  {
+   "id": "NLD-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2008-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "has mainly been driven by a record surge in\nprivate consumption and gross fixed capital\nformation"
+  },
+  {
+   "id": "SVN-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "Commodity price\nshocks played a significant role"
+  },
+  {
+   "id": "SWE-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2008-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "chiefly due to weaker private\nconsumption and lower investment"
+  },
+  {
+   "id": "TUR-2008-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "in large part due to\nrising price pressures of energy and foodstuff"
+  },
+  {
+   "id": "COL-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "An adverse external economic\nenvironment, high household indebtedness\ntogether\nwith\ntight\nlending\nconditions,\nrestructuring corporate balance sheets and\ndeteriorating confidence weighed on growth"
+  },
+  {
+   "id": "CZE-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "suffering from the collapse of external\ndemand"
+  },
+  {
+   "id": "DEU-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "Thanks to\nlower energy prices and associated favourable base\neffects, annual HICP inflation has decelerated\nsharply during 2009"
+  },
+  {
+   "id": "GRC-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Both consumer and business\nconfidence were strongly hit, weakening economic\nactivity"
+  },
+  {
+   "id": "ITA-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "driven by the impact of\nsurging commodity prices and subsequently by the\ncollapse in global trade and rising risk aversion"
+  },
+  {
+   "id": "LTU-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "The global financial crisis increasingly affected\neconomic activity"
+  },
+  {
+   "id": "MKD-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The main\ndriving factors for the decline in inflation are lower\nprices for food, energy and transport"
+  },
+  {
+   "id": "PER-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "debido a la\ncaída de los precios internacionales de los alimentos y los\nhidrocarburos"
+  },
+  {
+   "id": "SVN-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Export volumes contracted significantly\nfor two quarters in a row, losing a cumulative 23%\nin the final quarter of 2008 and the first quarter of\n2009, which gave rise to a sharp contraction in\noverall activity"
+  },
+  {
+   "id": "SWE-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "as energy prices have reversed their\nprevious strong upward movement"
+  },
+  {
+   "id": "TUR-2009-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The unfavourable external environment is\nexpected to lead to a double-digit decline in\nexports, which represents a significant drag on\neconomic activity in 2009"
+  },
+  {
+   "id": "TUR-2009-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "supported by the depressed aggregate demand and\nthe decline in energy prices"
+  },
+  {
+   "id": "AUT-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "reflecting the improved\nsituation in the world economy"
+  },
+  {
+   "id": "COL-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "on the back of a recovery in foreign trade and robust domestic demand"
+  },
+  {
+   "id": "GRC-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "fuelled by the VAT-rates rises in March and July and the increase in excise duties on alcohol, tobacco and fuel"
+  },
+  {
+   "id": "HUN-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "supported mostly by recovering exports reflecting\nbetter than expected global trade demand"
+  },
+  {
+   "id": "ITA-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "mainly thanks to the rebound in exports"
+  },
+  {
+   "id": "ITA-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "due to the\nfading out of favourable base effects from energy\nprices"
+  },
+  {
+   "id": "MKD-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "External demand supported recovery so far"
+  },
+  {
+   "id": "MKD-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "Energy\nprices, which rose by 8.8% during this period,\nwere important contributors to the price\nacceleration"
+  },
+  {
+   "id": "POL-2010-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The effects of the depreciating domestic currency\npetered out and the rate of HICP inflation\ndecreased"
+  },
+  {
+   "id": "PRT-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "This growth spurt was due to a strong turnaround\nin domestic demand, in particular private and\npublic consumption"
+  },
+  {
+   "id": "PRT-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "partly as a result of the VAT hike\nin July"
+  },
+  {
+   "id": "SVN-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "largely due to\nsuccessive hikes of excise duty rates on energy\nproducts, alcohol and tobacco"
+  },
+  {
+   "id": "SWE-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "a significant part of the acceleration was due\nto the turning of the inventory cycle"
+  },
+  {
+   "id": "TUR-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "helped by stimulus measures and a solid\nbanking sector"
+  },
+  {
+   "id": "TUR-2010-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2010-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "driven by higher\nmotor and heating fuel prices, as well as rising\nfood prices"
+  },
+  {
+   "id": "CHL-2011-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "La\nreducción de los índices de crecimiento durante 2011 y las\nprevisiones para 2012 obedecerían tanto a la anulación del\nefecto estadístico causado por la baja base de comparación\na causa del terremoto, como por el deterioro gradual de\nlas perspectivas de crecimiento mundial durante este año"
+  },
+  {
+   "id": "COL-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "se elevaron los\nprecios de los bienes y servicios regulados, sobre todo las\ntarifas de servicios públicos, por lo que la inflación anual\na octubre se ubicó en un 4,0%"
+  },
+  {
+   "id": "DEU-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "on the back of rising energy prices"
+  },
+  {
+   "id": "FIN-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "also boosted\nby tax rises on energy, VAT and excises on\nalcohol, tobacco and sugar"
+  },
+  {
+   "id": "GRC-2011-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "mainly\ndue to sustained energy price increases"
+  },
+  {
+   "id": "LTU-2011-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The recovery was initially driven by strong\nexternal demand"
+  },
+  {
+   "id": "LTU-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "on the back of higher energy and food\nprices"
+  },
+  {
+   "id": "PER-2011-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2011-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "prices_energy",
+   "words": "The impact of high\ncommodity prices has been moderated by strong\ncurrency appreciation"
+  },
+  {
+   "id": "TUR-2011-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The major factors behind this robust performance\nwere the continued buoyancy of investment and a\npositive contribution from net trade"
+  },
+  {
+   "id": "AUT-2012-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2012-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Compensation per employee fell by 3.4% in 2011\nand is projected to fall further, by 6.8% in both\n2012 and 2013. These developments have already\ncontributed to a moderation in consumer prices"
+  },
+  {
+   "id": "HUN-2012-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Negative GDP growth rates\nwere caused by a large drop in domestic demand."
+  },
+  {
+   "id": "LTU-2012-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Adverse developments in the external environment\nas well as the temporary closure of an important\noil refinery had a negative impact on trade. Real\nimports grew by mere 1.4% y-o-y while exports\ngrew by 4%. These developments led to a\nslowdown of real GDP growth"
+  },
+  {
+   "id": "LTU-2012-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "reflecting\nweaker growth in food and energy prices"
+  },
+  {
+   "id": "POL-2012-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "Growth slows down as domestic demand falters"
+  },
+  {
+   "id": "SVN-2012-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2012-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2013-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "sector",
+   "words": "tourism triggered the improvement in\nthe second quarter"
+  },
+  {
+   "id": "HUN-2013-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Domestic\ndemand is expected to be the main driver of\ngrowth."
+  },
+  {
+   "id": "HUN-2013-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "This decline has\noccurred mostly on account of two waves of cuts\nin regulated energy and other utility prices\nintroduced as of January and August"
+  },
+  {
+   "id": "MEX-2013-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2013-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "investment remained the key driver of the\nrecovery"
+  },
+  {
+   "id": "MNE-2013-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "sector",
+   "words": "largely driven by base effect in the\nfirst quarter and the surge of electricity exports in\nthe second quarter due to exceptional weather\nconditions and a boost in hydropower production"
+  },
+  {
+   "id": "MNE-2013-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2013-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "prices_energy",
+   "words": "pushed up by increases\nin energy prices and discretionary tax measures"
+  },
+  {
+   "id": "PRT-2013-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "TUR-2013-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "The renewed upturn in the\noutput cycle has been driven by three factors. The\nlargest contribution came from consumer spending"
+  },
+  {
+   "id": "URY-2013-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "se debe, principalmente, al aumento de los precios de los productos transables"
+  },
+  {
+   "id": "AUT-2014-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "prices_energy",
+   "words": "reflecting a mild\ndisinflationary impact from energy prices"
+  },
+  {
+   "id": "CHL-2014-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "hecho vinculado a la\ndepreciación de la moneda"
+  },
+  {
+   "id": "CZE-2014-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Investment and household consumption have been\nthe most important sources of growth this year"
+  },
+  {
+   "id": "FIN-2014-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MEX-2014-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2014-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "lower prices for food and imported\ncommodities contributed to the economy's drift\ninto deflation"
+  },
+  {
+   "id": "MNE-2014-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "reflecting a sharp decline of exports but also the\nadjournment of some key major investment projects"
+  },
+  {
+   "id": "PER-2014-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "sector",
+   "words": "obedece en gran medida a los retrocesos de la minería\nmetálica (-1,8%), la pesca (-5,2%) y la manufactura (-1,7%)"
+  },
+  {
+   "id": "SRB-2014-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Impacted by heavy floods in the spring"
+  },
+  {
+   "id": "SVN-2014-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2015-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2015-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "other",
+   "words": "El adverso contexto externo también incidió en"
+  },
+  {
+   "id": "CYP-2015-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "driven by stronger\nprivate demand"
+  },
+  {
+   "id": "MEX-2015-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "influida por la disminución de las tarifas de\nla telefonía móvil y los precios de los productos energéticos y de algunos bienes\nagropecuarios"
+  },
+  {
+   "id": "MNE-2015-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "with the gradual\nexpiration of low base effect from food prices"
+  },
+  {
+   "id": "PER-2015-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "se\nexplica básicamente por el notorio incremento de inventarios"
+  },
+  {
+   "id": "PER-2015-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2015-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "driven by domestic demand,\nespecially private consumption"
+  },
+  {
+   "id": "COL-2016-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "la parálisis causada por el paro del transporte de carga y las condiciones climáticas adversas que afectaron la producción agropecuaria hicieron que se agravara esta tendencia"
+  },
+  {
+   "id": "COL-2016-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "La depreciación nominal, el fenómeno de El Niño y el paro del transporte ejercieron una\npresión alcista sobre los precios"
+  },
+  {
+   "id": "CYP-2016-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "been primarily driven by domestic demand"
+  },
+  {
+   "id": "CYP-2016-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2016-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2016-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "due to the increase in indirect taxation"
+  },
+  {
+   "id": "MKD-2016-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Political uncertainties take their toll on growth"
+  },
+  {
+   "id": "NLD-2016-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "Private household\nconsumption also contributed positively to\neconomic growth"
+  },
+  {
+   "id": "PRT-2016-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SRB-2016-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "supported by base effects, low oil\nprices"
+  },
+  {
+   "id": "SVN-2016-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "Driven by rising exports and consumption"
+  },
+  {
+   "id": "CHL-2017-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "a causa de la debilidad de la demanda interna"
+  },
+  {
+   "id": "COL-2017-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "El factor que más influyó en este descenso fue el efecto rezagado de\nla política monetaria contractiva de 2016"
+  },
+  {
+   "id": "DOM-2017-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "sector",
+   "words": "En este comportamiento incidió una contracción del 8,7% del sector\nde la construcción"
+  },
+  {
+   "id": "HUN-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "on\nthe back of rising energy, food and service prices"
+  },
+  {
+   "id": "MKD-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "as recent increases in the prices of\nfood and fuels spilled over into other sectors"
+  },
+  {
+   "id": "MNE-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "mainly due\nto rising fuel prices"
+  },
+  {
+   "id": "ROU-2017-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "driven mainly by private consumption"
+  },
+  {
+   "id": "ROU-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SRB-2017-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2017-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "driven by exports, private\nconsumption and investment"
+  },
+  {
+   "id": "SWE-2017-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "following a surge in\nservices prices that began in April"
+  },
+  {
+   "id": "TUR-2017-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "supported by\nstronger exports"
+  },
+  {
+   "id": "URY-2017-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "impulsada\npor la caída en el precio de las frutas y las verduras (fundamentalmente en relación con los primeros\nmeses de 2016) y la estabilidad del tipo de cambio"
+  },
+  {
+   "id": "CHL-2018-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "impulsada por la mayor demanda producto del alza en la actividad económica"
+  },
+  {
+   "id": "DOM-2018-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2018-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "supported by pro-cyclical fiscal and\nmonetary policy"
+  },
+  {
+   "id": "HUN-2018-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "due to\nrising fuel and unprocessed food prices, as well as\nthe depreciation of the forint"
+  },
+  {
+   "id": "LTU-2018-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "The main drivers were\nprivate consumption and a robust increase in\ninvestment"
+  },
+  {
+   "id": "LTU-2018-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "as\nthe effect of last year's excise duty hikes and a\none-off increase in air passenger transport prices in\n2017 waned"
+  },
+  {
+   "id": "SRB-2018-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CHE-2019-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "strongly affected\nby a base-year effect, related to international sports\nevents in 2018"
+  },
+  {
+   "id": "DEU-2019-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2019-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2019-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2019-output",
+   "input": "output",
+   "moved": "stable",
+   "cause": "sector",
+   "words": "thanks to a domestic\nconstruction boom and a revival of the automotive\nindustry"
+  },
+  {
+   "id": "MEX-2019-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2019-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "as investment caught up after several\nquarters of weakness"
+  },
+  {
+   "id": "MKD-2019-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2019-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "Increases in indirect taxes in 2019 have pushed\ninflation up"
+  },
+  {
+   "id": "PRT-2019-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The\ndownturn reflects a significant decline in energy\nprices"
+  },
+  {
+   "id": "SVN-2019-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "on the back of weakening foreign\ndemand"
+  },
+  {
+   "id": "SWE-2019-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "mainly resulted from falling energy prices"
+  },
+  {
+   "id": "AUT-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "The COVID-19 pandemic and related containment\nmeasures hit Austria’s economy hard"
+  },
+  {
+   "id": "CHL-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "El cierre de fronteras, prolongadas cuarentenas y la suspensión\nde ciertas actividades económicas para controlar el avance de la enfermedad por\ncoronavirus (COVID-19) se han traducido en la caída de la demanda interna, un menor\nnivel de producción"
+  },
+  {
+   "id": "COL-2020-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "La fuerte contracción de la demanda como efecto de la pandemia, así como algunas políticas\npara enfrentarla, favorecieron la reducción de la inflación"
+  },
+  {
+   "id": "FIN-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The main hit came from the\ndecrease in private consumption"
+  },
+  {
+   "id": "HUN-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "COVID-19 interrupted a period of strong\neconomic growth in Hungary"
+  },
+  {
+   "id": "MNE-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "affected by a weakening of both external and domestic demand"
+  },
+  {
+   "id": "NLD-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "The COVID-19 pandemic derailed the Dutch\neconomy"
+  },
+  {
+   "id": "PER-2020-prices",
+   "input": "prices",
+   "moved": "stable",
+   "cause": "demand",
+   "words": "La\ndebilidad de la demanda agregada y la reducción de los costos laborales operaron a favor de la\ncontención del nivel de precios"
+  },
+  {
+   "id": "SRB-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "due to the COVID-19 pandemic and the related containment measures"
+  },
+  {
+   "id": "SVN-2020-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "pandemic",
+   "words": "negatively affected by the\nspread of the pandemic and efforts to control it"
+  },
+  {
+   "id": "URY-2020-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "Impulsada por el precio de los alimentos"
+  },
+  {
+   "id": "COL-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "policy",
+   "words": "los programas del Gobierno para enfrentar la pandemia y la estrategia de\nreactivación económica, fortalecida con la aprobación de la Ley de Inversión Social, contribuyeron al\nrepunte de la actividad económica"
+  },
+  {
+   "id": "COL-2021-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "with\ndomestic demand as the main driver"
+  },
+  {
+   "id": "MKD-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "other",
+   "words": "largely\nthe result of base effects"
+  },
+  {
+   "id": "MKD-2021-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "given rising\nglobal prices for energy and food"
+  },
+  {
+   "id": "MNE-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "pandemic",
+   "words": "the\nimprovement of the epidemiological situation and\nthe opening of borders, both in Montenegro and in\ntourism originating countries, contributed to a\nstrong rebound of the economy"
+  },
+  {
+   "id": "PER-2021-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "el\nmayor precio de los alimentos con alto contenido importado, los combustibles y la\ndepreciación del sol han impulsado un incremento de la inflación"
+  },
+  {
+   "id": "POL-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "mainly driven by declining household savings and upbeat\ninvestment growth"
+  },
+  {
+   "id": "ROU-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "with\ndomestic consumption and the Recovery and Resilience Facility supported investments as the main\ndrivers"
+  },
+  {
+   "id": "ROU-2021-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "largely on account of the sharp\nincrease in gas, energy, and oil prices"
+  },
+  {
+   "id": "SRB-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "was the result of strong\nincreases in private consumption and investment"
+  },
+  {
+   "id": "SVN-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "driven by consumption and investment"
+  },
+  {
+   "id": "SWE-2021-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "mainly driven by strong gains in private\nconsumption and investment"
+  },
+  {
+   "id": "URY-2021-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "other",
+   "words": "La moderación en los ajustes en las pautas salariales\nnegociadas, que incorporan menores expectativas de inflación a mediano plazo, contribuyó a que la\ninflación tenga una tendencia ligeramente decreciente"
+  },
+  {
+   "id": "CHE-2022-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "reflecting weakening external demand\nand rising inflationary pressures"
+  },
+  {
+   "id": "CHL-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "producto del exceso de\nliquidez que aún mantenían los hogares en el primer semestre, los aumentos de costos de la producción,\nel alza de precios de los combustibles y los alimentos como consecuencia de la guerra entre la Federación\nde Rusia y Ucrania, y el traspaso de la depreciación cambiaria a los precios de los bienes importados"
+  },
+  {
+   "id": "FIN-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "The persistence of energy price inflation since\nthe beginning of 2022 is feeding into prices of\nother goods and services"
+  },
+  {
+   "id": "GRC-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "mainly as a result of rising food and\nenergy prices"
+  },
+  {
+   "id": "PER-2022-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "another",
+   "words": "se explica\npor el impulso que implicó el reinicio de las actividades productivas en 2021 después\nde la profunda caída del PIB que tuvo lugar en 2020"
+  },
+  {
+   "id": "PER-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "reflecting high energy prices"
+  },
+  {
+   "id": "SRB-2022-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The impact of\nhigh inflation on real disposable income and\nthe slowdown in main trading partners in the\nEU are projected to gradually dampen growth"
+  },
+  {
+   "id": "SRB-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "initially driven by energy and food prices"
+  },
+  {
+   "id": "SVN-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2022-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2022-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "mainly driven by the substantial\nreduction in investment and exports, as well as by\nvery weak private consumption"
+  },
+  {
+   "id": "CHE-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The exchange rate against the euro continued to appreciate in the first half of 2023, which\nhelped to contain import-driven inflationary pressures"
+  },
+  {
+   "id": "CHL-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "como resultado de la política monetaria contractiva del banco central y\nel consecuente decaimiento de la demanda interna, menores niveles del tipo de cambio y la disminución\nde los precios de alimentos y productos energéticos"
+  },
+  {
+   "id": "CZE-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "driven by\nlower growth of energy and food prices"
+  },
+  {
+   "id": "DEU-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "mainly driven by the decline in\nwholesale energy prices and the introduction of energy measures"
+  },
+  {
+   "id": "DOM-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DOM-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "thanks\nto declining prices of energy, food and intensive manufacturing products"
+  },
+  {
+   "id": "MEX-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "thanks to a significant drop in energy prices"
+  },
+  {
+   "id": "NOR-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The key factor\nbehind the slowdown was the contraction of household consumption"
+  },
+  {
+   "id": "NOR-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "Gradually decelerating global commodity prices\nPriv. consumption\nGov. consumption\nsupported a moderation of inflation"
+  },
+  {
+   "id": "PER-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2023-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "amid subdued domestic and external demand"
+  },
+  {
+   "id": "PRT-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "helped by energy prices"
+  },
+  {
+   "id": "SRB-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "helped in particular by decreasing\npressure from food prices"
+  },
+  {
+   "id": "SVN-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "together with\nlower energy prices and base effects, is projected to bring down the headline inflation rate"
+  },
+  {
+   "id": "URY-2023-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "was mainly driven by the gradual pass-through of lower wholesale energy prices to consumers"
+  },
+  {
+   "id": "CHE-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "The exchange rate continued to appreciate\nduring the first half of 2024, which in the past quarters helped to contain import-driven\ninflationary pressures"
+  },
+  {
+   "id": "COL-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "se atribuye principalmente a la mejora en la oferta de alimentos procesados, los\nmenores ajustes en los precios de la electricidad y los combustibles, y la caída de costos internacionales"
+  },
+  {
+   "id": "DEU-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2024-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "Declining energy prices continued to slow down HICP inflation"
+  },
+  {
+   "id": "HUN-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "as the impact of earlier energy\nand food price increases and supply chain bottlenecks eased"
+  },
+  {
+   "id": "MKD-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MNE-2024-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "real exports contracted by 10.7% y-o-y,\nwhile import growth remained subdued (2.1% y-o-y), resulting in a negative contribution of net\nexports to GDP growth"
+  },
+  {
+   "id": "MNE-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NOR-2024-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "reflecting a deceleration across all main HICP components"
+  },
+  {
+   "id": "TUR-2024-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "other",
+   "words": "most of the decline was driven by large base effects"
+  },
+  {
+   "id": "CHE-2025-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "This drop in inflation was supported by low import prices as well\nas the Swiss currency’s recent appreciation"
+  },
+  {
+   "id": "COL-2025-output",
+   "input": "output",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "gracias al importante crecimiento de la demanda interna"
+  },
+  {
+   "id": "COL-2025-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2025-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "driven mainly by lower energy prices\nand, to a lesser extent, by moderating food prices"
+  },
+  {
+   "id": "FIN-2025-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "food\nand services prices pushed inflation higher"
+  },
+  {
+   "id": "MEX-2025-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "MKD-2025-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SRB-2025-output",
+   "input": "output",
+   "moved": "fall",
+   "cause": "other",
+   "words": "due to both\ndomestic and external factors"
+  },
+  {
+   "id": "SVN-2025-prices",
+   "input": "prices",
+   "moved": "rise",
+   "cause": "prices_energy",
+   "words": "This uptick is primarily due to higher food and services inflation and energy\ninflation"
+  },
+  {
+   "id": "TUR-2025-prices",
+   "input": "prices",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2008-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "prices_energy",
+   "words": "pronounced pick-up in inflation in 2008 has\nreduced real disposable incomes and weakened\nconsumer confidence"
+  },
+  {
+   "id": "FIN-2008-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2008-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2008-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2008-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "BEL-2009-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2009-self-employment",
+   "input": "self-employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2009-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2009-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2009-self-employment",
+   "input": "self-employment",
+   "moved": "fall",
+   "cause": "policy",
+   "words": "asymmetry between permanent employees and\nsemi-independent workers (who have lower or no\nCIG coverage) concentrates the risk of\nunemployment on the latter"
+  },
+  {
+   "id": "ROU-2009-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "The tightening of access to credit and the decline\nin export demand resulting from the worldwide\ncrisis caused the Romanian economy to plunge\ninto a severe recession"
+  },
+  {
+   "id": "HUN-2010-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "URY-2010-expected growth",
+   "input": "expected growth",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "el producto creció un 8,8% en\nel primer trimestre del año y un 10,4% en el segundo,\ny promedió un 9,6% de incremento respecto del primer\nsemestre de 2009, lo que elevó al alza las proyecciones\nde crecimiento de la economía para 2010"
+  },
+  {
+   "id": "CYP-2011-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2011-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2011-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2011-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "AUT-2012-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2012-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2012-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "LTU-2012-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "other",
+   "words": "persisting uncertainty started to weigh on\nthe sentiment of economic agents"
+  },
+  {
+   "id": "MNE-2012-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2012-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "as a result of the\ncombined effect of continued weakness of internal\ndemand and the adverse impact of the current\nglobal trade downturn"
+  },
+  {
+   "id": "POL-2012-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2012-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "reflecting\ndecreasing new domestic orders and the expected\neffect of the strong krona on Swedish exports"
+  },
+  {
+   "id": "AUT-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "BEL-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CZE-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "mainly driven by a positive assessment of export orders"
+  },
+  {
+   "id": "LTU-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2013-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2014-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2014-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2014-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ROU-2014-self-employment",
+   "input": "self-employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SRB-2014-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "other",
+   "words": "Floods have seriously undermined growth\nprospect in 2014"
+  },
+  {
+   "id": "COL-2015-self-employment",
+   "input": "self-employment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2015-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PER-2015-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2015-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "BEL-2016-expected growth",
+   "input": "expected growth",
+   "moved": "stable",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2017-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2018-vacancies",
+   "input": "vacancies",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2019-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "other",
+   "words": "business confidence has\nbeen deteriorating over the last seven quarters and\nmay have affected consumer sentiment"
+  },
+  {
+   "id": "MEX-2019-expected growth",
+   "input": "expected growth",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2019-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SWE-2019-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "BEL-2020-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "ITA-2020-protection",
+   "input": "protection",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "COL-2021-self-employment",
+   "input": "self-employment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "CYP-2021-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "SVN-2022-sentiment",
+   "input": "sentiment",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "FIN-2023-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2024-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "demand",
+   "words": "the labour market deteriorated slightly as economic output\nstagnated"
+  },
+  {
+   "id": "GRC-2024-vacancies",
+   "input": "vacancies",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "NLD-2024-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "POL-2024-expected growth",
+   "input": "expected growth",
+   "moved": "rise",
+   "cause": "demand",
+   "words": "Private consumption is set to be the main growth driver"
+  },
+  {
+   "id": "POL-2024-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "DEU-2025-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "GRC-2025-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "HUN-2025-vacancies",
+   "input": "vacancies",
+   "moved": "fall",
+   "cause": "none",
+   "words": ""
+  },
+  {
+   "id": "PRT-2025-sentiment",
+   "input": "sentiment",
+   "moved": "rise",
+   "cause": "none",
+   "words": ""
+  }
+ ]
+}
