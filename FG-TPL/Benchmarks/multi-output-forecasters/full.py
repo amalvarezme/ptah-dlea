@@ -1,9 +1,9 @@
-"""The forecaster of the text with all 18 series: every reading of the text again, and its relations beside those of PSANH, SARIMA, LSTNet and ridge.
+"""The forecaster of the text with all 26 series: every reading of the text again, and its relations beside those of PSANH, SARIMA, LSTNet and ridge.
 Rules in the task log (L144, L147, L148).
 
 PYTHONPATH=../../../src python full.py     reads stored parts only; writes full.json and full_psanh.json
 
-The definitions are those of quarters_read.py, triad.py and robust_read.py; what changes is that there are thirteen inputs, that an economy without
+The definitions are those of quarters_read.py, triad.py and robust_read.py; what changes is that there are nineteen inputs, that an economy without
 flows has no reasons from them, and that the reports were read three times: for six inputs (observed.py), for another five and for GDP growth and
 inflation (asked.py).  The documented shares are over the thirteen, with those of the eleven labor inputs beside them."""
 import json
@@ -34,7 +34,7 @@ FIRST = [int(np.flatnonzero(OWNER == j)[0]) for j in range(len(NAMES))]
 READ = np.array([n not in wd.UNREAD for n in NAMES])  # the inputs that reports were read for
 NOT_READ = [n for n in NAMES if n in wd.UNREAD]
 SIX = len(cm.GROUPS)  # those of observed.py, first in the layout
-LABOR = np.array([n not in ("output", "prices") for n in NAMES])
+LABOR = np.array([n not in ("output", "prices", *wd.FURTHER.values()) for n in NAMES])  # the eleven inputs of the first version
 
 
 def moves(d, idx):

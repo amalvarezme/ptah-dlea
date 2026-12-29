@@ -2,6 +2,7 @@
 
 wide.py run ARM [ARM ...]    B, D or E1 of inputs.py; one file for each year and member in the cache.  PYTHONPATH=../../../src
 wide.py rest                 arm D, the other quarters of every year and the last-year part by quarter in 54 cases
+wide.py whole ARM [ARM ...]   every quarter of every year of some arms, as the relations of full.py need them
 wide.py first                transformer of arm D, third quarters, first draw of past origins; HIDE=0 PARTS=multi-output-unhidden trains it with no series hidden
 wide.py last [ARM ...]       fourth-quarter origins by the model of the next year, as in psanh.py
 wide.py export SISTER        parts by group stored for PSANH, read only
@@ -28,13 +29,16 @@ import quarters as qu
 import robust as rb
 import shapley as sh
 
-STORE, OLD, NEW = cm.CACHE / os.environ.get("PARTS", "multi-output-equal"), cm.CACHE / "multi-output-wide", ("adult", "composition", "output", "prices", "job loss", "job finding", "inactivity")
+STORE, OLD, NEW = cm.CACHE / os.environ.get("PARTS", "multi-output-equal"), cm.CACHE / "multi-output-wide", ("adult", "composition", "output", "prices", "expected growth", "sentiment", "vacancies", "protection", "union density", "self-employment", "job loss", "job finding", "inactivity")
 FLOWS = {"p_EU": "job loss", "p_EI": "job loss", "p_UE": "job finding", "p_IE": "job finding", "p_UI": "inactivity", "p_IU": "inactivity"}
 INPUT = {c: g for g, v in cm.GROUPS.items() for c in v} | {"une25": "adult", "share_adv": "composition", "share_int": "composition", "share_bas": "composition", "gdp": "output", "cpi": "prices"} | FLOWS
+FURTHER = {"growth_ahead": "expected growth", "sentiment": "sentiment", "vacancies": "vacancies", "protection": "protection", "union": "union density", "self_employed": "self-employment"}
+INPUT |= FURTHER
 UNION = {"total": "own unemployment history", "youth": "youth and prime-age unemployment", "adult": "youth and prime-age unemployment", "participation": "participation and employment", "employment": "participation and employment",
          "long_term": "long-term unemployment share", "composition": "education composition", "education": "unemployment by education", "job loss": "labour-market flows", "job finding": "labour-market flows", "inactivity": "labour-market flows", "output": "output and prices", "prices": "output and prices"}
-ANSWERS = tuple(f for f in ("observed.json", "asked.json", "asked_growth.json") if (Path(__file__).resolve().parent / f).exists())  # what the reports say, one file for each set of questions
-UNREAD = () if "asked_growth.json" in ANSWERS else ("output", "prices")  # inputs that no report was read for: neither mentioned nor left out by a report
+UNION |= {"expected growth": UNION["output"], "sentiment": UNION["output"], "vacancies": UNION["job finding"], **{n: UNION["composition"] for n in ("protection", "union density", "self-employment")}}  # L347: eight groups
+ANSWERS = tuple(f for f in ("observed.json", "asked.json", "asked_growth.json", "asked_outlook.json") if (Path(__file__).resolve().parent / f).exists())  # what the reports say, one file for each set of questions
+UNREAD = (() if "asked_growth.json" in ANSWERS else ("output", "prices")) + (() if "asked_outlook.json" in ANSWERS else tuple(FURTHER.values()))  # inputs that no report was read for: neither mentioned nor left out by a report
 
 
 def answers():
@@ -101,13 +105,35 @@ def parts(f, d, i, source, owner, unions, size=512, pieces=PIECES):
 def split(d, idx, n_flows, known=None):
     """Cases with and without flows, each with the data and the past origins that it may use; without 16 `known` origins with flows, none is used."""
     if not n_flows:
-        return [(d, idx, np.ones(len(d["end"]), bool))]
+        return lacking(d, idx, np.ones(len(d["end"]), bool))
     has = np.isfinite(d["x"][:, :, -n_flows:]).any((1, 2))
     if known is not None and has[known].sum() < sh.BACKGROUND:
         has = np.zeros(len(has), bool)
     bare = d | {"x": np.where(np.arange(d["x"].shape[2]) < d["x"].shape[2] - n_flows, d["x"], np.nan)}
-    bare["atoms"] = qu.atoms(bare["x"])
-    return [(q, i, pool) for q, i, pool in ((d, idx[has[idx]], has), (bare, idx[~has[idx]], np.ones(len(has), bool))) if len(i)]
+    bare |= {"atoms": qu.atoms(bare["x"]), "erased": frozenset(FLOWS.values())}
+    return [r for q, i, pool in ((d, idx[has[idx]], has), (bare, idx[~has[idx]], np.ones(len(has), bool))) if len(i) for r in lacking(q, i, pool)]
+
+
+def lacking(d, idx, pool):
+    """The cases by which of the further series they lack in the whole window; those series are erased from the past origins too (L347)."""
+    channels = [*cm.CHANNELS, *ip.ARMS["D"]]
+    if d["x"].shape[2] != len(channels):
+        return [(d, idx, pool)]
+    at = np.array([channels.index(c) for c in FURTHER])
+    none, out = ~np.isfinite(d["x"][idx][:, :, at]).any(1), []
+    for row in np.unique(none, axis=0):
+        q, mine = d, idx[(none == row).all(1)]
+        if row.any():
+            q = d | {"x": np.where(np.isin(np.arange(len(channels)), at[row]), np.nan, d["x"])}
+            q |= {"atoms": qu.atoms(q["x"]), "erased": d.get("erased", frozenset()) | {n for n, r in zip(FURTHER.values(), row) if r}}
+        out.append((q, mine, pool))
+    return out
+
+
+def in_play(unions, names, data):
+    """The groups without the inputs that `split` erased from this data: null players, whose part is zero."""
+    kept = [[k for k in u if names[k] not in data.get("erased", ())] for u in unions]
+    return [u for u in kept if u]
 
 
 def sources(d, year, quarter, idx, pool, kinds):
@@ -154,9 +180,9 @@ def explain(d, year, quarters, idx, plan, f, path, kinds, size, pieces=PIECES):
     out["flows"] = np.zeros(len(idx), bool)
     for q in quarters:
         for data, cases, pool in split(d, idx[d["end"][idx] % 4 == q], n_flows, rb.past(d, year, q)):
-            played = [u for u in unions if data is d or names[u[0]] not in FLOWS.values()]  # erased flows are null players: their part is zero
+            played = in_play(unions, names, data)
             fill = sources(data, year, q, cases, pool, kinds)[1]
-            out["flows"][[at[i] for i in cases]] = n_flows > 0 and data is d
+            out["flows"][[at[i] for i in cases]] = n_flows > 0 and "job loss" not in data.get("erased", ())
             for k, v in paths(path, cases, fill, data, pieces).items():
                 out[k][[at[i] for i in cases]] = v
             for k, source in fill.items():
@@ -359,7 +385,7 @@ def read():
         f = np.load(ip.FORECASTS / f"{a}.npz")
         full = (arms[a]["trees"]["forecast"] + arms[a]["timexer"]["forecast"]) / 2
         there = np.isfinite((f["trees"] + f["timexer"])[idx]).all(1)
-        res = {"largest distance to the stored forecasts": float(np.abs(full - (f["trees"] + f["timexer"])[idx] / 2)[there].max()), "largest residual of the sum": float(np.abs(v.sum((1, 2)) + (arms[a]["trees"]["base"] + arms[a]["timexer"]["base"]) / 2 - full).max())}
+        res = {"largest distance to the stored forecasts": float(np.abs(full - (f["trees"] + f["timexer"])[idx] / 2)[there].max()), "cases away from the stored forecasts": int((np.abs(full - (f["trees"] + f["timexer"])[idx] / 2) > 1e-5).any(1).sum()), "largest residual of the sum": float(np.abs(v.sum((1, 2)) + (arms[a]["trees"]["base"] + arms[a]["timexer"]["base"]) / 2 - full).max())}
         ll, size = v[:, :, last, h], np.abs(v[:, :, last, h])
         res["by input"] = {n: {"weight": float(share(v, [k]).mean()), "weight where it exists": float(share(v, [k])[v[:, k, :, h].any(1)].mean()), "last year, share confirmed": float(sure[:, k, last, h][ll[:, k] != 0].mean()), "last year, share stable": float(kept[:, k, last, h][ll[:, k] != 0].mean()),
                                "level, share confirmed": float(sure[:, k, 0, h][v[:, k, 0, h] != 0].mean()), "level, share stable": float(kept[:, k, 0, h][v[:, k, 0, h] != 0].mean())} for k, n in enumerate(names[a])}
@@ -432,6 +458,10 @@ if __name__ == "__main__":
     elif sys.argv[1] == "nets":  # fits the networks of some arms and leaves them under NETS, for a machine that only evaluates them
         jobs = chosen([(a, y, m) for a in sys.argv[2:] for m in list(MEMBERS)[1:] for y in qu.YEARS], lambda j: (j[2], j[1]))
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(lambda *j: len(forecaster(*j)))(*j) for j in jobs)
+    elif sys.argv[1] == "whole":  # every quarter of every year of some arms: what the relations of full.py need
+        STORE.mkdir(exist_ok=True)
+        jobs = chosen([(a, y, m, third) for a in sys.argv[2:] for third in (True, False) for m in MEMBERS for y in [*qu.YEARS][::-1]], lambda j: (j[2], j[1]))
+        Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
     elif sys.argv[1] == "rest":  # what the text needs of arm D beyond `run`: the other quarters of every year and the dates of 54 cases
         jobs = [(run, ("D", y, m, False)) for m in MEMBERS for y in [*qu.YEARS][::-1]] + [(dates, (y, m)) for m in MEMBERS for y in qu.YEARS]
         jobs = chosen(jobs, lambda j: (j[1][2], j[1][1]) if j[0] is run else (j[1][1], j[1][0]))
@@ -441,7 +471,8 @@ if __name__ == "__main__":
         jobs = chosen([("D", y, m, True, True) for m in list(MEMBERS)[1:] for y in [*qu.YEARS][::-1]], lambda j: (j[2], j[1]))
         Parallel(int(os.environ.get("JOBS", 18)))(delayed(run)(*j) for j in jobs)
     elif sys.argv[1] == "last":
-        years = {"A": range(2023, 2026), "B": range(2023, 2026), "D": range(2012, 2026)}
+        years = {"A": range(2023, 2026), "B": range(2023, 2026), "P": range(2012, 2026), "D": range(2012, 2026), "Q": range(2023, 2026)}
+        STORE.mkdir(exist_ok=True)
         jobs = [(a, y, m) for a in sys.argv[2:] or years for y in years[a] for m in MEMBERS]
         got = dict(zip(jobs, Parallel(int(os.environ.get("JOBS", 18)))(delayed(last_quarter)(*j) for j in jobs)))
         for a in sys.argv[2:] or years:

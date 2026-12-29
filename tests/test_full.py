@@ -25,7 +25,8 @@ def slopes(fu, side, members=("trees", "timexer")):
 def test_the_first_series_gives_the_movement_of_each_input(fu):
     channels = [*fu.cm.CHANNELS, *fu.ip.ARMS["D"]]
     assert dict(zip(fu.NAMES, (channels[k] for k in fu.FIRST))) == {"total": "une15", "youth": "une1524", "education": "une_bas", "participation": "part15", "employment": "emp15", "long_term": "ltu12", "adult": "une25",
-                                                                   "composition": "share_adv", "output": "gdp", "prices": "cpi", "job loss": "p_EU", "job finding": "p_UE", "inactivity": "p_UI"}
+                                                                   "composition": "share_adv", "output": "gdp", "prices": "cpi", "expected growth": "growth_ahead", "sentiment": "sentiment",
+                                                                   "vacancies": "vacancies", "protection": "protection", "union density": "union", "self-employment": "self_employed", "job loss": "p_EU", "job finding": "p_UE", "inactivity": "p_UI"}
 
 
 def test_a_relation_is_firm_only_if_every_reading_keeps_it(fu):

@@ -58,7 +58,7 @@ def test_a_run_with_values_that_are_not_finite_stops_and_stores_nothing(tmp_path
 def test_the_trial_explains_every_economy_of_the_quarter_from_known_origins():
     d = dt.data()
     names, _, cases = dt.plan(d)
-    assert len(cases) == 28 and len(names) == 13
+    assert len(cases) == 28 and len(names) == 19
     for q, first, _ in cases.values():
         assert len(first) == 16 and d["end"][first].max() <= 4 * dt.YEAR - 2
 

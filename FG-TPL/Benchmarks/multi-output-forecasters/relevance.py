@@ -54,7 +54,7 @@ def run(year, k):
                 path[pos] = p[24]
     old = np.load(wd.STORE / f"D-{year}-net{k}-third.npz")
     gap = np.abs(np.stack([path[:, :, p].sum(2) for p in wd.PIECES], 2) - old["path"]).max()
-    assert np.array_equal(old["idx"], idx) and gap < 1e-4  # the stored path may come from a GPU, in single precision
+    assert np.array_equal(old["idx"], idx) and gap < 1e-3  # the stored path may come from a GPU, in single precision; the path of another seed differs by 0.6 or more
     STORE.mkdir(parents=True, exist_ok=True)
     np.savez(file, idx=idx, lrp=out, gap=gap)
     print(file.name, flush=True)

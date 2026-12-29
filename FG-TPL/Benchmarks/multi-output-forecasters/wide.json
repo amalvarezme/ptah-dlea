@@ -5,45 +5,45 @@
    "one quarter": {
     "mae": {
      "Trees and transformer": 0.310337484799773,
-     "PSANH": 0.30560092200283584,
+     "PSANH": 0.3030474328870268,
      "Persistence": 0.4486339285714286,
      "Seasonal naive": 0.5425535714285714,
      "SARIMA": 0.3282200617283951,
      "Local linear": 0.48891373536305444,
-     "Pooled ridge": 0.3964396577341507,
-     "Gradient boosting": 0.34623805145636105,
-     "Pooled LSTNet": 0.41168178633355657
+     "Pooled ridge": 0.3954881966314452,
+     "Gradient boosting": 0.34334422108972273,
+     "Pooled LSTNet": 0.3968880454895421
     },
     "cells": 324,
-    "friedman": 3.510856707745718e-12,
+    "friedman": 1.2385260410488814e-11,
     "mean rank": {
-     "Trees and transformer": 3.1785714285714284,
+     "Trees and transformer": 3.25,
      "PSANH": 2.9285714285714284,
-     "Persistence": 6.428571428571429,
-     "Seasonal naive": 6.928571428571429,
-     "SARIMA": 3.75,
-     "Local linear": 6.785714285714286,
-     "Pooled ridge": 5.0,
-     "Gradient boosting": 4.357142857142857,
-     "Pooled LSTNet": 5.642857142857143
+     "Persistence": 6.392857142857143,
+     "Seasonal naive": 6.892857142857143,
+     "SARIMA": 3.642857142857143,
+     "Local linear": 6.714285714285714,
+     "Pooled ridge": 5.285714285714286,
+     "Gradient boosting": 4.464285714285714,
+     "Pooled LSTNet": 5.428571428571429
     },
     "against Trees and transformer": {
      "PSANH": {
       "cells": 336,
-      "difference": 0.004736562796937221,
+      "difference": 0.007290051912746259,
       "economies resampled": [
-       -0.017852015707185205,
-       0.02894062228428398
+       -0.014203705176061612,
+       0.030784929075630033
       ],
       "quarters resampled": [
-       -0.018320940710755164,
-       0.029371700365470453
+       -0.017891233363997935,
+       0.03201479106660798
       ],
       "lower in": 13,
-      "wilcoxon": 0.831373319029808,
-      "t": 0.6995311061111842,
-      "wilcoxon holm": 0.831373319029808,
-      "t holm": 0.6995311061111842
+      "wilcoxon": 0.7281656339764595,
+      "t": 0.5372632428645188,
+      "wilcoxon holm": 0.7281656339764595,
+      "t holm": 0.5372632428645188
      },
      "Persistence": {
       "cells": 336,
@@ -115,99 +115,99 @@
      },
      "Pooled ridge": {
       "cells": 336,
-      "difference": -0.08610217293437766,
+      "difference": -0.0851507118316722,
       "economies resampled": [
-       -0.15025874342905834,
-       -0.03244405877511487
+       -0.1444871814405764,
+       -0.0337660715381447
       ],
       "quarters resampled": [
-       -0.1456996541907317,
-       -0.035944649647310034
+       -0.14364543588065987,
+       -0.03485414267190668
       ],
       "lower in": 21,
-      "wilcoxon": 0.002901986241340637,
-      "t": 0.007767440521962464,
-      "wilcoxon holm": 0.011607944965362549,
-      "t holm": 0.023302321565887393
+      "wilcoxon": 0.001416526734828949,
+      "t": 0.005485606669701576,
+      "wilcoxon holm": 0.005860663950443268,
+      "t holm": 0.02742803334850788
      },
      "Gradient boosting": {
       "cells": 336,
-      "difference": -0.035900566656588015,
+      "difference": -0.03300673628994969,
       "economies resampled": [
-       -0.05788361753342107,
-       -0.013111382678727199
+       -0.05746026978665289,
+       -0.00825958832291196
       ],
       "quarters resampled": [
-       -0.05594088818213713,
-       -0.0174000100364444
+       -0.0619838806686957,
+       -0.008114023388886489
       ],
-      "lower in": 18,
-      "wilcoxon": 0.01025690883398056,
-      "t": 0.005428225449919924,
-      "wilcoxon holm": 0.03077072650194168,
-      "t holm": 0.021712901799679697
+      "lower in": 16,
+      "wilcoxon": 0.033681392669677734,
+      "t": 0.014873990585300728,
+      "wilcoxon holm": 0.1010441780090332,
+      "t holm": 0.044621971755902184
      },
      "Pooled LSTNet": {
       "cells": 336,
-      "difference": -0.10134430153378353,
+      "difference": -0.08655056068976902,
       "economies resampled": [
-       -0.16739712810508442,
-       -0.043862056765708986
+       -0.1507614379930483,
+       -0.033574601254886434
       ],
       "quarters resampled": [
-       -0.16425796240411744,
-       -0.04769842541555436
+       -0.15339077613558474,
+       -0.03074708243638792
       ],
-      "lower in": 22,
-      "wilcoxon": 0.0004729032516479492,
-      "t": 0.002927849853985179,
-      "wilcoxon holm": 0.002364516258239746,
-      "t holm": 0.014639249269925896
+      "lower in": 21,
+      "wilcoxon": 0.0011721327900886536,
+      "t": 0.00694850964458885,
+      "wilcoxon holm": 0.005860663950443268,
+      "t holm": 0.0277940385783554
      }
     }
    },
    "path": {
     "mae": {
      "Trees and transformer": 0.40917425888308595,
-     "PSANH": 0.4212655949130155,
+     "PSANH": 0.41640058891089377,
      "Persistence": 0.5314246031746033,
      "Seasonal naive": 0.5309325396825397,
      "SARIMA": 0.4490057291666666,
      "Local linear": 1.1177637876870758,
-     "Pooled ridge": 0.5287021229789695,
-     "Gradient boosting": 0.5897404768681388,
-     "Pooled LSTNet": 0.5094696532635029
+     "Pooled ridge": 0.5348266192809188,
+     "Gradient boosting": 0.5182064681658596,
+     "Pooled LSTNet": 0.5107499929026652
     },
     "cells": 240,
-    "friedman": 2.5459944112424284e-09,
+    "friedman": 1.1940616159004005e-08,
     "mean rank": {
-     "Trees and transformer": 3.2857142857142856,
-     "PSANH": 3.357142857142857,
-     "Persistence": 5.214285714285714,
-     "Seasonal naive": 4.714285714285714,
-     "SARIMA": 3.9642857142857144,
-     "Local linear": 7.535714285714286,
-     "Pooled ridge": 5.321428571428571,
-     "Gradient boosting": 6.25,
-     "Pooled LSTNet": 5.357142857142857
+     "Trees and transformer": 3.5714285714285716,
+     "PSANH": 3.2857142857142856,
+     "Persistence": 5.25,
+     "Seasonal naive": 4.821428571428571,
+     "SARIMA": 4.107142857142857,
+     "Local linear": 7.785714285714286,
+     "Pooled ridge": 5.535714285714286,
+     "Gradient boosting": 5.25,
+     "Pooled LSTNet": 5.392857142857143
     },
     "against Trees and transformer": {
      "PSANH": {
       "cells": 252,
-      "difference": -0.01209133602992958,
+      "difference": -0.0072263300278078355,
       "economies resampled": [
-       -0.053030091461297446,
-       0.028673846461440822
+       -0.046401630744383866,
+       0.032312022710435824
       ],
       "quarters resampled": [
-       -0.0351218010020598,
-       0.009317356552754704
+       -0.031825501300406615,
+       0.013980040334401877
       ],
       "lower in": 14,
-      "wilcoxon": 0.5369088649749756,
-      "t": 0.5715105818915899,
-      "wilcoxon holm": 0.5369088649749756,
-      "t holm": 0.5715105818915899
+      "wilcoxon": 0.7621389999985695,
+      "t": 0.7277753162441373,
+      "wilcoxon holm": 0.7621389999985695,
+      "t holm": 0.7277753162441373
      },
      "Persistence": {
       "cells": 252,
@@ -224,7 +224,7 @@
       "wilcoxon": 0.003738619387149811,
       "t": 0.0014947706449830393,
       "wilcoxon holm": 0.014954477548599243,
-      "t holm": 0.007473853224915197
+      "t holm": 0.006852199907788993
      },
      "Seasonal naive": {
       "cells": 252,
@@ -279,54 +279,54 @@
      },
      "Pooled ridge": {
       "cells": 252,
-      "difference": -0.11952786409588352,
+      "difference": -0.12565236039783276,
       "economies resampled": [
-       -0.18834462071098435,
-       -0.05810806623106671
+       -0.19307581949850472,
+       -0.06482623463287378
       ],
       "quarters resampled": [
-       -0.16054435406514353,
-       -0.08113925541147013
+       -0.17406185932630303,
+       -0.07965845983660545
       ],
-      "lower in": 20,
-      "wilcoxon": 0.0005255788564682007,
-      "t": 0.0012111250599014167,
-      "wilcoxon holm": 0.003153473138809204,
-      "t holm": 0.0072667503594085
+      "lower in": 19,
+      "wilcoxon": 0.0010645166039466858,
+      "t": 0.0006631687467704452,
+      "wilcoxon holm": 0.006387099623680115,
+      "t holm": 0.003979012480622671
      },
      "Gradient boosting": {
       "cells": 252,
-      "difference": -0.18056621798505293,
+      "difference": -0.10903220928277368,
       "economies resampled": [
-       -0.2511732778858774,
-       -0.10927435886111703
+       -0.16492469155617365,
+       -0.04836374938284173
       ],
       "quarters resampled": [
-       -0.25406471454560525,
-       -0.1124884690265638
+       -0.17275256394829341,
+       -0.050077759251138866
       ],
-      "lower in": 24,
-      "wilcoxon": 5.529820919036865e-05,
-      "t": 5.3972376524295084e-05,
-      "wilcoxon holm": 0.00038708746433258057,
-      "t holm": 0.0003778066356700656
+      "lower in": 21,
+      "wilcoxon": 0.0015547871589660645,
+      "t": 0.0013704399815577986,
+      "wilcoxon holm": 0.007773935794830322,
+      "t holm": 0.006852199907788993
      },
      "Pooled LSTNet": {
       "cells": 252,
-      "difference": -0.10029539438041694,
+      "difference": -0.10157573401957924,
       "economies resampled": [
-       -0.15390200163925058,
-       -0.042745001838290456
+       -0.14930446533031552,
+       -0.05336771215173312
       ],
       "quarters resampled": [
-       -0.15482055908306772,
-       -0.051055327840092764
+       -0.15995307311639176,
+       -0.04987113257719411
       ],
-      "lower in": 22,
-      "wilcoxon": 0.0017047896981239319,
-      "t": 0.001577894179260167,
-      "wilcoxon holm": 0.00852394849061966,
-      "t holm": 0.007473853224915197
+      "lower in": 21,
+      "wilcoxon": 0.0004249662160873413,
+      "t": 0.0003831414766737488,
+      "wilcoxon holm": 0.002974763512611389,
+      "t holm": 0.0026819903367162417
      }
     }
    }
@@ -334,608 +334,723 @@
   "D": {
    "one quarter": {
     "mae": {
-     "Trees and transformer": 0.3022294123018514,
-     "PSANH": 0.30560092200283584,
+     "Trees and transformer": 0.299217042907837,
+     "PSANH": 0.3030474328870268,
      "Persistence": 0.4486339285714286,
      "Seasonal naive": 0.5425535714285714,
      "SARIMA": 0.3282200617283951,
      "Local linear": 0.48891373536305444,
-     "Pooled ridge": 0.3964396577341507,
-     "Gradient boosting": 0.34623805145636105,
-     "Pooled LSTNet": 0.41168178633355657
+     "Pooled ridge": 0.3954881966314452,
+     "Gradient boosting": 0.34334422108972273,
+     "Pooled LSTNet": 0.3968880454895421
     },
     "cells": 324,
-    "friedman": 1.0813540059104216e-13,
+    "friedman": 1.7060389337942574e-12,
     "mean rank": {
-     "Trees and transformer": 2.5357142857142856,
-     "PSANH": 3.142857142857143,
-     "Persistence": 6.428571428571429,
-     "Seasonal naive": 6.928571428571429,
-     "SARIMA": 3.8214285714285716,
-     "Local linear": 6.892857142857143,
-     "Pooled ridge": 5.071428571428571,
-     "Gradient boosting": 4.5,
-     "Pooled LSTNet": 5.678571428571429
+     "Trees and transformer": 2.75,
+     "PSANH": 3.0714285714285716,
+     "Persistence": 6.392857142857143,
+     "Seasonal naive": 6.892857142857143,
+     "SARIMA": 3.7142857142857144,
+     "Local linear": 6.714285714285714,
+     "Pooled ridge": 5.357142857142857,
+     "Gradient boosting": 4.642857142857143,
+     "Pooled LSTNet": 5.464285714285714
     },
     "against Trees and transformer": {
      "PSANH": {
       "cells": 336,
-      "difference": -0.003371509700984371,
+      "difference": -0.003830389979189753,
       "economies resampled": [
-       -0.02447749403576813,
-       0.018824803051748513
+       -0.024603130404367193,
+       0.01650461216780229
       ],
       "quarters resampled": [
-       -0.01805843532347959,
-       0.01097900912980675
+       -0.021104349627397028,
+       0.01149989473321805
       ],
-      "lower in": 18,
-      "wilcoxon": 0.551873967051506,
-      "t": 0.7737704546225553,
-      "wilcoxon holm": 0.551873967051506,
-      "t holm": 0.7737704546225553
+      "lower in": 16,
+      "wilcoxon": 0.6295278295874596,
+      "t": 0.7218724869219059,
+      "wilcoxon holm": 0.6295278295874596,
+      "t holm": 0.7218724869219059
      },
      "Persistence": {
       "cells": 336,
-      "difference": -0.14640451626957715,
+      "difference": -0.14941688566359157,
       "economies resampled": [
-       -0.22362189376795866,
-       -0.08062446018666616
+       -0.22776221191431545,
+       -0.08196436370775416
       ],
       "quarters resampled": [
-       -0.20181917669531801,
-       -0.09429598673405955
+       -0.20935559643865329,
+       -0.09376005093041606
       ],
       "lower in": 23,
-      "wilcoxon": 2.380460500717163e-05,
-      "t": 0.00033718037166023657,
-      "wilcoxon holm": 0.00014282763004302979,
-      "t holm": 0.0020230822299614195
+      "wilcoxon": 4.2110681533813477e-05,
+      "t": 0.0004197800955235257,
+      "wilcoxon holm": 0.00025266408920288086,
+      "t holm": 0.0020989004776176285
      },
      "Seasonal naive": {
       "cells": 336,
-      "difference": -0.24032415912672,
+      "difference": -0.2433365285207344,
       "economies resampled": [
-       -0.3353116202673466,
-       -0.16002580880308562
+       -0.3407777892593639,
+       -0.16293022403325905
       ],
       "quarters resampled": [
-       -0.2763019389422883,
-       -0.20682614087733278
+       -0.27813351970415556,
+       -0.20963946182863089
       ],
       "lower in": 26,
-      "wilcoxon": 1.4156103134155273e-07,
-      "t": 1.5244896751307646e-05,
-      "wilcoxon holm": 9.909272193908691e-07,
-      "t holm": 0.00010671427725915352
+      "wilcoxon": 2.4586915969848633e-07,
+      "t": 1.710732252421645e-05,
+      "wilcoxon holm": 1.9669532775878906e-06,
+      "t holm": 0.00011975125766951516
      },
      "SARIMA": {
       "cells": 324,
-      "difference": -0.028728728485884376,
+      "difference": -0.030515649334056007,
       "economies resampled": [
-       -0.06342791565720937,
-       0.0025772173986503485
+       -0.067572447472863,
+       0.0005784847682250559
       ],
       "quarters resampled": [
-       -0.05215862281880116,
-       -0.010012530679670274
+       -0.05481166233812563,
+       -0.008661271373674614
       ],
       "lower in": 19,
-      "wilcoxon": 0.06981273740530014,
-      "t": 0.09520679795150554,
-      "wilcoxon holm": 0.13962547481060028,
-      "t holm": 0.19041359590301107
+      "wilcoxon": 0.07741569727659225,
+      "t": 0.0961714204101951,
+      "wilcoxon holm": 0.1548313945531845,
+      "t holm": 0.1923428408203902
      },
      "Local linear": {
       "cells": 336,
-      "difference": -0.18668432306120303,
+      "difference": -0.18969669245521745,
       "economies resampled": [
-       -0.2528625497081724,
-       -0.1278142070982907
+       -0.2568694977602653,
+       -0.12779902893925185
       ],
       "quarters resampled": [
-       -0.30014786100617297,
-       -0.09800722496664746
+       -0.2996215705208535,
+       -0.10142141292596334
       ],
-      "lower in": 26,
-      "wilcoxon": 1.043081283569336e-07,
-      "t": 3.229836705214019e-06,
-      "wilcoxon holm": 8.344650268554688e-07,
-      "t holm": 2.5838693641712152e-05
+      "lower in": 24,
+      "wilcoxon": 6.556510925292969e-07,
+      "t": 3.870785289092891e-06,
+      "wilcoxon holm": 4.589557647705078e-06,
+      "t holm": 3.096628231274313e-05
      },
      "Pooled ridge": {
       "cells": 336,
-      "difference": -0.09421024543229924,
+      "difference": -0.09627115372360821,
       "economies resampled": [
-       -0.15170888992550735,
-       -0.04518279919581803
+       -0.1537334774280629,
+       -0.046814707314200545
       ],
       "quarters resampled": [
-       -0.1547423862872741,
-       -0.044757974290261376
+       -0.16334495026132398,
+       -0.03945482756795815
       ],
       "lower in": 23,
-      "wilcoxon": 0.00021760910749435425,
-      "t": 0.001992785903309484,
-      "wilcoxon holm": 0.000870436429977417,
-      "t holm": 0.005978357709928452
+      "wilcoxon": 0.000244140625,
+      "t": 0.001531410001518654,
+      "wilcoxon holm": 0.001220703125,
+      "t holm": 0.006125640006074616
      },
      "Gradient boosting": {
       "cells": 336,
-      "difference": -0.04400863915450961,
+      "difference": -0.044127178181885704,
       "economies resampled": [
-       -0.06570116118891337,
-       -0.021714094658378688
+       -0.06572047688360973,
+       -0.02368943876879254
       ],
       "quarters resampled": [
-       -0.07061849238933977,
-       -0.019411156711658804
+       -0.07965235336473035,
+       -0.01089894445384934
       ],
       "lower in": 22,
-      "wilcoxon": 0.0010645166039466858,
-      "t": 0.0008452435226194874,
-      "wilcoxon holm": 0.0031935498118400574,
-      "t holm": 0.0038376740136008593
+      "wilcoxon": 0.0005255788564682007,
+      "t": 0.00034188738434482455,
+      "wilcoxon holm": 0.0021023154258728027,
+      "t holm": 0.0020513243060689473
      },
      "Pooled LSTNet": {
       "cells": 336,
-      "difference": -0.1094523740317051,
+      "difference": -0.09767100258170502,
       "economies resampled": [
-       -0.16895047546553754,
-       -0.05770882633234991
+       -0.1588409800794624,
+       -0.04425614513177559
       ],
       "quarters resampled": [
-       -0.17256841950027071,
-       -0.05432953800872601
+       -0.1722702913136108,
+       -0.035174852938999926
       ],
-      "lower in": 23,
-      "wilcoxon": 9.319186210632324e-05,
-      "t": 0.0007675348027201719,
-      "wilcoxon holm": 0.0004659593105316162,
-      "t holm": 0.0038376740136008593
+      "lower in": 22,
+      "wilcoxon": 0.0005255788564682007,
+      "t": 0.00262534303990685,
+      "wilcoxon holm": 0.0021023154258728027,
+      "t holm": 0.007876029119720549
      }
     }
    },
    "path": {
     "mae": {
-     "Trees and transformer": 0.3942180958769851,
-     "PSANH": 0.4212655949130155,
+     "Trees and transformer": 0.4007365876879754,
+     "PSANH": 0.41640058891089377,
      "Persistence": 0.5314246031746033,
      "Seasonal naive": 0.5309325396825397,
      "SARIMA": 0.4490057291666666,
      "Local linear": 1.1177637876870758,
-     "Pooled ridge": 0.5287021229789695,
-     "Gradient boosting": 0.5897404768681388,
-     "Pooled LSTNet": 0.5094696532635029
+     "Pooled ridge": 0.5348266192809188,
+     "Gradient boosting": 0.5182064681658596,
+     "Pooled LSTNet": 0.5107499929026652
     },
     "cells": 240,
-    "friedman": 8.85083088507587e-11,
+    "friedman": 4.0197067215259375e-09,
     "mean rank": {
-     "Trees and transformer": 2.75,
-     "PSANH": 3.4285714285714284,
-     "Persistence": 5.464285714285714,
-     "Seasonal naive": 4.678571428571429,
-     "SARIMA": 4.035714285714286,
-     "Local linear": 7.5,
-     "Pooled ridge": 5.464285714285714,
-     "Gradient boosting": 6.285714285714286,
-     "Pooled LSTNet": 5.392857142857143
+     "Trees and transformer": 3.392857142857143,
+     "PSANH": 3.2857142857142856,
+     "Persistence": 5.285714285714286,
+     "Seasonal naive": 4.75,
+     "SARIMA": 4.107142857142857,
+     "Local linear": 7.75,
+     "Pooled ridge": 5.642857142857143,
+     "Gradient boosting": 5.25,
+     "Pooled LSTNet": 5.535714285714286
     },
     "against Trees and transformer": {
      "PSANH": {
       "cells": 252,
-      "difference": -0.027047499036030483,
+      "difference": -0.015664001222918427,
       "economies resampled": [
-       -0.06612653183265231,
-       0.012814590293968624
+       -0.058709888251034494,
+       0.0240437191551286
       ],
       "quarters resampled": [
-       -0.04921039205359308,
-       -0.0056015662502997155
+       -0.03385291747371529,
+       0.001192749724640312
       ],
-      "lower in": 18,
-      "wilcoxon": 0.06981273740530014,
-      "t": 0.1933496036378293,
-      "wilcoxon holm": 0.10675486922264099,
-      "t holm": 0.1933496036378293
+      "lower in": 15,
+      "wilcoxon": 0.4247525781393051,
+      "t": 0.4758945595968895,
+      "wilcoxon holm": 0.7240023761987686,
+      "t holm": 0.4758945595968895
      },
      "Persistence": {
       "cells": 252,
-      "difference": -0.1372065072976181,
+      "difference": -0.13068801548662784,
       "economies resampled": [
-       -0.19417898946976628,
-       -0.08630247057538133
+       -0.20697241961641633,
+       -0.061990810351843346
       ],
       "quarters resampled": [
-       -0.18889153986074664,
-       -0.0937342651096851
+       -0.19597027716824927,
+       -0.07618848632775944
       ],
-      "lower in": 25,
-      "wilcoxon": 2.2873282432556152e-06,
-      "t": 4.79014427892486e-05,
-      "wilcoxon holm": 1.3723969459533691e-05,
-      "t holm": 0.0002457111871390872
+      "lower in": 19,
+      "wilcoxon": 0.0015547871589660645,
+      "t": 0.002006870685001137,
+      "wilcoxon holm": 0.006219148635864258,
+      "t holm": 0.008027482740004548
      },
      "Seasonal naive": {
       "cells": 252,
-      "difference": -0.13671444380555467,
+      "difference": -0.13019595199456432,
       "economies resampled": [
-       -0.22003121750059287,
-       -0.0629655956530268
+       -0.23232885614697016,
+       -0.04370872696776771
       ],
       "quarters resampled": [
-       -0.16282670440600613,
-       -0.11009594924541352
+       -0.1656813920292788,
+       -0.09599983236450106
       ],
-      "lower in": 18,
-      "wilcoxon": 0.003160528838634491,
-      "t": 0.002528862770143526,
-      "wilcoxon holm": 0.009481586515903473,
-      "t holm": 0.007586588310430578
+      "lower in": 17,
+      "wilcoxon": 0.024749115109443665,
+      "t": 0.014024807139105184,
+      "wilcoxon holm": 0.074247345328331,
+      "t holm": 0.04207442141731555
      },
      "SARIMA": {
       "cells": 240,
-      "difference": -0.056498904461646474,
+      "difference": -0.04651637522186762,
       "economies resampled": [
-       -0.11992767419193887,
-       -0.0025413896045485304
+       -0.13168557240598203,
+       0.02184218701266772
       ],
       "quarters resampled": [
-       -0.0798649994670548,
-       -0.03179418208861645
+       -0.08069499572960613,
+       -0.011830425902886254
       ],
-      "lower in": 17,
-      "wilcoxon": 0.053377434611320496,
-      "t": 0.05869158817296527,
-      "wilcoxon holm": 0.10675486922264099,
-      "t holm": 0.11738317634593054
+      "lower in": 15,
+      "wilcoxon": 0.3620011880993843,
+      "t": 0.16996671851031592,
+      "wilcoxon holm": 0.7240023761987686,
+      "t holm": 0.33993343702063183
      },
      "Local linear": {
       "cells": 252,
-      "difference": -0.7235456918100909,
+      "difference": -0.7170271999991006,
       "economies resampled": [
-       -1.003412574206253,
-       -0.4777136164377176
+       -0.9976261958745949,
+       -0.4747552487577278
       ],
       "quarters resampled": [
-       -1.0683924047839588,
-       -0.39982337496216397
+       -1.0550800911242375,
+       -0.40397386547345787
       ],
       "lower in": 26,
-      "wilcoxon": 1.043081283569336e-07,
-      "t": 1.5196760188122101e-05,
-      "wilcoxon holm": 8.344650268554688e-07,
-      "t holm": 0.00012157408150497681
+      "wilcoxon": 7.450580596923828e-08,
+      "t": 1.6911227121989372e-05,
+      "wilcoxon holm": 5.960464477539062e-07,
+      "t holm": 0.0001183785898539256
      },
      "Pooled ridge": {
       "cells": 252,
-      "difference": -0.13448402710198445,
+      "difference": -0.13409003159294336,
       "economies resampled": [
-       -0.19613954360820646,
-       -0.08326233125212931
+       -0.19512659901761867,
+       -0.08070675612006652
       ],
       "quarters resampled": [
-       -0.17896664115157182,
-       -0.0923301114778176
+       -0.1891017919351573,
+       -0.07915601374921863
       ],
-      "lower in": 24,
-      "wilcoxon": 1.8849968910217285e-06,
-      "t": 7.652871555149484e-05,
-      "wilcoxon holm": 1.31949782371521e-05,
-      "t holm": 0.0003061148622059794
+      "lower in": 22,
+      "wilcoxon": 4.2110681533813477e-05,
+      "t": 0.00015763875266136396,
+      "wilcoxon holm": 0.00025266408920288086,
+      "t holm": 0.0009458325159681837
      },
      "Gradient boosting": {
       "cells": 252,
-      "difference": -0.19552238099115382,
+      "difference": -0.11746988047788429,
       "economies resampled": [
-       -0.27156178088864613,
-       -0.11625474695246803
+       -0.17615687661655505,
+       -0.059615871855461
       ],
       "quarters resampled": [
-       -0.2694002987199566,
-       -0.124738601539772
+       -0.1701981509129172,
+       -0.0574351011911531
       ],
-      "lower in": 24,
-      "wilcoxon": 6.318092346191406e-05,
-      "t": 4.0951864523181194e-05,
-      "wilcoxon holm": 0.0003159046173095703,
-      "t holm": 0.0002457111871390872
+      "lower in": 21,
+      "wilcoxon": 0.0007921457290649414,
+      "t": 0.0006331544431363795,
+      "wilcoxon holm": 0.003960728645324707,
+      "t holm": 0.0031657722156818975
      },
      "Pooled LSTNet": {
       "cells": 252,
-      "difference": -0.11525155738651785,
+      "difference": -0.11001340521468984,
       "economies resampled": [
-       -0.1583016616316222,
-       -0.06986186154590887
+       -0.14893630470225908,
+       -0.07301785472921296
       ],
       "quarters resampled": [
-       -0.16884703437572032,
-       -0.06381636814047568
+       -0.17558878773726702,
+       -0.04441819584886391
       ],
-      "lower in": 23,
-      "wilcoxon": 6.318092346191406e-05,
-      "t": 2.9696223800172308e-05,
-      "wilcoxon holm": 0.0003159046173095703,
-      "t holm": 0.00020787356660120616
+      "lower in": 25,
+      "wilcoxon": 3.993511199951172e-06,
+      "t": 7.156381464562389e-06,
+      "wilcoxon holm": 2.7954578399658203e-05,
+      "t holm": 5.725105171649911e-05
      }
     }
    },
    "minus the six inputs": {
     "one quarter": {
-     "value": -0.008108072497921592,
+     "value": -0.011120441891936013,
      "economies": [
-      -0.01799799412630404,
-      0.0019502904492695317
+      -0.026902628304728657,
+      0.0056173481379968035
      ],
      "quarters": [
-      -0.021296687939011925,
-      0.003304989998339754
+      -0.026425159700834602,
+      0.0027362169549960966
      ]
     },
     "path": {
-     "value": -0.0149561630061009,
+     "value": -0.008437671195110592,
      "economies": [
-      -0.04312978567178556,
-      0.011705392075167749
+      -0.04828152455545214,
+      0.02836195486969489
      ],
      "quarters": [
-      -0.02762886856982056,
-      -0.004102395233254764
+      -0.0357715477548882,
+      0.02096896729164072
      ]
     }
    }
   }
  },
  "D": {
-  "largest distance to the stored forecasts": 4.752549022102315e-07,
-  "largest residual of the sum": 1.3322676295501878e-15,
+  "largest distance to the stored forecasts": 0.019561856320273296,
+  "cases away from the stored forecasts": 1,
+  "largest residual of the sum": 2.220446049250313e-15,
   "by input": {
    "total": {
-    "weight": 0.24673964358953374,
-    "weight where it exists": 0.24673964358953374,
-    "last year, share confirmed": 0.5979166666666667,
-    "last year, share stable": 0.6770833333333334,
-    "level, share confirmed": 0.88125,
-    "level, share stable": 0.49375
+    "weight": 0.22527580441969638,
+    "weight where it exists": 0.22527580441969638,
+    "last year, share confirmed": 0.60625,
+    "last year, share stable": 0.625,
+    "level, share confirmed": 0.8666666666666667,
+    "level, share stable": 0.48125
    },
    "youth": {
-    "weight": 0.04087154963336797,
-    "weight where it exists": 0.04087154963336797,
-    "last year, share confirmed": 0.525,
-    "last year, share stable": 0.49166666666666664,
-    "level, share confirmed": 0.675,
-    "level, share stable": 0.5041666666666667
+    "weight": 0.02931415090366764,
+    "weight where it exists": 0.02931415090366764,
+    "last year, share confirmed": 0.3958333333333333,
+    "last year, share stable": 0.33541666666666664,
+    "level, share confirmed": 0.8020833333333334,
+    "level, share stable": 0.5104166666666666
    },
    "education": {
-    "weight": 0.11659856198633574,
-    "weight where it exists": 0.11659856198633574,
-    "last year, share confirmed": 0.42291666666666666,
-    "last year, share stable": 0.6083333333333333,
-    "level, share confirmed": 0.7729166666666667,
-    "level, share stable": 0.50625
+    "weight": 0.09002406974226972,
+    "weight where it exists": 0.09002406974226972,
+    "last year, share confirmed": 0.29375,
+    "last year, share stable": 0.5854166666666667,
+    "level, share confirmed": 0.76875,
+    "level, share stable": 0.46041666666666664
    },
    "participation": {
-    "weight": 0.029971401713018833,
-    "weight where it exists": 0.029971401713018833,
-    "last year, share confirmed": 0.4666666666666667,
-    "last year, share stable": 0.43333333333333335,
-    "level, share confirmed": 0.74375,
-    "level, share stable": 0.3458333333333333
+    "weight": 0.020357137523886244,
+    "weight where it exists": 0.020357137523886244,
+    "last year, share confirmed": 0.4625,
+    "last year, share stable": 0.4083333333333333,
+    "level, share confirmed": 0.6666666666666666,
+    "level, share stable": 0.33125
    },
    "employment": {
-    "weight": 0.033565625628236555,
-    "weight where it exists": 0.033565625628236555,
-    "last year, share confirmed": 0.5395833333333333,
-    "last year, share stable": 0.6833333333333333,
-    "level, share confirmed": 0.425,
-    "level, share stable": 0.34791666666666665
+    "weight": 0.024579460098520297,
+    "weight where it exists": 0.024579460098520297,
+    "last year, share confirmed": 0.63125,
+    "last year, share stable": 0.6708333333333333,
+    "level, share confirmed": 0.4083333333333333,
+    "level, share stable": 0.3104166666666667
    },
    "long_term": {
-    "weight": 0.06817326227624658,
-    "weight where it exists": 0.06817326227624658,
-    "last year, share confirmed": 0.5791666666666667,
-    "last year, share stable": 0.5791666666666667,
-    "level, share confirmed": 0.6458333333333334,
+    "weight": 0.03677530538763339,
+    "weight where it exists": 0.03677530538763339,
+    "last year, share confirmed": 0.45,
+    "last year, share stable": 0.5229166666666667,
+    "level, share confirmed": 0.6333333333333333,
     "level, share stable": 0.6041666666666666
    },
    "adult": {
-    "weight": 0.04173759401328746,
-    "weight where it exists": 0.04173759401328746,
-    "last year, share confirmed": 0.4479166666666667,
-    "last year, share stable": 0.6229166666666667,
-    "level, share confirmed": 0.8229166666666666,
-    "level, share stable": 0.5479166666666667
+    "weight": 0.029058247180504405,
+    "weight where it exists": 0.029058247180504405,
+    "last year, share confirmed": 0.3020833333333333,
+    "last year, share stable": 0.4979166666666667,
+    "level, share confirmed": 0.8104166666666667,
+    "level, share stable": 0.5375
    },
    "composition": {
-    "weight": 0.06235432010179642,
-    "weight where it exists": 0.06235432010179642,
-    "last year, share confirmed": 0.5083333333333333,
-    "last year, share stable": 0.525,
-    "level, share confirmed": 0.44166666666666665,
-    "level, share stable": 0.40208333333333335
+    "weight": 0.04454198266707654,
+    "weight where it exists": 0.04454198266707654,
+    "last year, share confirmed": 0.5354166666666667,
+    "last year, share stable": 0.5125,
+    "level, share confirmed": 0.4625,
+    "level, share stable": 0.3541666666666667
    },
    "output": {
-    "weight": 0.15796481107739838,
-    "weight where it exists": 0.15796481107739838,
-    "last year, share confirmed": 0.6604166666666667,
-    "last year, share stable": 0.6520833333333333,
-    "level, share confirmed": 0.7895833333333333,
-    "level, share stable": 0.775
+    "weight": 0.07022436125706667,
+    "weight where it exists": 0.07022436125706667,
+    "last year, share confirmed": 0.5479166666666667,
+    "last year, share stable": 0.6041666666666666,
+    "level, share confirmed": 0.6479166666666667,
+    "level, share stable": 0.7041666666666667
    },
    "prices": {
-    "weight": 0.10386697743849117,
-    "weight where it exists": 0.10386697743849117,
-    "last year, share confirmed": 0.49166666666666664,
-    "last year, share stable": 0.7208333333333333,
-    "level, share confirmed": 0.4270833333333333,
-    "level, share stable": 0.76875
+    "weight": 0.051687590320717305,
+    "weight where it exists": 0.051687590320717305,
+    "last year, share confirmed": 0.45416666666666666,
+    "last year, share stable": 0.6895833333333333,
+    "level, share confirmed": 0.3729166666666667,
+    "level, share stable": 0.725
+   },
+   "expected growth": {
+    "weight": 0.05503799070349585,
+    "weight where it exists": 0.05503799070349585,
+    "last year, share confirmed": 0.6666666666666666,
+    "last year, share stable": 0.6270833333333333,
+    "level, share confirmed": 0.30833333333333335,
+    "level, share stable": 0.5333333333333333
+   },
+   "sentiment": {
+    "weight": 0.13897342915727992,
+    "weight where it exists": 0.1916874884927999,
+    "last year, share confirmed": 0.8160919540229885,
+    "last year, share stable": 0.8390804597701149,
+    "level, share confirmed": 0.7931034482758621,
+    "level, share stable": 0.8160919540229885
+   },
+   "vacancies": {
+    "weight": 0.047112053240214516,
+    "weight where it exists": 0.06873491050244063,
+    "last year, share confirmed": 0.756838905775076,
+    "last year, share stable": 0.7872340425531915,
+    "level, share confirmed": 0.3981762917933131,
+    "level, share stable": 0.5288753799392097
+   },
+   "protection": {
+    "weight": 0.013810269115243589,
+    "weight where it exists": 0.016489873570440107,
+    "last year, share confirmed": 0.39054726368159204,
+    "last year, share stable": 0.11940298507462686,
+    "level, share confirmed": 0.3706467661691542,
+    "level, share stable": 0.24875621890547264
+   },
+   "union density": {
+    "weight": 0.025811621535165898,
+    "weight where it exists": 0.027110674697767245,
+    "last year, share confirmed": 0.5229759299781181,
+    "last year, share stable": 0.3982494529540481,
+    "level, share confirmed": 0.26258205689277897,
+    "level, share stable": 0.5251641137855579
+   },
+   "self-employment": {
+    "weight": 0.024498491464102094,
+    "weight where it exists": 0.024498491464102094,
+    "last year, share confirmed": 0.47708333333333336,
+    "last year, share stable": 0.5854166666666667,
+    "level, share confirmed": 0.3958333333333333,
+    "level, share stable": 0.3625
    },
    "job loss": {
-    "weight": 0.024227768649987696,
-    "weight where it exists": 0.03915598973735385,
-    "last year, share confirmed": 0.38047138047138046,
-    "last year, share stable": 0.5454545454545454,
-    "level, share confirmed": 0.39730639730639733,
-    "level, share stable": 0.4612794612794613
+    "weight": 0.01729433795899345,
+    "weight where it exists": 0.027950445186252042,
+    "last year, share confirmed": 0.30976430976430974,
+    "last year, share stable": 0.4175084175084175,
+    "level, share confirmed": 0.48484848484848486,
+    "level, share stable": 0.4006734006734007
    },
    "job finding": {
-    "weight": 0.03889679322088299,
-    "weight where it exists": 0.06286350419536645,
-    "last year, share confirmed": 0.46464646464646464,
-    "last year, share stable": 0.6666666666666666,
-    "level, share confirmed": 0.5723905723905723,
-    "level, share stable": 0.3872053872053872
+    "weight": 0.027459062529774238,
+    "weight where it exists": 0.04437828287640281,
+    "last year, share confirmed": 0.48484848484848486,
+    "last year, share stable": 0.5555555555555556,
+    "level, share confirmed": 0.4444444444444444,
+    "level, share stable": 0.4713804713804714
    },
    "inactivity": {
-    "weight": 0.03503169067141653,
-    "weight where it exists": 0.056616873812390354,
-    "last year, share confirmed": 0.43097643097643096,
-    "last year, share stable": 0.5858585858585859,
-    "level, share confirmed": 0.7104377104377104,
-    "level, share stable": 0.5050505050505051
+    "weight": 0.02816463479469183,
+    "weight where it exists": 0.04551860168839084,
+    "last year, share confirmed": 0.5084175084175084,
+    "last year, share stable": 0.6430976430976431,
+    "level, share confirmed": 0.5420875420875421,
+    "level, share stable": 0.494949494949495
    }
   },
   "weight of the new inputs": {
-   "value": 0.46407995517326056,
+   "value": 0.5736740719243263,
    "economies": [
-    0.4430838461841199,
-    0.4851399043942592
+    0.5430626408106323,
+    0.6020969937059333
    ],
    "both": [
-    0.4265179860496697,
-    0.5029079512104717
+    0.5354725923161081,
+    0.6134033513619734
    ]
   },
   "minus the same inputs of another economy": {
-   "value": 0.11522977494169885,
+   "value": 0.12033742474426555,
    "economies": [
-    0.09330067691839473,
-    0.13675700463432375
+    0.0919727754825768,
+    0.1454421330474348
    ],
    "both": [
-    0.07828063806485015,
-    0.15213596949929228
+    0.08456558984167696,
+    0.15775312255134846
    ]
   },
   "one by one, minus those of another economy": {
    "adult": {
-    "value": -0.00793791365023174,
+    "value": -0.0007547586958833989,
     "economies": [
-     -0.015442677776172874,
-     -0.0005070876427795633
+     -0.006189206408262814,
+     0.0039764414903354275
     ],
     "both": [
-     -0.025831018333284914,
-     0.007405404296773855
+     -0.012177059356041046,
+     0.009109253797007255
     ]
    },
    "composition": {
-    "value": 0.0052837797475361135,
+    "value": 0.00517468164551428,
     "economies": [
-     -0.0066601022319296285,
-     0.01900791028856588
+     -0.005429653808931618,
+     0.018637856717719673
     ],
     "both": [
-     -0.009588726256004057,
-     0.021835583114500675
+     -0.0069825096430667635,
+     0.0213378742369101
     ]
    },
    "output": {
-    "value": 0.035440114788502695,
+    "value": 0.00041625798309872093,
     "economies": [
-     0.025815416629346367,
-     0.04396668495790279
+     -0.008379579134695782,
+     0.00981037120210635
     ],
     "both": [
-     0.016864508233626663,
-     0.056126323421917854
+     -0.01265120358513339,
+     0.01562845979026436
     ]
    },
    "prices": {
-    "value": 0.048518061392740425,
+    "value": 0.016304910159506542,
     "economies": [
-     0.0405548579678282,
-     0.05654475067650156
+     0.011438683476217768,
+     0.02128654671389775
     ],
     "both": [
-     0.03354820529125281,
-     0.06599158723033112
+     0.006252584941303919,
+     0.024889714580484952
+    ]
+   },
+   "expected growth": {
+    "value": -0.01400879267693647,
+    "economies": [
+     -0.026060396950916265,
+     -0.002436947874209373
+    ],
+    "both": [
+     -0.0362670083666374,
+     0.005888149598179006
+    ]
+   },
+   "sentiment": {
+    "value": 0.09424215181240145,
+    "economies": [
+     0.0762171722416035,
+     0.1108578620007862
+    ],
+    "both": [
+     0.07083730861721607,
+     0.11950766683876098
+    ]
+   },
+   "vacancies": {
+    "value": 0.04131280340545338,
+    "economies": [
+     0.03091616830312654,
+     0.051489088038101684
+    ],
+    "both": [
+     0.022054855127777516,
+     0.062487259029045526
+    ]
+   },
+   "protection": {
+    "value": -0.011620808824154043,
+    "economies": [
+     -0.022054224247154648,
+     -0.000999333965528906
+    ],
+    "both": [
+     -0.024105104381837765,
+     0.0002816586375339051
+    ]
+   },
+   "union density": {
+    "value": 0.0051986780044849185,
+    "economies": [
+     0.00019025304347781912,
+     0.010211587999897602
+    ],
+    "both": [
+     -0.003668836327336103,
+     0.015181245572633301
+    ]
+   },
+   "self-employment": {
+    "value": -0.005154332797232587,
+    "economies": [
+     -0.012209777613673397,
+     0.0011502067019097733
+    ],
+    "both": [
+     -0.014262888199962572,
+     0.004289795332474759
     ]
    },
    "job loss": {
-    "value": 0.0037006097717622215,
+    "value": 0.0005837215965156469,
     "economies": [
-     -0.005264209379862882,
-     0.011494274905612742
+     -0.005842804277183771,
+     0.006458704228503117
     ],
     "both": [
-     -0.009060745955352473,
-     0.01655536373536542
+     -0.009418493089240485,
+     0.009084805471082699
     ]
    },
    "job finding": {
-    "value": 0.029105010761024452,
+    "value": 0.021173265311207782,
     "economies": [
-     0.021076575545538385,
-     0.03752625879082498
+     0.01628636794076145,
+     0.02567120050684213
     ],
     "both": [
-     0.016392035163657503,
-     0.04184945672471831
+     0.009284123086247402,
+     0.03245192605516074
     ]
    },
    "inactivity": {
-    "value": 0.024995872946583605,
+    "value": 0.02156695585276967,
     "economies": [
-     0.01719079462051409,
-     0.03304889924232769
+     0.01492068094759734,
+     0.02848799717517567
     ],
     "both": [
-     0.013172383013272669,
-     0.03860716755625258
+     0.011645240856810783,
+     0.03316665874576929
     ]
    }
   },
   "six old inputs, last year": {
    "stable": {
     "six inputs": 0.6118055555555556,
-    "arm": 0.5788194444444444,
+    "arm": 0.5246527777777777,
     "difference": {
-     "value": -0.03298611111111111,
+     "value": -0.08715277777777779,
      "economies": [
-      -0.051522876173837086,
-      -0.013745613652710277
+      -0.10837078453661847,
+      -0.06611972542271435
      ],
      "both": [
-      -0.07808393419096034,
-      0.015311941373412258
+      -0.13649424791486917,
+      -0.03126680263279876
      ]
     }
    },
    "weight confirmed": {
     "six inputs": 0.624166938306107,
-    "arm": 0.6536595665362338,
+    "arm": 0.6124446274848296,
     "difference": {
-     "value": 0.029492628230126692,
+     "value": -0.011722310821277483,
      "economies": [
-      -0.004877562111546125,
-      0.06173627348198063
+      -0.0470303667261996,
+      0.02337936832357025
      ],
      "both": [
-      -0.04021286248555502,
-      0.1055867440261801
+      -0.08934667183154521,
+      0.06786433761468479
      ]
     }
    },
-   "equal sign with the six inputs, share of their weight": 0.8880382827169155
+   "equal sign with the six inputs, share of their weight": 0.833232400577573
   },
   "inputs no report was read for": [],
   "all inputs, last year": {
-   "weight confirmed": 0.680509453025629,
-   "stable": 0.599367422245651,
-   "weight documented by the reports read": 0.07792282502333857,
+   "weight confirmed": 0.7302957185334347,
+   "stable": 0.5447660925858068,
+   "weight documented by the reports read": 0.06758961643794596,
    "weight documented, six inputs": 0.13489992570961468,
-   "weight of inputs that no reading asked about": 0.49607442324578843
+   "weight of inputs that no reading asked about": 0.6552718059672458
   }
  },
  "against PSANH": {
@@ -945,397 +1060,397 @@
   "one quarter": {
    "D": {
     "own unemployment history": {
-     "rank correlation": 0.09890131791234585,
-     "equal sign": 0.6011904761904762
+     "rank correlation": 0.06980000379619494,
+     "equal sign": 0.5952380952380952
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.3721564918097094,
-     "equal sign": 0.5922619047619048
+     "rank correlation": 0.4730039923316862,
+     "equal sign": 0.6726190476190477
     },
     "participation and employment": {
-     "rank correlation": 0.20682492581602374,
-     "equal sign": 0.5565476190476191
+     "rank correlation": 0.18116328067167342,
+     "equal sign": 0.5654761904761905
     },
     "long-term unemployment share": {
-     "rank correlation": 0.2666716228974517,
-     "equal sign": 0.5833333333333334
+     "rank correlation": 0.18445777964766785,
+     "equal sign": 0.5297619047619048
     },
     "education composition": {
-     "rank correlation": -0.001905373513947853,
-     "equal sign": 0.49702380952380953
+     "rank correlation": -0.17346870986314716,
+     "equal sign": 0.44047619047619047
     },
     "unemployment by education": {
-     "rank correlation": 0.503850290725263,
-     "equal sign": 0.7351190476190477
+     "rank correlation": 0.3149598552384327,
+     "equal sign": 0.6785714285714286
     },
     "labour-market flows": {
-     "rank correlation": 0.3517680991748817,
-     "equal sign": 0.7172619047619048
+     "rank correlation": 0.20037536053733118,
+     "equal sign": 0.6785714285714286
     },
     "output and prices": {
-     "rank correlation": 0.8118893662252535,
-     "equal sign": 0.8392857142857143
+     "rank correlation": 0.8184241994773905,
+     "equal sign": 0.8303571428571429
     }
    },
    "A": {
     "own unemployment history": {
-     "rank correlation": 0.02599381220223596,
+     "rank correlation": 0.02989440251055026,
      "equal sign": 0.5684523809523809
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.3410874833125597,
-     "equal sign": 0.5922619047619048
+     "rank correlation": 0.40707484198338534,
+     "equal sign": 0.6339285714285714
     },
     "participation and employment": {
-     "rank correlation": 0.17186165400213851,
-     "equal sign": 0.5684523809523809
+     "rank correlation": 0.17008788191302918,
+     "equal sign": 0.5714285714285714
     },
     "long-term unemployment share": {
-     "rank correlation": 0.29170975340735106,
-     "equal sign": 0.5803571428571429
+     "rank correlation": 0.1629607543592902,
+     "equal sign": 0.5267857142857143
     },
     "unemployment by education": {
-     "rank correlation": 0.5302161300323309,
-     "equal sign": 0.6517857142857143
+     "rank correlation": 0.5247157599033235,
+     "equal sign": 0.6577380952380952
     }
    },
    "shared groups, arm minus six inputs": {
     "D": {
-     "value": 0.007167845297714193,
+     "value": -0.04945109269695619,
      "economies": [
-      -0.036548238154394334,
-      0.052396589096439176
+      -0.09969612289894744,
+      0.011435336174107137
      ],
      "both": [
-      -0.12088386999306078,
-      0.12407528748432906
+      -0.12814821055789877,
+      0.03533024215734378
      ]
     }
    },
    "weight by group": {
     "PSANH": {
-     "own unemployment history": 0.39955456638088416,
-     "youth and prime-age unemployment": 0.029507229476929544,
-     "participation and employment": 0.4188588164926465,
-     "long-term unemployment share": 0.007278476416552168,
-     "education composition": 0.014215275553509816,
-     "unemployment by education": 0.04865229233284749,
-     "labour-market flows": 0.033033423443688766,
-     "output and prices": 0.048899919902941506
+     "own unemployment history": 0.3887643728542648,
+     "youth and prime-age unemployment": 0.02716385647509692,
+     "participation and employment": 0.40699860629210377,
+     "long-term unemployment share": 0.00863955772074919,
+     "education composition": 0.025345519722838227,
+     "unemployment by education": 0.05485315749179738,
+     "labour-market flows": 0.03296172867798011,
+     "output and prices": 0.05527320076516952
     },
     "D": {
-     "own unemployment history": 0.3037823148793668,
-     "youth and prime-age unemployment": 0.12795699755307727,
-     "participation and employment": 0.07068306581611979,
-     "long-term unemployment share": 0.08091619248377008,
-     "education composition": 0.03559216703117408,
-     "unemployment by education": 0.06612709185110204,
-     "labour-market flows": 0.09921104675656664,
-     "output and prices": 0.2157311236288235
+     "own unemployment history": 0.29308694964941223,
+     "youth and prime-age unemployment": 0.10966538077585528,
+     "participation and employment": 0.06300013457164533,
+     "long-term unemployment share": 0.07608760660245545,
+     "education composition": 0.052548311015732665,
+     "unemployment by education": 0.050568359957810775,
+     "labour-market flows": 0.09256197189743832,
+     "output and prices": 0.26248128552965017
     }
    }
   },
   "four quarters": {
    "D": {
     "own unemployment history": {
-     "rank correlation": -0.11114309756853713,
-     "equal sign": 0.6904761904761905
+     "rank correlation": -0.1759090305150804,
+     "equal sign": 0.6726190476190477
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.46650332483407464,
-     "equal sign": 0.6488095238095238
+     "rank correlation": 0.31726098207563286,
+     "equal sign": 0.6279761904761905
     },
     "participation and employment": {
-     "rank correlation": 0.039257084648820335,
-     "equal sign": 0.49702380952380953
+     "rank correlation": 0.08014052248296458,
+     "equal sign": 0.4851190476190476
     },
     "long-term unemployment share": {
-     "rank correlation": -0.12353612266085087,
-     "equal sign": 0.28869047619047616
+     "rank correlation": 0.01069908237743912,
+     "equal sign": 0.3244047619047619
     },
     "education composition": {
-     "rank correlation": 0.02850562785900932,
-     "equal sign": 0.5565476190476191
+     "rank correlation": -0.06823059353508,
+     "equal sign": 0.6845238095238095
     },
     "unemployment by education": {
-     "rank correlation": 0.7146583740897041,
-     "equal sign": 0.8273809523809523
+     "rank correlation": 0.6424626549322063,
+     "equal sign": 0.7916666666666666
     },
     "labour-market flows": {
-     "rank correlation": 0.25392144102452857,
-     "equal sign": 0.6994047619047619
+     "rank correlation": 0.07634152024231322,
+     "equal sign": 0.6398809523809523
     },
     "output and prices": {
-     "rank correlation": 0.7387003093898882,
-     "equal sign": 0.7261904761904762
+     "rank correlation": 0.7318747508747065,
+     "equal sign": 0.7619047619047619
     }
    },
    "A": {
     "own unemployment history": {
-     "rank correlation": -0.14566094917527664,
+     "rank correlation": -0.14739581026617654,
      "equal sign": 0.6458333333333334
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.2411289251074007,
-     "equal sign": 0.6101190476190477
+     "rank correlation": 0.232316374886905,
+     "equal sign": 0.625
     },
     "participation and employment": {
-     "rank correlation": -0.028641974527531904,
-     "equal sign": 0.5
+     "rank correlation": -0.029438859116878515,
+     "equal sign": 0.49404761904761907
     },
     "long-term unemployment share": {
-     "rank correlation": -0.12913052161894176,
-     "equal sign": 0.28869047619047616
+     "rank correlation": -0.008837973517992806,
+     "equal sign": 0.30952380952380953
     },
     "unemployment by education": {
-     "rank correlation": 0.7889549708009339,
-     "equal sign": 0.8392857142857143
+     "rank correlation": 0.7787973021707908,
+     "equal sign": 0.8244047619047619
     }
    },
    "shared groups, arm minus six inputs": {
     "D": {
-     "value": -0.011394782048799817,
+     "value": -0.04843693719735212,
      "economies": [
-      -0.051949090259527084,
-      0.02144849879037102
+      -0.08623816983812584,
+      -0.014385594706792463
      ],
      "both": [
-      -0.07869306162955174,
-      0.06973346794193316
+      -0.11523954781444262,
+      0.02348982142626014
      ]
     }
    },
    "weight by group": {
     "PSANH": {
-     "own unemployment history": 0.41753767365709554,
-     "youth and prime-age unemployment": 0.023732140752448994,
-     "participation and employment": 0.3756022153761155,
-     "long-term unemployment share": 0.008965855808667643,
-     "education composition": 0.02501963271415089,
-     "unemployment by education": 0.0461574400528252,
-     "labour-market flows": 0.03461457235565434,
-     "output and prices": 0.06837046928304204
+     "own unemployment history": 0.39783553910536734,
+     "youth and prime-age unemployment": 0.02503102600341409,
+     "participation and employment": 0.36019024503848585,
+     "long-term unemployment share": 0.015130814450433015,
+     "education composition": 0.04760159673513817,
+     "unemployment by education": 0.05198990780845949,
+     "labour-market flows": 0.03475211138010641,
+     "output and prices": 0.06746875947859571
     },
     "D": {
-     "own unemployment history": 0.30540944148464916,
-     "youth and prime-age unemployment": 0.08656520160714874,
-     "participation and employment": 0.03895021872912212,
-     "long-term unemployment share": 0.06046306727998466,
-     "education composition": 0.05470520843532611,
-     "unemployment by education": 0.10278920878311873,
-     "labour-market flows": 0.080100435247218,
-     "output and prices": 0.27101721843343246
+     "own unemployment history": 0.31491242931083385,
+     "youth and prime-age unemployment": 0.05233032755142483,
+     "participation and employment": 0.02774454913660899,
+     "long-term unemployment share": 0.030938450674727905,
+     "education composition": 0.052982735593298816,
+     "unemployment by education": 0.09182291460072954,
+     "labour-market flows": 0.10026781607543511,
+     "output and prices": 0.3290007770569408
     }
    }
   },
   "mean of the horizons": {
    "D": {
     "own unemployment history": {
-     "rank correlation": 0.004417030995931749,
-     "equal sign": 0.6242559523809523
+     "rank correlation": -0.030810867240735704,
+     "equal sign": 0.6197916666666666
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.4433116581146831,
-     "equal sign": 0.6473214285714286
+     "rank correlation": 0.4340744085844622,
+     "equal sign": 0.6681547619047619
     },
     "participation and employment": {
-     "rank correlation": 0.08049744389540218,
-     "equal sign": 0.5178571428571429
+     "rank correlation": 0.10483611510063079,
+     "equal sign": 0.5305059523809523
     },
     "long-term unemployment share": {
-     "rank correlation": 0.13289350942184952,
-     "equal sign": 0.47098214285714285
+     "rank correlation": 0.11980734060253387,
+     "equal sign": 0.49181547619047616
     },
     "education composition": {
-     "rank correlation": 0.04991213390444977,
-     "equal sign": 0.5260416666666666
+     "rank correlation": -0.08967767141401933,
+     "equal sign": 0.5647321428571429
     },
     "unemployment by education": {
-     "rank correlation": 0.6222359746414177,
-     "equal sign": 0.7834821428571429
+     "rank correlation": 0.49455412108596486,
+     "equal sign": 0.7529761904761905
     },
     "labour-market flows": {
-     "rank correlation": 0.2263995275856251,
-     "equal sign": 0.6763392857142857
+     "rank correlation": 0.1237851800075522,
+     "equal sign": 0.6540178571428571
     },
     "output and prices": {
-     "rank correlation": 0.7608372666130981,
-     "equal sign": 0.7909226190476191
+     "rank correlation": 0.7700042865367946,
+     "equal sign": 0.78125
     }
    },
    "A": {
     "own unemployment history": {
-     "rank correlation": -0.027939441200103762,
-     "equal sign": 0.6026785714285714
+     "rank correlation": -0.02740528493606575,
+     "equal sign": 0.6063988095238095
     },
     "youth and prime-age unemployment": {
-     "rank correlation": 0.37082600456808795,
-     "equal sign": 0.6421130952380952
+     "rank correlation": 0.40994531897528047,
+     "equal sign": 0.6659226190476191
     },
     "participation and employment": {
-     "rank correlation": 0.028973825235838604,
-     "equal sign": 0.5401785714285714
+     "rank correlation": 0.02991472797099707,
+     "equal sign": 0.546875
     },
     "long-term unemployment share": {
-     "rank correlation": 0.1289207000226426,
-     "equal sign": 0.45014880952380953
+     "rank correlation": 0.13244764841576726,
+     "equal sign": 0.43154761904761907
     },
     "unemployment by education": {
-     "rank correlation": 0.6866724295014963,
-     "equal sign": 0.7559523809523809
+     "rank correlation": 0.6749595863412905,
+     "equal sign": 0.7574404761904762
     }
    },
    "shared groups, arm minus six inputs": {
     "D": {
-     "value": -0.009369057754945398,
+     "value": -0.06548378512440967,
      "economies": [
-      -0.02920088564118057,
-      0.009930326267828438
+      -0.09962008199019895,
+      -0.03293031270536006
      ],
      "both": [
-      -0.11605859403374277,
-      0.08241564808227181
+      -0.11679568389107223,
+      -0.011854655206013162
      ]
     }
    },
    "weight by group": {
     "PSANH": {
-     "own unemployment history": 0.4159504476047207,
-     "youth and prime-age unemployment": 0.02424661329917505,
-     "participation and employment": 0.39366287773259245,
-     "long-term unemployment share": 0.007071542315025256,
-     "education composition": 0.017356737537754897,
-     "unemployment by education": 0.04858226750859243,
-     "labour-market flows": 0.0327285071330844,
-     "output and prices": 0.06040100686905481
+     "own unemployment history": 0.4007947304434425,
+     "youth and prime-age unemployment": 0.024402079876462906,
+     "participation and employment": 0.3803851615985483,
+     "long-term unemployment share": 0.009708823723320313,
+     "education composition": 0.03432131590592403,
+     "unemployment by education": 0.05428442465977954,
+     "labour-market flows": 0.03323562393258603,
+     "output and prices": 0.06286783985993635
     },
     "D": {
-     "own unemployment history": 0.3241929847697453,
-     "youth and prime-age unemployment": 0.1177701880307116,
-     "participation and employment": 0.047585237878009834,
-     "long-term unemployment share": 0.05669414989953382,
-     "education composition": 0.04460865077406438,
-     "unemployment by education": 0.08561979684194268,
-     "labour-market flows": 0.08195683696544556,
-     "output and prices": 0.2415721548405469
+     "own unemployment history": 0.3277800745654045,
+     "youth and prime-age unemployment": 0.09087894948566713,
+     "participation and employment": 0.03589632373250302,
+     "long-term unemployment share": 0.0420204196721322,
+     "education composition": 0.04721676620826663,
+     "unemployment by education": 0.0683277301391912,
+     "labour-market flows": 0.09579545440032304,
+     "output and prices": 0.2920842817965123
     }
    }
   },
   "the reference": {
    "1 quarters": {
     "sum of the parts, rank correlation": {
-     "D": 0.5568081592883399,
-     "A": 0.4087571890441814
+     "D": 0.6091089697759612,
+     "A": 0.4491828690376013
     },
     "own history and participation with employment together": {
-     "D": 0.4686016715911751,
-     "A": 0.4412016855105566
+     "D": 0.46310066876300987,
+     "A": 0.4414142724276034
     },
     "mean part of these two groups": {
      "D": [
-      0.00039745987414338877,
-      -0.003337707038921351
+      -0.010294065852092867,
+      -0.004246547765859938
      ],
      "A": [
       0.00906544772338621,
       -0.008613585892337117
      ],
      "PSANH": [
-      0.2754679336929405,
-      -0.24535856618682034
+      0.27652944670610763,
+      -0.24888307550794758
      ]
     },
     "these two groups against each other": {
-     "D": 0.20387306789494664,
+     "D": 0.19322822091323796,
      "A": 0.23548683036702878,
-     "PSANH": -0.5243927669832271
+     "PSANH": -0.5205940412393311
     }
    },
    "2 quarters": {
     "sum of the parts, rank correlation": {
-     "D": 0.5190005884102168,
-     "A": 0.4610962778308542
+     "D": 0.5586385579520794,
+     "A": 0.5199657709755588
     },
     "own history and participation with employment together": {
-     "D": 0.45126982720986,
-     "A": 0.45854681657418717
+     "D": 0.43670161275015346,
+     "A": 0.45971256477257627
     },
     "mean part of these two groups": {
      "D": [
-      0.008786410664748643,
-      -0.0009313378743315308
+      -0.005223934004060206,
+      -0.0033852161022015275
      ],
      "A": [
       -0.007545810707861737,
       -0.019655691662174363
      ],
      "PSANH": [
-      0.4391369704325343,
-      -0.4001671035841693
+      0.4394253355070565,
+      -0.40524123144803664
      ]
     },
     "these two groups against each other": {
-     "D": 0.04963493258590473,
+     "D": -0.022589574383276495,
      "A": 0.10015627669199573,
-     "PSANH": -0.5240612326244993
+     "PSANH": -0.515820642442725
     }
    },
    "3 quarters": {
     "sum of the parts, rank correlation": {
-     "D": 0.45026921349167687,
-     "A": 0.40092563886797467
+     "D": 0.5001635527323113,
+     "A": 0.47386984112924146
     },
     "own history and participation with employment together": {
-     "D": 0.3090270352350161,
-     "A": 0.36679310104838253
+     "D": 0.32109292452531746,
+     "A": 0.36689812910859015
     },
     "mean part of these two groups": {
      "D": [
-      0.01182864208756754,
-      0.0019600473342856082
+      0.0029520177813388082,
+      -0.00196135737230833
      ],
      "A": [
       0.01950403135266546,
       -0.010351050804500052
      ],
      "PSANH": [
-      0.550212265969315,
-      -0.4734712655875868
+      0.5502744052946229,
+      -0.47552284832017166
      ]
     },
     "these two groups against each other": {
-     "D": 0.04647048774778081,
+     "D": 0.016454290649339145,
      "A": -0.043851113234168286,
-     "PSANH": -0.6689986903127432
+     "PSANH": -0.6687430798529607
     }
    },
    "4 quarters": {
     "sum of the parts, rank correlation": {
-     "D": 0.32034570681986424,
-     "A": 0.21250782965207873
+     "D": 0.4280225620519699,
+     "A": 0.29301468494745436
     },
     "own history and participation with employment together": {
-     "D": 0.13990528493606574,
-     "A": 0.1787482679860553
+     "D": 0.1427464205045143,
+     "A": 0.1717544114948783
     },
     "mean part of these two groups": {
      "D": [
-      0.04104043233993795,
-      1.3744511941475546e-05
+      0.032393186906062785,
+      0.0006653220028501567
      ],
      "A": [
       0.03234772803494161,
       -0.005135374663703489
      ],
      "PSANH": [
-      0.6222079748585274,
-      -0.5563914424024764
+      0.6192291197267429,
+      -0.5599047166186489
      ]
     },
     "these two groups against each other": {
-     "D": 0.08174188405155233,
+     "D": 0.100309706237781,
      "A": -0.09911896642265569,
-     "PSANH": -0.8499360973850544
+     "PSANH": -0.850701979715665
     }
    }
   }
@@ -1344,7 +1459,7 @@
   "D": {
    "error": true,
    "new inputs carry reasons": true,
-   "not less reliable": true
+   "not less reliable": false
   }
  }
 }

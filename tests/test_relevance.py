@@ -41,7 +41,7 @@ def test_past_mean_uses_no_quarter_of_the_year_of_the_origin(re, monkeypatch):
 def test_stored_reading(re):
     out = json.loads((FOLDER / "relevance.json").read_text())
     kept = out["inside economies"]["firm relations kept"]
-    assert (kept["firm"], kept["kept"], kept["lost"]) == (25, 25, [])
+    assert (kept["firm"], kept["kept"], kept["lost"]) == (37, 37, [])
     adds = out["third method"]["last year"]["what relevance adds among the confirmed"]["four quarters"]["difference_at_equal_size"]
     assert adds["both"][0] < 0 < adds["both"][1]  # why relevance stays out of the mark
 

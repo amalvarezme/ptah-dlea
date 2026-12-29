@@ -5,7 +5,7 @@ modern.py data             samples and series, in the cache for the environment 
 modern.py tsmixer          main environment
 modern.py tabicl|chronos|tabicl-limits|chronos-limits   environment with `tabicl` and `chronos-forecasting`; HF_HOME points to the weights
 modern.py read             writes modern.json
-modern.py beside           writes modern-beside.json: PTAH with GDP and prices, the others with the inputs of the first version
+modern.py beside           writes modern-beside.json: PTAH with its 26 series, the others with the labor series of the first version
 
 Every forecaster is stored twice: "x" reads every series that PTAH reads, and "u" only the total rate.  DEVICE=cuda:0 runs the pre-trained ones on a GPU;
 "u" does not depend on the other series, so it repeats the stored forecasts of the first version and checks the device."""
@@ -44,7 +44,7 @@ def export():
     d = ip.data("D")
     names = [*cm.CHANNELS, *ip.ARMS["D"]]
     panel = pd.read_csv(cm.CACHE / "ilostat/panel.csv").set_index(["country", "quarter"])
-    s = panel[[c for c in names if c not in ip.FLOWS]].join(ip.series()[list(ip.FLOWS)])[names]
+    s = panel[[c for c in names if c not in ip.FLOWS + ip.FURTHER]].join(ip.series()[list(ip.FLOWS)]).join(ip.ol.series()[list(ip.FURTHER)])[names]
     out = {}
     for i, n in enumerate(d["names"]):
         v = s.loc[str(n)].sort_index()
@@ -210,7 +210,7 @@ def read():
 
 
 def beside():
-    """PTAH with GDP and prices against every other forecaster with the inputs of the first version, which most of them forecast better with, and
+    """PTAH with its 26 series against every other forecaster with the inputs of the first version, which most of them forecast better with, and
     each forecaster against its own first version (rule L292)."""
     global STORE
     import accuracy as ac

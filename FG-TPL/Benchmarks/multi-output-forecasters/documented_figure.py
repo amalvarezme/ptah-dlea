@@ -14,7 +14,8 @@ import wide as wd
 mf.SIDE = 8.4  # the figure is printed almost at its size
 YEAR, H4, SIDE, HERE = 2024, 3, mf.SIDE, mf.HERE
 SHOWN = {"total": "Total", "youth": "Youth", "adult": "Adult", "education": "By education", "participation": "Participation", "employment": "Employment", "long_term": "Long-term",
-         "composition": "Composition", "job loss": "Job loss", "job finding": "Job finding", "inactivity": "Inactivity", "output": "GDP", "prices": "Prices"}
+         "composition": "Composition", "job loss": "Job loss", "job finding": "Job finding", "inactivity": "Inactivity", "output": "GDP", "prices": "Prices",
+         "expected growth": "Expected growth", "sentiment": "Sentiment", "vacancies": "Vacancies", "protection": "Protection", "union density": "Union density", "self-employment": "Self-employed"}
 num = lambda v: f"{round(v, 9) + 0:g}".replace("-", "$-$")  # noqa: E731
 INPUTS, STEP = list(SHOWN.values()), .74
 COLOUR = {"level": "cBlue", "last year": "cOrange", "older": "cGray"}
@@ -140,7 +141,7 @@ def plane(name, cloud, unit, corner, x):
     """A local biplot with the groups shaded; the arrows are the inputs."""
     mf.READ = {"shapley": ("cGray", "forecaster")}
     span = mf.width({"shapley": cloud}, "shapley")
-    P, b, z, short = mf.panel(0, name, {"shapley": cloud}, "shapley", INPUTS, NAMES, span, corner, unit, .2, True)
+    P, b, z, short = mf.panel(0, name, {"shapley": cloud}, "shapley", INPUTS, NAMES, span, corner, unit, .4 if name.startswith("(c)") else .2, True)
     z = z["shapley"]
     at = (z - (z.min(0) + z.max(0)) / 2) * (SIDE - 1.2) / span + SIDE / 2
     zero = (np.interp(0, *zip(*sorted(zip(cloud.sum(1), at[:, 0])))))
@@ -205,7 +206,7 @@ def key(y):
     if not wd.UNREAD:
         return T
     y -= .45
-    T.append(rf"\node[text=cGray,font=\tiny,inner sep=0pt] at (.6,{y}) {{n/r}};\node[anchor=west] at (.8,{y}) {{not read: no report was asked about GDP or prices}};")
+    T.append(rf"\node[text=cGray,font=\tiny,inner sep=0pt] at (.6,{y}) {{n/r}};\node[anchor=west] at (.8,{y}) {{not read: no report was asked about it}};")
     return T
 
 

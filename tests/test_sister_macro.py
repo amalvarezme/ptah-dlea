@@ -121,11 +121,24 @@ def test_local_linear_reads_both_series(sm, ns, panel):
             assert np.abs(moved - out).max() > 1e-6
 
 
+def test_the_further_series_join_the_groups_of_our_layout(sm, ns, panel):
+    group = {"growth_ahead": sm.GROUP, "sentiment": sm.GROUP, "vacancies": "labour-market flows"} | dict.fromkeys(("protection", "union", "self_employed"), "education composition")
+    s = growth(panel) | {n: {(c, t): float(t) for c in panel for t in range(4 * 2018, 4 * 2023)} for n in sm.FURTHER}
+    g, saved = len(ns.ph.FEATURES), dict(ns.ph.GROUPS)
+    with sm.channel(ns, s):
+        d = samples(ns)
+        assert ns.ph.FEATURES[g:] == sm.ADDED and d["x"].shape[2] == g + 8 + 3 and ns.ph.NAMES == [*saved, sm.GROUP]
+        for n in sm.FURTHER:
+            assert n in ns.ph.GROUPS[group[n]]
+            assert d["x"][0, -1, ns.ph.FEATURES.index(n)] == d["keys"][0][1]
+    assert ns.ph.GROUPS == saved
+
+
 def test_the_series_are_those_of_our_panel(sm):
     if not sm.PANEL.exists():
         pytest.skip("needs the panel")
     s = sm.series()
-    assert set(s) == {"gdp", "cpi"} and len(s["gdp"]) > 1000 and all(np.isfinite(v) for v in s["cpi"].values())
+    assert tuple(s) == sm.ADDED and len(s["gdp"]) > 1000 and all(np.isfinite(v) for v in s["cpi"].values())
 
 
 def test_the_first_version_is_never_a_place_to_write(sm):

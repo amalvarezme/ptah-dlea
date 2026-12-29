@@ -1,7 +1,7 @@
 """PSANH, the hybrid of the sister paper, explained with the method of this one.  Rule in the task log (L143), fixed before running.
 
 adopted.py export SISTER YEAR [YEAR ...]   refits by the code of the sister repository (read only) with GDP and prices (sister_macro.py); weights, equations
-                                           and, from 2023, its parts by group in the cache oe1-r06.  JOBS years at once; a year on disk is kept
+                                           and, from 2023, its parts by group in the cache oe1-r07.  JOBS years at once; a year on disk is kept
 adopted.py agree YEAR [YEAR ...]           distance of our forward passes to the forecasts of those refits
 adopted.py run                             parts of the network (three seeds) and of SARIMA.  PYTHONPATH=../../../src
 adopted.py paths                           paths of these networks, of LSTNet and of ridge from the other three draws of past origins

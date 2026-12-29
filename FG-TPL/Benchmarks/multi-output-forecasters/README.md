@@ -288,6 +288,8 @@ Result, 26 December 2026 (`quote_check.json`, which keeps the answers without th
 
 ## Beside PSANH, the hybrid of the sister paper
 
+The sister paper is public as [arXiv:2612.42420](https://arxiv.org/abs/2612.42420).
+
 `psanh.py`, rule fixed before running (task log, L120). Same 28 economies and outcomes, targets of 2023-2025, nine forecasters, Friedman and Wilcoxon tests by economy with Holm's correction. The code reproduces the figures published for PSANH.
 
 | View | Trees and transformer | PSANH | Difference | Corrected p |
@@ -492,6 +494,8 @@ Rules in L163 and L168, results in L164, L166 and L169. `relevance.py run` (54 f
 
 Run: `modern.py data` and `modern.py tsmixer` in the main environment (83 s); `modern.py tabicl` (`JOBS` sets the processes, 5 GB each; 15 minutes with six) and `modern.py chronos` in the environment with `tabicl` 2.2.1 and `chronos-forecasting` 3.0.0; then `modern.py read`. Do not run two `tabicl` at a time: memory runs out and the processes are killed.
 
+`timed.py`, `timed.json`; rule in L373. Beside the paired tests over economies, the difference of loss is averaged over the economies of each held-out origin and its mean over the quarters (12 at one quarter, 9 over the path) is tested as in Diebold and Mariano, with Bartlett weights, the correction of Harvey, Leybourne and Newbold and Holm. PTAH is separated from persistence, the seasonal naive forecast and the local linear model at one quarter, and only from the seasonal naive forecast over the path.
+
 `balance.py`, `balance.json` (rule in L275, main environment, five seconds): error with one output and with four, size, way of reaching four quarters and stable share of the last-year reasons on 350 shared cases (PTAH 0.606 [0.580, 0.630]). Frontier of size and error, in both views: PSANH, TSMixer, SARIMA. Frontier of path error and stable reasons: PTAH, PSANH.
 
 ## GDP and prices enter the forecaster (T123, T124)
@@ -510,7 +514,12 @@ The text now reports PTAH with 20 series: the 18 labor series and the year-on-ye
 - `panel_macro.py` builds the table with the two series; `macro.py` compares PTAH with and without them; `sister_macro.py` and `psanh.py export` refit the forecasters of the sister paper; `modern-beside.json` sets PTAH with 20 series beside the others with 18.
 - `fast_nets.py` and `fast_trees.py` compute the same parts faster; their tests compare them with the plain code.
 - `dlea_tabicl.py` explains TabICLv2 at the third quarter of 2024, four horizons, by the four estimators of the accuracy table.
-- `sizes.py` counts parameters and `balance.py` joins size, error, outputs and stable reasons.
+- `sizes.py` counts parameters and `balance.py` joins size, error, outputs and stable reasons. It also gives the stable share of PTAH less that of each explained forecaster on the 350 shared cases (L316): PSANH 0.095 [0.055, 0.136], SARIMA 0.048 [-0.029, 0.126], Pooled LSTNet 0.158 [0.113, 0.200], Pooled ridge 0.060 [0.017, 0.101]. The advantage over SARIMA is not established.
+- `inputs.py run Q`, `wide.py last Q` and `inputs.py read` (L316, L317): PTAH with GDP one quarter late. Held-out errors 0.306 at one quarter and 0.397 over the path, against 0.302 and 0.394; in the origins of 2020 and 2021 the delay costs 0.049 [0.009, 0.090]. Key "GDP one quarter late" of `inputs.json`.
+- `wide.py whole Q` and `late_read.py` (L321), `late.json`: the reasons and relations with GDP one quarter late beside those with GDP on time.
+- `economy.py` (L322, L324), `economy.json`, `causes.json`, `causes_*.jsonl`: slopes on the usual rate and on the distance to it, the response to a slowdown of GDP, and the quotes that name a cause (253 of 527).
+- `outlook.py build|read` (L326, L330, L331, L335, L336), `outlook.json`: expected growth, sentiment, vacancies and institutions as further inputs (arms X, S, V, N, Z of `inputs.py`; a digit after the letter gives each economy the new series of another), and PTAH beside the April forecast of the IMF.
+- `second.py packets|read|score|tables` (L329), `second.json`, `second_*.jsonl`: a second public document for 433 of the 480 cases. The first documents keep their quotes and marks.
 - The reports were then asked about GDP growth and inflation; see the third set of questions below the second.
 - Not repeated with 20 series: `robust.json`, `triad.json`, `linear.json`, `quarters.json` and the readings of the reports, which use no forecast.
 - The heavy runs were made on Kaggle and Colab; a known case was repeated on each before using it.

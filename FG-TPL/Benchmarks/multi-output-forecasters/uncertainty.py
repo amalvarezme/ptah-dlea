@@ -200,6 +200,12 @@ def band(p, kind):
     return out
 
 
+def rho(a, b):
+    """Spearman rank correlation."""
+    from scipy.stats import spearmanr
+    return spearmanr(a, b)[0]
+
+
 def score(lo, hi, y):
     """Interval score: width plus 2/alpha times the distance of an outcome that falls outside."""
     a = 1 - LEVEL
@@ -255,11 +261,15 @@ def read():
     lo, hi = lim["U6"]
     out["point inside the interval"] = float(((lo <= p["point"]) & (p["point"] <= hi))[views["choice"] | same].mean())
     out["limits crossed"] = int((lo > hi)[views["choice"] | same].sum())
+    out["held out without zero inside"] = {"by horizon": [int(((lo > 0) | (hi < 0))[same[:, k], k].sum()) for k in range(cm.H)], "cells": [int(same[:, k].sum()) for k in range(cm.H)]}
+    out["held out, rank correlation of forecast and outcome across economies"] = [float(np.mean([rho(p["point"][m, k], p["y"][m, k]) for m in (same[:, k] & (p["end"] == t) for t in np.unique(p["end"][same[:, k]]))])) for k in range(cm.H)]
     paths = {}
     for name, v, kind, sel in (("PTAH, choice", p, "U6", (p["end"] >= START) & (p["end"] + cm.H < SPLIT)), ("PTAH, held out", p, "U6", same.all(1)), ("PSANH, held out", q, "U1", held.all(1))):
         x, y = band(v, kind)[:, sel], v["y"][sel]
         ok = np.isfinite(y).all(1) & np.isfinite(x).all((0, 2))
         paths[name] = {"paths": int(ok.sum()), "held": float(((x[0] <= y) & (y <= x[1])).all(1)[ok].mean()), "width": float((x[1] - x[0])[ok].mean())}
+        if v is p:  # the limits of PSANH are rates and not changes
+            paths[name]["without zero inside at some quarter"] = int(((x[0] > 0) | (x[1] < 0)).any(1)[ok].sum())
     out["band"] = paths
     ex = {}
     b = band(p, "U6")

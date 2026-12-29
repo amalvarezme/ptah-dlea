@@ -49,7 +49,7 @@ def plan(d):
     known = wd.rb.past(d, YEAR, 2)
     for q, cases, pool in wd.split(d, idx, len(wd.FLOWS), known):
         first = wd.sources(q, YEAR, 2, cases, pool, ("stored",))[0]
-        played = [u for u in unions if q is d or names[u[0]] not in wd.FLOWS.values()]
+        played = wd.in_play(unions, names, q)
         out |= {int(i): (q, first, played) for i in cases}
     return names, owner, out
 

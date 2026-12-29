@@ -4,7 +4,7 @@ Rule in the task log (L120), fixed before running.
 psanh.py export SISTER [YEAR ...] [--only WHAT ...]   refits with GDP and prices (sister_macro.py) the forecasters that read several series, by the code of
                         the sister repository (read only); WHAT of psanh, rivals (LSTNet and ridge), boosting, local.  JOBS processes; a file on disk
                         is kept.  Then `join`, if every year is there
-psanh.py join SISTER    sister.json of the cache oe1-r06: that of the first version with the refitted forecasts, at the same cells
+psanh.py join SISTER    sister.json of the cache oe1-r07: that of the first version with the refitted forecasts, at the same cells
 psanh.py check SISTER YEAR   without GDP and prices, one fold of each (one seed): distance to the stored forecasts of the first version
 psanh.py run             fourth-quarter origins again, by the model of the year of their first target
 psanh.py read            writes psanh.json"""

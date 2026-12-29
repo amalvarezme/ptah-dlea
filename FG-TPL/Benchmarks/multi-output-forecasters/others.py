@@ -1,7 +1,7 @@
 """Comparators of the sister paper explained with the method of this one: its pooled LSTNet and its pooled ridge.  Rule in the task log (L147), fixed before running.
 
 others.py export SISTER YEAR [YEAR ...]   refits by the code of the sister repository (read only) with GDP and prices (sister_macro.py); weights and forecasts
-                                          in the cache oe1-r06.  JOBS years at once; a year on disk is kept
+                                          in the cache oe1-r07.  JOBS years at once; a year on disk is kept
 others.py run                             parts of LSTNet (three seeds) and of the ridge.  PYTHONPATH=../../../src
 The readings are in full.py.
 

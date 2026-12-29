@@ -5,29 +5,29 @@
    "leaves": 6400,
    "parameters": 17600
   },
-  "one network": 29192,
+  "one network": 29384,
   "networks": 3,
-  "parameters": 105176
+  "parameters": 105752
  },
  "PSANH": {
-  "one network": 23136,
+  "one network": 24864,
   "networks": 3,
   "SARIMA": 560,
-  "parameters": 69968
+  "parameters": 75152
  },
  "SARIMA": {
   "economies": 28,
   "parameters": 560
  },
  "TSMixer": {
-  "one network": 7128,
+  "one network": 7536,
   "networks": 3,
-  "parameters": 21384
+  "parameters": 22608
  },
  "Pooled LSTNet": {
-  "one network": 17496,
+  "one network": 18648,
   "networks": 3,
-  "parameters": 52488
+  "parameters": 55944
  },
  "Persistence": {
   "parameters": 0
@@ -41,7 +41,7 @@
   "parameters": 72800
  },
  "Pooled ridge": {
-  "parameters": 1976
+  "parameters": 2360
  },
  "Local linear": {
   "fits": 112,
