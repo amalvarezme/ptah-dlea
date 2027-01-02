@@ -1,6 +1,6 @@
 """Two linked local biplots of the coupled explanation, with the reports as a second point of each economy, and the contrast of two economies.
 
-PYTHONPATH=../../../src:../../../../../paper/scripts python coupled_figure.py     Exploratory figure of L52; it is not in the paper."""
+PYTHONPATH=../../../src:../evidence-rag-historical python coupled_figure.py     Exploratory figure of L52; it is not in the paper."""
 import json
 
 import common as cm

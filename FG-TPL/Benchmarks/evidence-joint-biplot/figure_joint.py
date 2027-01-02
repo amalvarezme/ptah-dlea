@@ -1,6 +1,6 @@
 """One local biplot with SHAP, forecast and reports for the smaller neighbourhood of recent forecasts, chosen because its labels can be read.
 
-PYTHONPATH=src:../../paper/scripts python figure_joint.py"""
+PYTHONPATH=../../../src:../evidence-rag-historical python figure_joint.py"""
 import pathlib
 import sys
 

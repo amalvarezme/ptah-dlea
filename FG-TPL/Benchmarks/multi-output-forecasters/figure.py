@@ -1,4 +1,4 @@
-"""The joint local biplot of the adopted forecaster.  PYTHONPATH=../../../src:../../../../../paper/scripts python figure.py"""
+"""The joint local biplot of the adopted forecaster.  PYTHONPATH=../../../src:../evidence-rag-historical python figure.py"""
 import sys
 
 import explain as ex

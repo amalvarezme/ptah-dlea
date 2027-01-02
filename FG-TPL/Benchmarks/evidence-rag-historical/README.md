@@ -15,7 +15,7 @@ The main measure was committed before the reading (`10018b4`, workspace `103916e
 
 Limits: 4 to 8 cases by economy; two Balkan economies and one in Other Latin America; reports hardly mention unemployment by education (1% of cases), which holds 25% of SHAP.
 
-Steps: `python -m FG_TPL_Benchmark.evidence_rag cases`, `evidence_embed.py` on the GPU, then `packets`, `read`, `score`. Figure: `paper/scripts/figure_evidence.py`.
+Steps: `python -m FG_TPL_Benchmark.evidence_rag cases`, `evidence_embed.py` on the GPU, then `packets`, `read`, `score`. Figure: `figure_evidence.py`.
 
 ## Projections read with rules (exploratory, after the prototype)
 

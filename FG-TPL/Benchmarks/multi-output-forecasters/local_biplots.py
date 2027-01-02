@@ -3,7 +3,7 @@
 The method is that of https://doi.org/10.3390/computation13050116, with the settings of the companion study, applied to the parts of the inputs instead of their
 raw values.  One map holds the last-year parts and another the parts of the levels, each with 19 values for each of the 480 cases, four quarters ahead.
 
-PYTHONPATH=../../../src:../../../../../paper/scripts python local_biplots.py     Writes local_biplots.json, which documented_figure.py draws."""
+PYTHONPATH=../../../src:../evidence-rag-historical python local_biplots.py     Writes local_biplots.json, which documented_figure.py draws."""
 import itertools
 import json
 from pathlib import Path

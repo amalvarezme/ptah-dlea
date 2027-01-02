@@ -1,6 +1,6 @@
 """An unrestricted forecaster read by three methods, and the exact sum in two linked local biplots: its own history opened, and the five inputs.
 
-PYTHONPATH=../../../src:../../../../../paper/scripts python methods_figure.py     Exploratory figure of L42; it is not in the paper."""
+PYTHONPATH=../../../src:../evidence-rag-historical python methods_figure.py     Exploratory figure of L42; it is not in the paper."""
 import sys
 from pathlib import Path
 

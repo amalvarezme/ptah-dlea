@@ -3,7 +3,7 @@ and the contrast of two pairs of economies: a favourable one and an ordinary one
 
 A document is a sentence about an observed movement (L82); an estimate for the year or a row of a table has its own mark.  The last-year bars carry the
 part of each forecaster, and a frame around the mark of the report means that both methods give one sign in both forecasters (L136).  The forecaster reads the 13 inputs of `inputs.py`, arm D (L286); no report was read for GDP and consumer prices, marked n/r.
-PYTHONPATH=../../../src:../../../../../paper/scripts python documented_figure.py"""
+PYTHONPATH=../../../src:../evidence-rag-historical python documented_figure.py"""
 import json
 
 import inputs as ip

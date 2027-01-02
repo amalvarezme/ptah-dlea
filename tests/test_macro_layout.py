@@ -8,7 +8,7 @@ import numpy as np
 import pytest
 
 FOLDER = Path(__file__).resolve().parents[1] / "FG-TPL/Benchmarks/multi-output-forecasters"
-sys.path[:0] = [str(FOLDER), str(FOLDER.parents[4] / "paper/scripts")]
+sys.path[:0] = [str(FOLDER), str(FOLDER.parent / "evidence-rag-historical")]
 
 import documented_figure as df  # noqa: E402
 import full as fu  # noqa: E402
@@ -146,6 +146,8 @@ def test_only_the_transformer_members_move_to_the_device(monkeypatch):
 
 
 def test_late_gdp_is_the_series_one_quarter_before_and_nothing_else_moves():
+    if not (wd.cm.CACHE / "ilostat/panel.csv").exists():
+        pytest.skip("needs the panel")
     d, q = wd.ip.data("D")["x"], wd.ip.data("Q")["x"]
     j = len(wd.cm.CHANNELS) + wd.ip.ARMS["D"].index("gdp")
     a, b = d[:, :-1, j], q[:, 1:, j]
