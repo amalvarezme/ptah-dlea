@@ -9,9 +9,12 @@ Tables and figures of *Hybrid Unemployment Forecasting and Explainability with E
 | `Results/tables/accuracy_by_period.csv` | Error by period |
 | `Results/tables/reasons_and_reports.csv` | Stability of confirmed reasons and advantage of the own report, with 95% intervals |
 | `Results/significance.json` | Each paired test of PTAH |
+| `Results/significance_intervals.json` | Intervals behind the other hypotheses, copied from the stored readings |
+| `Results/discussion.json` | Verdict on each hypothesis, with its evidence and its limits |
+| `Experimental_AGREED.md` | Scope and criteria of the experiments, written after the runs |
 | `figures/` | Figures of the paper |
 
-`FG-TPL/Benchmarks/multi-output-forecasters/panel.py` writes them from the stored readings, and
+`FG-TPL/Benchmarks/multi-output-forecasters/panel.py` writes the three tables, `significance.json` and the figures from the stored readings, and
 `tests/test_panel.py` checks that they agree. The code is in that same folder. `FG-TPL` is the name of an earlier line of the
 project, kept so that the links of the paper do not break.
 
